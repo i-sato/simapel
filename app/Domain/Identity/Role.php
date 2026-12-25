@@ -5,11 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Identity;
 
 /**
- * Peran global akun (ADR 0008).
- *
- * Peran di tim kerja (Ketua/Sekretaris/Anggota) ada di App\Domain\Organization,
- * kapabilitas Admin berupa tanda pada pegawai, dan Admin/Panitia adalah
- * penugasan per pelatihan. Semuanya bukan peran global.
+ * Peran global akun. Selama demo, seluruh pengelolaan data dilakukan Super Admin (B16, ADR 0012).
  */
 enum Role: string
 {

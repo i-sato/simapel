@@ -6,7 +6,7 @@
 <div class="page-head">
     <div>
         <h1>Pegawai</h1>
-        <p>Daftar pegawai, peran global, dan keanggotaan tim kerja.</p>
+        <p>Akun pegawai dan peran globalnya. Pegawai diperlukan untuk memilih panitia.</p>
     </div>
     <div class="row">
         <a class="btn btn-outline" href="{{ route('employees.import.create') }}">Impor CSV</a>
@@ -37,12 +37,12 @@
 
 <section class="card">
     @if ($employees->isEmpty())
-        <div class="empty">Belum ada pegawai yang sesuai. Tambahkan satu per satu atau impor dari CSV.</div>
+        <div class="empty">Tidak ada pegawai yang cocok dengan penyaring ini. <a href="{{ route('employees.index') }}">Hapus penyaring</a></div>
     @else
         <div class="table-wrap">
             <table>
                 <thead>
-                    <tr><th>Pegawai</th><th>NIP</th><th>Peran</th><th>Tim kerja</th><th>Status</th><th><span class="sr-only">Aksi</span></th></tr>
+                    <tr><th>Pegawai</th><th>NIP</th><th>Peran</th><th>Status</th><th><span class="sr-only">Aksi</span></th></tr>
                 </thead>
                 <tbody>
                     @foreach ($employees as $employee)
@@ -54,18 +54,6 @@
                             <td class="nowrap">{{ $employee->maskedNip() }}</td>
                             <td>
                                 <span @class(['badge', 'blue' => $employee->role->isSuperAdmin()])>{{ $employee->role->label() }}</span>
-                                @if ($employee->can_be_admin)
-                                    <span class="badge success">Admin</span>
-                                @endif
-                            </td>
-                            <td>
-                                <div class="pill-row">
-                                    @forelse ($employee->teamMemberships as $membership)
-                                        <span class="badge">{{ $membership->role->label() }} {{ $membership->team->code->value }} {{ $membership->team->year }}</span>
-                                    @empty
-                                        <span class="muted">—</span>
-                                    @endforelse
-                                </div>
                             </td>
                             <td>
                                 <span @class(['badge', 'success' => $employee->is_active, 'danger' => ! $employee->is_active])>{{ $employee->is_active ? 'Aktif' : 'Nonaktif' }}</span>

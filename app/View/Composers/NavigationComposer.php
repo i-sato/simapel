@@ -64,14 +64,10 @@ final readonly class NavigationComposer
         return [
             'MENU UTAMA' => [
                 ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => '▦', 'pattern' => 'dashboard', 'roles' => null],
-                ['label' => 'Pelatihan', 'route' => 'trainings.index', 'icon' => '◧', 'pattern' => 'trainings.*', 'roles' => null],
-                ['label' => 'Beban Kerja', 'route' => 'workload.index', 'icon' => '▥', 'pattern' => 'workload.*', 'roles' => null],
                 ['label' => 'Mitra', 'route' => 'partners.index', 'icon' => '◇', 'pattern' => 'partners.*', 'roles' => null],
-                ['label' => 'Tim Kerja', 'route' => 'work-teams.index', 'icon' => '◫', 'pattern' => 'work-teams.*', 'roles' => null],
             ],
             'ADMINISTRASI' => [
                 ['label' => 'Pegawai', 'route' => 'employees.index', 'icon' => '♙', 'pattern' => 'employees.*', 'roles' => [Role::SuperAdmin]],
-                ['label' => 'Pengaturan', 'route' => 'settings.index', 'icon' => '≡', 'pattern' => ['settings.*', 'sop-provisions.*'], 'roles' => [Role::SuperAdmin]],
             ],
             'AKUN' => [
                 ['label' => 'Keamanan Akun', 'route' => 'account.password.edit', 'icon' => '◇', 'pattern' => 'account.*', 'roles' => null],

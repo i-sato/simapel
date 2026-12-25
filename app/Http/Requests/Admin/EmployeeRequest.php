@@ -30,7 +30,6 @@ final class EmployeeRequest extends FormRequest
             'pangkat_golongan' => ['nullable', 'string', 'max:100'],
             'jabatan' => ['nullable', 'string', 'max:150'],
             'role' => ['required', Rule::enum(Role::class)],
-            'can_be_admin' => ['sometimes', 'boolean'],
         ];
 
         if ($this->isMethod('post')) {

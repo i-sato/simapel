@@ -5,7 +5,6 @@ namespace Tests\Feature\Admin;
 use App\Domain\Audit\AuditEventType;
 use App\Domain\Identity\Role;
 use App\Models\User;
-use App\Models\WorkTeam;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -42,7 +41,7 @@ final class EmployeeManagementTest extends TestCase
 
     public function test_navigation_shows_employee_menu_only_to_super_admin(): void
     {
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertDontSee('ADMINISTRASI')->assertSee('Tim Kerja');
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertDontSee('ADMINISTRASI')->assertSee('Mitra');
         $this->actingAs($this->admin())->get('/dashboard')->assertSee('ADMINISTRASI')->assertSee('Pegawai');
     }
 
@@ -70,7 +69,6 @@ final class EmployeeManagementTest extends TestCase
                 'pangkat_golongan' => 'Penata Muda - III/a',
                 'jabatan' => 'Pranata Komputer',
                 'role' => 'pegawai',
-                'can_be_admin' => '1',
                 'password' => self::PASSWORD,
                 'password_confirmation' => self::PASSWORD,
             ])
@@ -80,7 +78,6 @@ final class EmployeeManagementTest extends TestCase
         $user = User::query()->where('nip', '999900000000000301')->sole();
         $this->assertSame('baru@example.test', $user->email);
         $this->assertSame('Penata Muda - III/a', $user->pangkat_golongan);
-        $this->assertTrue($user->can_be_admin);
         $this->assertTrue($user->password_change_required);
         $this->assertTrue(Hash::check(self::PASSWORD, $user->password));
     }
@@ -114,7 +111,6 @@ final class EmployeeManagementTest extends TestCase
                 'pangkat_golongan' => 'Penata - III/c',
                 'jabatan' => 'Analis Kebijakan',
                 'role' => 'super_admin',
-                'can_be_admin' => '0',
             ])
             ->assertRedirect("/employees/{$employee->id}/edit")
             ->assertSessionHasNoErrors();
@@ -173,18 +169,5 @@ final class EmployeeManagementTest extends TestCase
         $this->assertTrue($fresh->password_change_required);
         $this->assertTrue(Hash::check('Sementara-2026!', (string) $fresh->password));
         $this->assertFalse(Hash::check(UserFactory::PASSWORD, (string) $fresh->password));
-    }
-
-    public function test_edit_page_shows_team_memberships(): void
-    {
-        $employee = User::factory()->create(['name' => 'Anggota Tim']);
-        $team = WorkTeam::query()->where('code', 'DTA')->where('year', 2026)->sole();
-        $team->memberships()->create(['user_id' => $employee->id, 'role' => 'sekretaris']);
-
-        $this->actingAs($this->admin())
-            ->get("/employees/{$employee->id}/edit")
-            ->assertOk()
-            ->assertSee('Talenta Digital (DTA)')
-            ->assertSee('Sekretaris');
     }
 }

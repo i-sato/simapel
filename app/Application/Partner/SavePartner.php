@@ -5,37 +5,38 @@ declare(strict_types=1);
 namespace App\Application\Partner;
 
 use App\Application\Audit\Contracts\AuditTrail;
+use App\Application\Identity\Contracts\UserAccountRepository;
 use App\Application\Partner\Contracts\PartnerRepository;
 use App\Application\Shared\Contracts\Transaction;
-use App\Application\Training\Exceptions\TrainingAccessDenied;
-use App\Application\Training\TrainingActorProvider;
+use App\Application\Shared\Exceptions\AccessDenied;
 use App\Domain\Audit\AuditEvent;
 use App\Domain\Audit\AuditEventType;
 use App\Domain\Partner\InvalidPartner;
 use App\Domain\Partner\Partner;
-use App\Domain\Partner\PartnerPermissions;
 use App\Domain\Shared\WorkRegion;
 
 /**
- * Menambah atau mengubah mitra dari halaman Mitra. Nama yang sama setelah dinormalisasi
+ * Super Admin menambah atau mengubah mitra. Nama yang sama setelah dinormalisasi
  * ditolak agar tidak ada duplikat.
  */
 final readonly class SavePartner
 {
     public function __construct(
         private PartnerRepository $partners,
-        private TrainingActorProvider $actors,
+        private UserAccountRepository $users,
         private AuditTrail $audit,
         private Transaction $transaction,
     ) {}
 
     /**
-     * @throws TrainingAccessDenied|InvalidPartner
+     * @throws AccessDenied|InvalidPartner
      */
     public function handle(int $actorId, ?int $partnerId, string $name, string $region): int
     {
-        if (! PartnerPermissions::canManage($this->actors->forUser($actorId))) {
-            throw new TrainingAccessDenied;
+        $actor = $this->users->find($actorId);
+
+        if ($actor === null || ! $actor->isActive || ! $actor->role->isSuperAdmin()) {
+            throw new AccessDenied;
         }
 
         $regionCase = WorkRegion::tryFrom($region) ?? throw new InvalidPartner('Pilih wilayah kerja.', 'work_region');
@@ -52,7 +53,14 @@ final readonly class SavePartner
 
             if ($current === null) {
                 $id = $this->partners->insert($partner, $actorId);
-                PartnerAudit::created($this->audit, $actorId, $id, $partner);
+                $this->audit->record(new AuditEvent(
+                    type: AuditEventType::PartnerCreated,
+                    description: sprintf('Mitra "%s" didaftarkan.', $partner->name),
+                    actorId: $actorId,
+                    subjectType: 'partner',
+                    subjectId: $id,
+                    context: ['name' => $partner->name, 'region' => $partner->region->value],
+                ));
 
                 return $id;
             }
@@ -76,10 +84,5 @@ final readonly class SavePartner
 
             return (int) $partnerId;
         });
-    }
-
-    public function canManage(int $actorId): bool
-    {
-        return PartnerPermissions::canManage($this->actors->forUser($actorId));
     }
 }

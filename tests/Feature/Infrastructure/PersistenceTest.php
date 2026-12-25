@@ -26,7 +26,7 @@ final class PersistenceTest extends TestCase
 
     private function newAccount(string $nip, ?string $email): NewUserAccount
     {
-        return new NewUserAccount(Nip::fromString($nip), EmployeeProfile::fromInput('Pengguna Uji', $email, null, null), Role::Pegawai, false, bcrypt('Sandi-Uji-2026!'), false);
+        return new NewUserAccount(Nip::fromString($nip), EmployeeProfile::fromInput('Pengguna Uji', $email, null, null), Role::Pegawai, bcrypt('Sandi-Uji-2026!'), false);
     }
 
     public function test_repository_maps_unique_nip_race_to_business_error(): void

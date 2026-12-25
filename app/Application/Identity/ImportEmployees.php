@@ -92,7 +92,6 @@ final readonly class ImportEmployees
                 nip: $nip,
                 profile: $profile,
                 role: Role::Pegawai,
-                canBeAdmin: false,
                 passwordHash: $this->hasher->hash(bin2hex(random_bytes(32))),
                 passwordChangeRequired: true,
             );

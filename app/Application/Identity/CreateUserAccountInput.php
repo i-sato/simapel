@@ -17,6 +17,5 @@ final readonly class CreateUserAccountInput
         public bool $passwordChangeRequired = true,
         public ?string $pangkatGolongan = null,
         public ?string $jabatan = null,
-        public bool $canBeAdmin = false,
     ) {}
 }

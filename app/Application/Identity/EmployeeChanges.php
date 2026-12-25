@@ -14,6 +14,5 @@ final readonly class EmployeeChanges
         public Nip $nip,
         public EmployeeProfile $profile,
         public Role $role,
-        public bool $canBeAdmin,
     ) {}
 }

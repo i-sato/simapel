@@ -25,7 +25,6 @@ test.describe('Pegawai (Super Admin)', { tag: '@pegawai' }, () => {
             await page.getByLabel('NIP', { exact: true }).fill(syntheticNip(suffix));
             await page.getByLabel('Pangkat/Gol. Ruang').fill('Penata Muda - III/a');
             await page.getByLabel('Jabatan').fill('Pranata Komputer');
-            await page.getByLabel('Dapat ditugaskan sebagai Admin pelatihan').check();
             await page.getByLabel('Kata sandi awal', { exact: true }).fill(e2ePassword());
             await page.getByLabel('Ulangi kata sandi awal').fill(e2ePassword());
             await page.getByRole('button', { name: 'Tambah pegawai' }).click();
@@ -37,7 +36,6 @@ test.describe('Pegawai (Super Admin)', { tag: '@pegawai' }, () => {
             await page.getByRole('button', { name: 'Terapkan' }).click();
             const row = page.getByRole('row', { name: new RegExp(name) });
             await expect(row.getByText('Wajib ganti sandi')).toBeVisible();
-            await expect(row.getByText('Admin', { exact: true })).toBeVisible();
         });
 
         test('impor CSV dibatalkan bila ada baris salah, lalu berhasil setelah diperbaiki', async ({ page }) => {

@@ -49,52 +49,11 @@ test('file yang dipetakan dengan tag kosong tidak memicu uji UI', () => {
     assert.deepEqual(resolveTags(['app/Console/Commands/CreateUserCommand.php', 'database/factories/UserFactory.php'], map), { mode: 'none', tags: [], unmapped: [] });
 });
 
-test('halaman pegawai dan tim kerja memicu area masing-masing', () => {
+test('halaman pegawai dan mitra memicu area masing-masing', () => {
     assert.deepEqual(resolveTags(['resources/views/employees/index.blade.php'], map).tags, ['@pegawai']);
-    // Peran tim (Ketua/Sekretaris) juga menentukan hak pelatihan, penugasan, dan administrasi.
-    const organization = resolveTags(['app/Domain/Organization/TeamComposition.php'], map).tags;
-    for (const tag of ['@tim-kerja', '@pelatihan', '@penugasan']) {
-        assert.ok(organization.includes(tag), tag);
-    }
-});
-
-test('pengaturan dan ketentuan SOP memicu area @pengaturan serta tim kerja yang menampilkan badge', () => {
-    assert.deepEqual(resolveTags(['resources/views/settings/index.blade.php'], map).tags, ['@pengaturan']);
-    assert.deepEqual(resolveTags(['app/Domain/Sop/SopProvisionResolver.php'], map).tags, ['@pelatihan', '@pengaturan', '@tim-kerja']);
-    assert.deepEqual(resolveTags(['database/seeders/SopProvisionDraftSeeder.php'], map).tags, []);
-});
-
-test('pelatihan memicu area @pelatihan; ketentuan SOP juga memicunya karena disalin saat finalisasi', () => {
-    const view = resolveTags(['resources/views/trainings/show.blade.php'], map);
-    assert.equal(view.mode, 'tags');
-    assert.ok(view.tags.includes('@pelatihan'));
-    assert.ok(resolveTags(['app/Domain/Training/Training.php'], map).tags.includes('@pelatihan'));
-    assert.ok(resolveTags(['app/Domain/Sop/SopProvisionResolver.php'], map).tags.includes('@pelatihan'));
-});
-
-test('penugasan memicu area @penugasan dan pelatihan yang menampilkan ringkasannya', () => {
-    const assignment = resolveTags(['app/Domain/Assignment/WorkloadConflictDetector.php'], map).tags;
-    assert.ok(assignment.includes('@penugasan') && assignment.includes('@pelatihan'));
-    assert.deepEqual(resolveTags(['app/Http/Controllers/TrainingAssignmentController.php'], map).tags, ['@penugasan']);
-});
-
-test('template WA memicu area @template-wa', () => {
-    assert.ok(resolveTags(['app/Domain/Messaging/TemplateRenderer.php'], map).tags.includes('@template-wa'));
-    assert.ok(resolveTags(['app/Domain/Settings/GlobalSetting.php'], map).tags.includes('@template-wa'));
-});
-
-test('administrasi dan peringatan memicu @administrasi, @dashboard, dan @pelatihan', () => {
-    assert.deepEqual(resolveTags(['app/Domain/Administration/TrainingAlerts.php'], map).tags, ['@administrasi', '@dashboard', '@pelatihan']);
-    assert.deepEqual(resolveTags(['app/Http/Controllers/AdministrativeDocumentController.php'], map).tags, ['@administrasi']);
-});
-
-test('mitra dan wilayah kerja memicu @mitra dan @pelatihan', () => {
-    assert.deepEqual(resolveTags(['app/Domain/Partner/Partner.php'], map).tags, ['@mitra', '@pelatihan']);
     assert.deepEqual(resolveTags(['resources/views/partners/index.blade.php'], map).tags, ['@mitra']);
 });
 
-test('beban kerja memicu area @beban-kerja', () => {
-    assert.deepEqual(resolveTags(['app/Domain/Workload/WorkloadMatrix.php'], map).tags, ['@beban-kerja']);
-    assert.deepEqual(resolveTags(['resources/views/workload/index.blade.php'], map).tags, ['@beban-kerja']);
-    assert.ok(resolveTags(['app/Domain/Assignment/WorkloadConflictDetector.php'], map).tags.includes('@beban-kerja'));
+test('data mitra juga memicu dasbor yang menampilkan langkah persiapan', () => {
+    assert.deepEqual(resolveTags(['app/Models/PartnerRecord.php'], map).tags, ['@dashboard', '@mitra']);
 });

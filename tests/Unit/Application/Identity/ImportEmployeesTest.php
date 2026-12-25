@@ -49,7 +49,6 @@ final class ImportEmployeesTest extends TestCase
 
         foreach ($this->users->accounts as $record) {
             $this->assertSame(Role::Pegawai, $record['role']);
-            $this->assertFalse($record['canBeAdmin']);
             $this->assertTrue($record['passwordChangeRequired']);
             $this->assertMatchesRegularExpression('/\Ahashed:[0-9a-f]{64}\z/', $record['passwordHash']);
         }

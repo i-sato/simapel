@@ -12,7 +12,7 @@ use App\Domain\Identity\Role;
 use DateTimeImmutable;
 
 /**
- * @phpstan-type Record array{nip: Nip, profile: EmployeeProfile, role: Role, canBeAdmin: bool, isActive: bool, passwordHash: string, passwordChangeRequired: bool, passwordChangedAt: ?DateTimeImmutable, lastLoginAt: ?DateTimeImmutable}
+ * @phpstan-type Record array{nip: Nip, profile: EmployeeProfile, role: Role, isActive: bool, passwordHash: string, passwordChangeRequired: bool, passwordChangedAt: ?DateTimeImmutable, lastLoginAt: ?DateTimeImmutable}
  */
 final class InMemoryUserAccountRepository implements UserAccountRepository
 {
@@ -50,7 +50,6 @@ final class InMemoryUserAccountRepository implements UserAccountRepository
             'nip' => $account->nip,
             'profile' => $account->profile,
             'role' => $account->role,
-            'canBeAdmin' => $account->canBeAdmin,
             'isActive' => true,
             'passwordHash' => $account->passwordHash,
             'passwordChangeRequired' => $account->passwordChangeRequired,
@@ -69,7 +68,7 @@ final class InMemoryUserAccountRepository implements UserAccountRepository
 
         $record = $this->accounts[$userId];
 
-        return new AccountSummary($userId, $record['nip'], $record['profile']->name, $record['role'], $record['isActive'], $record['canBeAdmin']);
+        return new AccountSummary($userId, $record['nip'], $record['profile']->name, $record['role'], $record['isActive']);
     }
 
     public function update(int $userId, EmployeeChanges $changes): void
@@ -81,7 +80,6 @@ final class InMemoryUserAccountRepository implements UserAccountRepository
         $this->accounts[$userId]['nip'] = $changes->nip;
         $this->accounts[$userId]['profile'] = $changes->profile;
         $this->accounts[$userId]['role'] = $changes->role;
-        $this->accounts[$userId]['canBeAdmin'] = $changes->canBeAdmin;
     }
 
     public function setActive(int $userId, bool $active): void
@@ -144,7 +142,6 @@ final class InMemoryUserAccountRepository implements UserAccountRepository
             Nip::fromString($nip),
             EmployeeProfile::fromInput($name, $email, null, null),
             $role,
-            false,
             'hashed:Sandi-Lama-2026!',
             false,
         ));

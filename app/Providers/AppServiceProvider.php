@@ -2,44 +2,21 @@
 
 namespace App\Providers;
 
-use App\Application\Administration\Contracts\AdministrativeDocumentRepository;
-use App\Application\Assignment\Contracts\AssignmentCandidateRepository;
-use App\Application\Assignment\Contracts\AssignmentRepository;
 use App\Application\Audit\Contracts\AuditTrail;
 use App\Application\Identity\Contracts\PasswordHasher;
 use App\Application\Identity\Contracts\SessionTerminator;
 use App\Application\Identity\Contracts\UserAccountRepository;
-use App\Application\Messaging\Contracts\CustomTemplateRepository;
-use App\Application\Organization\Contracts\WorkTeamRepository;
 use App\Application\Partner\Contracts\PartnerRepository;
-use App\Application\Partner\SavePartner;
-use App\Application\Settings\Contracts\SettingsRepository;
 use App\Application\Shared\Contracts\Clock;
 use App\Application\Shared\Contracts\Transaction;
-use App\Application\Sop\Contracts\SopProvisionRepository;
-use App\Application\Training\Contracts\LearningPathRepository;
-use App\Application\Training\Contracts\TrainingRepository;
-use App\Application\Training\TrainingAccess;
-use App\Application\Workload\Contracts\WorkloadRepository;
 use App\Domain\Identity\PasswordPolicy;
 use App\Infrastructure\Persistence\DatabaseTransaction;
-use App\Infrastructure\Persistence\EloquentAdministrativeDocumentRepository;
-use App\Infrastructure\Persistence\EloquentAssignmentCandidateRepository;
-use App\Infrastructure\Persistence\EloquentAssignmentRepository;
 use App\Infrastructure\Persistence\EloquentAuditTrail;
-use App\Infrastructure\Persistence\EloquentCustomTemplateRepository;
-use App\Infrastructure\Persistence\EloquentLearningPathRepository;
 use App\Infrastructure\Persistence\EloquentPartnerRepository;
-use App\Infrastructure\Persistence\EloquentSettingsRepository;
-use App\Infrastructure\Persistence\EloquentSopProvisionRepository;
-use App\Infrastructure\Persistence\EloquentTrainingRepository;
 use App\Infrastructure\Persistence\EloquentUserAccountRepository;
-use App\Infrastructure\Persistence\EloquentWorkloadRepository;
-use App\Infrastructure\Persistence\EloquentWorkTeamRepository;
 use App\Infrastructure\Security\LaravelPasswordHasher;
 use App\Infrastructure\Session\DatabaseSessionTerminator;
 use App\Infrastructure\Time\SystemClock;
-use App\Models\TrainingRecord;
 use App\Models\User;
 use App\View\Composers\NavigationComposer;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -63,17 +40,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public array $bindings = [
         UserAccountRepository::class => EloquentUserAccountRepository::class,
-        WorkTeamRepository::class => EloquentWorkTeamRepository::class,
-        SettingsRepository::class => EloquentSettingsRepository::class,
-        SopProvisionRepository::class => EloquentSopProvisionRepository::class,
-        TrainingRepository::class => EloquentTrainingRepository::class,
-        LearningPathRepository::class => EloquentLearningPathRepository::class,
-        AssignmentRepository::class => EloquentAssignmentRepository::class,
-        AssignmentCandidateRepository::class => EloquentAssignmentCandidateRepository::class,
-        CustomTemplateRepository::class => EloquentCustomTemplateRepository::class,
-        AdministrativeDocumentRepository::class => EloquentAdministrativeDocumentRepository::class,
         PartnerRepository::class => EloquentPartnerRepository::class,
-        WorkloadRepository::class => EloquentWorkloadRepository::class,
         AuditTrail::class => EloquentAuditTrail::class,
         PasswordHasher::class => LaravelPasswordHasher::class,
         SessionTerminator::class => DatabaseSessionTerminator::class,
@@ -115,16 +82,8 @@ class AppServiceProvider extends ServiceProvider
             TrustProxies::at(array_map(trim(...), explode(',', $trustedProxies)));
         }
 
-        // Pengelolaan pegawai, tim kerja, dan pengaturan: hanya Super Admin aktif.
+        // Pengelolaan pegawai dan mitra: hanya Super Admin aktif.
         Gate::define('manage-organization', fn (User $user): bool => $user->isActive() && $user->role->isSuperAdmin());
-
-        // Pelatihan (ADR 0009): aturan ada di App\Domain\Training\TrainingPermissions; use case menegakkan aturan yang sama.
-        Gate::define('create-training', fn (User $user): bool => $this->app->make(TrainingAccess::class)->canCreateAny($user->id));
-        Gate::define('update-training', fn (User $user, TrainingRecord $training): bool => $this->app->make(TrainingAccess::class)->canEdit($user->id, $training->id));
-        Gate::define('manage-training-assignments', fn (User $user, TrainingRecord $training): bool => $this->app->make(TrainingAccess::class)->canManageAssignments($user->id, $training->id));
-        Gate::define('use-message-templates', fn (User $user, TrainingRecord $training): bool => $this->app->make(TrainingAccess::class)->canUseMessageTemplates($user->id, $training->id));
-        Gate::define('manage-partners', fn (User $user): bool => $this->app->make(SavePartner::class)->canManage($user->id));
-        Gate::define('finalize-training', fn (User $user, TrainingRecord $training): bool => $this->app->make(TrainingAccess::class)->canFinalize($user->id, $training->id));
 
         View::composer('layouts.app', NavigationComposer::class);
     }

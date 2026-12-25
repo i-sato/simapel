@@ -45,7 +45,6 @@ final class EloquentUserAccountRepository implements UserAccountRepository
                 'pangkat_golongan' => $account->profile->pangkatGolongan,
                 'jabatan' => $account->profile->jabatan,
                 'role' => $account->role,
-                'can_be_admin' => $account->canBeAdmin,
                 'is_active' => true,
                 'password' => $account->passwordHash,
                 'password_change_required' => $account->passwordChangeRequired,
@@ -67,7 +66,6 @@ final class EloquentUserAccountRepository implements UserAccountRepository
             name: $user->name,
             role: $user->role,
             isActive: $user->is_active,
-            canBeAdmin: $user->can_be_admin,
         );
     }
 
@@ -83,7 +81,6 @@ final class EloquentUserAccountRepository implements UserAccountRepository
                 'pangkat_golongan' => $changes->profile->pangkatGolongan,
                 'jabatan' => $changes->profile->jabatan,
                 'role' => $changes->role,
-                'can_be_admin' => $changes->canBeAdmin,
             ])->save();
         } catch (UniqueConstraintViolationException) {
             throw $this->nipExists($changes->nip, $userId) ? new NipAlreadyRegistered : new EmailAlreadyRegistered;

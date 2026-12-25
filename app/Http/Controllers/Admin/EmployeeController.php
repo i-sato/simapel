@@ -27,7 +27,6 @@ final class EmployeeController extends Controller
         $status = $request->string('status')->toString();
 
         $employees = User::query()
-            ->with('teamMemberships.team')
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $inner) use ($search): void {
                     $inner->where('name', 'like', "%{$search}%")
@@ -65,7 +64,6 @@ final class EmployeeController extends Controller
             passwordChangeRequired: true,
             pangkatGolongan: $request->input('pangkat_golongan'),
             jabatan: $request->input('jabatan'),
-            canBeAdmin: $request->boolean('can_be_admin'),
         ), (int) $request->user()?->getAuthIdentifier());
 
         return redirect()->route('employees.index')
@@ -75,7 +73,7 @@ final class EmployeeController extends Controller
     public function edit(User $employee, PasswordPolicy $policy): View
     {
         return view('employees.form', [
-            'employee' => $employee->load('teamMemberships.team'),
+            'employee' => $employee,
             'roles' => Role::options(),
             'policy' => $policy->summary(),
         ]);
@@ -91,7 +89,6 @@ final class EmployeeController extends Controller
             pangkatGolongan: $request->input('pangkat_golongan'),
             jabatan: $request->input('jabatan'),
             role: Role::from($request->string('role')->toString()),
-            canBeAdmin: $request->boolean('can_be_admin'),
         ), (int) $request->user()?->getAuthIdentifier());
 
         return redirect()->route('employees.edit', $employee)->with('success', 'Data pegawai diperbarui.');
