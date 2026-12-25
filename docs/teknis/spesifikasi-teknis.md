@@ -42,7 +42,7 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 | Komponen | Versi | Catatan |
 |---|---|---|
 | PHP | 8.5 (FPM, Debian trixie) | `composer.json` mensyaratkan `^8.4` (ADR 0001) |
-| Laravel | 13.40 | Blade untuk tampilan; tanpa framework/build frontend |
+| Laravel | 13.49 | Blade untuk tampilan; tanpa framework/build frontend |
 | MySQL | 8.4 LTS | `utf8mb4_unicode_ci` (ADR 0002) |
 | nginx | 1.31 (alpine) | Reverse proxy ke PHP-FPM, menyajikan aset statis |
 | CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema gelap), `public/js/simapel.js` (ADR 0004) |
