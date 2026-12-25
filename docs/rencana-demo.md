@@ -86,4 +86,4 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 ## 5. Di Luar Demo
 
-Peran selain Super Admin, tenggat otomatis per dokumen (selain peringatan tutup buku), honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.
+Tanggal tugas dan peringatan jadwal panitia (B27), peran selain Super Admin, tenggat otomatis per dokumen (selain peringatan tutup buku), honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.

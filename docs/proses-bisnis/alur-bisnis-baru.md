@@ -55,6 +55,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B23 | Tanggal pelatihan yang melewati 15 Desember cukup diberi pemberitahuan, tidak ditolak. |
 | B24 | Bukti pertanggungjawaban, termasuk laporan, harus lengkap paling lambat 15 Desember. SIMAPEL memperingatkan bukti yang belum lengkap. |
 | B25 | Peringatan bukti menjelang tutup buku tampil mulai 1 Desember. |
+| B26 | Riwayat kepanitiaan pegawai dilihat dari detail pegawai sesuai tahun anggaran yang dipilih. Nama panitia di detail pelaksanaan dapat diklik menuju detail itu. |
+| B27 | Peringatan jadwal panitia belum dibuat. Kebutuhannya dicatat sebagai masukan di bagian 4.3. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -185,6 +187,15 @@ Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode di
 | Objek pertanggungjawaban | Belum ada, Ada, Tidak berlaku | Mengikuti isian tautan (Usulan) |
 
 Bila pendaftaran masih terbuka saat pelatihan sudah dimulai, statusnya **Berjalan** dengan keterangan "pendaftaran masih dibuka".
+
+### 4.3 Panitia
+
+Panitia dicatat pada pelaksanaan, bukan pada tiap pelatihan. Detail pegawai menampilkan tanggal, lokasi, mode, daftar pelatihan, dan status setiap pelaksanaan yang diikutinya, dikelompokkan menjadi akan datang, berjalan, dan selesai (B26). Tidak ada skor atau peringkat beban kerja, sesuai B17.
+
+Masukan untuk pengembangan berikutnya, **belum dibuat** (B27):
+
+- **Tanggal tugas per panitia.** Isian awalnya sama dengan periode pelaksanaan dan diubah bila panitia hanya bertugas sebagian hari.
+- **Peringatan jadwal.** Muncul saat memilih panitia yang hari tugasnya beririsan di pelaksanaan luring dengan lokasi berbeda. Peringatan tidak menghalangi penyimpanan. Lokasi yang sama tidak diberi peringatan (B2), dan pelaksanaan yang dibatalkan tidak dihitung.
 
 ## 5. Hasil Peserta
 

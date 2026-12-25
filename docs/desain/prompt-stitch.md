@@ -164,7 +164,7 @@ Di bawah daftar ada tombol "Tambah objek". Tampilkan formulirnya dalam keadaan t
 
 Tombol tiga titik pada tiap baris membuka menu: Ubah, Tandai tidak berlaku, Hapus. Tampilkan satu menu dalam keadaan terbuka, dan jangan menulis isi menu sebagai keterangan di halaman. Buat juga dialog "Tandai tidak berlaku" dengan isian wajib "Alasan". Bukti berupa tautan; jangan buat area unggah berkas.
 
-Di bagian bawah halaman, tampilkan informasi tempat, panitia balai (jumlah saja), jumlah panitia daerah, serta penyedia katering dan penginapan. Bukti katering sudah ada, jadi isi penyedia katering dengan "[Nama penyedia katering]".
+Di bagian bawah halaman, tampilkan informasi tempat, panitia balai (nama berupa tautan ke detail pegawai, ditulis "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, serta penyedia katering dan penginapan. Bukti katering sudah ada, jadi isi penyedia katering dengan "[Nama penyedia katering]".
 ```
 
 ## Prompt 4: Formulir Pelaksanaan dan Pelatihan
@@ -262,7 +262,13 @@ Buat empat layar daftar SIMAPEL dengan gaya dan data contoh yang sama. Setiap la
 1. Pelatihan: kolom Pelatihan (akademi dan tema), Status, Kelengkapan, Lokasi, Tanggal, Mode. Penyaring akademi, wilayah, mode, dan status. Urut dari tanggal terbaru.
 2. Hasil peserta: tab "Perlu diisi" dan "Sudah diisi". Kolom Pelatihan, Lokasi, Tanggal, Pendaftar, Diterima, Onboarding, Lulus, Persentase lulus, dan aksi "Isi hasil" atau "Ubah hasil". Pelatihan yang belum diisi bertuliskan "Belum diisi", bukan 0.
 3. Mitra dan lokasi: kolom Mitra, Wilayah, Jumlah pelaksanaan, Status aktif. Buat juga panel samping "Tambah mitra": nama mitra dan wilayah, dengan tombol "Simpan mitra" dan "Batal". Jangan meminta nama atau nomor ponsel narahubung.
-4. Pegawai: kolom Nama, NIP, Unit atau tim, Status akun. Isi nama dengan "[Nama pegawai 1]" dan seterusnya, dan NIP selalu tersamar, misalnya "1234**********5678". Tombol "Tambah pegawai" dan "Impor CSV".
+4. Pegawai: kolom Nama, NIP, Unit atau tim, Status akun. Isi nama dengan "[Nama pegawai 1]" dan seterusnya, dan NIP selalu tersamar, misalnya "1234**********5678". Tombol "Tambah pegawai" dan "Impor CSV". Nama pegawai membuka detail pegawai.
+
+Buat juga layar Detail pegawai untuk "[Nama pegawai 1]": NIP tersamar, unit atau tim, status akun, lalu bagian "Kepanitiaan TA 2026" yang mengikuti pemilih tahun anggaran di topbar. Isinya tabel dengan kolom Tanggal, Lokasi, Mode, Pelatihan, Status, dikelompokkan menjadi Akan datang, Berjalan, dan Selesai:
+- Berjalan: Kab. Jepara, 4–8 Mei 2026, Luring, GTA · VD, KDD · PDAI, KDD · Affiliate marketing.
+- Selesai: BKD DIY, 27–30 April 2026, Luring, GTA · PAIP, GTA · AICC, GTA · FPDM.
+- Akan datang: "Belum ada penugasan".
+Lokasi berupa tautan ke Detail pelaksanaan. Jangan menampilkan skor, peringkat, atau peringatan beban kerja. Keadaan kosong: "Belum ada kepanitiaan pada TA 2026."
 ```
 
 ## Prompt 10: Penetapan Rencana, SPF, dan Pelatihan Mandiri
@@ -376,6 +382,7 @@ Perbaiki layar Detail pelaksanaan. Tata letaknya dipertahankan.
 - Hapus teks "Menu tiap baris: Ubah, Tandai tidak berlaku, Hapus". Tampilkan satu menu tiga titik yang terbuka.
 - Hapus label jenis yang mengulang nama objek, misalnya "BA" di samping "BA Peserta".
 - Baris SPF menampilkan mitra penerima.
+- Panitia balai menampilkan nama yang dapat diklik, "[Nama pegawai 1]" dan "[Nama pegawai 2]", bukan hanya jumlah.
 - Bukti katering sudah ada, jadi penyedia katering diisi "[Nama penyedia katering]".
 ```
 
