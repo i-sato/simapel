@@ -1,7 +1,7 @@
 # Alur Bisnis SIMAPEL yang Baru
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026
+- Tanggal: 25 Desember 2026, diperbarui 26 Desember 2026
 - Sumber: *sheet* "Jadwal DTS" pada dua berkas jadwal (TA 2024 dan TA 2026), keputusan pemilik proyek tanggal 25 Desember 2026, dan [ringkasan tiga SOP resmi](analisis-referensi.md)
 
 Dokumen ini menyusun ulang alur bisnis dari awal dan tidak mengikuti rancangan MVP-1. Setiap ketentuan diberi salah satu tanda berikut:
@@ -26,7 +26,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 
 ## 2. Keputusan yang Berlaku
 
-**Tabel 2** Keputusan Pemilik Proyek, 25 Desember 2026
+**Tabel 2** Keputusan Pemilik Proyek, 25 dan 26 Desember 2026
 
 | Kode | Keputusan |
 |---|---|
@@ -49,6 +49,9 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B17 | Template WhatsApp, beban kerja, dan *learning path* dihapus terlebih dahulu. |
 | B18 | Fondasi teknis dipertahankan: login, log audit, Docker, dan CI. Modul bisnis, tabel, dan tampilan dibuat ulang. |
 | B19 | Simulasi dilakukan Super Admin dari database kosong. Tidak ada data bawaan, termasuk pegawai, mitra, dan kegiatan. |
+| B20 | Tahun anggaran berikutnya dibuat otomatis dengan status Persiapan mulai 15 Desember. Super Admin juga dapat membuatnya secara manual. |
+| B21 | Tahun anggaran pelaksanaan mengikuti tanggal mulai. Selama tanggal mulai belum diisi, dipakai tahun anggaran berjalan. |
+| B22 | Pelatihan paling lambat 15 Desember karena tutup buku. Sejauh ini tidak ada pelatihan sesudahnya. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -92,6 +95,33 @@ flowchart TD
 | 8–12 Juni 2026, belajar mandiri | Satu tema GTA: DIY 500, Jateng 500, dan lima kabupaten/kota masing-masing 50 | Kuota dan SPF dicatat per wilayah |
 
 Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
+
+### 3.1 Tahun Anggaran dan Akademi
+
+Akademi dicatat per tahun anggaran karena susunannya dapat berganti (B9). Super Admin mengelolanya di layar **Tahun anggaran dan akademi**. Isinya (Usulan):
+
+- **Tahun anggaran**: tahun, status, dan batas *onboarding*, misalnya 90% modul untuk TA 2026 (B6).
+- **Akademi**: singkatan, nama lengkap, dan status aktif. Pilihan akademi di formulir, penyaring, dan target PK mengikuti tahun anggarannya.
+
+Akademi yang sudah dipakai pelatihan hanya dapat dinonaktifkan, tidak dihapus.
+
+Tahun anggaran berikutnya disiapkan sebagai berikut (B20; rinciannya Usulan):
+
+1. Satu tugas terjadwal berjalan sekali sehari. Sebelum 15 Desember, tugas berhenti tanpa membaca database.
+2. Mulai 15 Desember, tugas memeriksa apakah tahun anggaran berikutnya sudah ada. Bila belum, tahun itu dibuat dengan status **Persiapan**.
+3. Akademi aktif dan batas *onboarding* disalin dari tahun berjalan. Target PK, pelaksanaan, dan hasil peserta tidak disalin.
+4. Super Admin memeriksa akademi, lalu memilih **Aktifkan**.
+5. Mulai 1 Januari, tahun baru menjadi pilihan awal di topbar bila sudah aktif. Bila belum, dasbor menampilkan pengingat.
+
+Pengecekan dilakukan setiap hari, bukan hanya pada 15 Desember, agar tahun anggaran tetap dibuat bila server sempat mati. Setiap tahun hanya dapat memiliki satu tahun anggaran, sehingga pengecekan berulang tidak menghasilkan data ganda.
+
+Karena database dimulai kosong (B19), tahun anggaran pertama beserta akademinya dibuat manual oleh Super Admin.
+
+Aturan pada pelaksanaan:
+
+- Tahun anggaran terisi otomatis dari tanggal mulai (B21). Rencana Januari 2027 yang disusun pada Desember 2026 masuk TA 2027.
+- Bila tahun anggaran tujuan masih Persiapan, rencana dapat disimpan sebagai draf, tetapi belum dapat diajukan (Usulan).
+- Bila tanggal selesai melewati 15 Desember, SIMAPEL menampilkan pemberitahuan tutup buku dan tetap mengizinkan penyimpanan (Usulan, lihat T11).
 
 ## 4. Alur dari Rencana sampai Laporan
 
@@ -145,6 +175,7 @@ Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode di
 
 | Objek | Status | Cara berubah |
 |---|---|---|
+| Tahun anggaran | Persiapan → Aktif | Dibuat otomatis atau manual; diaktifkan Super Admin (B20) |
 | Rencana | Draf → Diajukan → Ditetapkan; Dikembalikan | Diisi pengguna (Usulan) |
 | Pelatihan | Akan datang → Pendaftaran → Berjalan → Selesai; Dibatalkan | Otomatis dari tanggal, kecuali Dibatalkan (Usulan) |
 | SPF | Belum dibuat → Draft → Selesai → Terkirim | Diisi pengguna, sesuai pilihan pada berkas TA 2026 |
@@ -303,6 +334,7 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 | T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
 | T8 | Apakah jumlah kelas dan pengajar per kelas perlu dicatat? | Dicatat sebagai keterangan pelatihan |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
+| T11 | Apakah tanggal pelatihan setelah 15 Desember harus ditolak, dan apakah bukti pertanggungjawaban juga harus lengkap pada tanggal itu? | Pelatihan hanya diberi pemberitahuan; bukti tidak diberi tenggat |
 
 T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 

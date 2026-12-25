@@ -41,14 +41,14 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 |---|---|---|
 | 1. Pembersihan | Hapus modul lama, tabel, rute, tampilan, dan tesnya; catat ADR; tandai ADR lama yang digantikan | Login, pegawai, mitra, dan log audit berjalan; tidak ada kode mati |
 | 2. Tema baru | Token warna, Poppins, topbar, navigasi, formulir, tabel | Semua halaman yang tersisa memakai tema baru dan lolos uji aksesibilitas dasar |
-| 3. Pelaksanaan dan pelatihan | Formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
+| 3. Pelaksanaan dan pelatihan | Tahun anggaran dan akademi, pembuatan tahun anggaran otomatis, formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
 | 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
 | 5. Pertanggungjawaban | Objek bebas, daftar bawaan, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, sedang berjalan, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
-Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; bila belum ada, dasarnya adalah Prompt 0.
+Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; pembangunannya menunggu desain dinyatakan final oleh pemilik proyek (26 Desember 2026).
 
 ## 3. Rancangan Tabel
 
@@ -56,8 +56,9 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 | Tabel | Isi utama |
 |---|---|
-| `academies` | Nama akademi dan tahun anggarannya |
-| `executions` | Periode, lokasi, wilayah, mode, status rencana, tempat, jumlah panda, penyedia katering dan penginapan |
+| `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
+| `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
+| `executions` | Tahun anggaran, periode, lokasi, wilayah, mode, status rencana, tempat, jumlah panda, penyedia katering dan penginapan |
 | `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, sertifikasi |
 | `registration_waves` | Tanggal buka, tanggal tutup, tautan |
 | `region_quotas` | Wilayah atau kabupaten/kota dan kuotanya |
@@ -69,6 +70,7 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 | `performance_indicators` | Indikator PK, satuan, target, realisasi, tanggal data |
 
 - Akademi disimpan sebagai data karena susunannya berbeda antara TA 2024 dan TA 2026.
+- Pembuatan tahun anggaran otomatis memerlukan penjadwal Laravel, yang belum dijalankan di lingkungan Docker saat ini.
 - Status pelatihan, kelengkapan, dan persentase dihitung, tidak disimpan.
 - Migrasi modul lama diganti dengan migrasi baru. Cara ini aman karena pemilik proyek memastikan belum ada data asli (25 Desember 2026).
 

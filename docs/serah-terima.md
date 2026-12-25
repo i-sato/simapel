@@ -12,14 +12,14 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Login NIP, keamanan akun, log audit | Dipertahankan |
 | Pegawai dan mitra | Dipertahankan, disederhanakan |
 | Tahap 1: pembersihan modul lama | Selesai di branch `refactor/pembersihan-modul-lama`, menunggu tinjauan |
-| Tahap 2: tema terang | Berikutnya; memakai hasil Stitch atau Prompt 0 |
+| Tahap 2: tema terang | Menunggu desain Stitch dinyatakan final oleh pemilik proyek |
 | Tahap 3 sampai 8 | Belum dimulai |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B19 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B22 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 

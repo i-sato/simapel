@@ -57,7 +57,7 @@ Navigasi kiri, dikelompokkan:
 - Data: Mitra dan lokasi, Pegawai
 Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Judul halaman berada di area isi, di bawah topbar.
 
-Menu akun berisi: Keamanan akun, Log audit, Daftar objek bawaan, Keluar.
+Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar objek bawaan, Log audit, Keluar.
 
 Hindari: gradasi ungu atau biru, efek kaca, cahaya neon, emoji, ilustrasi hias, foto orang, garis warna di sisi kiri kartu, deretan empat kartu statistik yang seragam, persentase naik-turun tanpa pembanding, dan nama orang karangan. Hindari juga lencana kecil di atas judul, titik status hias, panah hias pada tombol, dan animasi yang berulang.
 
@@ -73,6 +73,7 @@ Satu layar hanya punya satu tombol utama berwarna biru penuh, kecuali tombol sim
 
 Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi, indikator, tautan, atau angka lain:
 - Hari ini: Senin, 4 Mei 2026.
+- TA 2026: Aktif, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
 - Kab. Jepara, 4–8 Mei 2026, Luring, mitra Dinas Kominfo Kab. Jepara, Jawa Tengah:
   - GTA · VD, 4–7 Mei, Berjalan, 5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta.
   - KDD · PDAI, 4 Mei, Berjalan, 4 dari 8 lengkap. Belum ada: Bukti penginapan, BA Peserta, SK Peserta, ST Peserta.
@@ -171,7 +172,7 @@ Di bagian bawah halaman, tampilkan informasi tempat, panitia balai (jumlah saja)
 ```text
 Buat layar Tambah pelaksanaan SIMAPEL dengan gaya yang sama, berbentuk satu halaman dengan bagian yang jelas.
 
-Bagian 1, Waktu dan lokasi: mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, wilayah, dan pemilih rentang tanggal dua bulan.
+Bagian 1, Waktu dan lokasi: tahun anggaran (terisi otomatis dari tanggal mulai dan tidak diketik, tampil sebagai "TA 2026, mengikuti tanggal mulai"), mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, wilayah, dan pemilih rentang tanggal dua bulan.
 
 Pada pemilih tanggal, hari yang sudah memiliki pelaksanaan diberi tanda kecil dan jumlahnya: 27–30 April berisi 2, 1–3 Mei berisi 1, 4–8 Mei berisi 2, 9–27 Mei berisi 1. Setelah rentang 4–8 Mei dipilih, tampilkan panel informasi bernada netral: "Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan", berisi nama pelaksanaan serta dua pilihan: "Gabung ke pelaksanaan ini" dan "Buat pelaksanaan terpisah". Ini informasi, bukan galat, jadi jangan memakai merah.
 
@@ -182,6 +183,10 @@ Bagian 2, Pelatihan: daftar yang dapat ditambah. Tiap pelatihan memuat akademi (
 Di dalam pelatihan yang terbuka: "Gelombang pendaftaran" (tanggal buka, tanggal tutup, tautan) dan "Kuota per wilayah" (wilayah, jumlah). Keduanya dapat ditambah barisnya, dan jumlah kuota dihitung otomatis. Isian yang tidak ada di data contoh dibiarkan kosong; untuk tautan pakai contoh isian "https://". Bila gelombang ditutup setelah tanggal mulai, tampilkan pemberitahuan netral "Pendaftaran masih dibuka setelah pelatihan dimulai." tanpa menghalangi penyimpanan.
 
 Bagian 3, Petugas dan logistik: panitia balai (dipilih dari data pegawai, tampilkan sebagai "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, tempat, katering, penginapan. Tempat, panitia daerah, katering, dan penginapan hanya tampil untuk mode luring.
+
+Buat dua varian kecil bagian 1 dengan pemberitahuan netral:
+- Tanggal selesai 18 Desember 2026: "Tanggal selesai melewati 15 Desember, batas tutup buku TA 2026." Penyimpanan tetap diizinkan.
+- Tanggal mulai 11 Januari 2027: "TA 2027 masih dalam persiapan. Rencana dapat disimpan sebagai draf dan diajukan setelah TA 2027 aktif." Tombol "Ajukan rencana" tidak aktif.
 
 Aksi: "Simpan draf" dan "Ajukan rencana". Tampilkan satu contoh pesan galat tepat di bawah isian: "Tanggal selesai tidak boleh sebelum tanggal mulai."
 ```
@@ -238,7 +243,7 @@ Buat versi ponsel lebar 390px untuk Dasbor, Detail pelaksanaan, dan Isi hasil pe
 ```text
 SIMAPEL dimulai dari database kosong. Hanya ada satu akun Super Admin. Buat keadaan kosong untuk layar berikut dengan gaya yang sama:
 
-1. Dasbor: judul "Mulai dari pelaksanaan pertama", lalu tiga langkah bernomor yang dapat diklik: "Tambah mitra", "Tambah pegawai untuk panitia", "Tambah pelaksanaan". Ketiganya belum selesai, karena database masih kosong. Buat varian kedua setelah langkah pertama dikerjakan: langkah itu diberi tanda dan teks "Selesai", nomor ketiga langkah tetap terlihat. Jangan tampilkan grafik atau angka 0 berukuran besar.
+1. Dasbor: judul "Mulai dari pelaksanaan pertama", lalu empat langkah bernomor yang dapat diklik: "Siapkan tahun anggaran dan akademi", "Tambah mitra", "Tambah pegawai untuk panitia", "Tambah pelaksanaan". Keempatnya belum selesai, karena database masih kosong, dan pemilih tahun anggaran di topbar bertuliskan "Belum ada TA". Buat varian kedua setelah langkah pertama dikerjakan: langkah itu diberi tanda dan teks "Selesai", nomor keempat langkah tetap terlihat. Jangan tampilkan grafik atau angka 0 berukuran besar.
 2. Kalender pelaksanaan: tombol periode, pilihan tampilan, penyaring, dan kisi tanggal tetap tampil sama seperti layar yang berisi data, dengan pesan "Belum ada pelaksanaan pada periode ini" dan tombol "Tambah pelaksanaan".
 3. Mitra dan lokasi: "Belum ada mitra. Mitra diperlukan sebagai penerima SPF." dengan tombol "Tambah mitra".
 4. Pegawai: "Belum ada pegawai selain akun Anda. Pegawai diperlukan untuk memilih panitia." dengan tombol "Tambah pegawai" dan "Impor CSV".
@@ -278,9 +283,16 @@ Buat tiga layar SIMAPEL berdasarkan layar Detail pelaksanaan, dengan gaya yang s
 Buat layar berikut dengan gaya yang sama:
 
 1. Masuk: nama SIMAPEL sebagai teks, "BLSDM Komdigi Yogyakarta", isian "NIP" (18 digit) dan "Kata sandi", tombol "Masuk". Satu panel putih di atas latar #f5f8fc, tanpa gambar, tanpa slogan, dan tanpa tautan pendaftaran. Varian galat: "NIP atau kata sandi tidak sesuai."
-2. Menu akun dalam keadaan terbuka di topbar: Keamanan akun, Log audit, Daftar objek bawaan, Keluar.
+2. Menu akun dalam keadaan terbuka di topbar: Keamanan akun, Tahun anggaran dan akademi, Daftar objek bawaan, Log audit, Keluar.
 3. Log audit: tabel Waktu, Pengguna, Aksi, Objek, dengan penyaring tanggal dan aksi. Pengguna ditulis "Super Admin". Data tidak dapat diubah atau dihapus.
 4. Daftar objek bawaan: tabel Nama objek, Jenis, Berlaku untuk (pelaksanaan atau pelatihan), Luring, Daring atau mandiri, Urutan. Keterangan singkat: "Perubahan hanya berlaku untuk pelaksanaan dan pelatihan baru." Isi: ST Panitia, Bukti katering, Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan. Bukti katering dan Bukti penginapan "Tidak dibuat" untuk daring atau mandiri. Laporan "Wajib setelah selesai". Objek lainnya "Wajib".
+5. Tahun anggaran dan akademi. Kiri: daftar tahun anggaran dengan statusnya, yaitu TA 2027 "Persiapan" dan TA 2026 "Aktif", serta tombol "Tambah tahun anggaran". Kanan: rincian tahun yang terpilih, berisi batas onboarding dan tabel akademi dengan kolom Singkatan, Nama lengkap, Dipakai pelatihan, Status, dan tombol "Tambah akademi". Nama lengkap bertuliskan "Belum diisi".
+   Buat tiga keadaan:
+   - TA 2027 terpilih, dengan hari ini 15 Desember 2026: keterangan "Dibuat otomatis pada 15 Desember 2026. Akademi disalin dari TA 2026. Periksa sebelum mengaktifkan." dan tombol utama "Aktifkan TA 2027". Akademi DTA, KDD, GTA, masing-masing dipakai 0 pelatihan.
+   - TA 2026 terpilih: DTA dipakai 3 pelatihan, KDD 2, GTA 4. Akademi yang sudah dipakai hanya punya aksi "Ubah" dan "Nonaktifkan", tanpa "Hapus".
+   - Kosong: "Belum ada tahun anggaran. Tambahkan TA dan akademinya untuk mulai menyusun jadwal." dengan satu tombol "Tambah tahun anggaran".
+   Buat juga panel samping "Tambah akademi": singkatan, nama lengkap, tombol "Simpan akademi" dan "Batal".
+6. Pengingat di bagian atas Dasbor, dengan hari ini 4 Januari 2027: "TA 2027 belum aktif. Periksa akademinya, lalu aktifkan." dengan tautan "Periksa TA 2027". Tampilkan bagian atas Dasbor saja.
 ```
 
 ## Prompt 12: Memuat, Galat, dan Konfirmasi
@@ -369,6 +381,8 @@ Perbaiki layar Tambah pelaksanaan.
 - Tanda jumlah di kalender: 27–30 April 2, 1–3 Mei 1, 4–8 Mei 2, 9–27 Mei 1.
 - Panitia balai dipilih dari data pegawai, bukan diketik sebagai angka.
 - Mitra penerima SPF dapat lebih dari satu.
+- Tambahkan "TA 2026, mengikuti tanggal mulai" di bagian 1. Isinya otomatis dan tidak diketik.
+- Buat varian pemberitahuan netral bila tanggal selesai melewati 15 Desember: "Tanggal selesai melewati 15 Desember, batas tutup buku TA 2026."
 - Tema ditulis "VD" dan "PDAI", tanpa kepanjangan.
 - Sertifikasi hanya "Ada" atau "Tidak ada". Kosongkan JP, target, kuota, dan tautan yang tidak saya berikan.
 ```
@@ -395,7 +409,7 @@ Perbaiki layar Target PK.
 
 ```text
 Perbaiki layar keadaan kosong.
-- Dasbor: ketiga langkah belum selesai. Buat varian terpisah untuk langkah pertama yang sudah selesai. Ganti "Basis data belum memiliki jadwal pelatihan untuk TA 2026" dengan "Belum ada pelaksanaan untuk TA 2026".
+- Dasbor: tambahkan langkah pertama "Siapkan tahun anggaran dan akademi", sehingga ada empat langkah. Keempatnya belum selesai, dan pemilih di topbar bertuliskan "Belum ada TA". Buat varian terpisah untuk langkah pertama yang sudah selesai. Ganti "Basis data belum memiliki jadwal pelatihan untuk TA 2026" dengan "Belum ada pelaksanaan untuk TA 2026".
 - Kalender: tampilkan tombol periode, pilihan tampilan, dan penyaring. Rentang di judul harus sama dengan kisi tanggalnya.
 - Kalender, Mitra, dan Pegawai: tombol tambah cukup satu kali, di dalam panel.
 ```
@@ -445,6 +459,7 @@ Alur bisnis:
 - [ ] Target PK dapat menampilkan jumlah dan persentase.
 - [ ] Layar pelatihan mandiri tidak meminta katering atau penginapan.
 - [ ] Diagram donat menampilkan label dan jumlah tanpa perlu disorot, dan cakupan datanya disebutkan.
+- [ ] Pilihan akademi mengikuti tahun anggaran, dan tahun anggaran terisi dari tanggal mulai.
 - [ ] Angka 0 dan "Belum diisi" dibedakan; persentase tidak tampil bila belum dapat dihitung.
 
 Isi dan teks:
@@ -470,5 +485,6 @@ Usulan berikut muncul dari tinjauan dan belum diputuskan pemilik proyek:
 
 - **Gabung ke pelaksanaan.** Bagian waktu, lokasi, petugas, dan logistik mengikuti pelaksanaan yang sudah ada dan tidak dapat diubah dari formulir ini.
 - **Diagram kelulusan.** "Belum lulus" dihitung dari *onboarding* dikurangi lulus, mengikuti rumus persentase lulus (B7).
-- **Menu akun.** Log audit dan Daftar objek bawaan ditempatkan di menu akun, bukan di navigasi kiri.
+- **Menu akun.** Tahun anggaran dan akademi, Daftar objek bawaan, dan Log audit ditempatkan di menu akun, bukan di navigasi kiri.
+- **Tutup buku 15 Desember.** Tanggal sesudahnya hanya diberi pemberitahuan, tidak ditolak (T11).
 - **Status "Terlambat".** Tidak dipakai sampai tenggat BA, SK, dan ST ditetapkan (T5 di [alur bisnis](../proses-bisnis/alur-bisnis-baru.md#9-perlu-konfirmasi)).
