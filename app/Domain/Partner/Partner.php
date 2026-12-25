@@ -7,7 +7,7 @@ namespace App\Domain\Partner;
 use App\Domain\Shared\WorkRegion;
 
 /**
- * Mitra pelaksana pelatihan beserta wilayah kerjanya (K18). Data organisasi,
+ * Mitra penerima SPF beserta wilayah kerjanya. Data organisasi,
  * tanpa kontak pribadi.
  */
 final readonly class Partner

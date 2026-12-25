@@ -6,7 +6,7 @@ Panduan ini ditujukan bagi petugas teknis yang menjalankan SIMAPEL: instalasi, a
 
 | Lingkungan | Cara menjalankan | Data |
 |---|---|---|
-| Pengembangan/UAT lokal | Docker Compose + `make` ([pengembangan.md](../pengembangan.md)) | Data uji atau data demo sintetis (`make demo`) |
+| Pengembangan/UAT lokal | Docker Compose + `make` ([pengembangan.md](../pengembangan.md)) | Kosong, atau data uji sintetis dari `make e2e` |
 | Production | Image `ghcr.io/i-sato/simapel:<versi>` + nginx + MySQL 8.4 | Data nyata; hanya setelah checklist go-live terpenuhi |
 
 ## 2. Instalasi lokal
@@ -17,13 +17,12 @@ make user       # akun pertama (interaktif; kata sandi diminta tersembunyi)
 make up         # menjalankan semua layanan; aplikasi di http://localhost:8080
 ```
 
-Data demo untuk UAT:
+Mengosongkan database untuk simulasi:
 
 ```sh
-make demo       # MENGHAPUS seluruh data lokal, lalu mengisi data sintetis
+make fresh      # MENGHAPUS seluruh data lokal, lalu membuat ulang tabel
+make user       # membuat Super Admin
 ```
-
-Kata sandi akun demo ditampilkan **sekali** di terminal. Skenarionya ada di [mvp-1/uat.md](../mvp-1/uat.md).
 
 Perintah harian lain: `make down`, `make logs`, `make shell`, `make migrate`, `make ci`. Daftar lengkap: `make help`.
 
@@ -92,7 +91,7 @@ Ketentuan:
 |---|---|---|
 | Log aplikasi | `storage/logs/laravel-YYYY-MM-DD.log` (harian, 30 hari) | Galat aplikasi; level `warning` atau lebih tinggi di production |
 | Log container | `docker compose logs <layanan>` | nginx, PHP-FPM, MySQL |
-| Audit log | Tabel `audit_logs` (append-only) | Login, perubahan data, penugasan, dokumen, dan lainnya ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
+| Audit log | Tabel `audit_logs` (append-only) | Login, perubahan akun, pegawai, dan mitra ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
 
 Halaman audit untuk Super Admin belum tersedia. Contoh query investigasi (jalankan dengan akses baca saja):
 
@@ -104,10 +103,10 @@ WHERE event_type IN ('auth.login_failed', 'auth.login_throttled')
   AND occurred_at >= NOW() - INTERVAL 1 DAY
 ORDER BY occurred_at DESC;
 
--- Riwayat perubahan satu pelatihan
+-- Riwayat perubahan satu mitra
 SELECT a.occurred_at, a.event_type, u.name AS pelaku, a.description, a.context
 FROM audit_logs a LEFT JOIN users u ON u.id = a.actor_user_id
-WHERE a.subject_type = 'training' AND a.subject_id = 123
+WHERE a.subject_type = 'partner' AND a.subject_id = 123
 ORDER BY a.occurred_at;
 ```
 
@@ -132,7 +131,7 @@ Lengkapi semua butir berikut sebelum memasukkan data nyata:
    - pemantauan dan alarm;
    - penetration test.
 2. Butir keamanan dan PDP yang belum terpenuhi di [perubahan/0017-uat-rilis-mvp-1.md](../perubahan/0017-uat-rilis-mvp-1.md): MFA, retensi audit (JRA), keputusan PPDP/dasar pemrosesan, prosedur insiden 3×24 jam.
-3. **Jangan menjalankan `make demo` atau seeder demo/E2E di production.** Seeder tersebut menolak berjalan di production.
+3. **Jangan menjalankan `E2eSeeder` di production.** Seeder tersebut menolak berjalan di production.
 
 ## 9. Pemecahan masalah
 
@@ -143,4 +142,3 @@ Lihat bagian pemecahan masalah di [pengembangan.md](../pengembangan.md). Kasus y
 | `docker-credential-desktop: executable file not found` | Tambahkan `/Applications/Docker.app/Contents/Resources/bin` ke `PATH` (macOS) |
 | Docker tidak merespons | Jalankan Docker Desktop (`open -a Docker` di macOS) |
 | Uji UI gagal karena versi Playwright | Versi image di `compose.yaml` harus sama dengan `@playwright/test`; jalankan `./scripts/check-playwright-version.sh` |
-| `Data demo sudah ada` | `make demo` sudah pernah dijalankan; jalankan ulang `make demo` (menghapus data lokal) |

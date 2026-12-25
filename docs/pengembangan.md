@@ -21,11 +21,11 @@ make user
 
 `make setup` menjalankan langkah berikut:
 1. Membuat `.env` dari `.env.example` dengan kata sandi database acak dan izin file `600`, tanpa menimpa `.env` yang sudah ada.
-2. Build image, menjalankan `composer install`, membuat `APP_KEY` bila kosong, migrasi, lalu `db:seed` (draf ketentuan SOP 2026, idempoten, tanpa akun).
+2. Build image, menjalankan `composer install`, membuat `APP_KEY` bila kosong, migrasi, lalu `db:seed` (tidak mengisi data apa pun).
 
 Tidak ada akun maupun kata sandi bawaan. Akun pertama dibuat lewat `make user` (`php artisan simapel:user:create`).
 
-Untuk demo/UAT, `make demo` **menghapus seluruh data lokal**, lalu mengisi data sintetis (`DemoSeeder`: 20 pegawai, 3 tim, 9 pelatihan). Kata sandi akun demo ditampilkan sekali di terminal. Skenario UAT ada di [mvp-1/uat.md](mvp-1/uat.md).
+Simulasi dimulai dari database kosong (B19). `make fresh` **menghapus seluruh data lokal** dan membuat ulang tabelnya; setelah itu jalankan `make user`.
 
 Tanpa `make`:
 

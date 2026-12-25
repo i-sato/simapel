@@ -1,6 +1,6 @@
 # ADR 0010 — Ketentuan SOP berversi per tim kerja per tahun anggaran
 
-- Status: Diterima (7 November 2026)
+- Status: Digantikan oleh [ADR 0012](0012-perombakan-total-modul-bisnis.md), 25 Desember 2026. Semula: Diterima (7 November 2026)
 - Terkait: keputusan K11 dan K12 di [mvp-1/panduan.md](../mvp-1/panduan.md), [docs/perubahan/0003](../perubahan/0003-ketentuan-sop-berversi.md)
 
 ## Konteks

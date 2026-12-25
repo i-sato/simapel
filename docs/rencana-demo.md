@@ -31,6 +31,8 @@ Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dil
 
 ## 2. Tahap Pembangunan
 
+Status: tahap 1 selesai dan menunggu tinjauan ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)).
+
 Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 
 **Tabel 2** Tahap dan Hasil

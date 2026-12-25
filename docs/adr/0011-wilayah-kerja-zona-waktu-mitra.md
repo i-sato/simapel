@@ -1,6 +1,6 @@
 # ADR 0011 — Wilayah kerja, zona waktu, dan data mitra
 
-- Status: Diterima (7 November 2026)
+- Status: Digantikan oleh [ADR 0012](0012-perombakan-total-modul-bisnis.md), 25 Desember 2026. Semula: Diterima (7 November 2026)
 - Terkait: keputusan K18 di [mvp-1/panduan.md](../mvp-1/panduan.md), [ADR 0009](0009-status-pelatihan-dan-learning-path.md)
 
 ## Konteks
