@@ -21,6 +21,7 @@
 | [ci-cd.md](ci-cd.md) | GitHub Actions di repository private, rilis image, opsi deploy |
 | [proses-bisnis/analisis-referensi.md](proses-bisnis/analisis-referensi.md) | Ringkasan tiga SOP dan temuan dari aplikasi referensi |
 | [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) | **Rancangan** alur bisnis baru berbasis tanggal pelaksanaan (menunggu tinjauan) |
+| [rencana-demo.md](rencana-demo.md) | Tahap pembangunan demo |
 | [desain/prompt-stitch.md](desain/prompt-stitch.md) | **Rancangan** prompt desain antarmuka untuk Stitch |
 | [agent-rules-usulan.md](agent-rules-usulan.md) | Usulan aturan tambahan untuk AI agent (menunggu keputusan) |
 | [adr/](adr/) | Catatan keputusan arsitektur (ADR) |

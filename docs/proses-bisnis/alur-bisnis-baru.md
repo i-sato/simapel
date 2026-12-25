@@ -46,6 +46,9 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B14 | Pertanggungjawaban berupa objek bebas: pengguna mengisi nama objek dan tautan buktinya, misalnya "ST Peserta" dan tautannya. |
 | B15 | Semua pelatihan melampirkan BA → SK → ST peserta secara berurutan. Untuk sementara pengisiannya bebas dan urutannya tidak dikunci. |
 | B16 | Demo awal hanya memakai peran Super Admin. |
+| B17 | Template WhatsApp, beban kerja, dan *learning path* dihapus terlebih dahulu. |
+| B18 | Fondasi teknis dipertahankan: login, log audit, Docker, dan CI. Modul bisnis, tabel, dan tampilan dibuat ulang. |
+| B19 | Simulasi dilakukan Super Admin dari database kosong. Tidak ada data bawaan, termasuk pegawai, mitra, dan kegiatan. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -305,7 +308,7 @@ T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 
 ## 10. Peran Pengguna
 
-Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar objek bawaan. Akun demo memakai data contoh, bukan data pegawai atau peserta asli.
+Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar objek bawaan. Database dimulai kosong (B19), dan Super Admin mengisi data simulasi, bukan data pegawai atau peserta asli.
 
 **Tabel 13** Peran Setelah Demo (Usulan)
 
