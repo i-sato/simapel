@@ -6,7 +6,7 @@
 
 ## Ringkasan
 
-- [proses-bisnis/alur-bisnis-baru.md](../proses-bisnis/alur-bisnis-baru.md): alur bisnis berbasis tanggal pelaksanaan, keputusan B1–B14, daftar pertanggungjawaban, target PK, isi dasbor, dan rancangan tabel objek pertanggungjawaban, dan pertanyaan terbuka.
+- [proses-bisnis/alur-bisnis-baru.md](../proses-bisnis/alur-bisnis-baru.md): alur bisnis berbasis tanggal pelaksanaan, keputusan B1–B16, daftar pertanggungjawaban, target PK, isi dasbor, dan rancangan tabel objek pertanggungjawaban, dan pertanyaan terbuka.
 - [desain/prompt-stitch.md](../desain/prompt-stitch.md): prompt siap salin untuk merancang antarmuka di Stitch dengan tema terang, biru, dan font Poppins.
 - Glosarium, indeks dokumentasi, serah terima, dan changelog diperbarui.
 

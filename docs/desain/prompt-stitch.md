@@ -29,6 +29,8 @@ Hasil Stitch menjadi acuan visual dan dibangun ulang dengan Blade dan CSS statis
 ```text
 Rancang aplikasi web internal bernama SIMAPEL untuk BLSDM Komdigi Yogyakarta, sebuah balai pelatihan digital pemerintah. Penggunanya pegawai yang mengatur jadwal pelatihan, surat, logistik, dan hasil peserta. Mereka memakainya di laptop kantor setiap hari, jadi utamakan keterbacaan dan kepadatan informasi yang rapi.
 
+Pengguna yang masuk berperan Super Admin dan dapat mengubah semua data.
+
 Seluruh teks antarmuka berbahasa Indonesia baku. Tulis label dengan huruf kapital hanya di awal kalimat.
 
 Konsep utama:
@@ -71,7 +73,7 @@ Susunan dari atas, dua kolom dengan kolom kiri lebih lebar:
 
 2. Kanan atas: "Perlu tindakan". Daftar pendek berisi masalah, nama pelatihan, dan satu aksi. Contoh: "SPF belum terkirim" dengan aksi "Perbarui SPF"; "BA Peserta belum ada" dengan aksi "Isi tautan"; "Hasil peserta belum diisi" dengan aksi "Isi hasil".
 
-3. Kiri bawah: "Sedang berjalan". Tabel dengan kolom Kelengkapan, Pelatihan, Lokasi, Tanggal. Kolom kelengkapan berisi teks seperti "5 dari 7 lengkap" dan batang kecil. Saat baris diklik, panel samping terbuka berisi daftar pertanggungjawaban. Tampilkan satu baris dalam keadaan terpilih dan panelnya terbuka.
+3. Kiri bawah: "Sedang berjalan". Tabel dengan kolom Kelengkapan, Pelatihan, Lokasi, Tanggal. Kolom kelengkapan berisi teks seperti "5 dari 8 lengkap" dan batang kecil. Saat baris diklik, panel samping terbuka berisi daftar pertanggungjawaban. Tampilkan satu baris dalam keadaan terpilih dan panelnya terbuka.
 
 4. Kanan bawah: "Capaian PK 2026". Satu baris per indikator dengan nama, realisasi, target, satuan, dan batang capaian. Sebagian indikator bersatuan orang, sebagian bersatuan persen. Tampilkan keadaan kosong: "Target PK 2026 belum diisi" dengan tombol "Isi target PK".
 
@@ -106,10 +108,10 @@ Kepala halaman: "Kab. Jepara, 4–8 Mei 2026", mitra, mode Luring, status Berjal
 
 Kolom kiri: daftar tiga pelatihan di pelaksanaan ini (GTA VD, KDD PDAI, KDD Affiliate marketing) dengan tanggal dan kelengkapan masing-masing. Satu pelatihan terpilih.
 
-Kolom kanan: "Pertanggungjawaban". Isinya daftar objek; setiap objek punya nama bebas dan satu tautan bukti. Ringkasan di atasnya: "5 dari 7 lengkap. Belum ada: Bukti penginapan, SK Peserta".
+Kolom kanan: "Pertanggungjawaban". Isinya daftar objek; setiap objek punya nama bebas dan satu tautan bukti. Ringkasan di atasnya: "5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta".
 
 Kelompok "Berlaku untuk seluruh pelaksanaan": SPF (status Terkirim), ST Panitia, Bukti katering, Bukti penginapan.
-Kelompok "Khusus pelatihan ini": Silabus, BA Peserta, SK Peserta, dan Laporan. Laporan bertuliskan "Diisi setelah pelatihan selesai" dan belum dihitung.
+Kelompok "Khusus pelatihan ini": Silabus, lalu BA Peserta, SK Peserta, ST Peserta, dan Laporan. Tampilkan BA, SK, dan ST sebagai tiga langkah bernomor yang berurutan; BA sudah ada, SK dan ST belum. Ketiganya tetap dapat diisi kapan saja, jadi jangan tampilkan langkah yang terkunci. Laporan bertuliskan "Diisi setelah pelatihan selesai" dan belum dihitung.
 
 Setiap baris memuat nama objek, jenis (ST, SK, BA, Katering, Penginapan, Laporan, Lainnya), status (Ada, Belum ada, Tidak berlaku), dan aksi "Buka tautan" atau "Isi tautan".
 

@@ -44,6 +44,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B12 | Katering dan penginapan termasuk pertanggungjawaban pelatihan luring. |
 | B13 | Realisasi PK diisi manual. |
 | B14 | Pertanggungjawaban berupa objek bebas: pengguna mengisi nama objek dan tautan buktinya, misalnya "ST Peserta" dan tautannya. |
+| B15 | Semua pelatihan melampirkan BA → SK → ST peserta secara berurutan. Untuk sementara pengisiannya bebas dan urutannya tidak dikunci. |
+| B16 | Demo awal hanya memakai peran Super Admin. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -176,7 +178,7 @@ Objek yang sepenuhnya bebas memiliki dua kelemahan. SIMAPEL tidak dapat mengetah
 
 Karena itu, rancangan ini menambahkan daftar bawaan (Usulan):
 
-1. Saat pelaksanaan atau pelatihan dibuat, SIMAPEL menyalin objek bawaan yang sesuai dengan mode dan akademinya.
+1. Saat pelaksanaan atau pelatihan dibuat, SIMAPEL menyalin objek bawaan yang sesuai dengan modenya.
 2. Pengguna mengisi tautan, mengganti nama objek, atau menambah objek sendiri.
 3. Setiap objek memiliki **jenis** dari pilihan tetap, sedangkan **namanya** bebas. Rekap memakai jenis.
 4. Kelengkapan dihitung dari objek wajib. Objek tambahan bersifat opsional, kecuali ditandai wajib.
@@ -190,10 +192,14 @@ Karena itu, rancangan ini menambahkan daftar bawaan (Usulan):
 | Bukti penginapan | Penginapan | Pelaksanaan | Wajib | Tidak dibuat |
 | BA Peserta | BA | Pelatihan | Wajib | Wajib |
 | SK Peserta | SK | Pelatihan | Wajib | Wajib |
-| ST Peserta | ST | Pelatihan | Wajib untuk DTA | Wajib untuk DTA |
+| ST Peserta | ST | Pelatihan | Wajib | Wajib |
 | Laporan | Laporan | Pelatihan | Wajib setelah selesai | Wajib setelah selesai |
 
-ST Peserta diwajibkan untuk DTA karena SOP Talenta Digital tahap 7 menghasilkan SK dan Surat Tugas peserta. Daftar bawaan dapat diubah melalui pengaturan tanpa mengubah kode.
+BA, SK, dan ST Peserta berlaku untuk semua akademi (B15) dan selalu ditampilkan dalam urutan itu. Bila SK diisi sebelum BA, atau ST sebelum SK, SIMAPEL tetap menyimpannya dan menampilkan pemberitahuan, misalnya "SK Peserta sudah ada, BA Peserta belum ada". Penguncian urutan dapat ditambahkan kemudian.
+
+Pada ringkasan SOP, ST peserta hanya tertulis di SOP Talenta Digital (tahap 7). Kewajibannya untuk KDD dan GTA mengikuti keputusan pemilik proyek (B15).
+
+Daftar bawaan dapat diubah melalui pengaturan tanpa mengubah kode.
 
 ### 6.2 Data yang Tidak Menjadi Objek Bebas
 
@@ -205,7 +211,7 @@ Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaring
 
 ### 6.3 Ketentuan
 
-- Kelengkapan ditulis sebagai jumlah, misalnya "5 dari 7 lengkap", beserta nama bukti yang kurang.
+- Kelengkapan ditulis sebagai jumlah, misalnya "5 dari 8 lengkap", beserta nama bukti yang kurang.
 - Objek pada tingkat pelaksanaan cukup diisi sekali dan berlaku untuk semua pelatihan di dalamnya.
 - Satu objek memuat satu tautan. Bukti lain ditambahkan sebagai objek baru, misalnya "Bukti katering hari ke-2".
 - Objek wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Objek itu tidak ikut dihitung.
@@ -221,6 +227,7 @@ Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaring
 | Pelatihan | Kosong bila objek berlaku untuk seluruh pelaksanaan |
 | Jenis | ST, SK, BA, Katering, Penginapan, Laporan, Lainnya |
 | Nama objek | Teks bebas |
+| Urutan | Posisi tampil; menjaga urutan BA → SK → ST |
 | Tautan bukti | Boleh kosong; kosong berarti "Belum ada" |
 | Tanggal dokumen | Opsional |
 | Wajib | Ya atau tidak |
@@ -228,7 +235,7 @@ Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaring
 | Alasan tidak berlaku | Kosong bila objek berlaku |
 | Pembuat, pengubah, dan waktunya | Untuk jejak audit |
 
-Tabel kedua menyimpan **daftar bawaan**: nama, jenis, tingkat (pelaksanaan atau pelatihan), mode, akademi, dan sifat wajib. Pertimbangannya:
+Tabel kedua menyimpan **daftar bawaan**: nama, jenis, tingkat (pelaksanaan atau pelatihan), mode, urutan, dan sifat wajib. Pertimbangannya:
 
 - **Satu tabel untuk semua jenis.** Jenis bukti baru cukup ditambah sebagai data, tanpa kolom atau tabel baru.
 - **Objek disalin dari daftar bawaan, bukan dirujuk.** Perubahan daftar bawaan tidak mengubah kelengkapan pelatihan lama.
@@ -290,14 +297,30 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 | T1 | Apa definisi *onboarding* TA 2024? | Data TA 2024 tidak dibandingkan dengan TA 2026 |
 | T2 | Apa saja indikator dan angka target PK 2026? | Diisi manual setelah tersedia |
 | T5 | Berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat otomatis |
-| T7 | Siapa yang menetapkan rencana dan siapa yang boleh mengisi tiap tahap di aplikasi? | Mengikuti lajur SOP; hak akses dirancang terpisah |
+| T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
 | T8 | Apakah jumlah kelas dan pengajar per kelas perlu dicatat? | Dicatat sebagai keterangan pelatihan |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
-| T10 | Apakah daftar objek bawaan pada Tabel 7 sudah sesuai, dan siapa yang boleh mengubahnya? | Sesuai Tabel 7; diubah Super Admin |
 
-T3, T4, dan T6 sudah terjawab melalui B13 dan B14.
+T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 
-## 10. Pelindungan Data
+## 10. Peran Pengguna
+
+Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar objek bawaan. Akun demo memakai data contoh, bukan data pegawai atau peserta asli.
+
+**Tabel 13** Peran Setelah Demo (Usulan)
+
+| Peran | Dasar | Tugas utama di SIMAPEL |
+|---|---|---|
+| Super Admin | B16 | Akun, pengaturan, dan seluruh data |
+| Kepala Balai | Lajur SOP | Menetapkan rencana dan memantau capaian PK |
+| Ketua Tim | Lajur SOP | Menyusun rencana, membagi tugas, dan memeriksa laporan |
+| Tim Fokus | Lajur SOP | Mengisi pendaftaran, pertanggungjawaban, dan hasil peserta pada pelatihan yang ditugaskan |
+
+Menurut SOP, Tim Fokus terdiri atas Tim Admin, Tim Kepesertaan, Admin LMS/DTS, Sekretaris, dan Panitia. Sebaiknya pembagian ini dicatat sebagai tugas per pelatihan, bukan sebagai peran akun, karena satu pegawai dapat memegang tugas berbeda di pelatihan lain.
+
+Pembatasan peran harus sudah berlaku sebelum data asli dimasukkan.
+
+## 11. Pelindungan Data
 
 - SIMAPEL hanya menyimpan jumlah peserta. Nama dan identitas peserta tetap di *spreadsheet* daftar peserta.
 - Nama panitia, admin, dan pengajar adalah data pribadi. Data ini dibatasi pada keperluan penugasan dan dicatat di [kepatuhan-pdp.md](../kepatuhan-pdp.md) saat fiturnya dibuat.
