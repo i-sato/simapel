@@ -4,7 +4,7 @@ Dokumen ini adalah titik awal bagi siapa pun yang melanjutkan proyek. Perbarui d
 
 ## Status saat ini (7 November 2026): MVP-1 siap UAT (versi 0.1.0)
 
-Sejak 25 Desember 2026, alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) dan menunggu tinjauan pemilik proyek. Tabel berikut menggambarkan versi 0.1.0.
+Sejak 25 Desember 2026, alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) dan tahap pembangunannya di [rencana-demo.md](rencana-demo.md). Tabel berikut menggambarkan versi 0.1.0.
 
 | Area | Status |
 |---|---|

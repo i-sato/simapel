@@ -1,0 +1,86 @@
+# Rencana Pembangunan Demo SIMAPEL
+
+- Status: **menunggu persetujuan pemilik proyek**
+- Tanggal: 25 Desember 2026
+- Acuan: [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md) dan [prompt desain](desain/prompt-stitch.md)
+
+Seluruh modul bisnis, tabel bisnis, dan tampilan dibuat ulang. Fondasi teknis dipertahankan. Versi lama tetap dapat dibuka melalui tag `v0.1.0`.
+
+## 1. Bagian yang Dipertahankan dan Dihapus
+
+**Tabel 1** Nasib Bagian Lama
+
+| Bagian | Tindakan | Alasan |
+|---|---|---|
+| Login, ganti kata sandi, keamanan akun | Dipertahankan | Fondasi (B18) |
+| Log audit | Dipertahankan | Fondasi (B18) |
+| Laravel, MySQL, Docker, CI, uji arsitektur | Dipertahankan | Fondasi (B18) |
+| Pegawai | Dipertahankan, disederhanakan | Sumber akun dan pilihan panitia |
+| Mitra dan wilayah kerja | Dipertahankan, disesuaikan | Penerima SPF dan lokasi pelaksanaan |
+| Template WhatsApp | Dihapus | B17 |
+| Beban kerja dan peringatan bentrok | Dihapus | B17 |
+| *Learning path* | Dihapus | B17; level tetap menjadi isian pelatihan |
+| Pelatihan dan penugasan lama | Dihapus, diganti | Struktur baru berbasis pelaksanaan |
+| Administrasi BAP/SK/ST lama | Dihapus, diganti | Menjadi objek pertanggungjawaban |
+| Ketentuan SOP berversi dan tenggatnya | Dihapus | Tenggat belum ditetapkan (T5) |
+| Tim kerja dan perannya | Dihapus | Demo hanya memakai Super Admin (B16) |
+| Halaman pengaturan lama | Dihapus, diganti | Menjadi daftar objek bawaan dan akademi |
+| Tema gelap | Dihapus, diganti | Tema terang, biru `#104e98`, Poppins |
+
+Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dilemahkan, dan ambang cakupan 80% tetap berlaku.
+
+## 2. Tahap Pembangunan
+
+Setiap tahap menjadi satu PR yang dapat ditinjau sendiri.
+
+**Tabel 2** Tahap dan Hasil
+
+| Tahap | Isi | Selesai bila |
+|---|---|---|
+| 1. Pembersihan | Hapus modul lama, tabel, rute, tampilan, dan tesnya; catat ADR; tandai ADR lama yang digantikan | Login, pegawai, mitra, dan log audit berjalan; tidak ada kode mati |
+| 2. Tema baru | Token warna, Poppins, topbar, navigasi, formulir, tabel | Semua halaman yang tersisa memakai tema baru dan lolos uji aksesibilitas dasar |
+| 3. Pelaksanaan dan pelatihan | Formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
+| 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
+| 5. Pertanggungjawaban | Objek bebas, daftar bawaan, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
+| 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
+| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, sedang berjalan, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
+| 8. Demo | Data contoh, uji seluruh alur, panduan demo | Alur dari rencana sampai rekap dapat diperagakan |
+
+Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; bila belum ada, dasarnya adalah Prompt 0.
+
+## 3. Rancangan Tabel
+
+**Tabel 3** Tabel Bisnis Baru (Usulan)
+
+| Tabel | Isi utama |
+|---|---|
+| `academies` | Nama akademi dan tahun anggarannya |
+| `executions` | Periode, lokasi, wilayah, mode, status rencana, tempat, jumlah panda, penyedia katering dan penginapan |
+| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, sertifikasi |
+| `registration_waves` | Tanggal buka, tanggal tutup, tautan |
+| `region_quotas` | Wilayah atau kabupaten/kota dan kuotanya |
+| `facilitation_letters` | SPF: mitra, status, tautan |
+| `execution_committees` | Pegawai yang menjadi panitia |
+| `accountability_items` | Objek pertanggungjawaban dan tautan bukti |
+| `accountability_templates` | Daftar objek bawaan |
+| `training_results` | Jumlah pendaftar, diterima, *onboarding*, lulus, sertifikasi, kompeten |
+| `performance_indicators` | Indikator PK, satuan, target, realisasi, tanggal data |
+
+- Akademi disimpan sebagai data karena susunannya berbeda antara TA 2024 dan TA 2026.
+- Status pelatihan, kelengkapan, dan persentase dihitung, tidak disimpan.
+- Migrasi modul lama diganti dengan migrasi baru. Cara ini hanya aman bila versi 0.1.0 belum menyimpan data asli.
+
+## 4. Risiko
+
+**Tabel 4** Risiko dan Penanganan
+
+| Risiko | Penanganan |
+|---|---|
+| Database lokal harus dikosongkan pada tahap 1 | Dilakukan setelah izin pemilik proyek |
+| Versi 0.1.0 ternyata sudah berisi data asli di tempat lain | Dikonfirmasi sebelum tahap 1; bila ya, dibuat migrasi data |
+| Demo dengan satu peran dianggap siap dipakai | Demo memakai data contoh; pembatasan peran wajib sebelum data asli masuk |
+| Target PK 2026 belum tersedia | Dasbor menampilkan keadaan kosong, bukan angka karangan |
+
+## 5. Di Luar Demo
+
+Peran selain Super Admin, tenggat otomatis, honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.
