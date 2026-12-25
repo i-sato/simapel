@@ -1,6 +1,6 @@
 # Rencana Pembangunan Demo SIMAPEL
 
-- Status: **menunggu persetujuan pemilik proyek**
+- Status: **disetujui pemilik proyek, 25 Desember 2026**
 - Tanggal: 25 Desember 2026
 - Acuan: [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md) dan [prompt desain](desain/prompt-stitch.md)
 
@@ -31,7 +31,7 @@ Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dil
 
 ## 2. Tahap Pembangunan
 
-Setiap tahap menjadi satu PR yang dapat ditinjau sendiri.
+Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 
 **Tabel 2** Tahap dan Hasil
 
@@ -44,7 +44,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri.
 | 5. Pertanggungjawaban | Objek bebas, daftar bawaan, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, sedang berjalan, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
-| 8. Demo | Data contoh, uji seluruh alur, panduan demo | Alur dari rencana sampai rekap dapat diperagakan |
+| 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
 Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; bila belum ada, dasarnya adalah Prompt 0.
 
@@ -68,7 +68,7 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 - Akademi disimpan sebagai data karena susunannya berbeda antara TA 2024 dan TA 2026.
 - Status pelatihan, kelengkapan, dan persentase dihitung, tidak disimpan.
-- Migrasi modul lama diganti dengan migrasi baru. Cara ini hanya aman bila versi 0.1.0 belum menyimpan data asli.
+- Migrasi modul lama diganti dengan migrasi baru. Cara ini aman karena pemilik proyek memastikan belum ada data asli (25 Desember 2026).
 
 ## 4. Risiko
 
@@ -76,9 +76,8 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 | Risiko | Penanganan |
 |---|---|
-| Database lokal harus dikosongkan pada tahap 1 | Dilakukan setelah izin pemilik proyek |
-| Versi 0.1.0 ternyata sudah berisi data asli di tempat lain | Dikonfirmasi sebelum tahap 1; bila ya, dibuat migrasi data |
-| Demo dengan satu peran dianggap siap dipakai | Demo memakai data contoh; pembatasan peran wajib sebelum data asli masuk |
+| Database lokal harus dikosongkan pada tahap 1 | Sudah diizinkan pemilik proyek |
+| Demo dengan satu peran dianggap siap dipakai | Super Admin mengisi data simulasi; pembatasan peran wajib sebelum data asli masuk |
 | Target PK 2026 belum tersedia | Dasbor menampilkan keadaan kosong, bukan angka karangan |
 
 ## 5. Di Luar Demo

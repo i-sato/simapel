@@ -2,12 +2,12 @@
 
 - Branch: `docs/rencana-demo`
 - Tanggal: 25 Desember 2026
-- Acuan: keputusan pemilik proyek B17 dan B18
+- Acuan: keputusan pemilik proyek B17 sampai B19
 
 ## Ringkasan
 
 - [rencana-demo.md](../rencana-demo.md): bagian yang dipertahankan dan dihapus, delapan tahap pembangunan, rancangan tabel, dan risiko.
-- Alur bisnis baru mencatat B17 (fitur lama dihapus) dan B18 (fondasi teknis dipertahankan).
+- Alur bisnis baru mencatat B17 (fitur lama dihapus), B18 (fondasi teknis dipertahankan), dan B19 (simulasi dari database kosong).
 
 Belum ada kode yang dihapus atau diubah.
 
