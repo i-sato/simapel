@@ -1,0 +1,328 @@
+# Alur Bisnis SIMAPEL yang Baru
+
+- Status: **rancangan, menunggu tinjauan pemilik proyek**
+- Tanggal: 25 Desember 2026
+- Sumber: *sheet* "Jadwal DTS" pada dua berkas jadwal (TA 2024 dan TA 2026), keputusan pemilik proyek tanggal 25 Desember 2026, dan [ringkasan tiga SOP resmi](analisis-referensi.md)
+
+Dokumen ini menyusun ulang alur bisnis dari awal dan tidak mengikuti rancangan MVP-1. Setiap ketentuan diberi salah satu tanda berikut:
+
+- **Ditetapkan**: keputusan pemilik proyek atau ketentuan SOP resmi;
+- **Usulan**: rancangan yang memerlukan persetujuan; dan
+- **Perlu konfirmasi**: belum ada jawaban, daftarnya di bagian 9.
+
+## 1. Tujuan dan Ruang Lingkup
+
+SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Satu baris *spreadsheet* saat ini memuat rencana, surat, logistik, petugas, pendaftaran, dan hasil peserta sekaligus. SIMAPEL memisahkannya menjadi tahap yang jelas dan menghitung rekapnya secara otomatis.
+
+**Tabel 1** Ruang Lingkup
+
+| Termasuk | Tidak termasuk saat ini |
+|---|---|
+| Jadwal pelaksanaan berdasarkan tanggal dan lokasi | Honor pengajar (ditunda) |
+| SPF, BAP, SK, dan ST | Data perorangan peserta (tetap di *spreadsheet* daftar peserta) |
+| Katering dan penginapan untuk pelatihan luring | Penyimpanan berkas; bukti berupa tautan |
+| Jumlah pendaftar, diterima, *onboarding*, dan lulus | *Assessment* dan penerbitan sertifikat (ADR 0007) |
+| Target Perjanjian Kinerja (PK) dan capaiannya | Penggantian fungsi Digitalent pusat |
+
+## 2. Keputusan yang Berlaku
+
+**Tabel 2** Keputusan Pemilik Proyek, 25 Desember 2026
+
+| Kode | Keputusan |
+|---|---|
+| B1 | Acuan utama adalah pelaksanaan berdasarkan **tanggal**, bukan akademi. |
+| B2 | Pelatihan yang berbeda boleh beririsan waktunya di lokasi yang sama. |
+| B3 | Satu kegiatan dapat memuat banyak tema, gelombang pendaftaran, dan wilayah. |
+| B4 | Penerima SPF adalah mitra yang bekerja sama dengan BLSDM Komdigi Yogyakarta. |
+| B5 | Masa pendaftaran mengikuti tanggal pendaftaran yang diisi. |
+| B6 | Pada TA 2026, peserta dihitung *onboarding* setelah menyelesaikan minimal 90% modul. |
+| B7 | Peserta dihitung lulus setelah menyelesaikan seluruh modul. Persentase lulus = lulus ÷ *onboarding*. |
+| B8 | Hasil peserta diisi manual dalam bentuk jumlah. |
+| B9 | Akademi TA 2024: VSGA, DEA, TA, GTA. Akademi TA 2026: DTA, KDD, GTA. |
+| B10 | Capaian dihitung terhadap PK. Target diisi manual dan dapat berupa jumlah atau persentase. |
+| B11 | BAP, SK, dan ST termasuk pertanggungjawaban. Bukti berupa tautan. |
+| B12 | Katering dan penginapan termasuk pertanggungjawaban pelatihan luring. |
+| B13 | Realisasi PK diisi manual. |
+| B14 | Pertanggungjawaban berupa objek bebas: pengguna mengisi nama objek dan tautan buktinya, misalnya "ST Peserta" dan tautannya. |
+| B15 | Semua pelatihan melampirkan BA → SK → ST peserta secara berurutan. Untuk sementara pengisiannya bebas dan urutannya tidak dikunci. |
+| B16 | Demo awal hanya memakai peran Super Admin. |
+
+Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
+
+## 3. Struktur Informasi
+
+Dua tingkat utama adalah **pelaksanaan** (periode dan lokasi) dan **pelatihan** (akademi, tema, dan level). Akademi menjadi keterangan pada pelatihan, sesuai B1. Susunannya terlihat pada Gambar 1.
+
+```mermaid
+flowchart TD
+    PK["Target PK per tahun anggaran"]
+    P["Pelaksanaan: periode dan lokasi"]
+    SPF["SPF ke mitra, satu atau lebih"]
+    LOG["Katering dan penginapan"]
+    TIM["Panitia balai dan panitia daerah"]
+    L["Pelatihan: akademi, tema, level, tanggal"]
+    G["Gelombang pendaftaran"]
+    W["Kuota per wilayah"]
+    A["Objek pertanggungjawaban dan tautan"]
+    H["Hasil peserta: jumlah L dan P"]
+    P --> SPF
+    P --> LOG
+    P --> TIM
+    P --> A
+    P --> L
+    L --> G
+    L --> W
+    L --> A
+    L --> H
+    H -.->|"dihitung terhadap"| PK
+```
+
+**Gambar 1** Struktur Informasi SIMAPEL (Usulan)
+
+**Tabel 3** Contoh dari Berkas Jadwal
+
+| Pelaksanaan | Pelatihan di dalamnya | Yang ditunjukkan |
+|---|---|---|
+| 19–23 Februari 2024, Kab. Kulonprogo | DEA Dasar 2 (19–20 Februari); VSGA Operator Komputer Madya (19–23 Februari) | Tanggal beririsan di satu lokasi |
+| 19–23 Februari 2024, Kab. Semarang | DEA Dasar 2 (19–20 Februari); GTA, dua kelas (19–23 Februari) | Lebih dari satu kelas untuk tema yang sama |
+| 25 Mei–19 Juni 2026, Politeknik Negeri Cilacap | Lima tema DTA dengan kuota 123, 86, 90, 208, dan 242 (jumlah 749) | Banyak tema; pendaftaran dua sampai tiga gelombang |
+| 8–12 Juni 2026, belajar mandiri | Satu tema GTA: DIY 500, Jateng 500, dan lima kabupaten/kota masing-masing 50 | Kuota dan SPF dicatat per wilayah |
+
+Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
+
+## 4. Alur dari Rencana sampai Laporan
+
+```mermaid
+flowchart TD
+    A["1. Menyusun rencana"] --> B{"2. Rencana ditetapkan?"}
+    B -->|"Tidak"| A
+    B -->|"Ya"| C["3. Menyiapkan tim, SPF, dan logistik"]
+    C --> D["4. Membuka pendaftaran"]
+    D --> E["5. Seleksi dan penetapan peserta"]
+    E --> F["6. Pelaksanaan"]
+    F --> G["7. Mengisi hasil peserta"]
+    G --> H["8. Melengkapi bukti dan laporan"]
+    H --> I["9. Rekap capaian PK"]
+```
+
+**Gambar 2** Alur Utama SIMAPEL (Usulan)
+
+Urutan pada Gambar 2 merangkum tahap yang sama pada ketiga SOP. Durasi dan pelaksana tiap tahap tetap mengikuti SOP masing-masing.
+
+**Tabel 4** Rincian Tahap
+
+| Tahap | Yang dicatat di SIMAPEL | Acuan SOP |
+|---|---|---|
+| 1. Rencana | Periode, lokasi, mitra, mode, daftar pelatihan, target peserta | KeDaS 1, GTA 1, TalDig 1–2 |
+| 2. Penetapan rencana | Disetujui, atau kembali ke rencana dengan catatan | KeDaS 2, GTA 2; TalDig tidak memuat titik keputusan |
+| 3. Persiapan | ST, panitia, SPF per mitra, tempat, katering, penginapan, silabus, pengajar | KeDaS 3–4, GTA 3–4, TalDig 3 |
+| 4. Pendaftaran | Tautan, gelombang, kuota per wilayah, jumlah pendaftar | KeDaS 5, GTA 5–6, TalDig 4–5 |
+| 5. Penetapan peserta | Jumlah diterima, BAP, SK | KeDaS 6–7, GTA 7–8, TalDig 6–7 |
+| 6. Pelaksanaan | Status berjalan dari tanggal, tautan daftar peserta | KeDaS 8–9, GTA 9–10, TalDig 8 |
+| 7. Hasil | Jumlah *onboarding* dan lulus; jumlah sertifikasi dan kompeten bila ada | KeDaS 10, GTA 11–12, TalDig 9 |
+| 8. Pertanggungjawaban | Kelengkapan bukti dan tautan laporan | KeDaS 11, GTA 13, TalDig 10 |
+| 9. Rekap | Realisasi terhadap target PK | Kebutuhan pemilik proyek |
+
+Beberapa pendaftaran TA 2026 di Politeknik Negeri Cilacap masih dibuka setelah tanggal pelaksanaan dimulai. Karena itu, SIMAPEL **mengizinkan** gelombang pendaftaran yang melewati tanggal mulai dan hanya menampilkan pemberitahuan (Usulan).
+
+### 4.1 Memilih Tanggal
+
+Alur pengisian tanggal (Usulan, berdasarkan B1 dan B2):
+
+1. Pengguna mengisi lokasi, tanggal mulai, dan tanggal selesai.
+2. SIMAPEL menampilkan pelaksanaan lain yang tanggalnya beririsan, dengan lokasi yang sama di urutan teratas.
+3. Bila lokasinya sama, pengguna memilih **Gabung ke pelaksanaan ini** atau **Buat pelaksanaan terpisah**.
+4. Periode pelaksanaan mengikuti tanggal paling awal dan paling akhir dari pelatihan di dalamnya.
+
+Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode dinyatakan beririsan bila sedikitnya satu hari sama, termasuk hari pertama dan hari terakhir.
+
+### 4.2 Status
+
+**Tabel 5** Status yang Digunakan
+
+| Objek | Status | Cara berubah |
+|---|---|---|
+| Rencana | Draf → Diajukan → Ditetapkan; Dikembalikan | Diisi pengguna (Usulan) |
+| Pelatihan | Akan datang → Pendaftaran → Berjalan → Selesai; Dibatalkan | Otomatis dari tanggal, kecuali Dibatalkan (Usulan) |
+| SPF | Belum dibuat → Draft → Selesai → Terkirim | Diisi pengguna, sesuai pilihan pada berkas TA 2026 |
+| Objek pertanggungjawaban | Belum ada, Ada, Tidak berlaku | Mengikuti isian tautan (Usulan) |
+
+Bila pendaftaran masih terbuka saat pelatihan sudah dimulai, statusnya **Berjalan** dengan keterangan "pendaftaran masih dibuka".
+
+## 5. Hasil Peserta
+
+**Tabel 6** Isian Hasil per Pelatihan
+
+| Isian | Rincian | Aturan |
+|---|---|---|
+| Pendaftar | L, P | Total dihitung otomatis |
+| Diterima | L, P | Tidak melebihi pendaftar |
+| *Onboarding* | L, P | Tidak melebihi diterima; definisi TA 2026: minimal 90% modul |
+| Lulus | L, P | Tidak melebihi *onboarding*; seluruh modul selesai |
+| Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi |
+| Kompeten | Jumlah | Tidak melebihi peserta sertifikasi |
+
+Ketentuan pengisian (Usulan):
+
+- angka 0 dan "belum diisi" dibedakan, agar rekap tidak menganggap data kosong sebagai nol;
+- persentase lulus tidak ditampilkan bila *onboarding* kosong atau 0; dan
+- bila rincian L dan P tidak tersedia, pengguna dapat mengisi total saja. Sekitar 30 baris TA 2024 berbentuk seperti ini.
+
+## 6. Pertanggungjawaban
+
+Kelengkapan ditampilkan saat pengguna mengeklik pelatihan yang berjalan. Sesuai B14, isinya adalah daftar objek bebas: pengguna menambahkan nama objek dan tautan buktinya.
+
+### 6.1 Objek Bebas dengan Daftar Bawaan
+
+Objek yang sepenuhnya bebas memiliki dua kelemahan. SIMAPEL tidak dapat mengetahui bukti yang **belum** dibuat, sehingga pelatihan dengan satu objek akan terbaca 100% lengkap. Selain itu, "ST Panitia", "Surtug panitia", dan "Surat Tugas Panitia" akan terhitung sebagai tiga hal berbeda.
+
+Karena itu, rancangan ini menambahkan daftar bawaan (Usulan):
+
+1. Saat pelaksanaan atau pelatihan dibuat, SIMAPEL menyalin objek bawaan yang sesuai dengan modenya.
+2. Pengguna mengisi tautan, mengganti nama objek, atau menambah objek sendiri.
+3. Setiap objek memiliki **jenis** dari pilihan tetap, sedangkan **namanya** bebas. Rekap memakai jenis.
+4. Kelengkapan dihitung dari objek wajib. Objek tambahan bersifat opsional, kecuali ditandai wajib.
+
+**Tabel 7** Daftar Objek Bawaan (Usulan)
+
+| Nama objek bawaan | Jenis | Berlaku untuk | Luring | Daring atau mandiri |
+|---|---|---|---|---|
+| ST Panitia | ST | Pelaksanaan | Wajib | Wajib |
+| Bukti katering | Katering | Pelaksanaan | Wajib | Tidak dibuat |
+| Bukti penginapan | Penginapan | Pelaksanaan | Wajib | Tidak dibuat |
+| BA Peserta | BA | Pelatihan | Wajib | Wajib |
+| SK Peserta | SK | Pelatihan | Wajib | Wajib |
+| ST Peserta | ST | Pelatihan | Wajib | Wajib |
+| Laporan | Laporan | Pelatihan | Wajib setelah selesai | Wajib setelah selesai |
+
+BA, SK, dan ST Peserta berlaku untuk semua akademi (B15) dan selalu ditampilkan dalam urutan itu. Bila SK diisi sebelum BA, atau ST sebelum SK, SIMAPEL tetap menyimpannya dan menampilkan pemberitahuan, misalnya "SK Peserta sudah ada, BA Peserta belum ada". Penguncian urutan dapat ditambahkan kemudian.
+
+Pada ringkasan SOP, ST peserta hanya tertulis di SOP Talenta Digital (tahap 7). Kewajibannya untuk KDD dan GTA mengikuti keputusan pemilik proyek (B15).
+
+Daftar bawaan dapat diubah melalui pengaturan tanpa mengubah kode.
+
+### 6.2 Data yang Tidak Menjadi Objek Bebas
+
+Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaringan, atau perhitungan. SPF dan silabus ikut dihitung dalam kelengkapan.
+
+- SPF: mitra penerima, status, dan tautan.
+- Panitia balai, jumlah panda, tempat, serta nama penyedia katering dan penginapan.
+- Silabus dan hasil peserta.
+
+### 6.3 Ketentuan
+
+- Kelengkapan ditulis sebagai jumlah, misalnya "5 dari 8 lengkap", beserta nama bukti yang kurang.
+- Objek pada tingkat pelaksanaan cukup diisi sekali dan berlaku untuk semua pelatihan di dalamnya.
+- Satu objek memuat satu tautan. Bukti lain ditambahkan sebagai objek baru, misalnya "Bukti katering hari ke-2".
+- Objek wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Objek itu tidak ikut dihitung.
+- Tautan harus memakai `https`. SIMAPEL tidak memeriksa isi berkas, jadi "Ada" berarti tautannya terisi.
+
+### 6.4 Rancangan Tabel
+
+**Tabel 8** Tabel Objek Pertanggungjawaban (Usulan)
+
+| Kolom | Isi |
+|---|---|
+| Pelaksanaan | Wajib diisi |
+| Pelatihan | Kosong bila objek berlaku untuk seluruh pelaksanaan |
+| Jenis | ST, SK, BA, Katering, Penginapan, Laporan, Lainnya |
+| Nama objek | Teks bebas |
+| Urutan | Posisi tampil; menjaga urutan BA → SK → ST |
+| Tautan bukti | Boleh kosong; kosong berarti "Belum ada" |
+| Tanggal dokumen | Opsional |
+| Wajib | Ya atau tidak |
+| Wajib sejak | Awal, atau setelah pelatihan selesai |
+| Alasan tidak berlaku | Kosong bila objek berlaku |
+| Pembuat, pengubah, dan waktunya | Untuk jejak audit |
+
+Tabel kedua menyimpan **daftar bawaan**: nama, jenis, tingkat (pelaksanaan atau pelatihan), mode, urutan, dan sifat wajib. Pertimbangannya:
+
+- **Satu tabel untuk semua jenis.** Jenis bukti baru cukup ditambah sebagai data, tanpa kolom atau tabel baru.
+- **Objek disalin dari daftar bawaan, bukan dirujuk.** Perubahan daftar bawaan tidak mengubah kelengkapan pelatihan lama.
+- **Status tidak disimpan.** Status diturunkan dari tautan dan alasan, sehingga tidak dapat saling bertentangan.
+- **Bukan kolom JSON.** Objek perlu disaring dan direkap, misalnya "semua SK yang belum ada", dan perubahannya perlu dicatat per baris.
+- **Pelatihan harus berada di pelaksanaan yang sama.** Aturan ini diperiksa di server saat objek disimpan.
+
+## 7. Target PK dan Capaian
+
+Target diisi manual per tahun anggaran (B10). Satu tahun dapat memiliki beberapa indikator.
+
+**Tabel 9** Isian Indikator PK (Usulan)
+
+| Isian | Keterangan |
+|---|---|
+| Tahun anggaran | Misalnya 2026 |
+| Nama indikator | Disalin dari dokumen PK |
+| Akademi | Semua, DTA, KDD, atau GTA |
+| Satuan | **Jumlah** (misalnya orang) atau **persentase** |
+| Target | Angka sesuai satuan |
+| Realisasi | Diisi manual (B13) |
+| Tanggal data | Tanggal posisi realisasi yang diisi |
+
+**Tabel 10** Cara Menghitung
+
+| Ukuran | Rumus |
+|---|---|
+| Capaian indikator jumlah | Realisasi ÷ target × 100% |
+| Capaian indikator persentase | Persentase realisasi ÷ persentase target × 100% |
+| Persentase lulus | Lulus ÷ *onboarding* × 100% |
+| Persentase kompeten | Kompeten ÷ peserta sertifikasi × 100% |
+
+Jumlah lulus dari hasil peserta ditampilkan sebagai pembanding di layar pengisian, tetapi tidak mengubah realisasi PK.
+
+Dasbor selalu menampilkan realisasi dan target aslinya di samping persentase, misalnya "realisasi 50 dari target 200 orang (25%)". Persentase gabungan dihitung dari jumlah seluruh peserta, bukan rata-rata persentase tiap pelatihan. Target tahunan per akademi belum tersedia, sehingga contoh angka di kalimat ini hanya ilustrasi.
+
+## 8. Dasbor
+
+Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekarang, dan sejauh mana target PK tercapai.
+
+**Tabel 11** Isi Dasbor (Usulan)
+
+| Bagian | Isi | Saat diklik |
+|---|---|---|
+| Perlu tindakan | SPF belum terkirim, pendaftaran segera ditutup, bukti kurang, hasil belum diisi | Membuka isian yang kurang |
+| Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
+| Sedang berjalan | Tema, akademi, tanggal, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
+| Capaian PK | Realisasi, target, persentase, dan tanggal data per indikator | Membuka rincian indikator |
+| Hasil peserta | Pendaftar, diterima, *onboarding*, lulus; rincian akademi, wilayah, dan L/P | Menyaring menurut rincian |
+
+Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka menyebutkan cakupan datanya, misalnya "hasil terisi pada 1 dari 20 pelatihan". Pada berkas TA 2026 yang dibaca, baru satu pelatihan yang hasil pesertanya terisi.
+
+## 9. Perlu Konfirmasi
+
+**Tabel 12** Pertanyaan Terbuka
+
+| Kode | Pertanyaan | Anggapan sementara |
+|---|---|---|
+| T1 | Apa definisi *onboarding* TA 2024? | Data TA 2024 tidak dibandingkan dengan TA 2026 |
+| T2 | Apa saja indikator dan angka target PK 2026? | Diisi manual setelah tersedia |
+| T5 | Berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat otomatis |
+| T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
+| T8 | Apakah jumlah kelas dan pengajar per kelas perlu dicatat? | Dicatat sebagai keterangan pelatihan |
+| T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
+
+T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
+
+## 10. Peran Pengguna
+
+Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar objek bawaan. Akun demo memakai data contoh, bukan data pegawai atau peserta asli.
+
+**Tabel 13** Peran Setelah Demo (Usulan)
+
+| Peran | Dasar | Tugas utama di SIMAPEL |
+|---|---|---|
+| Super Admin | B16 | Akun, pengaturan, dan seluruh data |
+| Kepala Balai | Lajur SOP | Menetapkan rencana dan memantau capaian PK |
+| Ketua Tim | Lajur SOP | Menyusun rencana, membagi tugas, dan memeriksa laporan |
+| Tim Fokus | Lajur SOP | Mengisi pendaftaran, pertanggungjawaban, dan hasil peserta pada pelatihan yang ditugaskan |
+
+Menurut SOP, Tim Fokus terdiri atas Tim Admin, Tim Kepesertaan, Admin LMS/DTS, Sekretaris, dan Panitia. Sebaiknya pembagian ini dicatat sebagai tugas per pelatihan, bukan sebagai peran akun, karena satu pegawai dapat memegang tugas berbeda di pelatihan lain.
+
+Pembatasan peran harus sudah berlaku sebelum data asli dimasukkan.
+
+## 11. Pelindungan Data
+
+- SIMAPEL hanya menyimpan jumlah peserta. Nama dan identitas peserta tetap di *spreadsheet* daftar peserta.
+- Nama panitia, admin, dan pengajar adalah data pribadi. Data ini dibatasi pada keperluan penugasan dan dicatat di [kepatuhan-pdp.md](../kepatuhan-pdp.md) saat fiturnya dibuat.
+- BAP, SK, dan ST dapat memuat nama atau NIP. Berkas yang ditautkan perlu dibatasi aksesnya di layanan penyimpanan, karena SIMAPEL tidak dapat mengatur izin berkas tersebut.
+- Rancangan ini perlu ditinjau Pejabat Pelindungan Data Pribadi atau bagian hukum. Dokumen ini bukan pernyataan kepatuhan.

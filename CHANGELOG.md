@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Dokumentasi
 
+- Rancangan alur bisnis baru berbasis tanggal pelaksanaan dan prompt desain Stitch ([docs/perubahan/0019-alur-bisnis-baru.md](docs/perubahan/0019-alur-bisnis-baru.md)).
 - Dokumentasi teknis lengkap: spesifikasi teknis, ERD dan kamus data, use case, matriks hak akses, alur dan diagram status, panduan operasional, dan glosarium ([docs/perubahan/0018-dokumentasi-teknis.md](docs/perubahan/0018-dokumentasi-teknis.md)).
 
 ### Keamanan
