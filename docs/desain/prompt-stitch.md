@@ -15,7 +15,7 @@ Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari G
 
 Jangan menempelkan nama pegawai, NIP, daftar peserta, atau tautan dokumen asli ke Stitch, karena isinya diproses layanan di luar SIMAPEL.
 
-Tema baru memakai latar terang, warna utama biru, dan font Poppins, sesuai arahan pemilik proyek. Tema ini menggantikan tema gelap versi 0.1.0. Hal yang perlu diperhatikan saat dibangun:
+Tema baru memakai latar terang, warna utama biru `#104e98`, dan font Poppins, sesuai arahan pemilik proyek. Biru ini sama dengan warna topbar [lms.sdmdigital.id](https://lms.sdmdigital.id/), diperiksa pada 25 Desember 2026. Tema ini menggantikan tema gelap versi 0.1.0. Hal yang perlu diperhatikan saat dibangun:
 
 - Seluruh pasangan warna teks di Prompt 0 sudah dihitung dan mencapai kontras minimal 4,5:1.
 - Berkas font Poppins disimpan di server SIMAPEL, bukan dimuat dari layanan luar, agar kebijakan keamanan konten (CSP) tidak perlu dilonggarkan.
@@ -39,7 +39,8 @@ Konsep utama:
 Gaya visual:
 - Tema terang. Latar halaman #f5f8fc, panel putih #ffffff, garis pemisah #d5deea, garis isian #7488a3.
 - Teks utama #10233f, teks sekunder #4a5d78.
-- Biru #1d4ed8 untuk tombol utama, tautan, dan pilihan aktif. Latar pilihan aktif #e3edfd. Jangan memakai biru untuk hiasan.
+- Biru utama #104e98 untuk topbar, tombol utama, tautan, dan pilihan aktif. Saat disorot #0c3c76. Latar pilihan aktif #e4edf7. Jangan memakai biru untuk hiasan.
+- Topbar berwarna biru solid #104e98 selebar layar, tanpa gradasi, dengan teks dan ikon putih. Garis fokus di topbar berwarna putih.
 - Hijau (#166534 di atas #dcfce7) untuk lengkap, kuning (#854d0e di atas #fef3c7) untuk perlu perhatian, merah (#991b1b di atas #fee2e2) untuk terlambat atau galat. Status selalu disertai teks, tidak hanya warna.
 - Font Poppins. Isi 14px berat 400, tabel 13px, label 13px berat 500, judul bagian 18px berat 600, judul halaman 26px berat 600. Jarak baris isi 1,6. Angka dalam tabel rata kanan.
 - Radius 8px untuk tombol dan isian, 12px untuk panel. Permukaan datar dengan garis tipis; bayangan hanya untuk panel samping dan dialog.
@@ -48,7 +49,7 @@ Navigasi kiri, dikelompokkan:
 - Kerja harian: Dasbor, Kalender pelaksanaan, Pelatihan
 - Capaian: Hasil peserta, Target PK
 - Data: Mitra dan lokasi, Pegawai
-Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Bagian atas memuat judul halaman dan pemilih tahun anggaran (TA 2026).
+Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Judul halaman berada di area isi, di bawah topbar.
 
 Hindari: gradasi ungu atau biru, efek kaca, cahaya neon, emoji, ilustrasi hias, foto orang, garis warna di sisi kiri kartu, deretan empat kartu statistik yang seragam, persentase naik-turun tanpa pembanding, dan nama orang karangan.
 
