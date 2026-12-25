@@ -22,11 +22,15 @@ Istilah yang dipakai di aplikasi dan dokumentasi SIMAPEL.
 | Learning path | Rangkaian pelatihan berjenjang: Level 1 Dasar, Level 2 Menengah, Level 3 Mahir |
 | Mitra | Organisasi pelaksana pelatihan beserta wilayah kerjanya |
 | NIP | Nomor Induk Pegawai (18 digit); ditampilkan tersamar |
+| Onboarding | TA 2026: peserta telah menyelesaikan minimal 90% modul. Definisi TA 2024 belum diketahui |
+| Panda | Panitia Daerah |
 | Panitia | Pegawai yang ditugaskan membagikan informasi pelatihan ke peserta (kepesertaan) |
 | PDP / UU PDP | Pelindungan Data Pribadi (UU No. 27 Tahun 2022) |
+| PK | Perjanjian Kinerja: sumber target capaian tahunan |
 | Placeholder | Penanda seperti `{{nama_pelatihan}}` di template WA yang diganti dengan data pelatihan |
 | PPDP | Pejabat/Petugas Pelindungan Data Pribadi |
 | SK | Surat Keputusan peserta |
+| SPF | Surat Permohonan Fasilitasi, ditujukan kepada mitra |
 | ST | Surat Tugas |
 | Status waktu | Akan dibuka, Pendaftaran, Penetapan peserta, Pelaksanaan, Selesai; dihitung otomatis dari tanggal |
 | Super Admin | Pengelola sistem dengan akses ke seluruh fitur |
