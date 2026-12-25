@@ -15,7 +15,14 @@ Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari G
 
 Jangan menempelkan nama pegawai, NIP, daftar peserta, atau tautan dokumen asli ke Stitch, karena isinya diproses layanan di luar SIMAPEL.
 
-Warna mengikuti token di `public/css/simapel.css`. Tombol utama memakai `#2563eb`, bukan `#3b82f6`, agar teks putih di atasnya mencapai kontras minimal 4,5:1. Hasil Stitch menjadi acuan visual dan dibangun ulang dengan Blade dan CSS statis; kodenya tidak disalin langsung.
+Tema baru memakai latar terang, warna utama biru, dan font Poppins, sesuai arahan pemilik proyek. Tema ini menggantikan tema gelap versi 0.1.0. Hal yang perlu diperhatikan saat dibangun:
+
+- Seluruh pasangan warna teks di Prompt 0 sudah dihitung dan mencapai kontras minimal 4,5:1.
+- Berkas font Poppins disimpan di server SIMAPEL, bukan dimuat dari layanan luar, agar kebijakan keamanan konten (CSP) tidak perlu dilonggarkan.
+- Poppins lebih lebar daripada Arial. Tabel memakai ukuran 13px, dan kolom angka diperiksa keselarasannya.
+- Aturan tema di `AGENTS.md` dan token di `public/css/simapel.css` diperbarui bersama ADR saat tema mulai dibangun.
+
+Hasil Stitch menjadi acuan visual dan dibangun ulang dengan Blade dan CSS statis; kodenya tidak disalin langsung.
 
 ## Prompt 0: Dasar Desain
 
@@ -30,18 +37,18 @@ Konsep utama:
 - Akademi (DTA, KDD, GTA) hanya keterangan pada pelatihan.
 
 Gaya visual:
-- Tema gelap. Latar #0b1220, panel #111c2e, panel kedua #162238, garis #29384d.
-- Teks utama #e2e8f0, teks sekunder #94a3b8.
-- Biru #2563eb hanya untuk tombol utama dan pilihan aktif.
-- Hijau (#86efac di atas #123c30) untuk lengkap, kuning (#fde68a di atas #493817) untuk perlu perhatian, merah (#fda4af di atas #451e27) untuk terlambat. Status selalu disertai teks, tidak hanya warna.
-- Font Arial. Isi 14px, judul halaman 28px, judul bagian 20px. Angka dalam tabel rata kanan dengan lebar digit seragam.
-- Radius 8px untuk tombol dan isian, 14px untuk panel. Permukaan datar dengan garis tipis.
+- Tema terang. Latar halaman #f5f8fc, panel putih #ffffff, garis pemisah #d5deea, garis isian #7488a3.
+- Teks utama #10233f, teks sekunder #4a5d78.
+- Biru #1d4ed8 untuk tombol utama, tautan, dan pilihan aktif. Latar pilihan aktif #e3edfd. Jangan memakai biru untuk hiasan.
+- Hijau (#166534 di atas #dcfce7) untuk lengkap, kuning (#854d0e di atas #fef3c7) untuk perlu perhatian, merah (#991b1b di atas #fee2e2) untuk terlambat atau galat. Status selalu disertai teks, tidak hanya warna.
+- Font Poppins. Isi 14px berat 400, tabel 13px, label 13px berat 500, judul bagian 18px berat 600, judul halaman 26px berat 600. Jarak baris isi 1,6. Angka dalam tabel rata kanan.
+- Radius 8px untuk tombol dan isian, 12px untuk panel. Permukaan datar dengan garis tipis; bayangan hanya untuk panel samping dan dialog.
 
 Navigasi kiri, dikelompokkan:
 - Kerja harian: Dasbor, Kalender pelaksanaan, Pelatihan
 - Capaian: Hasil peserta, Target PK
 - Data: Mitra dan lokasi, Pegawai
-Item aktif ditandai dengan latar dan huruf tebal. Bagian atas memuat judul halaman dan pemilih tahun anggaran (TA 2026).
+Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Bagian atas memuat judul halaman dan pemilih tahun anggaran (TA 2026).
 
 Hindari: gradasi ungu atau biru, efek kaca, cahaya neon, emoji, ilustrasi hias, foto orang, garis warna di sisi kiri kartu, deretan empat kartu statistik yang seragam, persentase naik-turun tanpa pembanding, dan nama orang karangan.
 
@@ -61,9 +68,9 @@ Susunan dari atas, dua kolom dengan kolom kiri lebih lebar:
 
 1. Kiri atas, bagian terbesar: "Pelaksanaan minggu ini". Linimasa Senin sampai Minggu, baris dikelompokkan per lokasi. Contoh: lokasi "Kab. Jepara, 4–8 Mei 2026" berisi tiga batang: "GTA · VD" 4–7 Mei, "KDD · PDAI" 4 Mei, "KDD · Affiliate marketing" 4 Mei. Batang yang beririsan bersusun rapi di lokasi yang sama. Ada tombol sebelumnya, berikutnya, dan pilihan Minggu atau Bulan.
 
-2. Kanan atas: "Perlu tindakan". Daftar pendek berisi masalah, nama pelatihan, dan satu aksi. Contoh: "SPF belum terkirim" dengan aksi "Perbarui SPF"; "Tautan BAP belum ada" dengan aksi "Isi tautan"; "Hasil peserta belum diisi" dengan aksi "Isi hasil".
+2. Kanan atas: "Perlu tindakan". Daftar pendek berisi masalah, nama pelatihan, dan satu aksi. Contoh: "SPF belum terkirim" dengan aksi "Perbarui SPF"; "BA Peserta belum ada" dengan aksi "Isi tautan"; "Hasil peserta belum diisi" dengan aksi "Isi hasil".
 
-3. Kiri bawah: "Sedang berjalan". Tabel dengan kolom Kelengkapan, Pelatihan, Lokasi, Tanggal. Kolom kelengkapan berisi teks seperti "7 dari 10 lengkap" dan batang kecil. Saat baris diklik, panel samping terbuka berisi daftar pertanggungjawaban. Tampilkan satu baris dalam keadaan terpilih dan panelnya terbuka.
+3. Kiri bawah: "Sedang berjalan". Tabel dengan kolom Kelengkapan, Pelatihan, Lokasi, Tanggal. Kolom kelengkapan berisi teks seperti "5 dari 7 lengkap" dan batang kecil. Saat baris diklik, panel samping terbuka berisi daftar pertanggungjawaban. Tampilkan satu baris dalam keadaan terpilih dan panelnya terbuka.
 
 4. Kanan bawah: "Capaian PK 2026". Satu baris per indikator dengan nama, realisasi, target, satuan, dan batang capaian. Sebagian indikator bersatuan orang, sebagian bersatuan persen. Tampilkan keadaan kosong: "Target PK 2026 belum diisi" dengan tombol "Isi target PK".
 
@@ -98,15 +105,18 @@ Kepala halaman: "Kab. Jepara, 4–8 Mei 2026", mitra, mode Luring, status Berjal
 
 Kolom kiri: daftar tiga pelatihan di pelaksanaan ini (GTA VD, KDD PDAI, KDD Affiliate marketing) dengan tanggal dan kelengkapan masing-masing. Satu pelatihan terpilih.
 
-Kolom kanan: "Pertanggungjawaban", terbagi dua kelompok.
+Kolom kanan: "Pertanggungjawaban". Isinya daftar objek; setiap objek punya nama bebas dan satu tautan bukti. Ringkasan di atasnya: "5 dari 7 lengkap. Belum ada: Bukti penginapan, SK Peserta".
 
-Kelompok "Berlaku untuk seluruh pelaksanaan": SPF (status Belum dibuat, Draft, Selesai, Terkirim, satu baris per mitra), ST, panitia balai, panitia daerah, tempat, katering, penginapan.
+Kelompok "Berlaku untuk seluruh pelaksanaan": SPF (status Terkirim), ST Panitia, Bukti katering, Bukti penginapan.
+Kelompok "Khusus pelatihan ini": Silabus, BA Peserta, SK Peserta, dan Laporan. Laporan bertuliskan "Diisi setelah pelatihan selesai" dan belum dihitung.
 
-Kelompok "Khusus pelatihan ini": silabus, BAP, SK peserta, hasil peserta, laporan.
+Setiap baris memuat nama objek, jenis (ST, SK, BA, Katering, Penginapan, Laporan, Lainnya), status (Ada, Belum ada, Tidak berlaku), dan aksi "Buka tautan" atau "Isi tautan".
 
-Setiap baris memuat nama bukti, status (Ada, Belum ada, Tidak berlaku), tanggal pembaruan, dan aksi "Buka tautan" atau "Isi tautan". Hasil peserta dan laporan bertuliskan "Diisi setelah pelatihan selesai" selama pelatihan berjalan.
+Di bawah daftar ada tombol "Tambah objek". Tampilkan formulirnya dalam keadaan terbuka: Nama objek (contoh isian "Bukti katering hari ke-2"), Jenis, Berlaku untuk (seluruh pelaksanaan atau pelatihan ini), Tautan bukti (contoh "https://"), kotak centang "Wajib untuk kelengkapan", tombol "Simpan objek" dan "Batal".
 
-Tampilkan ringkasan "7 dari 10 lengkap" beserta nama bukti yang kurang. Tampilkan satu baris dalam keadaan sedang diisi: isian tautan dengan contoh "https://", tombol "Simpan tautan" dan "Batal", serta pilihan "Tandai tidak berlaku" yang meminta alasan. Bukti berupa tautan; jangan buat area unggah berkas.
+Menu tiap baris: Ubah, Tandai tidak berlaku (meminta alasan), Hapus. Bukti berupa tautan; jangan buat area unggah berkas.
+
+Di bagian bawah halaman, tampilkan informasi tempat, panitia balai (jumlah saja), jumlah panitia daerah, serta penyedia katering dan penginapan.
 ```
 
 ## Prompt 4: Formulir Pelaksanaan dan Pelatihan
@@ -148,9 +158,9 @@ Buat layar Target PK SIMAPEL dengan gaya yang sama. PK adalah Perjanjian Kinerja
 
 Tabel indikator untuk TA 2026 dengan kolom: Indikator, Akademi, Satuan, Target, Realisasi, Capaian, Diperbarui. Satuan bisa "orang" atau "persen". Beri nama indikator "[Nama indikator dari dokumen PK]" dan angka "0", karena data aslinya belum tersedia.
 
-Panel samping "Tambah indikator": nama indikator, akademi (Semua, DTA, KDD, GTA), satuan (Jumlah atau Persentase), target, sumber realisasi (Isi manual atau Hitung dari hasil peserta), dan realisasi bila manual.
+Panel samping "Tambah indikator": nama indikator, akademi (Semua, DTA, KDD, GTA), satuan (Jumlah atau Persentase), target, realisasi, dan tanggal data. Semua angka diisi manual.
 
-Bila memilih "Hitung dari hasil peserta", tampilkan kalimat rumus yang dipakai. Buat juga keadaan kosong: "Target PK 2026 belum diisi. Tambahkan indikator agar capaian tampil di dasbor."
+Di bawah isian realisasi, tampilkan pembanding: "Jumlah lulus tercatat di SIMAPEL: 50 orang". Capaian dihitung otomatis dari realisasi dibagi target. Buat juga keadaan kosong: "Target PK 2026 belum diisi. Tambahkan indikator agar capaian tampil di dasbor."
 ```
 
 ## Prompt 7: Versi Ponsel
@@ -190,6 +200,7 @@ Pertahankan tata letak. Samakan warna, jarak, tombol, dan navigasi dengan layar 
 
 - [ ] Pelatihan yang beririsan terbaca jelas dan tidak tampil sebagai galat.
 - [ ] Kelengkapan menyebutkan bukti yang kurang, bukan hanya persentase.
+- [ ] Objek pertanggungjawaban dapat ditambah dengan nama bebas.
 - [ ] Target PK dapat menampilkan jumlah dan persentase.
 - [ ] Layar pelatihan mandiri tidak meminta katering atau penginapan.
 - [ ] Tidak ada nama orang, tren, atau angka karangan.
