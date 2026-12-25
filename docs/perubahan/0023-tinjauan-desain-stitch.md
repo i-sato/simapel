@@ -14,7 +14,7 @@
   - Daftar pemeriksaan diperluas.
 - Dasbor mendapat panel "Pelatihan selesai" dengan diagram donat status pelatihan dan kelulusan, atas permintaan pemilik proyek. [Alur bisnis](../proses-bisnis/alur-bisnis-baru.md) ikut diperbarui.
 - Tahun anggaran dan akademi dirancang di alur bisnis bagian 3.1, sesuai keputusan B20 sampai B23: tahun berikutnya dibuat otomatis mulai 15 Desember dengan status Persiapan, dan tahun anggaran pelaksanaan mengikuti tanggal mulai. Layarnya ada di Prompt 11.
-- Dasbor memperingatkan bukti yang belum lengkap menjelang tutup buku 15 Desember (B24).
+- Dasbor memperingatkan bukti yang belum lengkap menjelang tutup buku 15 Desember, mulai 1 Desember (B24 dan B25).
 - [Rencana demo](../rencana-demo.md) dan [serah terima](../serah-terima.md) disesuaikan, termasuk tahap 2 yang menunggu desain final.
 
 Belum ada kode aplikasi yang diubah. Pembangunan menunggu desain dinyatakan final.

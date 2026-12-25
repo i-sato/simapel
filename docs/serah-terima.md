@@ -19,7 +19,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B24 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B25 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 

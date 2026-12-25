@@ -319,7 +319,7 @@ Bagian ini memperbaiki layar yang sudah dibuat di Stitch. Kirim **K0** lebih dul
 
 ### K0: Semua layar
 
-Kirim teks berikut bersama **isi Prompt 0 yang sudah direvisi**, karena data contohnya ada di sana.
+Gabungkan dalam **satu pesan**: tempel teks K0 di bawah ini, lalu tempel seluruh isi kotak Prompt 0 tepat di bawahnya. Data contoh yang dirujuk K0 ada di Prompt 0.
 
 ```text
 Perbarui sistem desain dan semua layar mengikuti aturan di bawah ini. Pertahankan warna, font, topbar, dan navigasi yang sudah ada.
@@ -332,6 +332,8 @@ Perbarui sistem desain dan semua layar mengikuti aturan di bawah ini. Pertahanka
 - "Kalender pelaksanaan" di navigasi muat dalam satu baris.
 - Ikon panah pada pemilih TA 2026 berwarna putih.
 - Hapus kalimat yang menjelaskan desain, bukan isi.
+
+Jangan membuat layar baru. Teks di bawah ini adalah dasar desain dan data contoh terbaru yang menggantikan versi sebelumnya:
 ```
 
 ### K1: Dasbor
@@ -491,5 +493,5 @@ Usulan berikut muncul dari tinjauan dan belum diputuskan pemilik proyek:
 - **Gabung ke pelaksanaan.** Bagian waktu, lokasi, petugas, dan logistik mengikuti pelaksanaan yang sudah ada dan tidak dapat diubah dari formulir ini.
 - **Diagram kelulusan.** "Belum lulus" dihitung dari *onboarding* dikurangi lulus, mengikuti rumus persentase lulus (B7).
 - **Menu akun.** Tahun anggaran dan akademi, Daftar objek bawaan, dan Log audit ditempatkan di menu akun, bukan di navigasi kiri.
-- **Awal peringatan tutup buku.** Peringatan bukti tampil sejak 1 Desember dan tetap tampil setelah 15 Desember sampai buktinya lengkap (T11).
+- **Peringatan setelah tutup buku.** Peringatan bukti tetap tampil setelah 15 Desember sampai buktinya lengkap.
 - **Status "Terlambat".** Tidak dipakai pada tiap dokumen sampai tenggat BA, SK, dan ST per akademi ditetapkan (T5 di [alur bisnis](../proses-bisnis/alur-bisnis-baru.md#9-perlu-konfirmasi)).
