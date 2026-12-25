@@ -52,6 +52,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B20 | Tahun anggaran berikutnya dibuat otomatis dengan status Persiapan mulai 15 Desember. Super Admin juga dapat membuatnya secara manual. |
 | B21 | Tahun anggaran pelaksanaan mengikuti tanggal mulai. Selama tanggal mulai belum diisi, dipakai tahun anggaran berjalan. |
 | B22 | Pelatihan paling lambat 15 Desember karena tutup buku. Sejauh ini tidak ada pelatihan sesudahnya. |
+| B23 | Tanggal pelatihan yang melewati 15 Desember cukup diberi pemberitahuan, tidak ditolak. |
+| B24 | Bukti pertanggungjawaban, termasuk laporan, harus lengkap paling lambat 15 Desember. SIMAPEL memperingatkan bukti yang belum lengkap. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -121,7 +123,7 @@ Aturan pada pelaksanaan:
 
 - Tahun anggaran terisi otomatis dari tanggal mulai (B21). Rencana Januari 2027 yang disusun pada Desember 2026 masuk TA 2027.
 - Bila tahun anggaran tujuan masih Persiapan, rencana dapat disimpan sebagai draf, tetapi belum dapat diajukan (Usulan).
-- Bila tanggal selesai melewati 15 Desember, SIMAPEL menampilkan pemberitahuan tutup buku dan tetap mengizinkan penyimpanan (Usulan, lihat T11).
+- Bila tanggal selesai melewati 15 Desember, SIMAPEL menampilkan pemberitahuan tutup buku dan tetap mengizinkan penyimpanan (B23).
 
 ## 4. Alur dari Rencana sampai Laporan
 
@@ -249,6 +251,8 @@ Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaring
 - Objek pada tingkat pelaksanaan cukup diisi sekali dan berlaku untuk semua pelatihan di dalamnya.
 - Satu objek memuat satu tautan. Bukti lain ditambahkan sebagai objek baru, misalnya "Bukti katering hari ke-2".
 - Objek wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Objek itu tidak ikut dihitung.
+- Bukti seluruh pelatihan dalam satu tahun anggaran harus lengkap paling lambat 15 Desember (B24). Menjelang tanggal itu, dasbor menampilkan jumlah pelatihan yang buktinya belum lengkap, sisa hari, dan nama bukti yang kurang. Peringatan dimulai 1 Desember (Usulan, T11).
+- Setelah 15 Desember, peringatan tetap tampil sampai buktinya lengkap. Tautan masih dapat diisi (Usulan).
 - Tautan harus memakai `https`. SIMAPEL tidak memeriksa isi berkas, jadi "Ada" berarti tautannya terisi.
 
 ### 6.4 Rancangan Tabel
@@ -314,7 +318,7 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 
 | Bagian | Isi | Saat diklik |
 |---|---|---|
-| Perlu tindakan | SPF belum terkirim, pendaftaran segera ditutup, bukti kurang, hasil belum diisi | Membuka isian yang kurang |
+| Perlu tindakan | SPF belum terkirim, pendaftaran segera ditutup, bukti kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
 | Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
 | Sedang berjalan | Tema, akademi, tanggal, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
 | Capaian PK | Realisasi, target, persentase, dan tanggal data per indikator | Membuka rincian indikator |
@@ -330,11 +334,11 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 |---|---|---|
 | T1 | Apa definisi *onboarding* TA 2024? | Data TA 2024 tidak dibandingkan dengan TA 2026 |
 | T2 | Apa saja indikator dan angka target PK 2026? | Diisi manual setelah tersedia |
-| T5 | Berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat otomatis |
+| T5 | Selain batas tutup buku (B24), berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat per akademi |
 | T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
 | T8 | Apakah jumlah kelas dan pengajar per kelas perlu dicatat? | Dicatat sebagai keterangan pelatihan |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
-| T11 | Apakah tanggal pelatihan setelah 15 Desember harus ditolak, dan apakah bukti pertanggungjawaban juga harus lengkap pada tanggal itu? | Pelatihan hanya diberi pemberitahuan; bukti tidak diberi tenggat |
+| T11 | Sejak kapan peringatan bukti menjelang tutup buku ditampilkan? | Sejak 1 Desember |
 
 T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 

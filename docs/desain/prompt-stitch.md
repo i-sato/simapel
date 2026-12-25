@@ -47,7 +47,7 @@ Gaya visual:
 - Teks utama #10233f, teks sekunder #4a5d78.
 - Biru utama #104e98 untuk topbar, tombol utama, tautan, dan pilihan aktif. Saat disorot #0c3c76. Latar pilihan aktif #e4edf7. Jangan memakai biru untuk hiasan.
 - Topbar berwarna biru solid #104e98 selebar layar, tanpa gradasi, dengan teks dan ikon putih. Garis fokus di topbar berwarna putih.
-- Hijau (#166534 di atas #dcfce7) untuk lengkap, kuning (#854d0e di atas #fef3c7) untuk perlu perhatian, merah (#991b1b di atas #fee2e2) hanya untuk galat. Jangan memakai status "Terlambat", karena tenggatnya belum ditetapkan. Status selalu disertai teks, tidak hanya warna.
+- Hijau (#166534 di atas #dcfce7) untuk lengkap, kuning (#854d0e di atas #fef3c7) untuk perlu perhatian, merah (#991b1b di atas #fee2e2) hanya untuk galat. Jangan memakai status "Terlambat". Bukti yang belum lengkap menjelang tutup buku memakai kuning. Status selalu disertai teks, tidak hanya warna.
 - Font Poppins. Isi 14px berat 400, tabel 13px, label 13px berat 500, judul bagian 18px berat 600, judul halaman 26px berat 600. Jarak baris isi 1,6. Angka dalam tabel rata kanan.
 - Radius 8px untuk tombol dan isian, 12px untuk panel. Permukaan datar dengan garis tipis; bayangan hanya untuk panel samping dan dialog.
 
@@ -293,6 +293,10 @@ Buat layar berikut dengan gaya yang sama:
    - Kosong: "Belum ada tahun anggaran. Tambahkan TA dan akademinya untuk mulai menyusun jadwal." dengan satu tombol "Tambah tahun anggaran".
    Buat juga panel samping "Tambah akademi": singkatan, nama lengkap, tombol "Simpan akademi" dan "Batal".
 6. Pengingat di bagian atas Dasbor, dengan hari ini 4 Januari 2027: "TA 2027 belum aktif. Periksa akademinya, lalu aktifkan." dengan tautan "Periksa TA 2027". Tampilkan bagian atas Dasbor saja.
+7. Peringatan tutup buku di Dasbor, di atas "Perlu tindakan". Tampilkan bagian atas Dasbor saja, dengan latar kuning #fef3c7 dan teks #854d0e. Khusus varian ini, pelatihan Kab. Jepara sudah Selesai sehingga Laporan ikut dihitung.
+   - Hari ini 5 Desember 2026: judul "Bukti 3 pelatihan belum lengkap", keterangan "Lengkapi paling lambat 15 Desember 2026, 10 hari lagi." Di bawahnya tiga baris: GTA · VD "5 dari 9 lengkap", kurang Bukti penginapan, SK Peserta, ST Peserta, Laporan; KDD · PDAI "4 dari 9 lengkap", kurang Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan; KDD · Affiliate marketing "7 dari 9 lengkap", kurang Bukti penginapan dan Laporan. Setiap baris punya aksi "Lengkapi bukti".
+   - Hari ini 18 Desember 2026: isinya sama, dengan keterangan "Batas tutup buku 15 Desember 2026 sudah lewat. Bukti masih dapat dilengkapi."
+   - Bila semua bukti sudah lengkap, peringatan tidak tampil.
 ```
 
 ## Prompt 12: Memuat, Galat, dan Konfirmasi
@@ -459,6 +463,7 @@ Alur bisnis:
 - [ ] Target PK dapat menampilkan jumlah dan persentase.
 - [ ] Layar pelatihan mandiri tidak meminta katering atau penginapan.
 - [ ] Diagram donat menampilkan label dan jumlah tanpa perlu disorot, dan cakupan datanya disebutkan.
+- [ ] Peringatan tutup buku menyebutkan sisa hari dan bukti yang kurang pada tiap pelatihan.
 - [ ] Pilihan akademi mengikuti tahun anggaran, dan tahun anggaran terisi dari tanggal mulai.
 - [ ] Angka 0 dan "Belum diisi" dibedakan; persentase tidak tampil bila belum dapat dihitung.
 
@@ -486,5 +491,5 @@ Usulan berikut muncul dari tinjauan dan belum diputuskan pemilik proyek:
 - **Gabung ke pelaksanaan.** Bagian waktu, lokasi, petugas, dan logistik mengikuti pelaksanaan yang sudah ada dan tidak dapat diubah dari formulir ini.
 - **Diagram kelulusan.** "Belum lulus" dihitung dari *onboarding* dikurangi lulus, mengikuti rumus persentase lulus (B7).
 - **Menu akun.** Tahun anggaran dan akademi, Daftar objek bawaan, dan Log audit ditempatkan di menu akun, bukan di navigasi kiri.
-- **Tutup buku 15 Desember.** Tanggal sesudahnya hanya diberi pemberitahuan, tidak ditolak (T11).
-- **Status "Terlambat".** Tidak dipakai sampai tenggat BA, SK, dan ST ditetapkan (T5 di [alur bisnis](../proses-bisnis/alur-bisnis-baru.md#9-perlu-konfirmasi)).
+- **Awal peringatan tutup buku.** Peringatan bukti tampil sejak 1 Desember dan tetap tampil setelah 15 Desember sampai buktinya lengkap (T11).
+- **Status "Terlambat".** Tidak dipakai pada tiap dokumen sampai tenggat BA, SK, dan ST per akademi ditetapkan (T5 di [alur bisnis](../proses-bisnis/alur-bisnis-baru.md#9-perlu-konfirmasi)).
