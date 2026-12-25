@@ -63,13 +63,12 @@ final class EmployeeAdministrationTest extends TestCase
             'pangkatGolongan' => 'Penata - III/c',
             'jabatan' => 'Analis',
             'role' => Role::Pegawai,
-            'canBeAdmin' => true,
         ], $overrides);
 
         return new UpdateEmployeeInput(...$values);
     }
 
-    public function test_updates_profile_role_and_admin_capability(): void
+    public function test_updates_profile_and_role(): void
     {
         $employee = $this->users->seed('999900000000000010');
 
@@ -78,7 +77,6 @@ final class EmployeeAdministrationTest extends TestCase
         $record = $this->users->accounts[$employee];
         $this->assertSame('999900000000000050', $record['nip']->value);
         $this->assertSame('Analis', $record['profile']->jabatan);
-        $this->assertTrue($record['canBeAdmin']);
         $this->assertSame(AuditEventType::EmployeeUpdated, $this->audit->events[0]->type);
         $this->assertTrue($this->audit->events[0]->context['nip_changed']);
     }

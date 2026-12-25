@@ -19,7 +19,7 @@ use App\Domain\Identity\Nip;
 use App\Domain\Identity\Role;
 
 /**
- * Super Admin mengubah data pegawai, peran global, dan kapabilitas Admin.
+ * Super Admin mengubah data dan peran global pegawai.
  */
 final readonly class UpdateEmployee
 {
@@ -54,7 +54,7 @@ final readonly class UpdateEmployee
                 throw new EmailAlreadyRegistered;
             }
 
-            $this->users->update($current->id, new EmployeeChanges($nip, $profile, $input->role, $input->canBeAdmin));
+            $this->users->update($current->id, new EmployeeChanges($nip, $profile, $input->role));
 
             $this->audit->record(new AuditEvent(
                 type: AuditEventType::EmployeeUpdated,
@@ -66,7 +66,6 @@ final readonly class UpdateEmployee
                     'nip_masked' => $nip->masked(),
                     'nip_changed' => ! $nip->equals($current->nip),
                     'role' => $input->role->value,
-                    'can_be_admin' => $input->canBeAdmin,
                 ],
             ));
         });

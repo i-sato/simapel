@@ -48,15 +48,6 @@
                         <option value="{{ $value }}" @selected(old('role', $employee->role?->value ?? 'pegawai') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <p class="help">Ketua, Sekretaris, dan Anggota diatur per tim kerja.</p>
-            </div>
-            <div class="field">
-                <span class="label">Kapabilitas</span>
-                <label class="check-item" for="can_be_admin">
-                    <input type="hidden" name="can_be_admin" value="0">
-                    <input id="can_be_admin" type="checkbox" name="can_be_admin" value="1" @checked(old('can_be_admin', $employee->can_be_admin))>
-                    <span>Dapat ditugaskan sebagai Admin pelatihan</span>
-                </label>
             </div>
             @unless ($editing)
                 <div class="field">
@@ -120,15 +111,6 @@
                     </div>
                     <div><button type="submit" class="btn btn-warning">Tetapkan kata sandi sementara</button></div>
                 </form>
-            </section>
-
-            <section class="card" aria-labelledby="teams-heading">
-                <h2 id="teams-heading">Tim kerja</h2>
-                @forelse ($employee->teamMemberships as $membership)
-                    <p><a href="{{ route('work-teams.show', $membership->team) }}">{{ $membership->team->label() }} {{ $membership->team->year }}</a> · <span class="badge">{{ $membership->role->label() }}</span></p>
-                @empty
-                    <div class="empty">Belum tergabung di tim kerja.</div>
-                @endforelse
             </section>
         </div>
     @endif

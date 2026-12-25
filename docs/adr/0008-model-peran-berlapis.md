@@ -1,6 +1,6 @@
 # ADR 0008 — Model peran berlapis
 
-- Status: Diterima (8 November 2026)
+- Status: Digantikan oleh [ADR 0012](0012-perombakan-total-modul-bisnis.md), 25 Desember 2026. Semula: Diterima (8 November 2026)
 
 ## Konteks
 

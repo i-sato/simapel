@@ -18,7 +18,6 @@ final class PartnerController extends Controller
         $search = trim($request->string('q')->toString());
 
         $partners = PartnerRecord::query()
-            ->withCount('trainings')
             ->when($search !== '', fn ($query) => $query->where('normalized_name', 'like', '%'.Partner::normalize($search).'%'))
             ->orderBy('name')
             ->paginate(25)

@@ -32,7 +32,7 @@ Aturan ini **ditegakkan otomatis** oleh `tests/Architecture/LayerDependencyTest.
 | Referensi (`reference-simapel`) | SIMAPEL refactor |
 |---|---|
 | `app/Services/*Service` (logika + query + transaksi bercampur) | Use case di `app/Application/<Modul>`; aturan murni di `app/Domain/<Modul>` |
-| String peran tersebar (`'Super Admin Regional'`, `'admin_pelatihan'`) | Enum `Role` (global), `TeamRole` (tim kerja), kapabilitas `can_be_admin` (ADR 0008) |
+| String peran tersebar (`'Super Admin Regional'`, `'admin_pelatihan'`) | Enum `Role` (ADR 0012) |
 | Cek hak akses ditulis ulang di Blade | Policy/middleware di backend; view hanya menerima flag |
 | Filter "pelatihan terlihat" disalin di 4 controller | Satu query scope/repository per modul (direncanakan) |
 | Query langsung di controller untuk mutasi | Mutasi selalu lewat use case; controller boleh membaca untuk tampilan |
@@ -46,15 +46,15 @@ Aturan ini **ditegakkan otomatis** oleh `tests/Architecture/LayerDependencyTest.
 4. **Waktu diambil dari port `Clock`**, bukan `now()` di Domain/Application, agar tenggat SOP dapat diuji.
 5. **Validasi berlapis.** Form Request memvalidasi bentuk input, Domain/Application menegakkan aturan bisnis. Contohnya `PasswordPolicy`, yang dipakai web, CLI, dan use case sekaligus.
 
-## Menambah fitur (contoh: modul Pelatihan)
+## Menambah fitur (contoh: modul Pelaksanaan)
 
-Modul Pelatihan (ADR 0009) adalah contoh lengkap pola di bawah ini, termasuk hak akses di Domain (`TrainingPermissions`) yang dipakai gate sekaligus ditegakkan ulang oleh use case.
+Modul Mitra adalah contoh lengkap pola di bawah ini: hak akses diperiksa gate pada rute dan ditegakkan ulang oleh use case `SavePartner`.
 
-1. **Domain**: `app/Domain/Training/` berisi value object, enum status, dan aturan tanpa framework (mis. penghitung tenggat), beserta unit test di `tests/Unit/Domain/Training`.
-2. **Application**: use case `CreateTraining` dengan input DTO, port `TrainingRepository` di `Contracts`, serta unit test memakai fake di `tests/Support/Fakes`.
-3. **Infrastructure**: model Eloquent dan migrasi, `EloquentTrainingRepository`, binding di `AppServiceProvider::$bindings`, dan feature test persistensi.
+1. **Domain**: `app/Domain/Execution/` berisi value object, enum status, dan aturan tanpa framework, beserta unit test di `tests/Unit/Domain/Execution`.
+2. **Application**: use case `CreateExecution` dengan input DTO, port `ExecutionRepository` di `Contracts`, serta unit test memakai fake di `tests/Support/Fakes`.
+3. **Infrastructure**: model Eloquent dan migrasi, `EloquentExecutionRepository`, binding di `AppServiceProvider::$bindings`, dan feature test persistensi.
 4. **Presentation**: Form Request, controller tipis, policy, route, dan view Blade yang memakai komponen CSS yang ada. Sertakan feature test HTTP.
-5. **UI test**: spec Playwright dengan tag area baru (mis. `@training`), lalu daftarkan path baru di `e2e/impact-map.json`.
+5. **UI test**: spec Playwright dengan tag area baru (mis. `@pelaksanaan`), lalu daftarkan path baru di `e2e/impact-map.json`.
 6. **Dokumentasi**: `CHANGELOG.md`, `docs/perubahan/NNNN-*.md`, dan pembaruan dokumen terkait.
 
 ## Keputusan terkait

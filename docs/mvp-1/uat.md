@@ -1,5 +1,7 @@
 # Skenario UAT MVP-1
 
+> Dokumen riwayat untuk versi 0.1.0. Fiturnya sudah dihapus dari `main`; lihat [ADR 0012](../adr/0012-perombakan-total-modul-bisnis.md). Untuk menjalankannya, buka tag `v0.1.0`.
+
 Dokumen ini adalah checklist uji penerimaan pengguna (UAT) SIMAPEL MVP-1, disusun per peran. Centang setiap butir yang sesuai harapan. Bila tidak sesuai, catat nomor skenario, langkah, dan apa yang terjadi.
 
 ## Persiapan

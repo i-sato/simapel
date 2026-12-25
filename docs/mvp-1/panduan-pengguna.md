@@ -1,5 +1,7 @@
 # Panduan pengguna SIMAPEL (MVP-1)
 
+> Dokumen riwayat untuk versi 0.1.0. Fiturnya sudah dihapus dari `main`; lihat [ADR 0012](../adr/0012-perombakan-total-modul-bisnis.md). Untuk menjalankannya, buka tag `v0.1.0`.
+
 SIMAPEL membantu tim kerja BLSDM Komdigi Yogyakarta menyiapkan informasi pelatihan, membagi tugas panitia, membuat pesan WhatsApp, dan memantau kelengkapan administrasi. Jadwal resmi pelatihan tetap mengacu pada Digitalent; SIMAPEL tidak menggantikannya.
 
 ## Masuk dan keamanan akun

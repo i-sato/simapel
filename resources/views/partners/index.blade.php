@@ -2,13 +2,13 @@
 
 @section('title', 'Mitra')
 
-@php($canManage = auth()->user()?->can('manage-partners'))
+@php($canManage = auth()->user()?->can('manage-organization'))
 
 @section('content')
 <div class="page-head">
     <div>
         <h1>Mitra</h1>
-        <p>Daftar mitra pelaksana pelatihan beserta wilayah kerjanya. Wilayah menentukan zona waktu di template WA (Bali: WITA).</p>
+        <p>Daftar mitra dan wilayah kerjanya. Mitra diperlukan sebagai penerima SPF.</p>
     </div>
 </div>
 
@@ -23,16 +23,24 @@
             </form>
         </div>
         @if ($partners->isEmpty())
-            <div class="empty">Belum ada mitra{{ $search !== '' ? ' yang sesuai' : '' }}.</div>
+            <div class="empty">
+                @if ($search !== '')
+                    Tidak ada mitra yang cocok dengan pencarian ini. <a href="{{ route('partners.index') }}">Hapus pencarian</a>
+                @elseif ($canManage)
+                    Belum ada mitra. Isi formulir Tambah mitra untuk mendaftarkan yang pertama.
+                @else
+                    Belum ada mitra. Mitra didaftarkan oleh Super Admin.
+                @endif
+            </div>
         @else
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>Nama</th><th>Wilayah kerja</th><th class="text-right">Pelatihan</th>@if ($canManage)<th><span class="sr-only">Aksi</span></th>@endif</tr></thead>
+                    <thead><tr><th>Nama</th><th>Wilayah kerja</th>@if ($canManage)<th><span class="sr-only">Aksi</span></th>@endif</tr></thead>
                     <tbody>
                         @foreach ($partners as $partner)
                             <tr>
                                 @if ($canManage && $editing === $partner->id)
-                                    <td colspan="4">
+                                    <td colspan="3">
                                         <form method="POST" action="{{ route('partners.update', $partner) }}" class="form-grid align-end">
                                             @csrf
                                             @method('PUT')
@@ -44,7 +52,7 @@
                                                 <label for="work_region-{{ $partner->id }}">Wilayah kerja</label>
                                                 <select id="work_region-{{ $partner->id }}" name="work_region" required>
                                                     @foreach ($regions as $region)
-                                                        <option value="{{ $region->value }}" @selected(old('work_region', $partner->region->value) === $region->value)>{{ $region->label() }} ({{ $region->timezoneLabel() }})</option>
+                                                        <option value="{{ $region->value }}" @selected(old('work_region', $partner->region->value) === $region->value)>{{ $region->label() }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -56,8 +64,7 @@
                                     </td>
                                 @else
                                     <td>{{ $partner->name }}</td>
-                                    <td>{{ $partner->region->label() }} <span class="muted">({{ $partner->region->timezoneLabel() }})</span></td>
-                                    <td class="text-right">{{ $partner->trainings_count }}</td>
+                                    <td>{{ $partner->region->label() }}</td>
                                     @if ($canManage)
                                         <td><a class="btn btn-outline btn-sm" href="{{ route('partners.index', ['ubah' => $partner->id, 'q' => $search ?: null]) }}">Ubah<span class="sr-only"> {{ $partner->name }}</span></a></td>
                                     @endif
@@ -84,9 +91,9 @@
                 <div class="field">
                     <label for="work_region">Wilayah kerja</label>
                     <select id="work_region" name="work_region" required>
-                        <option value="">— Pilih —</option>
+                        <option value="">Pilih wilayah</option>
                         @foreach ($regions as $region)
-                            <option value="{{ $region->value }}" @selected(! $editing && old('work_region') === $region->value)>{{ $region->label() }} ({{ $region->timezoneLabel() }})</option>
+                            <option value="{{ $region->value }}" @selected(! $editing && old('work_region') === $region->value)>{{ $region->label() }}</option>
                         @endforeach
                     </select>
                     @error('work_region')<p class="help text-accent">{{ $message }}</p>@enderror

@@ -14,6 +14,8 @@ return new class extends Migration
             $table->char('nip', 18)->unique();
             $table->string('name');
             $table->string('email')->nullable()->unique();
+            $table->string('pangkat_golongan', 100)->nullable();
+            $table->string('jabatan', 150)->nullable();
             $table->string('role', 40)->index();
             $table->boolean('is_active')->default(true)->index();
             $table->string('password');

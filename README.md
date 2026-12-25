@@ -10,7 +10,7 @@ SIMAPEL adalah sistem pendukung administrasi dan pemantauan pelatihan regional b
 | PHP | 8.5 (minimal 8.4) | Dukungan keamanan hingga 31 Desember 2029 |
 | MySQL | 8.4 LTS | Teknologi sama dengan referensi; seri 8.0 sudah EOL |
 | Frontend | Blade + CSS/JS statis | Tema gelap referensi dipertahankan; tanpa langkah build |
-| Uji UI | Playwright 1.64 di Docker | Lihat [docs/pengujian.md](docs/pengujian.md) |
+| Uji UI | Playwright 1.65 di Docker | Lihat [docs/pengujian.md](docs/pengujian.md) |
 
 ## Mulai cepat (Docker)
 
@@ -58,10 +58,9 @@ Mulai dari [docs/README.md](docs/README.md). Aturan kerja untuk developer dan AI
 
 ## Status
 
-Starter project berisi fondasi berikut:
-- clean architecture yang ditegakkan oleh uji arsitektur;
-- login dengan NIP, wajib ganti kata sandi awal, jejak audit, dan header keamanan ketat;
-- tema UI referensi;
-- Docker, Playwright, dan CI.
+Modul bisnis sedang dibangun ulang dari alur baru ([docs/rencana-demo.md](docs/rencana-demo.md)). Saat ini tersedia:
+- login dengan NIP, wajib ganti kata sandi awal, log audit, dan header keamanan ketat;
+- pengelolaan pegawai dan mitra;
+- clean architecture yang ditegakkan uji arsitektur, Docker, Playwright, dan CI.
 
-Modul operasional (SOP, pelatihan, tugas, peserta) menunggu data dukung dan konfirmasi proses bisnis. Lihat [docs/serah-terima.md](docs/serah-terima.md).
+Versi sebelumnya tersedia melalui tag `v0.1.0`. Lihat [docs/serah-terima.md](docs/serah-terima.md).

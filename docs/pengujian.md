@@ -11,7 +11,7 @@
 
 Aturan proyek:
 1. **Setiap perubahan disertai unit test.** Logika baru di Domain/Application wajib punya unit test; perilaku HTTP/CLI yang berubah wajib punya feature test.
-2. **Coverage minimal 80% (baris)** ditegakkan oleh `scripts/coverage-check.php` di CI. Kondisi saat ini: 99%.
+2. **Coverage minimal 80% (baris)** ditegakkan oleh `scripts/coverage-check.php` di CI. Kondisi saat ini: 97%.
 3. **Uji UI hanya untuk area yang terdampak**, kecuali diminta lain (lihat bagian di bawah).
 
 ## Menjalankan
@@ -42,7 +42,7 @@ docker compose --profile e2e run --rm --no-deps playwright \
 
 Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 1. Membuat kata sandi acak untuk akun E2E. Kata sandi ini tidak pernah disimpan ke file.
-2. Menjalankan `E2eSeeder` (idempoten, ditolak di production). Seeder membuat empat akun sintetis: Super Admin (`…0001`), akun nonaktif (`…0002`), akun wajib ganti kata sandi (`…0003`), dan pegawai biasa (`…0004`). Data yang dibuat spec (pegawai, keanggotaan) memakai NIP sintetis unik per eksekusi sehingga uji dapat diulang pada database pengembangan.
+2. Menjalankan `E2eSeeder` (idempoten, ditolak di production). Seeder membuat empat akun sintetis: Super Admin (`…0001`), akun nonaktif (`…0002`), akun wajib ganti kata sandi (`…0003`), dan pegawai biasa (`…0004`). Data yang dibuat spec (pegawai, mitra) memakai NIP sintetis unik per eksekusi sehingga uji dapat diulang pada database pengembangan. Data tersebut tertinggal di database lokal; jalankan `make fresh` bila database harus kosong.
 3. Menjalankan Playwright. Login dilakukan sekali (`tests/auth.setup.ts`) lalu sesinya dipakai bersama melalui *storage state*.
 
 ### Tag area UI
@@ -51,19 +51,12 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 |---|---|---|
 | `@auth` | `auth.spec.ts` | Halaman masuk, kredensial salah, akun nonaktif, keluar |
 | `@account` | `account.spec.ts` | Wajib ganti kata sandi awal, kebijakan kata sandi |
-| `@dashboard` | `dashboard.spec.ts` | Ringkasan akun, NIP tersamar, kartu ringkasan pelatihan, "Perlu tindakan saya", ringkasan pelatihan berjalan untuk pegawai biasa |
+| `@dashboard` | `dashboard.spec.ts` | Ringkasan akun, NIP tersamar, langkah persiapan data dasar untuk Super Admin, tanpa langkah itu untuk pegawai biasa |
 | `@layout` | `layout.spec.ts` | Navigasi aktif, tautan lewati konten, tampilan ponsel |
 | `@security` | `security.spec.ts` | Header keamanan, nol pelanggaran CSP, no-store |
 | `@errors` | `errors.spec.ts` | Halaman galat bertema |
 | `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, impor CSV, akses ditolak untuk pegawai biasa |
-| `@tim-kerja` | `tim-kerja.spec.ts` | Kelola anggota tim (tambah, ubah peran, keluarkan), tampilan baca saja untuk pegawai |
-| `@pengaturan` | `pengaturan.spec.ts` | Link panduan tim, penolakan link non-http(s), siklus draf ketentuan SOP (buat, validasi, ubah, hapus), badge peringatan, 403 untuk pegawai biasa |
-| `@pelatihan` | `pelatihan.spec.ts` | Draft parsial → lengkapi → validasi tanggal → finalisasi, filter daftar, tautan/badge SOP, akses baca saja dan 403 untuk pegawai biasa |
-| `@penugasan` | `penugasan.spec.ts` | Tugaskan Admin, Panitia bentrok ditolak tanpa alasan lalu disimpan dengan alasan, badge bentrok, 403 untuk pegawai biasa |
-| `@template-wa` | `template-wa.spec.ts` | Pratinjau default "(menyusul)", tombol Salin, tautan wa.me, placeholder tak dikenal ditolak, template kustom beremoji, reset, 403 untuk pegawai di luar pelatihan |
-| `@administrasi` | `administrasi.spec.ts` | Finalisasi membuat BAP/SK/ST, status Selesai wajib nomor/tanggal/link, progres x/3, link berkas |
-| `@mitra` | `mitra.spec.ts` | Daftarkan mitra Bali, tolak duplikat, wilayah pelatihan mengikuti mitra, batas pendaftaran WITA di template WA, daftar mitra baca saja untuk pegawai biasa |
-| `@beban-kerja` | `beban-kerja.spec.ts` | Matriks memuat penugasan pegawai, tampilan bulanan, detail pegawai, tampilan ponsel tanpa gulir horizontal halaman |
+| `@mitra` | `mitra.spec.ts` | Daftarkan mitra, tolak duplikat, ubah wilayah, daftar mitra baca saja untuk pegawai biasa |
 | `@setup` | `auth.setup.ts` | Selalu ikut dijalankan |
 
 Uji berjalan dengan **satu worker**. Uji Super Admin berbagi satu sesi dari `auth.setup.ts` (login dibatasi per IP), sehingga eksekusi paralel membuat pesan flash dan error formulir tertukar antaruji.

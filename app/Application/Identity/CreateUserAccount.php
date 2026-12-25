@@ -48,7 +48,6 @@ final readonly class CreateUserAccount
             nip: $nip,
             profile: $profile,
             role: $input->role,
-            canBeAdmin: $input->canBeAdmin,
             passwordHash: $this->hasher->hash($input->password),
             passwordChangeRequired: $input->passwordChangeRequired,
         );

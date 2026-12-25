@@ -169,14 +169,7 @@
         {
             "pattern": "app/View/**",
             "tags": [
-                "@layout",
-                "@dashboard",
-                "@tim-kerja",
-                "@pengaturan",
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi"
+                "*"
             ]
         },
         {
@@ -192,8 +185,6 @@
                 "@auth",
                 "@dashboard",
                 "@pegawai",
-                "@tim-kerja",
-                "@penugasan",
                 "@mitra"
             ]
         },
@@ -212,12 +203,6 @@
                 "@account",
                 "@auth",
                 "@pegawai",
-                "@tim-kerja",
-                "@pengaturan",
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
                 "@mitra"
             ]
         },
@@ -227,15 +212,8 @@
                 "@account",
                 "@auth",
                 "@pegawai",
-                "@tim-kerja",
-                "@pengaturan",
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
                 "@dashboard",
-                "@mitra",
-                "@beban-kerja"
+                "@mitra"
             ]
         },
         {
@@ -245,10 +223,7 @@
                 "@auth",
                 "@dashboard",
                 "@pegawai",
-                "@tim-kerja",
-                "@penugasan",
-                "@mitra",
-                "@beban-kerja"
+                "@mitra"
             ]
         },
         {
@@ -279,93 +254,7 @@
         {
             "pattern": "app/Http/Requests/Admin/**",
             "tags": [
-                "@pegawai",
-                "@tim-kerja",
-                "@pengaturan"
-            ]
-        },
-        {
-            "pattern": "resources/views/work-teams/**",
-            "tags": [
-                "@tim-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/WorkTeamController.php",
-            "tags": [
-                "@tim-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/Admin/TeamMemberController.php",
-            "tags": [
-                "@tim-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Organization/**",
-            "tags": [
-                "@tim-kerja",
-                "@pelatihan",
-                "@penugasan",
-                "@administrasi",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Application/Organization/**",
-            "tags": [
-                "@tim-kerja",
-                "@pengaturan",
-                "@pelatihan",
-                "@administrasi"
-            ]
-        },
-        {
-            "pattern": "app/Models/WorkTeam.php",
-            "tags": [
-                "@tim-kerja",
-                "@pengaturan",
-                "@pelatihan",
-                "@template-wa"
-            ]
-        },
-        {
-            "pattern": "app/Models/TeamMembership.php",
-            "tags": [
-                "@tim-kerja",
-                "@pelatihan",
-                "@penugasan",
-                "@administrasi",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "resources/views/settings/**",
-            "tags": [
-                "@pengaturan"
-            ]
-        },
-        {
-            "pattern": "resources/views/components/**",
-            "tags": [
-                "@pengaturan",
-                "@tim-kerja",
-                "@pelatihan",
-                "@administrasi",
-                "@dashboard"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/Admin/SettingsController.php",
-            "tags": [
-                "@pengaturan"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/Admin/SopProvisionController.php",
-            "tags": [
-                "@pengaturan"
+                "@pegawai"
             ]
         },
         {
@@ -375,234 +264,20 @@
             ]
         },
         {
-            "pattern": "app/Domain/Settings/**",
-            "tags": [
-                "@pengaturan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Sop/**",
-            "tags": [
-                "@pengaturan",
-                "@tim-kerja",
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "app/Application/Settings/**",
-            "tags": [
-                "@pengaturan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard"
-            ]
-        },
-        {
-            "pattern": "app/Application/Sop/**",
-            "tags": [
-                "@pengaturan",
-                "@tim-kerja",
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "app/Models/Setting.php",
-            "tags": [
-                "@pengaturan"
-            ]
-        },
-        {
-            "pattern": "app/Models/SopProvisionRecord.php",
-            "tags": [
-                "@pengaturan",
-                "@tim-kerja",
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "database/seeders/SopProvisionDraftSeeder.php",
-            "tags": []
-        },
-        {
             "pattern": "database/seeders/DatabaseSeeder.php",
             "tags": []
-        },
-        {
-            "pattern": "resources/views/trainings/**",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/TrainingController.php",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@administrasi",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Http/Requests/Training/**",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Training/**",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Application/Training/**",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Models/TrainingRecord.php",
-            "tags": [
-                "@pelatihan",
-                "@penugasan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard",
-                "@mitra",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Models/LearningPathRecord.php",
-            "tags": [
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Assignment/**",
-            "tags": [
-                "@penugasan",
-                "@pelatihan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Application/Assignment/**",
-            "tags": [
-                "@penugasan",
-                "@pelatihan",
-                "@template-wa",
-                "@administrasi",
-                "@dashboard",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/TrainingAssignmentController.php",
-            "tags": [
-                "@penugasan"
-            ]
-        },
-        {
-            "pattern": "app/Models/TrainingAssignmentRecord.php",
-            "tags": [
-                "@penugasan",
-                "@pelatihan",
-                "@template-wa",
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Messaging/**",
-            "tags": [
-                "@template-wa",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Application/Messaging/**",
-            "tags": [
-                "@template-wa",
-                "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/MessageTemplateController.php",
-            "tags": [
-                "@template-wa"
-            ]
-        },
-        {
-            "pattern": "app/Models/MessageTemplateRecord.php",
-            "tags": [
-                "@template-wa"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Administration/**",
-            "tags": [
-                "@administrasi",
-                "@dashboard",
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "app/Application/Administration/**",
-            "tags": [
-                "@administrasi",
-                "@dashboard",
-                "@pelatihan"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/AdministrativeDocumentController.php",
-            "tags": [
-                "@administrasi"
-            ]
-        },
-        {
-            "pattern": "app/Models/AdministrativeDocumentRecord.php",
-            "tags": [
-                "@administrasi",
-                "@dashboard"
-            ]
         },
         {
             "pattern": "app/Domain/Partner/**",
             "tags": [
                 "@mitra",
-                "@pelatihan"
+                "@dashboard"
             ]
         },
         {
             "pattern": "app/Application/Partner/**",
             "tags": [
-                "@mitra",
-                "@pelatihan"
+                "@mitra"
             ]
         },
         {
@@ -615,37 +290,13 @@
             "pattern": "app/Models/PartnerRecord.php",
             "tags": [
                 "@mitra",
-                "@pelatihan"
+                "@dashboard"
             ]
         },
         {
             "pattern": "resources/views/partners/**",
             "tags": [
                 "@mitra"
-            ]
-        },
-        {
-            "pattern": "app/Domain/Workload/**",
-            "tags": [
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Application/Workload/**",
-            "tags": [
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "app/Http/Controllers/WorkloadController.php",
-            "tags": [
-                "@beban-kerja"
-            ]
-        },
-        {
-            "pattern": "resources/views/workload/**",
-            "tags": [
-                "@beban-kerja"
             ]
         },
         {

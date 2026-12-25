@@ -54,7 +54,6 @@ final class CreateUserAccountTest extends TestCase
             'role' => Role::Pegawai,
             'pangkatGolongan' => '  Penata Muda -  III/a ',
             'jabatan' => 'Pranata Komputer',
-            'canBeAdmin' => true,
             'password' => 'Pelatihan-2026!',
             'passwordChangeRequired' => true,
         ], $overrides);
@@ -69,7 +68,6 @@ final class CreateUserAccountTest extends TestCase
         $record = $this->users->accounts[$id];
         $this->assertSame('999900000000000001', $record['nip']->value);
         $this->assertSame(Role::Pegawai, $record['role']);
-        $this->assertTrue($record['canBeAdmin']);
         $this->assertSame('Penata Muda - III/a', $record['profile']->pangkatGolongan);
         $this->assertSame('Pranata Komputer', $record['profile']->jabatan);
         $this->assertSame('hashed:Pelatihan-2026!', $record['passwordHash']);

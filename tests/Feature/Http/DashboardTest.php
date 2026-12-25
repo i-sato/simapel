@@ -3,6 +3,8 @@
 namespace Tests\Feature\Http;
 
 use App\Domain\Identity\Role;
+use App\Domain\Shared\WorkRegion;
+use App\Models\PartnerRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,6 +24,23 @@ final class DashboardTest extends TestCase
             ->assertSee('9999**********4321')
             ->assertDontSee('999900000000004321')
             ->assertSee('Pegawai');
+    }
+
+    public function test_super_admin_sees_setup_steps_that_follow_the_data(): void
+    {
+        $admin = User::factory()->superAdmin()->create();
+
+        $this->actingAs($admin)->get('/dashboard')->assertSee('Tambah mitra')->assertSee('Tambah pegawai')->assertDontSee('Selesai');
+
+        PartnerRecord::query()->create(['name' => 'PT Maju Jaya', 'normalized_name' => 'pt maju jaya', 'region' => WorkRegion::Diy]);
+        User::factory()->create();
+
+        $this->assertSame(2, substr_count((string) $this->get('/dashboard')->getContent(), 'Selesai'));
+    }
+
+    public function test_employee_does_not_see_setup_steps(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk()->assertDontSee('Siapkan data dasar');
     }
 
     public function test_layout_renders_navigation_with_active_item(): void

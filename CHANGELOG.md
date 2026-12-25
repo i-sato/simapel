@@ -4,6 +4,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ## [Belum dirilis]
 
+### Dihapus
+
+- Modul bisnis versi 0.1.0: pelatihan, penugasan, tim kerja, administrasi BAP/SK/ST, ketentuan SOP, pengaturan, template WA, beban kerja, dan learning path. `make demo` ikut dihapus. Database lama harus dibuat ulang dengan `make fresh` ([docs/perubahan/0022-pembersihan-modul-lama.md](docs/perubahan/0022-pembersihan-modul-lama.md), ADR 0012).
+
+### Diubah
+
+- Mitra hanya dikelola Super Admin, dan zona waktu wilayah kerja tidak lagi ditampilkan.
+- Dasbor menampilkan langkah persiapan data dasar dan ringkasan akun.
+
 ### Dokumentasi
 
 - Rencana pembangunan demo dalam delapan tahap ([docs/perubahan/0021-rencana-demo.md](docs/perubahan/0021-rencana-demo.md)).

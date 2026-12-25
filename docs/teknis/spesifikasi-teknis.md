@@ -1,6 +1,6 @@
-# Spesifikasi teknis SIMAPEL 0.1.0
+# Spesifikasi teknis SIMAPEL
 
-Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan versi 0.1.0 (tag `v0.1.0`). Dokumen pendamping:
+Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi setelah pembersihan modul lama (ADR 0012). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
 
 | Topik | Dokumen |
 |---|---|
@@ -18,24 +18,11 @@ Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya m
 
 SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung administrasi dan pemantauan pelatihan regional BLSDM Komdigi Yogyakarta untuk wilayah kerja DIY, Jawa Tengah, dan Bali. SIMAPEL **tidak menggantikan** DTS/Digitalent pusat; pendaftaran peserta tetap berlangsung di Digitalent.
 
-**Termasuk MVP-1:**
-- akun dan keamanan;
-- pegawai dan tim kerja;
-- pengaturan dan ketentuan SOP berversi;
-- pelatihan Draft → Final dan learning path;
-- mitra dan wilayah kerja;
-- penugasan Admin/Panitia;
-- template WA;
-- administrasi BAP/SK/ST;
-- peringatan, dashboard, dan beban kerja.
+**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, log audit, serta dasbor persiapan.
 
-**Di luar MVP-1** (ditunda, K10):
-- MFA;
-- assessment dan sertifikat (ADR 0007);
-- SOP builder dan alur tahap SOP;
-- integrasi otomatis Google Sheets/WhatsApp;
-- notifikasi email;
-- penyimpanan data peserta.
+**Sedang dibangun ulang:** pelaksanaan, pelatihan, pendaftaran, pertanggungjawaban, hasil, dan capaian PK ([rencana demo](../rencana-demo.md)).
+
+**Di luar demo:** MFA, assessment dan sertifikat (ADR 0007), unggah berkas, notifikasi email, serta penyimpanan data peserta.
 
 ## 2. Teknologi
 
@@ -68,21 +55,13 @@ flowchart LR
 | Modul | Domain (aturan) | Application (use case/query) |
 |---|---|---|
 | Identity | `Nip`, `Role`, `EmployeeProfile`, `PasswordPolicy` | buat akun, ubah pegawai, aktif/nonaktif, reset dan ganti kata sandi, impor CSV |
-| Organization | `WorkTeamCode`, `TeamRole`, `TeamComposition` | atur anggota tim, link panduan tim |
-| Settings | `GlobalSetting` | baca/ubah pengaturan umum |
-| Sop | `SopProvision`, `SopProvisionHistory`, `SopProvisionResolver`, `AdministrativeDeadlines` | draf/ubah/hapus/berlakukan/salin ketentuan, resolve ketentuan per tanggal |
-| Training | `Training`, `TrainingDetails`, `TrainingSchedule`, `LearningPath`, `TrainingPermissions`, `PreparationGap` | buat/ubah/finalisasi pelatihan, penempatan learning path, akses |
-| Partner | `Partner`, `PartnerPermissions` | simpan mitra, resolve mitra/wilayah saat menyimpan pelatihan |
-| Assignment | `TrainingAssignment`, `AssignmentPlan`, `WorkloadConflictDetector` | atur penugasan, query bentrok |
-| Messaging | `Placeholder`, `TemplateRenderer`, `TemplateBody`, `TemplateSet`, `DefaultTemplate` | pratinjau, simpan, dan reset template WA |
-| Administration | `AdministrativeDocument`, `DocumentPermissions`, `TrainingAlerts`, `DocumentDeadline` | delegasi/perbarui dokumen, query peringatan, dashboard |
-| Workload | `PeriodGrouping`, `WorkloadMatrix`, `WorkloadRole` | matriks beban kerja, detail pegawai |
-| Shared | `DateRange`, `HttpUrl`, `TimeOfDay`, `WorkRegion`, `RegistrationDeadline`, `BusinessRuleViolation` | port `Clock`, `Transaction`, `AuditTrail` |
+| Partner | `Partner` | simpan mitra |
+| Shared | `WorkRegion`, `BusinessRuleViolation` | port `Clock`, `Transaction`, `AuditTrail` |
 
 Prinsip penting:
-- **Semua perubahan data lewat use case.** Perubahan data dan jejak auditnya ditulis dalam satu transaksi. Baris yang diperebutkan dikunci (`lockForUpdate`), misalnya susunan tim, ketentuan SOP per tim, pelatihan saat penugasan/finalisasi, dan learning path.
-- **Waktu dari port `Clock`**, dengan zona waktu aplikasi `Asia/Jakarta`. Status waktu dan peringatan dihitung, bukan disimpan.
-- **Pelanggaran aturan bisnis** (`BusinessRuleViolation`) dipetakan menjadi pesan di field formulir. Penolakan hak akses dari use case menjadi 403.
+- **Semua perubahan data lewat use case.** Perubahan data dan jejak auditnya ditulis dalam satu transaksi.
+- **Waktu dari port `Clock`**, dengan zona waktu aplikasi `Asia/Jakarta`.
+- **Pelanggaran aturan bisnis** (`BusinessRuleViolation`) dipetakan menjadi pesan di field formulir. Penolakan hak akses dari use case (`AccessDenied`) menjadi 403.
 - **Mode ketat Eloquent** aktif di luar production: *lazy loading* dan atribut tak terdaftar langsung gagal.
 
 ## 4. Lingkungan runtime
@@ -112,7 +91,7 @@ Prinsip penting:
 | `APP_DEBUG` | `true` | **Wajib `false` di production** |
 | `APP_KEY` | dibuat `make setup` | Kunci enkripsi sesi; simpan aman, jangan diganti tanpa rencana |
 | `APP_URL` | `http://localhost:8080` | URL publik |
-| `APP_TIMEZONE` | `Asia/Jakarta` | Dasar perhitungan tanggal, tenggat, dan WIB |
+| `APP_TIMEZONE` | `Asia/Jakarta` | Dasar perhitungan tanggal |
 | `APP_LOCALE` | `id` | Bahasa Indonesia |
 | `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | `db`, `simapel`, `simapel`, acak | Kata sandi diisi acak oleh `make setup` |
 | `SESSION_DRIVER` | `database` | Sesi di tabel `sessions` |
@@ -137,19 +116,10 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Fungsi | Aturan utama | Rujukan |
 |---|---|---|
 | Login NIP | NIP 18 digit; pesan gagal seragam (tanpa enumerasi akun); `Auth::attempt` ber-*timebox*; batas 5/5 menit per NIP+IP dan 20/menit per IP; regenerasi sesi | keamanan.md |
-| Pegawai | NIP unik; nonaktif mencabut sesi; minimal satu Super Admin aktif; impor CSV semua-atau-tidak (maks. 2 MB/1.000 baris) | ADR 0008 |
-| Tim kerja | KDD/ASN/DTA per tahun; maksimal satu Ketua dan satu Sekretaris; satu pegawai boleh di beberapa tim | ADR 0008 |
-| Ketentuan SOP | Draf → Berlaku → Diganti per tim per tahun anggaran; revisi tengah tahun = versi baru; resolver per tanggal dengan fallback ke tahun sebelumnya | ADR 0010 |
-| Pelatihan | Draft parsial → Final lengkap; status waktu dihitung dari tanggal; link daftar peserta setelah pendaftaran ditutup; salinan ketentuan SOP saat finalisasi | ADR 0009 |
-| Learning path | Satu level satu pelatihan per path; path satu tim | ADR 0009 |
-| Mitra dan wilayah | Wilayah kerja menentukan WIB/WITA; jam penutupan per pelatihan (bawaan 23.59 WIB); nama mitra dinormalisasi | ADR 0011 |
-| Penugasan | Admin hanya pegawai bertanda Admin; bentrok (awal pendaftaran sampai akhir pelatihan, inklusif) wajib disertai alasan | K4, K8, K15 |
-| Template WA | Default dari data terkini; maks. 3 kustom; placeholder daftar putih; elemen wajib + "gratis" di 5 baris terakhir; tidak pernah dieksekusi | K16, keamanan.md |
-| Administrasi | BAP/SK/ST dibuat saat finalisasi; delegasi ke Sekretaris; Selesai wajib nomor, tanggal, dan link | K3 |
-| Peringatan | Tenggat = akhir pendaftaran + H+n (salinan); "tenggat hari ini" 00.00–23.59 WIB; kritis setelah administrasi siap/pelatihan dimulai; segera berakhir saat berlangsung (≤ N hari) | K17 |
-| Beban kerja | Per pelatihan; Ketua tidak dinilai bentrok; Sekretaris bentrok dengan tugas Admin/Panitia lain | K19 |
+| Pegawai | NIP unik; nonaktif mencabut sesi; minimal satu Super Admin aktif; impor CSV semua-atau-tidak (maks. 2 MB/1.000 baris) | use-case.md |
+| Mitra | Nama dinormalisasi dan unik; wilayah DIY, Jawa Tengah, atau Bali; hanya dikelola Super Admin | ADR 0012 |
 
-Daftar lengkap keputusan pemilik proyek (K1–K19) ada di [mvp-1/panduan.md](../mvp-1/panduan.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B19) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
@@ -161,20 +131,9 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | POST | `/logout` | `logout` | Login |
 | GET | `/dashboard` | `dashboard` | Semua |
 | GET/PUT | `/account/password` | `account.password.*` | Semua |
-| GET | `/trainings`, `/trainings/{training}` | `trainings.index`, `trainings.show` | Semua |
-| GET/POST | `/trainings/create`, `/trainings` | `trainings.create`, `trainings.store` | gate `create-training` |
-| GET/PUT | `/trainings/{training}/edit`, `/trainings/{training}` | `trainings.edit`, `trainings.update` | gate `update-training` |
-| POST | `/trainings/{training}/finalize` | `trainings.finalize` | gate `finalize-training` |
-| GET/PUT | `/trainings/{training}/assignments` | `trainings.assignments.*` | gate `manage-training-assignments` |
-| GET/POST/PUT | `/trainings/{training}/messages`, `…/messages/{template}`, `…/messages/{template}/reset` | `trainings.messages.*` | gate `use-message-templates` + pemilik template |
-| GET/PUT/POST | `/trainings/{training}/documents/{document}/edit`, `…/{document}`, `…/{document}/delegate` | `trainings.documents.*` | use case (Ketua/Super Admin/Sekretaris yang ditugaskan) |
-| GET | `/workload`, `/workload/{employee}` | `workload.*` | Semua |
 | GET | `/partners` | `partners.index` | Semua |
-| POST/PUT | `/partners`, `/partners/{partner}` | `partners.store`, `partners.update` | gate `manage-partners` |
-| GET | `/work-teams`, `/work-teams/{team}` | `work-teams.*` | Semua |
-| POST/PUT/DELETE | `/work-teams/{team}/members…` | `work-teams.members.*` | gate `manage-organization` |
+| POST/PUT | `/partners`, `/partners/{partner}` | `partners.store`, `partners.update` | gate `manage-organization` |
 | GET/POST/PUT | `/employees…` (daftar, tambah, ubah, impor, aktif/nonaktif, reset kata sandi) | `employees.*` | gate `manage-organization` |
-| GET/PUT/POST/DELETE | `/settings…`, `/settings/sop-provisions…` | `settings.*`, `sop-provisions.*` | gate `manage-organization` |
 | GET | `/up` | — | Pemeriksaan kesehatan (tanpa login) |
 
 Perintah CLI: `php artisan simapel:user:create` membuat akun. Kata sandi diminta secara tersembunyi, dan opsi `--role` bernilai `super_admin` atau `pegawai`.
@@ -188,9 +147,9 @@ Kontrol yang diterapkan dipetakan ke OWASP Top 10:2025 di [keamanan.md](../keama
   - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Permissions-Policy` (kamera, mikrofon, lokasi, pembayaran, USB dimatikan), COOP/CORP `same-origin`;
   - HSTS di HTTPS;
   - `Cache-Control: no-store, private` untuk halaman terautentikasi.
-- **Tanpa style/script/handler inline:** perilaku halaman memakai atribut `data-*` (`data-confirm`, `data-copy-target`).
-- **Validasi berlapis:** Form Request memeriksa bentuk input; Domain memeriksa aturan bisnis. Link hanya `http/https`; teks pengguna tidak pernah dikompilasi sebagai template.
-- **Otorisasi:** gate pada route dan pemeriksaan ulang di use case. Id anak (dokumen, template) diperiksa terhadap induknya.
+- **Tanpa style/script/handler inline:** perilaku halaman memakai atribut `data-*` (`data-confirm`).
+- **Validasi berlapis:** Form Request memeriksa bentuk input; Domain memeriksa aturan bisnis. Teks pengguna tidak pernah dikompilasi sebagai template.
+- **Otorisasi:** gate pada route dan pemeriksaan ulang di use case.
 - **Data pribadi:** NIP tersamar di tampilan dan audit; inventaris di [kepatuhan-pdp.md](../kepatuhan-pdp.md).
 
 ## 9. Katalog peristiwa audit
@@ -204,22 +163,13 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 | `account.password_changed` | Kata sandi diganti |
 | `user.created` | Akun dibuat (web atau CLI) |
 | `employee.updated`, `employee.activated`, `employee.deactivated`, `employee.password_reset`, `employee.imported` | Pengelolaan pegawai |
-| `team.member_assigned`, `team.member_role_changed`, `team.member_removed`, `team.guide_updated` | Tim kerja |
-| `setting.updated` | Pengaturan umum (nilai lama/baru) |
-| `sop_provision.drafted`, `.updated`, `.deleted`, `.activated`, `.superseded` | Ketentuan SOP |
-| `training.drafted`, `training.updated`, `training.finalized`, `learning_path.created` | Pelatihan (perubahan per field, salinan SOP saat finalisasi) |
-| `training_assignment.added`, `training_assignment.removed` | Penugasan, termasuk alasan force |
-| `message_template.saved`, `message_template.reset` | Template WA (tanpa isi template) |
-| `administrative_document.delegated`, `administrative_document.updated` | Dokumen BAP/SK/ST |
 | `partner.created`, `partner.updated` | Mitra |
 
 ## 10. Kebutuhan non-fungsional
 
 | Aspek | Ketentuan | Bukti |
 |---|---|---|
-| Kinerja | Halaman Beban Kerja memakai jumlah query tetap (≤ 12, termasuk sesi), diuji dengan 100 pegawai × 50 pelatihan; daftar pelatihan dipaginasi 20 per halaman | `WorkloadTest` |
-| Zona waktu | Semua tanggal dihitung dalam `Asia/Jakarta`; tampilan Bali dikonversi ke WITA | `RegistrationDeadlineTest` |
-| Tampilan ponsel | Lebar 390 px tanpa gulir horizontal halaman; tabel bergulir di wadahnya | `layout.spec.ts`, `beban-kerja.spec.ts` |
+| Tampilan ponsel | Lebar 390 px tanpa gulir horizontal halaman; tabel bergulir di wadahnya | `layout.spec.ts` |
 | Aksesibilitas | Tautan lewati konten, label formulir, `role="status"` untuk pesan, teks `sr-only` pada badge | `layout.spec.ts` |
 | Peramban | Dirancang untuk peramban modern tanpa dukungan khusus peramban lama; uji otomatis memakai Chromium | Playwright |
 | Bahasa | Antarmuka dan pesan dalam bahasa Indonesia | — |
@@ -227,12 +177,12 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 
 ## 11. Mutu dan pengujian
 
-| Pemeriksaan | Ketentuan (0.1.0) |
+| Pemeriksaan | Ketentuan dan hasil 25 Desember 2026 |
 |---|---|
-| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 418 tes lulus |
-| Coverage baris | ≥ 80% wajib (0.1.0: 98,67%) |
+| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 152 tes lulus |
+| Coverage baris | ≥ 80% wajib (97,19%) |
 | Larastan level 8, Pint | Bersih |
-| Playwright di Docker, area terdampak (`e2e/impact-map.json`) | 41 uji (1 bersyarat dilewati) |
+| Playwright di Docker, area terdampak (`e2e/impact-map.json`) | 24 uji lulus |
 | Audit dependensi (`composer audit`, `npm audit`) | Tanpa kerentanan |
 | Pemindaian rahasia (gitleaks) | Di CI |
 

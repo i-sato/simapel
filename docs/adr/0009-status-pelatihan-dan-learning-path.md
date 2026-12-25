@@ -1,6 +1,6 @@
 # ADR 0009 — Status pelatihan dan learning path
 
-- Status: Diterima (7 November 2026)
+- Status: Digantikan oleh [ADR 0012](0012-perombakan-total-modul-bisnis.md), 25 Desember 2026. Semula: Diterima (7 November 2026)
 - Terkait: keputusan K5, K6, K9, K11, K12 di [mvp-1/panduan.md](../mvp-1/panduan.md), [ADR 0008](0008-model-peran-berlapis.md), [ADR 0010](0010-ketentuan-sop-berversi.md)
 
 ## Konteks

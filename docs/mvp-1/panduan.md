@@ -1,5 +1,7 @@
 # Panduan menyelesaikan MVP-1
 
+> Dokumen riwayat untuk versi 0.1.0. Fiturnya sudah dihapus dari `main`; lihat [ADR 0012](../adr/0012-perombakan-total-modul-bisnis.md). Untuk menjalankannya, buka tag `v0.1.0`.
+
 Dokumen ini adalah peta jalan dari starter project (PR #1, sudah di-merge) sampai MVP-1 prototipe siap UAT. Setiap langkah berisi tujuan, cakupan, kriteria selesai, dan **prompt siap pakai** untuk AI agent (Claude Code). Satu langkah = satu branch = satu Pull Request.
 
 Acuan kebutuhan: "Simapel Business Story" + "Additional Features V.1" dan "V.2" (problem statement pemilik proyek) dan keputusan di bawah.

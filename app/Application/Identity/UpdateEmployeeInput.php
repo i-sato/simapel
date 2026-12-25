@@ -16,6 +16,5 @@ final readonly class UpdateEmployeeInput
         public ?string $pangkatGolongan,
         public ?string $jabatan,
         public Role $role,
-        public bool $canBeAdmin,
     ) {}
 }
