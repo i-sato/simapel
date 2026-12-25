@@ -287,7 +287,7 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 | Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
 | Sedang berjalan | Tema, akademi, tanggal, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
 | Capaian PK | Realisasi, target, persentase, dan tanggal data per indikator | Membuka rincian indikator |
-| Hasil peserta | Pendaftar, diterima, *onboarding*, lulus; rincian akademi, wilayah, dan L/P | Menyaring menurut rincian |
+| Pelatihan selesai (diminta pemilik proyek, 26 Desember 2026) | Diagram donat status pelatihan dan kelulusan; jumlah pendaftar, diterima, *onboarding*, dan lulus beserta L/P; rincian per akademi dan wilayah | Menyaring menurut rincian |
 
 Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka menyebutkan cakupan datanya, misalnya "hasil terisi pada 1 dari 20 pelatihan". Pada berkas TA 2026 yang dibaca, baru satu pelatihan yang hasil pesertanya terisi.
 

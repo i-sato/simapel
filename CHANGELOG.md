@@ -15,6 +15,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Dokumentasi
 
+- Prompt desain Stitch direvisi setelah hasil pertama ditinjau: data contoh tunggal, koreksi per layar, layar yang belum ada, dan diagram pelatihan selesai di dasbor ([docs/perubahan/0023-tinjauan-desain-stitch.md](docs/perubahan/0023-tinjauan-desain-stitch.md)).
 - Rencana pembangunan demo dalam delapan tahap ([docs/perubahan/0021-rencana-demo.md](docs/perubahan/0021-rencana-demo.md)).
 - Rancangan alur bisnis baru berbasis tanggal pelaksanaan dan prompt desain Stitch ([docs/perubahan/0019-alur-bisnis-baru.md](docs/perubahan/0019-alur-bisnis-baru.md)).
 - Dokumentasi teknis lengkap: spesifikasi teknis, ERD dan kamus data, use case, matriks hak akses, alur dan diagram status, panduan operasional, dan glosarium ([docs/perubahan/0018-dokumentasi-teknis.md](docs/perubahan/0018-dokumentasi-teknis.md)).
