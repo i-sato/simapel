@@ -11,7 +11,7 @@ Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari G
 1. Buat proyek baru di Stitch dengan mode web atau desktop.
 2. Tempel **Prompt 0** bersama **Prompt 1** sebagai pesan pertama.
 3. Kirim Prompt 2 sampai Prompt 6 satu per satu, agar hasil tiap layar mudah dikoreksi.
-4. Kirim Prompt 7 untuk versi ponsel, lalu pakai prompt perbaikan bila perlu.
+4. Kirim Prompt 7 untuk versi ponsel dan Prompt 8 untuk keadaan kosong, lalu pakai prompt perbaikan bila perlu.
 
 Jangan menempelkan nama pegawai, NIP, daftar peserta, atau tautan dokumen asli ke Stitch, karena isinya diproses layanan di luar SIMAPEL.
 
@@ -177,6 +177,20 @@ Buat versi ponsel lebar 390px untuk Dasbor, Detail pelaksanaan, dan Isi hasil pe
 - Tabel berubah menjadi baris bertumpuk dengan label, tanpa geser mendatar.
 - Daftar pertanggungjawaban tampil sebagai halaman penuh.
 - Tombol simpan tetap terlihat di bawah layar dan tidak menutupi isian.
+```
+
+## Prompt 8: Keadaan Kosong
+
+```text
+SIMAPEL dimulai dari database kosong. Hanya ada satu akun Super Admin. Buat keadaan kosong untuk layar berikut dengan gaya yang sama:
+
+1. Dasbor: judul "Mulai dari pelaksanaan pertama", lalu tiga langkah bernomor yang dapat diklik: "Tambah mitra", "Tambah pegawai untuk panitia", "Tambah pelaksanaan". Langkah yang selesai diberi tanda dan teks "Selesai". Jangan tampilkan grafik atau angka 0 berukuran besar.
+2. Kalender pelaksanaan: kisi tanggal tetap tampil, dengan pesan "Belum ada pelaksanaan pada periode ini" dan tombol "Tambah pelaksanaan".
+3. Mitra dan lokasi: "Belum ada mitra. Mitra diperlukan sebagai penerima SPF." dengan tombol "Tambah mitra".
+4. Pegawai: "Belum ada pegawai selain akun Anda. Pegawai diperlukan untuk memilih panitia." dengan tombol "Tambah pegawai" dan "Impor CSV".
+5. Hasil penyaringan kosong: "Tidak ada pelatihan yang cocok dengan penyaring ini" dengan tombol "Hapus penyaring". Bedakan dari keadaan belum ada data.
+
+Pesan singkat, rata kiri di dalam panel, tanpa ilustrasi dan tanpa data contoh.
 ```
 
 ## Prompt Perbaikan
