@@ -40,7 +40,7 @@ final class MonitoringTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-05-04 09:00');
-        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->gta = AcademyRecord::query()->create(['fiscal_year_id' => $this->year->id, 'code' => 'GTA']);
         $this->dta = AcademyRecord::query()->create(['fiscal_year_id' => $this->year->id, 'code' => 'DTA']);
         $this->actingAs(User::factory()->superAdmin()->create());
@@ -238,7 +238,7 @@ final class MonitoringTest extends TestCase
 
     public function test_other_fiscal_year_starts_at_its_nearest_day(): void
     {
-        $next = FiscalYearRecord::query()->create(['year' => 2027, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Preparation]);
+        $next = FiscalYearRecord::query()->create(['year' => 2027, 'status' => FiscalYearStatus::Preparation]);
         $this->execution('Kab. Jepara', ['VD' => ['2026-05-04', '2026-05-07']]);
         $this->post('/fiscal-year/selected', ['fiscal_year_id' => $next->id]);
 

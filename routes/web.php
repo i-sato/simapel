@@ -95,7 +95,6 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
 
         Route::get('/fiscal-years', [FiscalYearController::class, 'index'])->name('fiscal-years.index');
         Route::post('/fiscal-years', [FiscalYearController::class, 'store'])->name('fiscal-years.store');
-        Route::put('/fiscal-years/{fiscalYear}', [FiscalYearController::class, 'update'])->name('fiscal-years.update');
         Route::post('/fiscal-years/{fiscalYear}/activate', [FiscalYearController::class, 'activate'])->name('fiscal-years.activate');
         Route::post('/fiscal-years/{fiscalYear}/academies', [AcademyController::class, 'store'])->name('academies.store');
         Route::put('/academies/{academy}', [AcademyController::class, 'update'])->name('academies.update');

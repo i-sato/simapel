@@ -32,7 +32,7 @@ final class PreparationTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-05-05 09:00');
-        $year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->dta = AcademyRecord::query()->create(['fiscal_year_id' => $year->id, 'code' => 'DTA']);
         $this->partner = PartnerRecord::query()->create(['name' => 'Politeknik Negeri Cilacap', 'normalized_name' => 'politeknik negeri cilacap', 'region' => 'jawa_tengah']);
         $this->employee = User::factory()->create(['name' => 'Panitia Uji']);

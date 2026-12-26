@@ -11,13 +11,12 @@ use App\Application\Shared\Exceptions\AccessDenied;
 use App\Application\Shared\SuperAdminGuard;
 use App\Domain\Audit\AuditEvent;
 use App\Domain\Audit\AuditEventType;
-use App\Domain\FiscalYear\FiscalYear;
 use App\Domain\FiscalYear\InvalidFiscalYear;
 
 /**
- * Super Admin mengaktifkan tahun anggaran atau mengubah batas onboarding-nya.
+ * Super Admin mengaktifkan tahun anggaran yang masih Persiapan.
  */
-final readonly class UpdateFiscalYear
+final readonly class ActivateFiscalYear
 {
     public function __construct(
         private SuperAdminGuard $guard,
@@ -29,48 +28,24 @@ final readonly class UpdateFiscalYear
     /**
      * @throws AccessDenied|InvalidFiscalYear
      */
-    public function activate(int $actorId, int $fiscalYearId): void
-    {
-        $this->change($actorId, $fiscalYearId, AuditEventType::FiscalYearActivated, 'diaktifkan',
-            fn (FiscalYear $current): FiscalYear => $current->activate());
-    }
-
-    /**
-     * @throws AccessDenied|InvalidFiscalYear
-     */
-    public function changeOnboardingThreshold(int $actorId, int $fiscalYearId, int $percent): void
-    {
-        $this->change($actorId, $fiscalYearId, AuditEventType::FiscalYearUpdated, 'diubah batas onboarding-nya',
-            fn (FiscalYear $current): FiscalYear => $current->withOnboardingThreshold($percent));
-    }
-
-    /**
-     * @param  callable(FiscalYear): FiscalYear  $change
-     */
-    private function change(int $actorId, int $fiscalYearId, AuditEventType $type, string $verb, callable $change): void
+    public function handle(int $actorId, int $fiscalYearId): void
     {
         $this->guard->ensure($actorId);
 
-        $this->transaction->run(function () use ($actorId, $fiscalYearId, $type, $verb, $change): void {
+        $this->transaction->run(function () use ($actorId, $fiscalYearId): void {
             $current = $this->fiscalYears->find($fiscalYearId) ?? throw new InvalidFiscalYear('Tahun anggaran tidak ditemukan.', 'year');
-            $updated = $change($current);
 
-            if ($updated == $current) {
+            if ($current->isActive()) {
                 return;
             }
 
-            $this->fiscalYears->update($updated, $actorId);
+            $this->fiscalYears->update($current->activate(), $actorId);
             $this->audit->record(new AuditEvent(
-                type: $type,
-                description: sprintf('%s %s.', $current->label(), $verb),
+                type: AuditEventType::FiscalYearActivated,
+                description: $current->label().' diaktifkan.',
                 actorId: $actorId,
                 subjectType: 'fiscal_year',
                 subjectId: $fiscalYearId,
-                context: [
-                    'old_onboarding_threshold' => $current->onboardingThreshold,
-                    'new_onboarding_threshold' => $updated->onboardingThreshold,
-                    'status' => $updated->status->value,
-                ],
             ));
         });
     }

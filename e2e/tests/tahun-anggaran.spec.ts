@@ -13,7 +13,7 @@ test.describe('Tahun anggaran dan akademi', { tag: '@tahun-anggaran' }, () => {
 
             await page.goto('/dashboard');
             await page.locator('.year-picker summary').click();
-            await page.getByRole('link', { name: 'Kelola tahun anggaran' }).click();
+            await page.getByRole('link', { name: 'Kelola tahun anggaran dan akademi' }).click();
             await page.getByRole('link', { name: `TA ${year}` }).click();
 
             await page.getByRole('link', { name: 'Tambah akademi' }).click();
@@ -22,12 +22,14 @@ test.describe('Tahun anggaran dan akademi', { tag: '@tahun-anggaran' }, () => {
             await panel.getByLabel('Singkatan').fill(code);
             await panel.getByRole('button', { name: 'Simpan akademi' }).click();
             const row = page.getByRole('row', { name: new RegExp(code) });
-            await expect(row).toContainText('Belum diisi');
+            await expect(row).toContainText('Nama belum diisi');
 
             await row.getByRole('link', { name: `Ubah ${code}` }).click();
             await panel.getByLabel('Nama lengkap').fill('Akademi Uji');
+            await panel.getByLabel('Kriteria onboarding').fill('Minimal 90% modul');
             await panel.getByRole('button', { name: 'Simpan akademi' }).click();
             await expect(row).toContainText('Akademi Uji');
+            await expect(row).toContainText('Minimal 90% modul');
 
             await row.getByRole('button', { name: `Nonaktifkan ${code}` }).click();
             await expect(row).toContainText('Nonaktif');

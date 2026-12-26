@@ -13,9 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $fiscal_year_id
  * @property string $code
  * @property string|null $name
+ * @property string|null $onboarding_criterion
  * @property bool $is_active
  */
-#[Fillable(['fiscal_year_id', 'code', 'name', 'is_active', 'created_by', 'updated_by'])]
+#[Fillable(['fiscal_year_id', 'code', 'name', 'onboarding_criterion', 'is_active', 'created_by', 'updated_by'])]
 class AcademyRecord extends Model
 {
     protected $table = 'academies';

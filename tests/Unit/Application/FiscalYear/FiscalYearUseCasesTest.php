@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Application\FiscalYear;
 
+use App\Application\FiscalYear\ActivateFiscalYear;
 use App\Application\FiscalYear\CreateFiscalYear;
 use App\Application\FiscalYear\FiscalYearCreator;
 use App\Application\FiscalYear\PrepareNextFiscalYear;
-use App\Application\FiscalYear\UpdateFiscalYear;
 use App\Application\Shared\Exceptions\AccessDenied;
 use App\Application\Shared\SuperAdminGuard;
 use App\Domain\Audit\AuditEventType;
@@ -46,36 +46,36 @@ final class FiscalYearUseCasesTest extends TestCase
     public function test_new_year_is_in_preparation_and_copies_only_active_academies(): void
     {
         $source = $this->fiscalYears->seed(2026);
-        $this->academies->seed($source, 'DTA', name: 'Akademi Uji');
+        $this->academies->seed($source, 'DTA', name: 'Akademi Uji', criterion: 'Minimal 90% modul');
         $this->academies->seed($source, 'GTA', active: false);
 
-        $id = $this->create()->handle($this->superAdmin, 2027, 80, $source);
+        $id = $this->create()->handle($this->superAdmin, 2027, $source);
 
         $created = $this->fiscalYears->fiscalYears[$id];
         $this->assertFalse($created->isActive());
         $this->assertFalse($created->createdAutomatically);
-        $this->assertSame(80, $created->onboardingThreshold);
         $this->assertSame(2026, $created->academiesCopiedFrom);
         $this->assertSame(['DTA'], $this->codes($id));
         $this->assertSame('Akademi Uji', $this->academies->ofFiscalYear($id)[0]->name);
+        $this->assertSame('Minimal 90% modul', $this->academies->ofFiscalYear($id)[0]->onboardingCriterion);
         $this->assertSame(AuditEventType::FiscalYearCreated, $this->audit->events[0]->type);
     }
 
     public function test_year_can_be_created_without_copying(): void
     {
-        $id = $this->create()->handle($this->superAdmin, 2026, 90, null);
+        $id = $this->create()->handle($this->superAdmin, 2026, null);
 
         $this->assertNull($this->fiscalYears->fiscalYears[$id]->academiesCopiedFrom);
         $this->assertSame([], $this->codes($id));
     }
 
     #[DataProvider('invalidYears')]
-    public function test_rejects_invalid_input(int $year, int $threshold, ?int $copyFrom, string $field, string $message): void
+    public function test_rejects_invalid_input(int $year, ?int $copyFrom, string $field, string $message): void
     {
         $this->fiscalYears->seed(2026);
 
         try {
-            $this->create()->handle($this->superAdmin, $year, $threshold, $copyFrom);
+            $this->create()->handle($this->superAdmin, $year, $copyFrom);
             $this->fail('Isian tidak valid seharusnya ditolak.');
         } catch (InvalidFiscalYear $exception) {
             $this->assertSame($field, $exception->field());
@@ -86,27 +86,26 @@ final class FiscalYearUseCasesTest extends TestCase
     }
 
     /**
-     * @return array<string, array{int, int, ?int, string, string}>
+     * @return array<string, array{int, ?int, string, string}>
      */
     public static function invalidYears(): array
     {
         return [
-            'sudah ada' => [2026, 90, null, 'year', 'TA 2026 sudah ada.'],
-            'tahun di luar batas' => [1999, 90, null, 'year', '2020'],
-            'batas onboarding nol' => [2027, 0, null, 'onboarding_threshold', '100'],
-            'sumber tidak ada' => [2027, 90, 99, 'copy_from', 'tidak ditemukan'],
+            'sudah ada' => [2026, null, 'year', 'TA 2026 sudah ada.'],
+            'tahun di luar batas' => [1999, null, 'year', '2020'],
+            'sumber tidak ada' => [2027, 99, 'copy_from', 'tidak ditemukan'],
         ];
     }
 
     public function test_only_active_super_admin_may_create(): void
     {
         $this->expectException(AccessDenied::class);
-        $this->create()->handle($this->users->seed('999900000000000942'), 2026, 90, null);
+        $this->create()->handle($this->users->seed('999900000000000942'), 2026, null);
     }
 
     public function test_next_year_is_prepared_once_from_15_december(): void
     {
-        $current = $this->fiscalYears->seed(2026, threshold: 85);
+        $current = $this->fiscalYears->seed(2026);
         $this->academies->seed($current, 'DTA');
 
         $this->assertNull($this->prepare('2026-12-14')->handle());
@@ -119,7 +118,6 @@ final class FiscalYearUseCasesTest extends TestCase
         $this->assertNotNull($created);
         $this->assertTrue($created->createdAutomatically);
         $this->assertFalse($created->isActive());
-        $this->assertSame(85, $created->onboardingThreshold);
         $this->assertSame(['DTA'], $this->codes((int) $created->id));
         $this->assertCount(1, $this->audit->events);
         $this->assertNull($this->audit->events[0]->actorId);
@@ -131,27 +129,21 @@ final class FiscalYearUseCasesTest extends TestCase
         $this->assertSame([], $this->fiscalYears->fiscalYears);
     }
 
-    public function test_activation_and_threshold_are_audited_only_when_changed(): void
+    public function test_activation_is_audited_once(): void
     {
         $id = $this->fiscalYears->seed(2027, active: false);
-        $update = $this->update();
 
-        $update->activate($this->superAdmin, $id);
-        $update->activate($this->superAdmin, $id);
-        $update->changeOnboardingThreshold($this->superAdmin, $id, 75);
+        $this->activate()->handle($this->superAdmin, $id);
+        $this->activate()->handle($this->superAdmin, $id);
 
         $this->assertTrue($this->fiscalYears->fiscalYears[$id]->isActive());
-        $this->assertSame(75, $this->fiscalYears->fiscalYears[$id]->onboardingThreshold);
-        $this->assertSame(
-            [AuditEventType::FiscalYearActivated, AuditEventType::FiscalYearUpdated],
-            array_column($this->audit->events, 'type'),
-        );
+        $this->assertSame([AuditEventType::FiscalYearActivated], array_column($this->audit->events, 'type'));
     }
 
-    public function test_updating_unknown_year_is_rejected(): void
+    public function test_activating_unknown_year_is_rejected(): void
     {
         $this->expectException(InvalidFiscalYear::class);
-        $this->update()->activate($this->superAdmin, 99);
+        $this->activate()->handle($this->superAdmin, 99);
     }
 
     private function create(): CreateFiscalYear
@@ -164,9 +156,9 @@ final class FiscalYearUseCasesTest extends TestCase
         return new PrepareNextFiscalYear($this->fiscalYears, $this->creator(), new ImmediateTransaction, new FixedClock(new DateTimeImmutable($today.' 00:10')));
     }
 
-    private function update(): UpdateFiscalYear
+    private function activate(): ActivateFiscalYear
     {
-        return new UpdateFiscalYear(new SuperAdminGuard($this->users), $this->fiscalYears, $this->audit, new ImmediateTransaction);
+        return new ActivateFiscalYear(new SuperAdminGuard($this->users), $this->fiscalYears, $this->audit, new ImmediateTransaction);
     }
 
     private function creator(): FiscalYearCreator

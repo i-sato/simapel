@@ -27,7 +27,7 @@ final readonly class FiscalYearCreator
     /**
      * @throws InvalidFiscalYear bila tahunnya sudah ada
      */
-    public function create(int $year, int $onboardingThreshold, ?FiscalYear $copyFrom, ?int $actorId): int
+    public function create(int $year, ?FiscalYear $copyFrom, ?int $actorId): int
     {
         if ($this->fiscalYears->findByYear($year) !== null) {
             throw new InvalidFiscalYear(FiscalYear::labelFor($year).' sudah ada.', 'year');
@@ -36,7 +36,6 @@ final readonly class FiscalYearCreator
         $fiscalYear = new FiscalYear(
             id: null,
             year: $year,
-            onboardingThreshold: $onboardingThreshold,
             createdAutomatically: $actorId === null,
             academiesCopiedFrom: $copyFrom?->year,
         );
@@ -54,7 +53,7 @@ final readonly class FiscalYearCreator
             actorId: $actorId,
             subjectType: 'fiscal_year',
             subjectId: $id,
-            context: ['onboarding_threshold' => $onboardingThreshold, 'academies_copied_from' => $copyFrom?->year],
+            context: ['academies_copied_from' => $copyFrom?->year],
         ));
 
         return $id;

@@ -38,6 +38,7 @@ final class EloquentAcademyRepository implements AcademyRepository
                 'fiscal_year_id' => $academy->fiscalYearId,
                 'code' => $academy->code,
                 'name' => $academy->name,
+                'onboarding_criterion' => $academy->onboardingCriterion,
                 'is_active' => $academy->isActive,
                 'created_by' => $actorId,
                 'updated_by' => $actorId,
@@ -55,6 +56,7 @@ final class EloquentAcademyRepository implements AcademyRepository
             AcademyRecord::query()->findOrFail($academy->id)->update([
                 'code' => $academy->code,
                 'name' => $academy->name,
+                'onboarding_criterion' => $academy->onboardingCriterion,
                 'is_active' => $academy->isActive,
                 'updated_by' => $actorId,
             ]);
@@ -76,7 +78,7 @@ final class EloquentAcademyRepository implements AcademyRepository
 
     private function toDomain(AcademyRecord $record): Academy
     {
-        return new Academy($record->id, $record->fiscal_year_id, $record->code, $record->name, $record->is_active);
+        return new Academy($record->id, $record->fiscal_year_id, $record->code, $record->name, $record->is_active, $record->onboarding_criterion);
     }
 
     private function duplicate(Academy $academy): InvalidAcademy

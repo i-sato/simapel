@@ -66,7 +66,7 @@ final class ResultController extends Controller
 
     public function edit(TrainingRecord $training): View|RedirectResponse
     {
-        $training->load(['academy', 'execution.fiscalYear', 'result', 'waves']);
+        $training->load(['academy', 'execution', 'result', 'waves']);
 
         if ($training->status() !== TrainingStatus::Finished) {
             return redirect()->route('results.index')->with('warning', 'Hasil peserta diisi setelah pelatihan selesai.');

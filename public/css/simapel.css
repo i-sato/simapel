@@ -192,8 +192,6 @@ tbody tr:hover { background: var(--bg); }
 .pick-list a:hover { background: var(--bg); text-decoration: none; }
 .pick-list a[aria-current] { background: var(--primary-soft); color: var(--primary); }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.inline-form { display: flex; align-items: end; gap: 8px; margin-bottom: 16px; }
-.inline-form .field { width: 220px; }
 .split > nav .btn { width: 100%; }
 td > .row { flex-wrap: nowrap; }
 .table-actions td { vertical-align: middle; }

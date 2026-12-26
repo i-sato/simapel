@@ -43,7 +43,7 @@ final readonly class PrepareNextFiscalYear
                 return null;
             }
 
-            $this->creator->create($currentYear + 1, $current->onboardingThreshold, $current, null);
+            $this->creator->create($currentYear + 1, $current, null);
 
             return $currentYear + 1;
         });

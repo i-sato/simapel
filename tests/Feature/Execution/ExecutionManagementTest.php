@@ -26,7 +26,7 @@ final class ExecutionManagementTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-05-05 09:00');
-        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->gta = AcademyRecord::query()->create(['fiscal_year_id' => $this->year->id, 'code' => 'GTA']);
     }
 
@@ -245,7 +245,7 @@ final class ExecutionManagementTest extends TestCase
     {
         $this->asSuperAdmin();
         $this->saved();
-        $empty = FiscalYearRecord::query()->create(['year' => 2025, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $empty = FiscalYearRecord::query()->create(['year' => 2025, 'status' => FiscalYearStatus::Active]);
         $this->get('/fiscal-years')->assertDontSee('Hapus<', false);
 
         $this->withSession(['fiscal_year_id' => $empty->id])->get('/trainings')->assertSee('Belum ada pelatihan pada TA 2025')->assertDontSee('GTA · VD');

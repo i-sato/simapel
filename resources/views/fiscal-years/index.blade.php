@@ -45,13 +45,6 @@
             @endif
 
             <dl class="facts"><dt>Batas tutup buku</dt><dd>15 Desember {{ $current->year }}</dd></dl>
-            <form method="POST" action="{{ route('fiscal-years.update', $current) }}" class="inline-form">
-                @csrf
-                @method('PUT')
-                <x-text-field name="onboarding_threshold" id="current-onboarding-threshold" label="Batas onboarding (% modul)" type="number" min="1" max="100" required
-                              :value="$showYearPanel ? $current->onboarding_threshold : old('onboarding_threshold', $current->onboarding_threshold)" />
-                <button type="submit" class="btn btn-outline">Simpan batas</button>
-            </form>
 
             <div class="section-head">
                 <h2>Daftar akademi</h2>
@@ -62,12 +55,15 @@
             @else
                 <div class="table-wrap">
                     <table class="table-actions">
-                        <thead><tr><th scope="col">Singkatan</th><th scope="col">Nama lengkap</th><th scope="col">Dipakai pelatihan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+                        <thead><tr><th scope="col">Singkatan</th><th scope="col">Nama dan kriteria onboarding</th><th scope="col">Dipakai pelatihan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
                         <tbody>
                             @foreach ($academies as $academy)
                                 <tr>
                                     <td>{{ $academy->code }}</td>
-                                    <td>@if ($academy->name){{ $academy->name }}@else<span class="muted">Belum diisi</span>@endif</td>
+                                    <td>
+                                        <p>@if ($academy->name){{ $academy->name }}@else<span class="muted">Nama belum diisi</span>@endif</p>
+                                        <p class="muted">Onboarding: {{ $academy->onboarding_criterion ?? 'belum diisi' }}</p>
+                                    </td>
                                     <td>{{ $academy->trainings_count }}</td>
                                     <td><span @class(['badge', 'success' => $academy->is_active])>{{ $academy->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                                     <td>
@@ -108,8 +104,6 @@
                     <a class="btn btn-outline btn-icon" href="{{ $closeUrl }}" aria-label="Tutup"><x-icon name="close" /></a>
                 </div>
                 <x-text-field name="year" label="Tahun" type="number" min="2020" max="2100" required autofocus :value="old('year', $source ? $source->year + 1 : now()->year)" />
-                <x-text-field name="onboarding_threshold" label="Batas onboarding (% modul)" type="number" min="1" max="100" required
-                              :value="old('onboarding_threshold', $source?->onboarding_threshold)" :help="$source ? 'Terisi dari '.$source->label().' dan dapat diubah.' : null" />
                 @if ($source)
                     <x-select-field name="copy_from" label="Salin akademi dari" :value="(string) old('copy_from', $source->id)" placeholder="Tanpa menyalin" :options="$years->mapWithKeys(fn ($year) => [$year->id => $year->label()])" />
                     <div class="muted">
@@ -145,6 +139,8 @@
                 </div>
                 <x-text-field name="code" label="Singkatan" maxlength="20" required autofocus :value="old('code', $editingAcademy?->code)" />
                 <x-text-field name="name" label="Nama lengkap" maxlength="150" optional :value="old('name', $editingAcademy?->name)" />
+                <x-text-field name="onboarding_criterion" label="Kriteria onboarding" maxlength="100" optional :value="old('onboarding_criterion', $editingAcademy?->onboarding_criterion)"
+                              help="Contoh: Minimal 90% modul. Tampil sebagai keterangan saat mengisi hasil peserta." />
                 <div class="drawer-actions">
                     <a class="btn btn-outline" href="{{ $closeUrl }}">Batal</a>
                     <button type="submit" class="btn">Simpan akademi</button>

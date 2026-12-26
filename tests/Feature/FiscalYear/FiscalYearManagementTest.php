@@ -25,7 +25,6 @@ final class FiscalYearManagementTest extends TestCase
     {
         return FiscalYearRecord::query()->create([
             'year' => $year,
-            'onboarding_threshold' => 90,
             'status' => $active ? FiscalYearStatus::Active : FiscalYearStatus::Preparation,
         ]);
     }
@@ -42,8 +41,7 @@ final class FiscalYearManagementTest extends TestCase
         $this->actingAs(User::factory()->create());
 
         $this->get('/fiscal-years')->assertForbidden();
-        $this->post('/fiscal-years', ['year' => 2027, 'onboarding_threshold' => 90])->assertForbidden();
-        $this->put("/fiscal-years/{$year->id}", ['onboarding_threshold' => 80])->assertForbidden();
+        $this->post('/fiscal-years', ['year' => 2027])->assertForbidden();
         $this->post("/fiscal-years/{$year->id}/activate")->assertForbidden();
         $this->post("/fiscal-years/{$year->id}/academies", ['code' => 'GTA'])->assertForbidden();
         $this->put("/academies/{$academy->id}", ['code' => 'X'])->assertForbidden();
@@ -61,17 +59,17 @@ final class FiscalYearManagementTest extends TestCase
         $this->get('/fiscal-years')->assertSee('Belum ada tahun anggaran. Tambahkan TA dan akademinya');
         $this->get('/fiscal-years?tambah=1')->assertSee('Tambahkan akademinya setelah tahun anggaran disimpan.')->assertDontSee('Salin akademi dari');
 
-        $this->post('/fiscal-years', ['year' => 2026, 'onboarding_threshold' => 90])->assertSessionHasNoErrors();
+        $this->post('/fiscal-years', ['year' => 2026])->assertSessionHasNoErrors();
         $first = FiscalYearRecord::query()->sole();
         $this->assertSame(FiscalYearStatus::Preparation, $first->status);
-        $this->post("/fiscal-years/{$first->id}/academies", ['code' => 'DTA', 'name' => ''])->assertSessionHasNoErrors();
+        $this->post("/fiscal-years/{$first->id}/academies", ['code' => 'DTA', 'name' => '', 'onboarding_criterion' => 'Minimal 90% modul'])->assertSessionHasNoErrors();
         $this->post("/fiscal-years/{$first->id}/activate")->assertSessionHasNoErrors();
 
-        $this->get('/fiscal-years?tambah=1')->assertSee('Terisi dari TA 2026 dan dapat diubah.')->assertSee('TA 2026: DTA');
-        $this->post('/fiscal-years', ['year' => 2027, 'onboarding_threshold' => 85, 'copy_from' => $first->id])->assertSessionHasNoErrors();
+        $this->get('/fiscal-years?tambah=1')->assertSee('TA 2026: DTA');
+        $this->post('/fiscal-years', ['year' => 2027, 'copy_from' => $first->id])->assertSessionHasNoErrors();
         $second = FiscalYearRecord::query()->where('year', 2027)->sole();
-        $this->assertSame(['DTA'], $second->academies()->pluck('code')->all());
-        $this->get("/fiscal-years?ta={$second->id}")->assertSee('Aktifkan TA 2027')->assertSee('15 Desember 2027')->assertSee('Belum diisi');
+        $this->assertSame(['DTA' => 'Minimal 90% modul'], $second->academies()->pluck('onboarding_criterion', 'code')->all());
+        $this->get("/fiscal-years?ta={$second->id}")->assertSee('Aktifkan TA 2027')->assertSee('15 Desember 2027')->assertSee('Nama belum diisi');
     }
 
     public function test_duplicate_year_reopens_the_panel_with_the_reason(): void
@@ -79,7 +77,7 @@ final class FiscalYearManagementTest extends TestCase
         $this->year(2026);
         $this->actingAs(User::factory()->superAdmin()->create())->from('/fiscal-years?tambah=1');
 
-        $this->followingRedirects()->post('/fiscal-years', ['year' => 2026, 'onboarding_threshold' => 90])
+        $this->followingRedirects()->post('/fiscal-years', ['year' => 2026])
             ->assertSee('<dialog', false)
             ->assertSee('TA 2026 sudah ada.');
     }
@@ -91,13 +89,12 @@ final class FiscalYearManagementTest extends TestCase
         $this->actingAs(User::factory()->superAdmin()->create());
 
         $this->get("/fiscal-years?ta={$year->id}&ubah-akademi={$academy->id}")->assertSee('Ubah akademi')->assertSee('value="DTA"', false);
-        $this->put("/academies/{$academy->id}", ['code' => 'DTA', 'name' => 'Nama Uji'])->assertSessionHasNoErrors();
+        $this->put("/academies/{$academy->id}", ['code' => 'DTA', 'name' => 'Nama Uji', 'onboarding_criterion' => 'Minimal 90% modul'])->assertSessionHasNoErrors();
+        $this->get("/fiscal-years?ta={$year->id}")->assertSeeText('Minimal 90% modul');
         $this->post("/academies/{$academy->id}/deactivate")->assertSessionHasNoErrors();
         $this->assertFalse($academy->refresh()->is_active);
         $this->post("/academies/{$academy->id}/activate")->assertSessionHasNoErrors();
         $this->assertTrue($academy->refresh()->is_active);
-        $this->put("/fiscal-years/{$year->id}", ['onboarding_threshold' => 75])->assertSessionHasNoErrors();
-        $this->assertSame(75, $year->refresh()->onboarding_threshold);
 
         $this->delete("/academies/{$academy->id}")->assertSessionHasNoErrors();
         $this->assertModelMissing($academy);
@@ -152,7 +149,7 @@ final class FiscalYearManagementTest extends TestCase
         $academies = app(EloquentAcademyRepository::class);
 
         $attempts = [
-            [InvalidFiscalYear::class, fn () => app(EloquentFiscalYearRepository::class)->insert(new FiscalYear(null, 2026, 90), $user->id)],
+            [InvalidFiscalYear::class, fn () => app(EloquentFiscalYearRepository::class)->insert(new FiscalYear(null, 2026), $user->id)],
             [InvalidAcademy::class, fn () => $academies->insert(new Academy(null, $year->id, 'DTA'), $user->id)],
             [InvalidAcademy::class, fn () => $academies->update(new Academy($other->id, $year->id, 'DTA'), $user->id)],
         ];

@@ -1,7 +1,7 @@
-{{-- Isian berlabel dengan galat. `name` bertitik, mis. trainings.0.theme. `id` hanya perlu diisi bila nama yang sama tampil dua kali. --}}
-@props(['name', 'label', 'value' => '', 'optional' => false, 'help' => null, 'full' => false, 'id' => null])
+{{-- Isian berlabel dengan galat. `name` bertitik, mis. trainings.0.theme. --}}
+@props(['name', 'label', 'value' => '', 'optional' => false, 'help' => null, 'full' => false])
 @php
-    $id ??= str_replace('.', '-', $name);
+    $id = str_replace('.', '-', $name);
     $segments = explode('.', $name);
     $htmlName = array_shift($segments).implode('', array_map(fn ($segment) => "[{$segment}]", $segments));
     $describedBy = trim(($help ? "{$id}-help " : '').($errors->has($name) ? "{$id}-error" : ''));

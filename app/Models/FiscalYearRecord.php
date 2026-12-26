@@ -14,13 +14,12 @@ use Illuminate\Support\Carbon;
  *
  * @property int $id
  * @property int $year
- * @property int $onboarding_threshold
  * @property FiscalYearStatus $status
  * @property bool $created_automatically
  * @property int|null $academies_copied_from
  * @property Carbon $created_at
  */
-#[Fillable(['year', 'onboarding_threshold', 'status', 'created_automatically', 'academies_copied_from', 'created_by', 'updated_by'])]
+#[Fillable(['year', 'status', 'created_automatically', 'academies_copied_from', 'created_by', 'updated_by'])]
 class FiscalYearRecord extends Model
 {
     protected $table = 'fiscal_years';

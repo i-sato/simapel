@@ -28,7 +28,7 @@ final class InMemoryAcademyRepository implements AcademyRepository
     public function insert(Academy $academy, ?int $actorId): int
     {
         $id = $this->nextId++;
-        $this->academies[$id] = new Academy($id, $academy->fiscalYearId, $academy->code, $academy->name, $academy->isActive);
+        $this->academies[$id] = new Academy($id, $academy->fiscalYearId, $academy->code, $academy->name, $academy->isActive, $academy->onboardingCriterion);
 
         return $id;
     }
@@ -48,8 +48,8 @@ final class InMemoryAcademyRepository implements AcademyRepository
         return $this->usage[$id] ?? 0;
     }
 
-    public function seed(int $fiscalYearId, string $code, bool $active = true, ?string $name = null): int
+    public function seed(int $fiscalYearId, string $code, bool $active = true, ?string $name = null, ?string $criterion = null): int
     {
-        return $this->insert(new Academy(null, $fiscalYearId, $code, $name, $active), null);
+        return $this->insert(new Academy(null, $fiscalYearId, $code, $name, $active, $criterion), null);
     }
 }

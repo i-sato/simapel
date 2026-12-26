@@ -28,7 +28,7 @@ final class DashboardTest extends TestCase
 
         $this->assertSame(2, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
 
-        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'status' => FiscalYearStatus::Active]);
         $year->academies()->create(['code' => 'GTA']);
         $this->assertSame(3, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
 
@@ -39,7 +39,7 @@ final class DashboardTest extends TestCase
     public function test_inactive_current_year_is_flagged_until_activated(): void
     {
         $this->actingAs(User::factory()->superAdmin()->create());
-        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Preparation]);
+        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'status' => FiscalYearStatus::Preparation]);
 
         $this->get('/dashboard')->assertSee($year->label().' belum aktif.');
         $year->update(['status' => FiscalYearStatus::Active]);
