@@ -39,7 +39,7 @@ final class TrainingFormRow
         $terms = new TrainingTerms;
 
         return [
-            'id' => '', 'academy_id' => '', 'theme' => '', 'level' => '', 'batch' => '', 'starts_on' => '', 'ends_on' => '',
+            'id' => '', 'academy_id' => '', 'theme_id' => '', 'level' => '', 'batch' => '', 'starts_on' => '', 'ends_on' => '',
             'target_participants' => '', 'training_hours' => '', 'syllabus_url' => '',
             'method' => $terms->method->value,
             'audience' => $terms->audience->value,
@@ -63,7 +63,7 @@ final class TrainingFormRow
         return [
             'id' => (string) $training->id,
             'academy_id' => (string) $training->academy_id,
-            'theme' => $training->theme,
+            'theme_id' => (string) $training->theme_id,
             'level' => $training->level->value,
             'batch' => (string) $training->batch,
             'starts_on' => (string) $training->starts_on?->format('Y-m-d'),

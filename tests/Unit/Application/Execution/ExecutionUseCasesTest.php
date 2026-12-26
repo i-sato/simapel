@@ -40,6 +40,7 @@ use Tests\Support\Fakes\InMemoryExecutionRepository;
 use Tests\Support\Fakes\InMemoryFiscalYearRepository;
 use Tests\Support\Fakes\InMemoryPartnerRepository;
 use Tests\Support\Fakes\InMemoryStandardEvidenceRepository;
+use Tests\Support\Fakes\InMemoryThemeRepository;
 use Tests\Support\Fakes\InMemoryUserAccountRepository;
 
 final class ExecutionUseCasesTest extends TestCase
@@ -70,6 +71,8 @@ final class ExecutionUseCasesTest extends TestCase
 
     private InMemoryPartnerRepository $partners;
 
+    private InMemoryThemeRepository $themes;
+
     private int $superAdmin;
 
     private int $gta;
@@ -90,9 +93,10 @@ final class ExecutionUseCasesTest extends TestCase
         $guard = new SuperAdminGuard($this->users);
         $audit = new ExecutionAudit($this->audit);
         $this->partners = new InMemoryPartnerRepository;
+        $this->themes = new InMemoryThemeRepository;
         $assignments = new AssignmentGuard($this->users, $this->partners);
         $this->save = new SaveExecution(
-            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies, $assignments), $assignments,
+            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies, $this->themes, $assignments), $assignments,
             new CopyStandardEvidence($standards, $this->evidences), $audit,
             new ImmediateTransaction, new FixedClock(new DateTimeImmutable('2026-04-01')),
         );
@@ -105,11 +109,25 @@ final class ExecutionUseCasesTest extends TestCase
 
     public function test_draft_needs_only_location_and_one_training_and_uses_the_running_year(): void
     {
-        $id = $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Onsite, [new TrainingInput($this->gta, 'VD', TrainingLevel::Basic)]), submit: false);
+        $id = $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Onsite, [new TrainingInput($this->gta, $this->themes->seed('VD'), TrainingLevel::Basic)]), submit: false);
 
         $this->assertSame(PlanStatus::Draft, $this->stored($id)->planStatus);
         $this->assertSame(2026, $this->fiscalYears->fiscalYears[$this->stored($id)->fiscalYearId]->year);
         $this->assertEvents([AuditEventType::ExecutionCreated]);
+    }
+
+    public function test_theme_is_taken_from_the_list_and_an_inactive_one_only_stays_where_it_was_used(): void
+    {
+        $id = $this->save->create($this->superAdmin, $this->input(), submit: false);
+        $theme = $this->themes->seed('VD');
+        $this->themes->themes[$theme] = $this->themes->themes[$theme]->withActive(false);
+        $unknown = new TrainingInput($this->gta, 99, TrainingLevel::Basic);
+
+        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input([$unknown]), submit: false, separate: true));
+        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input(), submit: false, separate: true));
+
+        $this->save->update($this->superAdmin, $id, $this->input([$this->training(id: (int) $this->stored($id)->trainings[0]->id)]), submit: false);
+        $this->assertSame('VD', $this->stored($id)->trainings[0]->theme);
     }
 
     public function test_saving_copies_standard_evidence_for_every_training(): void
@@ -154,7 +172,7 @@ final class ExecutionUseCasesTest extends TestCase
     {
         $admin = $this->users->seed('999900000000000942', Role::Pegawai);
         $other = $this->users->seed('999900000000000943', Role::Pegawai);
-        $input = new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, participantListUrl: 'https://contoh.test/peserta', adminIds: [$admin]);
+        $input = new TrainingInput($this->gta, $this->themes->seed('VD'), TrainingLevel::Basic, participantListUrl: 'https://contoh.test/peserta', adminIds: [$admin]);
         $id = $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Onsite, [$input, $this->training()]), submit: false);
         [$owned, $foreign] = array_map(fn (Training $training): int => (int) $training->id, $this->stored($id)->trainings);
         $this->audit->events = [];
@@ -177,7 +195,7 @@ final class ExecutionUseCasesTest extends TestCase
     public function test_submitting_incomplete_plan_names_the_missing_field_and_saves_nothing(): void
     {
         $dated = [$this->training()];
-        $undated = [4 => new TrainingInput($this->gta, 'VD', TrainingLevel::Basic)];
+        $undated = [4 => new TrainingInput($this->gta, $this->themes->seed('VD'), TrainingLevel::Basic)];
         $start = new DateTimeImmutable('2026-05-04');
 
         $this->assertRejected('region', fn () => $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Onsite, $dated, periodStart: $start, periodEnd: $start), submit: true));
@@ -248,7 +266,7 @@ final class ExecutionUseCasesTest extends TestCase
         $this->assertRejected('plan', fn () => $this->save->join($this->superAdmin, $id, [$this->training()]));
 
         $this->review->approve($this->superAdmin, $id);
-        $this->assertRejected('trainings.0.starts_on', fn () => $this->save->join($this->superAdmin, $id, [new TrainingInput($this->gta, 'AICC', TrainingLevel::Basic)]));
+        $this->assertRejected('trainings.0.starts_on', fn () => $this->save->join($this->superAdmin, $id, [new TrainingInput($this->gta, $this->themes->seed('AICC'), TrainingLevel::Basic)]));
         $this->save->join($this->superAdmin, $id, [$this->training('AICC')]);
         $this->assertCount(2, $this->stored($id)->trainings);
         $this->assertSame(PlanStatus::Approved, $this->stored($id)->planStatus);
@@ -367,7 +385,7 @@ final class ExecutionUseCasesTest extends TestCase
         $admin = $this->users->seed('999900000000000951');
         $partner = $this->partners->insert(new Partner(null, 'Politeknik Negeri Cilacap', WorkRegion::JawaTengah), $this->superAdmin);
         $trainings = array_map(fn (int $quota): TrainingInput => new TrainingInput(
-            $this->gta, "Tema {$quota}", TrainingLevel::Basic, startsOn: new DateTimeImmutable('2026-05-04'), endsOn: new DateTimeImmutable('2026-05-07'),
+            $this->gta, $this->themes->seed("Tema {$quota}"), TrainingLevel::Basic, startsOn: new DateTimeImmutable('2026-05-04'), endsOn: new DateTimeImmutable('2026-05-07'),
             registrationQuota: $quota, participantListUrl: 'https://contoh.test/peserta', adminIds: [$admin],
             instructors: [['name' => 'Pengajar Uji', 'institution' => 'Kampus Uji']],
             waves: [$this->wave('2026-04-20', '2026-05-06'), $this->wave('2026-04-01', '2026-04-15')],
@@ -391,7 +409,7 @@ final class ExecutionUseCasesTest extends TestCase
 
     public function test_nested_rows_point_to_their_own_field(): void
     {
-        $training = fn (mixed ...$values): ExecutionInput => $this->input([4 => new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, ...$values)]);
+        $training = fn (mixed ...$values): ExecutionInput => $this->input([4 => new TrainingInput($this->gta, $this->themes->seed('VD'), TrainingLevel::Basic, ...$values)]);
         $cases = [
             'trainings.4.waves.2.closes_on' => $training(waves: [2 => $this->wave('2026-04-20', '2026-04-10')]),
             'trainings.4.instructors.1.name' => $training(instructors: [1 => ['name' => null, 'institution' => 'Kampus Uji']]),
@@ -409,7 +427,7 @@ final class ExecutionUseCasesTest extends TestCase
     {
         $employee = $this->users->seed('999900000000000952');
         $input = fn (?int $id = null): ExecutionInput => new ExecutionInput(
-            'Kab. Jepara', DeliveryMode::Online, [new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, $id, adminIds: [$employee])], committeeIds: [$employee],
+            'Kab. Jepara', DeliveryMode::Online, [new TrainingInput($this->gta, $this->themes->seed('VD'), TrainingLevel::Basic, $id, adminIds: [$employee])], committeeIds: [$employee],
         );
         $id = $this->save->create($this->superAdmin, $input(), submit: false);
         $this->users->setActive($employee, false);
@@ -502,7 +520,7 @@ final class ExecutionUseCasesTest extends TestCase
 
     private function training(string $theme = 'VD', string $start = '2026-05-04', string $end = '2026-05-07', ?int $academy = null, ?int $id = null): TrainingInput
     {
-        return new TrainingInput($academy ?? $this->gta, $theme, TrainingLevel::Basic, $id, null, new DateTimeImmutable($start), new DateTimeImmutable($end));
+        return new TrainingInput($academy ?? $this->gta, $this->themes->seed($theme), TrainingLevel::Basic, $id, null, new DateTimeImmutable($start), new DateTimeImmutable($end));
     }
 
     private function stored(int $id): Execution

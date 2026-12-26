@@ -43,6 +43,7 @@ flowchart LR
         UC23(["UC-23 Kelola indikator PK"])
         UC24(["UC-24 Lihat kalender pelaksanaan"])
         UC25(["UC-25 Tindak lanjuti daftar Perlu tindakan"])
+        UC26(["UC-26 Kelola tema pelatihan"])
     end
     P --- UC01
     P --- UC02
@@ -72,6 +73,7 @@ flowchart LR
     SA --- UC23
     SA --- UC24
     SA --- UC25
+    SA --- UC26
     P --- UC22
     P --- UC24
     P --- UC19
@@ -91,7 +93,7 @@ flowchart LR
 | UC-07 | Buat akun lewat CLI | Operator server | `php artisan simapel:user:create` | Tidak ada kredensial bawaan; dicatat di audit dengan kanal `cli` |
 | UC-08 | Kelola tahun anggaran dan akademi | Super Admin | Tambah dan aktifkan tahun; tambah, ubah, nonaktifkan, atau hapus akademi | Satu data per tahun; singkatan akademi unik dalam satu tahun; akademi yang sudah dipakai pelatihan atau indikator PK tidak dapat dihapus |
 | UC-09 | Siapkan tahun anggaran berikutnya | Penjadwal | `simapel:fiscal-year:prepare` setiap hari pukul 00.10 WIB | Mulai 15 Desember membuat tahun berikutnya berstatus Persiapan; menyalin akademi aktif beserta kriteria *onboarding*-nya; aman diulang |
-| UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, mitra, pelatihan beserta pendaftaran dan pengajarnya, petugas, dan logistik; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
+| UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, mitra, pelatihan beserta pendaftaran dan pengajarnya, petugas, dan logistik; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tema, mitra, admin utama, dan panitia dipilih dari daftar; batch diusulkan per tema; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
 | UC-11 | Tetapkan atau kembalikan rencana | Super Admin | Buka rencana yang diajukan, pilih Tetapkan atau Kembalikan | Pengembalian wajib disertai catatan, maksimal 1.000 karakter |
 | UC-12 | Batalkan atau pulihkan pelatihan | Super Admin | Pilih pelatihan pada rencana yang sudah ditetapkan | Pelatihan tetap tersimpan dengan status Dibatalkan |
 | UC-13 | Lihat pelatihan | Semua | Cari atau saring daftar, lalu buka rinciannya | Mengikuti tahun anggaran yang dipilih di topbar |
@@ -107,3 +109,4 @@ flowchart LR
 | UC-23 | Kelola indikator PK | Super Admin | Tambah, ubah, atau hapus indikator beserta target, realisasi, dan tanggal datanya | Nama unik per tahun dan akademi; realisasi diisi manual; tanggal data wajib bila realisasi diisi |
 | UC-24 | Lihat kalender pelaksanaan | Semua | Pilih tampilan minggu, bulan, atau daftar, geser periode, lalu pilih pelatihan untuk ringkasannya | Mengikuti tahun anggaran yang dipilih; pelatihan yang dibatalkan tidak tampil |
 | UC-25 | Tindak lanjuti daftar Perlu tindakan | Super Admin | Buka lonceng atau dasbor, lalu pilih tindakan | Membuka isian terkait; tindakan hilang setelah datanya lengkap, bukan setelah dibaca |
+| UC-26 | Kelola tema pelatihan | Super Admin | Buka menu Tema pelatihan, tambah, ubah nama, aktifkan, atau nonaktifkan | Nama setara ditolak; perubahan nama berlaku untuk semua pelatihan yang memakainya; tidak ada penghapusan; dicatat di audit |

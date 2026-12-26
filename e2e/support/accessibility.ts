@@ -17,7 +17,8 @@ export async function findAccessibilityIssues(page: Page): Promise<string[]> {
         if (document.querySelectorAll('main').length !== 1) issues.push('jumlah main bukan 1');
         if (document.documentElement.scrollWidth > window.innerWidth) issues.push('ada gulir horizontal');
 
-        for (const field of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input:not([type=hidden]), select')) {
+        // <select hidden> hanya menyimpan nilai; isian pencarian penggantinya ikut diperiksa di sini.
+        for (const field of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input:not([type=hidden]), select:not([hidden])')) {
             if (!field.labels?.length) issues.push(`isian tanpa label: ${field.name}`);
         }
 

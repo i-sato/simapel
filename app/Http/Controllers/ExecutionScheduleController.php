@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Execution\Training;
 use App\Domain\Shared\DateRange;
 use App\Http\Support\OverlappingExecutions;
 use App\Models\ExecutionRecord;
+use App\Models\TrainingRecord;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Data jadwal untuk formulir pelaksanaan: angka pada kalender dan daftar irisan.
+ * Data untuk formulir pelaksanaan: angka pada kalender, daftar irisan, dan batch berikutnya.
  */
 final class ExecutionScheduleController extends Controller
 {
@@ -32,6 +34,22 @@ final class ExecutionScheduleController extends Controller
             ->filter();
 
         return response()->json((object) $window->countPerDay($periods));
+    }
+
+    /**
+     * Batch berikutnya untuk tema `tema` pada tahun anggaran `tahun`, tanpa menghitung pelatihan `kecuali`.
+     */
+    public function nextBatch(Request $request): JsonResponse
+    {
+        $data = $request->validate(['tema' => ['required', 'integer'], 'tahun' => ['required', 'integer'], 'kecuali' => ['nullable', 'integer']]);
+
+        $highest = TrainingRecord::query()
+            ->where('theme_id', $data['tema'])
+            ->whereRelation('execution.fiscalYear', 'year', $data['tahun'])
+            ->when($data['kecuali'] ?? null, fn ($query, $id) => $query->whereKeyNot($id))
+            ->max('batch');
+
+        return response()->json(['batch' => Training::nextBatch(is_numeric($highest) ? (int) $highest : null)]);
     }
 
     public function overlaps(Request $request): View

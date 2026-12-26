@@ -2,7 +2,7 @@
 
 Dokumen ini adalah titik awal bagi siapa pun yang melanjutkan proyek. Perbarui di setiap PR yang mengubah status.
 
-## Status saat ini (26 Desember 2026): perombakan total, tahap 7 dari 8
+## Status saat ini (27 Desember 2026): perombakan total, tahap 7 dari 8 selesai
 
 Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md), dan tahap pembangunannya di [rencana-demo.md](rencana-demo.md). Modul bisnis versi 0.1.0 sudah dihapus (ADR 0012) dan hanya tersedia melalui tag `v0.1.0`. SIMAPEL belum pernah dipasang dan belum berisi data asli.
 
@@ -17,14 +17,15 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Tahap 4: pendaftaran dan persiapan | Selesai dan sudah di-merge ([perubahan 0026](perubahan/0026-pendaftaran-dan-persiapan.md)) |
 | Tahap 5: pertanggungjawaban | Selesai dan sudah di-merge ([perubahan 0027](perubahan/0027-pertanggungjawaban.md)) |
 | Tahap 6: hasil dan PK | Selesai dan sudah di-merge ([perubahan 0028](perubahan/0028-hasil-dan-pk.md)) |
-| Tahap 7: kalender dan dasbor | Selesai, menunggu review ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
+| Tahap 7: kalender dan dasbor | Selesai dan sudah di-merge ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
+| Perbaikan dari uji manual | Berjalan: [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sudah di-merge; [0031](perubahan/0031-isian-nip-angka.md) dan [0032](perubahan/0032-tema-pelatihan.md) menunggu merge |
 | Tahap 8: uji seluruh alur dan dokumentasi | Belum dimulai |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B68 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B72 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 
@@ -70,10 +71,11 @@ Tanggal keputusan awal: 4 November 2026.
 
 ## Langkah berikutnya
 
-1. Tinjau dan merge PR tahap 7 dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md), termasuk bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md).
+1. Jawab bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md) dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md).
 2. Uji manual seluruh fitur oleh pemilik proyek dari database kosong (`make fresh`, lalu `make user`), kemudian kerjakan tahap 8 di [rencana-demo.md](rencana-demo.md).
 3. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
-4. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
+4. Jawab pertanyaan pada masukan P1 dan P2 di [rencana-pengembangan.md](rencana-pengembangan.md) sebelum fiturnya dibuat.
+5. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
 
 ## Cara melanjutkan
 

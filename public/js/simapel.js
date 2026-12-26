@@ -121,6 +121,32 @@ document.querySelectorAll('[data-close-dialog]').forEach(function (button) {
     closeOnOutsideClick(dialog, function () { dialog.close(); });
 });
 
+// data-digits="id-catatan": isian hanya menerima angka. Server tetap memeriksa ulang.
+document.querySelectorAll('[data-digits]').forEach(function (input) {
+    var note = document.getElementById(input.dataset.digits);
+    var maxLength = input.maxLength;
+
+    // Batas bawaan memotong tempelan sebelum spasinya dibuang, mis. "19850101 201001 1 001".
+    input.removeAttribute('maxlength');
+    input.addEventListener('input', function () {
+        var typed = input.value;
+        var digits = typed.replace(/[^0-9]/g, '');
+        var caret = typed.slice(0, input.selectionStart).replace(/[^0-9]/g, '').length;
+        var isOnlySpacing = /^[0-9\s.-]*$/.test(typed);
+
+        note.textContent = isOnlySpacing ? '' : 'NIP hanya menerima angka.';
+
+        if (digits.length > maxLength) {
+            note.textContent = 'NIP maksimal ' + maxLength + ' digit. Kelebihannya tidak dimasukkan.';
+            digits = digits.slice(0, maxLength);
+        }
+        if (digits !== typed) {
+            input.value = digits;
+            input.setSelectionRange(caret, caret);
+        }
+    });
+});
+
 // Baris linimasa dapat dilipat per lokasi.
 document.querySelectorAll('[data-collapse]').forEach(function (button) {
     button.hidden = false;
@@ -135,13 +161,20 @@ document.querySelectorAll('.password-toggle').forEach(function (button) {
     var input = document.getElementById(button.getAttribute('aria-controls'));
     var icons = button.querySelectorAll('.icon');
 
-    button.hidden = false;
-    button.addEventListener('click', function () {
-        var show = input.type === 'password';
+    function setVisible(show) {
         input.type = show ? 'text' : 'password';
         button.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         icons[0].toggleAttribute('hidden', show);
         icons[1].toggleAttribute('hidden', !show);
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', function () {
+        setVisible(input.type === 'password');
+    });
+    // Dikirim sebagai teks biasa, isian dapat tersimpan di riwayat isian browser.
+    input.form.addEventListener('submit', function () {
+        setVisible(false);
     });
 });
 

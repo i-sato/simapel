@@ -14,6 +14,7 @@
 @section('title', $title)
 
 @push('scripts')
+<script src="{{ \App\View\Asset::url('js/combobox.js') }}" defer></script>
 <script src="{{ \App\View\Asset::url('js/execution-form.js') }}" defer></script>
 @endpush
 
@@ -35,7 +36,8 @@
 <form method="POST" action="{{ $execution ? route('executions.update', $execution) : route('executions.store') }}" id="execution-form"
       data-years="{{ $years->mapWithKeys(fn ($year) => [$year->year => $year->isActive()])->toJson() }}"
       data-current-year="{{ now()->year }}" data-execution="{{ $execution?->id }}"
-      data-overlaps-url="{{ route('executions.overlaps') }}" data-counts-url="{{ route('executions.day-counts') }}">
+      data-overlaps-url="{{ route('executions.overlaps') }}" data-counts-url="{{ route('executions.day-counts') }}"
+      data-batch-url="{{ route('executions.next-batch') }}" data-themes-url="{{ route('themes.options') }}">
     @csrf
     @if ($execution)
         @method('PUT')
