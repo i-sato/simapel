@@ -2,21 +2,27 @@
 
 namespace Tests\Unit\Application\Execution;
 
+use App\Application\Execution\AssignmentGuard;
 use App\Application\Execution\ExecutionAudit;
 use App\Application\Execution\ExecutionInput;
 use App\Application\Execution\ReviewPlan;
 use App\Application\Execution\SaveExecution;
 use App\Application\Execution\TrainingFactory;
 use App\Application\Execution\TrainingInput;
+use App\Application\Execution\UpdateFacilitationLetter;
 use App\Application\Shared\Exceptions\AccessDenied;
 use App\Application\Shared\SuperAdminGuard;
 use App\Domain\Audit\AuditEventType;
 use App\Domain\Execution\DeliveryMode;
 use App\Domain\Execution\Execution;
 use App\Domain\Execution\InvalidExecution;
+use App\Domain\Execution\LetterStatus;
+use App\Domain\Execution\Logistics;
 use App\Domain\Execution\PlanStatus;
+use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingLevel;
 use App\Domain\Identity\Role;
+use App\Domain\Partner\Partner;
 use App\Domain\Shared\WorkRegion;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
@@ -26,6 +32,7 @@ use Tests\Support\Fakes\InMemoryAcademyRepository;
 use Tests\Support\Fakes\InMemoryAuditTrail;
 use Tests\Support\Fakes\InMemoryExecutionRepository;
 use Tests\Support\Fakes\InMemoryFiscalYearRepository;
+use Tests\Support\Fakes\InMemoryPartnerRepository;
 use Tests\Support\Fakes\InMemoryUserAccountRepository;
 
 final class ExecutionUseCasesTest extends TestCase
@@ -44,6 +51,10 @@ final class ExecutionUseCasesTest extends TestCase
 
     private ReviewPlan $review;
 
+    private UpdateFacilitationLetter $letters;
+
+    private InMemoryPartnerRepository $partners;
+
     private int $superAdmin;
 
     private int $gta;
@@ -60,10 +71,13 @@ final class ExecutionUseCasesTest extends TestCase
 
         $guard = new SuperAdminGuard($this->users);
         $audit = new ExecutionAudit($this->audit);
+        $this->partners = new InMemoryPartnerRepository;
+        $assignments = new AssignmentGuard($this->users, $this->partners);
         $this->save = new SaveExecution(
-            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies), $audit,
+            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies, $assignments), $assignments, $audit,
             new ImmediateTransaction, new FixedClock(new DateTimeImmutable('2026-04-01')),
         );
+        $this->letters = new UpdateFacilitationLetter($guard, $this->executions, $assignments, $audit, new ImmediateTransaction);
         $this->review = new ReviewPlan($guard, $this->executions, $audit, new ImmediateTransaction);
     }
 
@@ -263,6 +277,92 @@ final class ExecutionUseCasesTest extends TestCase
         }
     }
 
+    public function test_five_themes_with_waves_admins_and_instructors_are_kept(): void
+    {
+        // Contoh lima tema DTA di Politeknik Negeri Cilacap, dengan orang fiktif.
+        $admin = $this->users->seed('999900000000000951');
+        $partner = $this->partners->insert(new Partner(null, 'Politeknik Negeri Cilacap', WorkRegion::JawaTengah), $this->superAdmin);
+        $trainings = array_map(fn (int $quota): TrainingInput => new TrainingInput(
+            $this->gta, "Tema {$quota}", TrainingLevel::Basic, startsOn: new DateTimeImmutable('2026-05-04'), endsOn: new DateTimeImmutable('2026-05-07'),
+            registrationQuota: $quota, participantListUrl: 'https://contoh.test/peserta', adminIds: [$admin],
+            instructors: [['name' => 'Pengajar Uji', 'institution' => 'Kampus Uji']],
+            waves: [$this->wave('2026-04-20', '2026-05-06'), $this->wave('2026-04-01', '2026-04-15')],
+            regionTargets: [['area' => 'Kab. Cilacap', 'participants' => 30]],
+        ), [123, 86, 90, 208, 242]);
+
+        $id = $this->save->create($this->superAdmin, new ExecutionInput(
+            'Politeknik Negeri Cilacap', DeliveryMode::Onsite, $trainings, null, WorkRegion::JawaTengah,
+            new DateTimeImmutable('2026-05-04'), new DateTimeImmutable('2026-05-08'),
+            partnerIds: [$partner], committeeIds: [$admin, $this->superAdmin], logistics: new Logistics('Gedung Uji', localCommitteeCount: 4),
+        ), submit: true);
+
+        $stored = $this->stored($id);
+        $this->assertSame([123, 86, 90, 208, 242], array_map(fn (Training $training): ?int => $training->enrolment->quota, $stored->trainings));
+        $this->assertSame('2026-04-01', $stored->trainings[4]->enrolment->waves[0]->period->start->format('Y-m-d'));
+        $this->assertSame('Kampus Uji', $stored->trainings[0]->instructors[0]->institution);
+        $this->assertSame(LetterStatus::NotCreated, $stored->letter($partner)->status);
+        $this->assertCount(2, $stored->committeeIds);
+        $this->assertStringNotContainsString('Uji', (string) json_encode(array_column($this->audit->events, 'context')));
+    }
+
+    public function test_nested_rows_point_to_their_own_field(): void
+    {
+        $training = fn (mixed ...$values): ExecutionInput => $this->input([4 => new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, ...$values)]);
+        $cases = [
+            'trainings.4.waves.2.closes_on' => $training(waves: [2 => $this->wave('2026-04-20', '2026-04-10')]),
+            'trainings.4.instructors.1.name' => $training(instructors: [1 => ['name' => null, 'institution' => 'Kampus Uji']]),
+            'trainings.4.region_targets.0.participants' => $training(regionTargets: [['area' => 'DIY', 'participants' => null]]),
+            'trainings.4.admin_ids.3' => $training(adminIds: [3 => 999]),
+            'trainings.4.registration_quota' => $training(registrationQuota: 0),
+        ];
+
+        foreach ($cases as $field => $input) {
+            $this->assertRejected($field, fn () => $this->save->create($this->superAdmin, $input, submit: false));
+        }
+    }
+
+    public function test_inactive_employees_cannot_be_newly_assigned_but_may_stay(): void
+    {
+        $employee = $this->users->seed('999900000000000952');
+        $input = fn (?int $id = null): ExecutionInput => new ExecutionInput(
+            'Kab. Jepara', DeliveryMode::Online, [new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, $id, adminIds: [$employee])], committeeIds: [$employee],
+        );
+        $id = $this->save->create($this->superAdmin, $input(), submit: false);
+        $this->users->setActive($employee, false);
+
+        $this->save->update($this->superAdmin, $id, $input(101), submit: false);
+        $this->assertEvents([AuditEventType::ExecutionCreated]);
+
+        $this->assertRejected('committee_ids', fn () => $this->save->create($this->superAdmin, $input(), submit: false));
+        $this->assertRejected('trainings.0.admin_ids.0', fn () => $this->save->join($this->superAdmin, $id, $input()->trainings));
+        $this->assertRejected('partner_ids', fn () => $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Online, [$this->training()], partnerIds: [99]), submit: false));
+    }
+
+    public function test_letter_is_updated_per_partner_even_while_the_plan_is_submitted(): void
+    {
+        $employee = $this->users->seed('999900000000000953');
+        $first = $this->partners->insert(new Partner(null, 'Mitra Uji A', WorkRegion::Diy), $this->superAdmin);
+        $second = $this->partners->insert(new Partner(null, 'Mitra Uji B', WorkRegion::Diy), $this->superAdmin);
+        $start = new DateTimeImmutable('2026-05-04');
+        $id = $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Online, [$this->training()], null, WorkRegion::Diy, $start, $start, [$first, $second]), submit: true);
+
+        $this->letters->handle($this->superAdmin, $id, $second, LetterStatus::Sent, $employee, 'https://contoh.test/spf');
+        $this->letters->handle($this->superAdmin, $id, $second, LetterStatus::Sent, $employee, 'https://contoh.test/spf');
+
+        $this->assertSame(LetterStatus::NotCreated, $this->stored($id)->letter($first)->status);
+        $this->assertSame($employee, $this->stored($id)->letter($second)->creatorId);
+        $this->assertEvents([AuditEventType::ExecutionCreated, AuditEventType::ExecutionPlanSubmitted, AuditEventType::FacilitationLetterUpdated]);
+        $this->assertStringNotContainsString('contoh.test', (string) json_encode($this->audit->events));
+
+        $this->assertRejected('partner_ids', fn () => $this->letters->handle($this->superAdmin, $id, 99, LetterStatus::Draft, null, null));
+        $this->assertRejected('partner_ids', fn () => $this->letters->handle($this->superAdmin, 99, $first, LetterStatus::Draft, null, null));
+        $this->assertRejected('creator_id', fn () => $this->letters->handle($this->superAdmin, $id, $first, LetterStatus::Draft, 999, null));
+        $this->assertRejected('letter_url', fn () => $this->letters->handle($this->superAdmin, $id, $first, LetterStatus::Draft, null, 'http://contoh.test'));
+
+        $this->expectException(AccessDenied::class);
+        $this->letters->handle($employee, $id, $first, LetterStatus::Draft, null, null);
+    }
+
     public function test_unknown_execution_and_unauthorised_actor_are_rejected(): void
     {
         $this->assertRejected('plan', fn () => $this->review->approve($this->superAdmin, 99));
@@ -287,6 +387,14 @@ final class ExecutionUseCasesTest extends TestCase
         }
 
         $this->assertSame([], $this->executions->executions);
+    }
+
+    /**
+     * @return array{opens_on: DateTimeImmutable, closes_on: DateTimeImmutable, url: string}
+     */
+    private function wave(string $opensOn, string $closesOn): array
+    {
+        return ['opens_on' => new DateTimeImmutable($opensOn), 'closes_on' => new DateTimeImmutable($closesOn), 'url' => 'https://contoh.test/daftar'];
     }
 
     private function approved(string $location = 'Kab. Jepara'): int

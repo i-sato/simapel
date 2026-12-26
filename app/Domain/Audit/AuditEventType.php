@@ -31,6 +31,7 @@ enum AuditEventType: string
     case ExecutionPlanSubmitted = 'execution.plan_submitted';
     case ExecutionPlanApproved = 'execution.plan_approved';
     case ExecutionPlanReturned = 'execution.plan_returned';
+    case FacilitationLetterUpdated = 'facilitation_letter.updated';
     case TrainingCancelled = 'training.cancelled';
     case TrainingRestored = 'training.restored';
 
@@ -62,6 +63,7 @@ enum AuditEventType: string
             self::ExecutionPlanSubmitted => 'Rencana diajukan',
             self::ExecutionPlanApproved => 'Rencana ditetapkan',
             self::ExecutionPlanReturned => 'Rencana dikembalikan',
+            self::FacilitationLetterUpdated => 'SPF diperbarui',
             self::TrainingCancelled => 'Pelatihan dibatalkan',
             self::TrainingRestored => 'Pelatihan dipulihkan',
         };

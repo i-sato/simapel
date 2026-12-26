@@ -9,6 +9,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
@@ -66,6 +67,16 @@ class User extends Authenticatable
             'password_changed_at' => 'immutable_datetime',
             'last_login_at' => 'immutable_datetime',
         ];
+    }
+
+    /**
+     * Pelaksanaan yang menugaskan pegawai ini sebagai panitia balai.
+     *
+     * @return BelongsToMany<ExecutionRecord, $this>
+     */
+    public function committeeExecutions(): BelongsToMany
+    {
+        return $this->belongsToMany(ExecutionRecord::class, 'execution_committees', 'user_id', 'execution_id');
     }
 
     public function nipValue(): Nip
