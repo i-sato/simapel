@@ -203,7 +203,9 @@
                 "@auth",
                 "@dashboard",
                 "@pegawai",
-                "@mitra"
+                "@mitra",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -225,7 +227,9 @@
                 "@pelaksanaan",
                 "@tahun-anggaran",
                 "@audit",
-                "@bukti-standar"
+                "@bukti-standar",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -239,7 +243,9 @@
                 "@pelaksanaan",
                 "@tahun-anggaran",
                 "@audit",
-                "@bukti-standar"
+                "@bukti-standar",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -251,7 +257,9 @@
                 "@pegawai",
                 "@mitra",
                 "@audit",
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -341,7 +349,9 @@
             "pattern": "app/Domain/FiscalYear/**",
             "tags": [
                 "@tahun-anggaran",
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -361,7 +371,9 @@
             "tags": [
                 "@tahun-anggaran",
                 "@pelaksanaan",
-                "@dashboard"
+                "@dashboard",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -392,7 +404,8 @@
             "pattern": "app/Domain/Execution/**",
             "tags": [
                 "@pelaksanaan",
-                "@pegawai"
+                "@pegawai",
+                "@hasil-peserta"
             ]
         },
         {
@@ -408,7 +421,9 @@
                 "@tahun-anggaran",
                 "@mitra",
                 "@pegawai",
-                "@bukti-standar"
+                "@bukti-standar",
+                "@hasil-peserta",
+                "@target-pk"
             ]
         },
         {
@@ -417,13 +432,15 @@
                 "@pelaksanaan",
                 "@dashboard",
                 "@pegawai",
-                "@mitra"
+                "@mitra",
+                "@hasil-peserta"
             ]
         },
         {
             "pattern": "app/Models/TrainingRecord.php",
             "tags": [
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@hasil-peserta"
             ]
         },
         {
@@ -566,6 +583,83 @@
             "pattern": "resources/views/standard-evidences/**",
             "tags": [
                 "@bukti-standar"
+            ]
+        },
+        {
+            "pattern": "app/Domain/Result/**",
+            "tags": [
+                "@hasil-peserta",
+                "@target-pk",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Application/Result/**",
+            "tags": [
+                "@hasil-peserta"
+            ]
+        },
+        {
+            "pattern": "app/Models/TrainingResultRecord.php",
+            "tags": [
+                "@hasil-peserta",
+                "@target-pk",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/ResultController.php",
+            "tags": [
+                "@hasil-peserta"
+            ]
+        },
+        {
+            "pattern": "app/Http/Requests/ResultRequest.php",
+            "tags": [
+                "@hasil-peserta"
+            ]
+        },
+        {
+            "pattern": "resources/views/results/**",
+            "tags": [
+                "@hasil-peserta"
+            ]
+        },
+        {
+            "pattern": "app/Domain/Performance/**",
+            "tags": [
+                "@target-pk"
+            ]
+        },
+        {
+            "pattern": "app/Application/Performance/**",
+            "tags": [
+                "@target-pk"
+            ]
+        },
+        {
+            "pattern": "app/Models/PerformanceIndicatorRecord.php",
+            "tags": [
+                "@target-pk",
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/PerformanceIndicatorController.php",
+            "tags": [
+                "@target-pk"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/RecordedPassing.php",
+            "tags": [
+                "@target-pk"
+            ]
+        },
+        {
+            "pattern": "resources/views/performance-indicators/**",
+            "tags": [
+                "@target-pk"
             ]
         }
     ],
