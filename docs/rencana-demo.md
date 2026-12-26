@@ -42,7 +42,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 1. Pembersihan | Hapus modul lama, tabel, rute, tampilan, dan tesnya; catat ADR; tandai ADR lama yang digantikan | Login, pegawai, mitra, dan log audit berjalan; tidak ada kode mati |
 | 2. Tema baru | Token warna, Poppins, topbar, navigasi, formulir, tabel | Semua halaman yang tersisa memakai tema baru dan lolos uji aksesibilitas dasar |
 | 3. Pelaksanaan dan pelatihan | Tahun anggaran dan akademi, pembuatan tahun anggaran otomatis, formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
-| 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
+| 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, admin utama, pengajar, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
 | 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, peringatan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
@@ -58,11 +58,13 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 |---|---|
 | `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
 | `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
-| `executions` | Tahun anggaran, periode, lokasi, wilayah, mode, status rencana, tempat, jumlah panda, penyedia katering dan penginapan |
-| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, sertifikasi |
+| `executions` | Tahun anggaran, periode, lokasi, wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
+| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
+| `training_admins` | Pegawai yang menjadi admin utama Digitalent |
+| `training_instructors` | Nama dan institusi pengajar |
 | `registration_waves` | Tanggal buka, tanggal tutup, tautan |
 | `region_quotas` | Wilayah atau kabupaten/kota dan kuotanya |
-| `facilitation_letters` | SPF: mitra, status, tautan |
+| `facilitation_letters` | SPF: mitra, pembuat, status, tautan |
 | `execution_committees` | Pegawai yang menjadi panitia |
 | `accountability_items` | Bukti pertanggungjawaban dan tautan bukti |
 | `accountability_templates` | Daftar bukti standar |

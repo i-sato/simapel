@@ -18,7 +18,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 
 | Termasuk | Tidak termasuk saat ini |
 |---|---|
-| Jadwal pelaksanaan berdasarkan tanggal dan lokasi | Honor pengajar (ditunda) |
+| Jadwal pelaksanaan berdasarkan tanggal dan lokasi | Honor pengajar (belum diputuskan, B31) |
 | SPF, BAP, SK, dan ST | Data perorangan peserta (tetap di *spreadsheet* daftar peserta) |
 | Katering dan penginapan untuk pelatihan luring | Penyimpanan berkas; bukti berupa tautan |
 | Jumlah pendaftar, diterima, *onboarding*, dan lulus | *Assessment* dan penerbitan sertifikat (ADR 0007) |
@@ -58,6 +58,10 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B26 | Riwayat kepanitiaan pegawai dilihat dari detail pegawai sesuai tahun anggaran yang dipilih. Nama panitia di detail pelaksanaan dapat diklik menuju detail itu. |
 | B27 | Peringatan jadwal panitia belum dibuat. Kebutuhannya dicatat sebagai masukan di bagian 4.3. |
 | B28 | Daftar yang disalin otomatis ke setiap pelaksanaan dan pelatihan dinamai "Daftar bukti standar". Di antarmuka, isinya disebut "bukti", bukan "objek". |
+| B29 | Kolom berkas jadwal yang belum tercakup ditambahkan ke rancangan (Tabel 15), termasuk pembuat SPF, admin utama Digitalent, dan ketentuan pelatihan. |
+| B30 | Admin utama Digitalent dicatat pada setiap pelatihan. Awalnya satu orang, dan dapat ditambah. Tugasnya mengurus tautan pelatihan dan merekap daftar peserta. |
+| B31 | Pengajar dicatat beserta institusinya, tanpa honor. Fitur honor seperti *sheet* "Pengajar" belum diputuskan. |
+| B32 | Setiap pelatihan dapat memuat tautan daftar peserta. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -128,6 +132,57 @@ Aturan pada pelaksanaan:
 - Tahun anggaran terisi otomatis dari tanggal mulai (B21). Rencana Januari 2027 yang disusun pada Desember 2026 masuk TA 2027.
 - Bila tahun anggaran tujuan masih Persiapan, rencana dapat disimpan sebagai draf, tetapi belum dapat diajukan (Usulan).
 - Bila tanggal selesai melewati 15 Desember, SIMAPEL menampilkan pemberitahuan tutup buku dan tetap mengizinkan penyimpanan (B23).
+
+### 3.2 Petugas dan Ketentuan Pelatihan
+
+Isian berikut melengkapi pelatihan (B29 sampai B32). Penempatan dan nilai awalnya Usulan.
+
+- **Admin utama Digitalent**: dipilih dari data pegawai, satu orang atau lebih.
+- **Pengajar**: nama dan institusi, satu orang atau lebih, tanpa honor.
+- **Tautan daftar peserta**: opsional. SIMAPEL hanya menyimpan tautannya, bukan isi daftarnya.
+- **Ketentuan pelatihan**: kelompok pilihan pada Tabel 14. Nilai awalnya mengikuti isi berkas TA 2026, sehingga pengguna hanya mengubah yang berbeda.
+
+**Tabel 14** Ketentuan Pelatihan
+
+| Isian | Pilihan | Nilai awal |
+|---|---|---|
+| Metode pelaksanaan | Swakelola, Mitra | Swakelola |
+| Sasaran peserta | Umum, Disabilitas | Umum |
+| Zonasi | Wilayah kerja, Nasional | Wilayah kerja |
+| Alur seleksi | Administrasi; Administrasi lalu substansi; Substansi lalu administrasi | Administrasi |
+| *Mid test* | Ya, Tidak | Tidak |
+| JP per materi tercantum di silabus | Ya, Tidak | Ya |
+| Sertifikasi | Global, SKKNI, Industri, Tidak ada | Tidak ada |
+| LSP | Teks; tampil bila ada sertifikasi | Kosong |
+| *Certificate of completion* menampilkan nilai | Ya, Tidak | Tidak |
+
+SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap ditunda (ADR 0007).
+
+### 3.3 Cakupan Kolom Berkas Jadwal
+
+**Tabel 15** Kolom *Sheet* "Jadwal DTS" dan Tempatnya di SIMAPEL
+
+| Kolom | Tempat di SIMAPEL |
+|---|---|
+| Tanggal (periode), lokasi | Pelaksanaan |
+| Batch lokasi | Perlu konfirmasi (T12) |
+| Akademi, tema, batch akademi, level, target peserta, tanggal pelaksanaan | Pelatihan |
+| SPF, pembuat SPF | SPF per mitra: status, tautan, dan pembuat |
+| *Venue* pembukaan dan pelatihan | Tempat pembukaan (opsional) dan tempat pelatihan |
+| Katering, penginapan | Penyedia pada pelaksanaan, buktinya di pertanggungjawaban |
+| Tanggal surat tugas panitia balai | Tanggal dokumen pada bukti ST Panitia |
+| Nama dan jumlah panitia internal | Panitia balai; jumlahnya dihitung |
+| Jumlah panda | Jumlah panitia daerah |
+| Admin utama Digitalent, pengajar 1 dan 2 beserta institusinya | Pelatihan (B30, B31) |
+| Silabus, JP per materi di silabus | Pelatihan |
+| LSP, sertifikasi, *certificate of completion*, pelaksanaan, peserta, zonasi, alur seleksi, *mid test* | Ketentuan pelatihan (Tabel 14) |
+| Kuota pendaftar | Kuota per wilayah |
+| Tanggal dan tautan pendaftaran | Gelombang pendaftaran |
+| Pendaftar, diterima, *onboarding*, lulus (L, P, total) | Hasil peserta |
+| 10% kehadiran *onboarding* | Tidak dibuat terpisah; batas *onboarding* TA 2026 adalah 90% modul (B6) |
+| Sertifikasi dan kompeten beserta persentasenya, belum kompeten | Hasil peserta; persentase dan belum kompeten dihitung |
+
+Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
 
 ## 4. Alur dari Rencana sampai Laporan
 
@@ -254,8 +309,8 @@ Daftar bukti standar dapat diubah melalui pengaturan tanpa mengubah kode.
 
 Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. SPF dan silabus ikut dihitung dalam kelengkapan.
 
-- SPF: mitra penerima, status, dan tautan.
-- Panitia balai, jumlah panda, tempat, serta nama penyedia katering dan penginapan.
+- SPF: mitra penerima, pembuat, status, dan tautan.
+- Panitia balai, jumlah panda, tempat pelatihan dan pembukaan, serta nama penyedia katering dan penginapan.
 - Silabus dan hasil peserta.
 
 ### 6.3 Ketentuan
@@ -349,8 +404,9 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 | T2 | Apa saja indikator dan angka target PK 2026? | Diisi manual setelah tersedia |
 | T5 | Selain batas tutup buku (B24), berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat per akademi |
 | T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
-| T8 | Apakah jumlah kelas dan pengajar per kelas perlu dicatat? | Dicatat sebagai keterangan pelatihan |
+| T8 | Apakah jumlah kelas dan pembagian pengajar per kelas perlu dicatat? | Pengajar dicatat per pelatihan, tanpa pembagian kelas (B31) |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
+| T12 | Apakah "batch lokasi" berarti urutan kegiatan di lokasi yang sama? | Belum ditampilkan di layar |
 
 T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 
@@ -373,7 +429,7 @@ Pembatasan peran harus sudah berlaku sebelum data asli dimasukkan.
 
 ## 11. Pelindungan Data
 
-- SIMAPEL hanya menyimpan jumlah peserta. Nama dan identitas peserta tetap di *spreadsheet* daftar peserta.
+- SIMAPEL hanya menyimpan jumlah peserta. Nama dan identitas peserta tetap di *spreadsheet* daftar peserta, yang dapat ditautkan (B32). Akses *spreadsheet* itu harus dibatasi pada petugas terkait.
 - Nama panitia, admin, dan pengajar adalah data pribadi. Data ini dibatasi pada keperluan penugasan dan dicatat di [kepatuhan-pdp.md](../kepatuhan-pdp.md) saat fiturnya dibuat.
 - BAP, SK, dan ST dapat memuat nama atau NIP. Berkas yang ditautkan perlu dibatasi aksesnya di layanan penyimpanan, karena SIMAPEL tidak dapat mengatur izin berkas tersebut.
 - Rancangan ini perlu ditinjau Pejabat Pelindungan Data Pribadi atau bagian hukum. Dokumen ini bukan pernyataan kepatuhan.

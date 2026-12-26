@@ -2,7 +2,7 @@
 
 - Branch: `docs/tinjauan-desain-stitch`
 - Tanggal: 26 Desember 2026
-- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54 layar revisi) dan memperbaiki promptnya
+- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54 dan 58 layar revisi) dan memperbaiki promptnya
 
 ## Ringkasan
 
@@ -10,13 +10,14 @@
   - Prompt 0 memuat satu set data contoh untuk semua layar, isi menu akun, serta aturan ikon, teks, dan aksesibilitas.
   - Prompt 1 sampai 8 diperjelas pada bagian yang hasilnya keliru.
   - Prompt 9 sampai 12 ditambahkan untuk layar yang belum ada: daftar, penetapan rencana, SPF, pelatihan mandiri, masuk, menu akun, memuat, galat, dan konfirmasi.
-  - Koreksi pertama (K0 sampai K8) sudah diterapkan di Stitch. Bagian "Koreksi Hasil Kedua" (R0 sampai R5) berisi teks siap kirim untuk sisa temuan.
+  - Koreksi K0 sampai K8 dan R0 sampai R5 sudah diterapkan di Stitch. Bagian "Koreksi Hasil Ketiga" (R6 dan R7) menambahkan kolom berkas jadwal yang belum ada di layar.
   - Daftar pemeriksaan diperluas.
 - Dasbor mendapat panel "Pelatihan selesai" dengan diagram donat status pelatihan dan kelulusan, atas permintaan pemilik proyek. [Alur bisnis](../proses-bisnis/alur-bisnis-baru.md) ikut diperbarui.
 - Tahun anggaran dan akademi dirancang di alur bisnis bagian 3.1, sesuai keputusan B20 sampai B23: tahun berikutnya dibuat otomatis mulai 15 Desember dengan status Persiapan, dan tahun anggaran pelaksanaan mengikuti tanggal mulai. Layarnya ada di Prompt 11.
 - Dasbor memperingatkan bukti yang belum lengkap menjelang tutup buku 15 Desember, mulai 1 Desember (B24 dan B25).
 - Detail pegawai menampilkan riwayat kepanitiaan per tahun anggaran (B26). Tanggal tugas dan peringatan jadwal panitia dicatat sebagai masukan (B27).
 - "Daftar objek bawaan" dinamai ulang menjadi "Daftar bukti standar", dan kata "objek" di antarmuka menjadi "bukti" (B28).
+- Seluruh kolom *sheet* "Jadwal DTS" dipetakan ke SIMAPEL. Yang ditambahkan: pembuat SPF, admin utama Digitalent, pengajar tanpa honor, tautan daftar peserta, dan ketentuan pelatihan (B29 sampai B32). Arti "batch lokasi" menunggu konfirmasi (T12).
 - [Rencana demo](../rencana-demo.md) dan [serah terima](../serah-terima.md) disesuaikan, termasuk tahap 2 yang menunggu desain final.
 
 Belum ada kode aplikasi yang diubah. Pembangunan menunggu desain dinyatakan final.
@@ -54,7 +55,7 @@ Sebagian besar temuan pertama sudah diperbaiki. Sisanya:
 
 ## Cara menguji
 
-Hanya dokumentasi. Kirim R0 sampai R5 ke proyek Stitch yang ada, lalu periksa hasilnya dengan daftar di akhir dokumen prompt.
+Hanya dokumentasi. Kirim R6 dan R7 ke proyek Stitch yang ada, lalu periksa hasilnya dengan daftar di akhir dokumen prompt.
 
 ## Area UI terdampak
 
@@ -62,5 +63,7 @@ Tidak ada.
 
 ## Keamanan & data pribadi
 
-- Tidak ada nama orang, NIP, atau data peserta. Nama pegawai dan penyedia memakai penanda, misalnya "[Nama pegawai 1]".
+- Data pribadi baru yang dirancang: nama pembuat SPF, admin utama, dan pengajar. Belum ada yang disimpan; [kepatuhan-pdp.md](../kepatuhan-pdp.md) diperbarui saat fiturnya dibuat.
+- Tautan daftar peserta mengarah ke berkas berisi data pribadi. SIMAPEL hanya menyimpan tautannya, dan akses berkasnya harus dibatasi di layanan penyimpanan.
+- Tidak ada nama orang, NIP, atau data peserta di dokumen ini. Nama pegawai dan penyedia memakai penanda, misalnya "[Nama pegawai 1]".
 - Hasil ekspor Stitch belum disertakan di PR ini.
