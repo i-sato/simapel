@@ -62,6 +62,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B30 | Admin utama Digitalent dicatat pada setiap pelatihan. Awalnya satu orang, dan dapat ditambah. Tugasnya mengurus tautan pelatihan dan merekap daftar peserta. |
 | B31 | Pengajar dicatat beserta institusinya, tanpa honor. Fitur honor seperti *sheet* "Pengajar" belum diputuskan. |
 | B32 | Setiap pelatihan dapat memuat tautan daftar peserta. |
+| B33 | Batch lokasi menjadi isian opsional pada pelaksanaan. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -135,7 +136,7 @@ Aturan pada pelaksanaan:
 
 ### 3.2 Petugas dan Ketentuan Pelatihan
 
-Isian berikut melengkapi pelatihan (B29 sampai B32). Penempatan dan nilai awalnya Usulan.
+Isian berikut melengkapi pelatihan (B29 sampai B33). Penempatan dan nilai awalnya Usulan.
 
 - **Admin utama Digitalent**: dipilih dari data pegawai, satu orang atau lebih.
 - **Pengajar**: nama dan institusi, satu orang atau lebih, tanpa honor.
@@ -165,7 +166,7 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 | Kolom | Tempat di SIMAPEL |
 |---|---|
 | Tanggal (periode), lokasi | Pelaksanaan |
-| Batch lokasi | Perlu konfirmasi (T12) |
+| Batch lokasi (kolom D) | Pelaksanaan, opsional (B33) |
 | Akademi, tema, batch akademi, level, target peserta, tanggal pelaksanaan | Pelatihan |
 | SPF, pembuat SPF | SPF per mitra: status, tautan, dan pembuat |
 | *Venue* pembukaan dan pelatihan | Tempat pembukaan (opsional) dan tempat pelatihan |
@@ -263,8 +264,9 @@ Masukan untuk pengembangan berikutnya, **belum dibuat** (B27):
 | Diterima | L, P | Tidak melebihi pendaftar |
 | *Onboarding* | L, P | Tidak melebihi diterima; definisi TA 2026: minimal 90% modul |
 | Lulus | L, P | Tidak melebihi *onboarding*; seluruh modul selesai |
-| Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi |
+| Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi; tidak melebihi lulus (Usulan) |
 | Kompeten | Jumlah | Tidak melebihi peserta sertifikasi |
+| Belum kompeten | Dihitung | Peserta sertifikasi dikurangi kompeten |
 
 Ketentuan pengisian (Usulan):
 
@@ -372,7 +374,10 @@ Target diisi manual per tahun anggaran (B10). Satu tahun dapat memiliki beberapa
 | Capaian indikator jumlah | Realisasi ÷ target × 100% |
 | Capaian indikator persentase | Persentase realisasi ÷ persentase target × 100% |
 | Persentase lulus | Lulus ÷ *onboarding* × 100% |
+| Persentase sertifikasi | Peserta sertifikasi ÷ lulus × 100% |
 | Persentase kompeten | Kompeten ÷ peserta sertifikasi × 100% |
+
+Rumus persentase sertifikasi mengikuti berkas TA 2024. Untuk persentase kompeten, empat baris pertama berkas itu memakai pembagi jumlah lulus, sedangkan baris berikutnya memakai peserta sertifikasi. SIMAPEL memakai cara kedua secara seragam (Usulan).
 
 Jumlah lulus dari hasil peserta ditampilkan sebagai pembanding di layar pengisian, tetapi tidak mengubah realisasi PK.
 
@@ -406,7 +411,6 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 | T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
 | T8 | Apakah jumlah kelas dan pembagian pengajar per kelas perlu dicatat? | Pengajar dicatat per pelatihan, tanpa pembagian kelas (B31) |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |
-| T12 | Apakah "batch lokasi" berarti urutan kegiatan di lokasi yang sama? | Belum ditampilkan di layar |
 
 T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 

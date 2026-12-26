@@ -8,7 +8,7 @@ Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari G
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R6 dan R7 di bagian [Koreksi Hasil Ketiga](#koreksi-hasil-ketiga) secara berurutan.
+Untuk **proyek Stitch yang sudah ada**, kirim R6 sampai R8 di bagian [Koreksi Hasil Ketiga](#koreksi-hasil-ketiga) secara berurutan.
 
 Untuk **proyek Stitch baru**:
 
@@ -179,7 +179,7 @@ Di bagian bawah halaman, tampilkan informasi tempat pelatihan, tempat pembukaan,
 ```text
 Buat layar Tambah pelaksanaan SIMAPEL dengan gaya yang sama, berbentuk satu halaman dengan bagian yang jelas.
 
-Bagian 1, Waktu dan lokasi: tahun anggaran (terisi otomatis dari tanggal mulai dan tidak diketik, tampil sebagai "TA 2026, mengikuti tanggal mulai"), mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, wilayah, dan pemilih rentang tanggal dua bulan.
+Bagian 1, Waktu dan lokasi: tahun anggaran (terisi otomatis dari tanggal mulai dan tidak diketik, tampil sebagai "TA 2026, mengikuti tanggal mulai"), mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, batch lokasi (angka, opsional, dibiarkan kosong), wilayah, dan pemilih rentang tanggal dua bulan.
 
 Pada pemilih tanggal, hari yang sudah memiliki pelaksanaan diberi tanda kecil dan jumlahnya: 27–30 April berisi 2, 1–3 Mei berisi 1, 4–8 Mei berisi 2, 9–27 Mei berisi 1. Setelah rentang 4–8 Mei dipilih, tampilkan panel informasi bernada netral: "Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan", berisi nama pelaksanaan serta dua pilihan: "Gabung ke pelaksanaan ini" dan "Buat pelaksanaan terpisah". Ini informasi, bukan galat, jadi jangan memakai merah.
 
@@ -220,9 +220,10 @@ Isian berbentuk tabel. Baris: Pendaftar, Diterima, Onboarding, Lulus. Kolom: L, 
 
 Keterangan di bawah nama baris: Onboarding "Menyelesaikan minimal 90% modul"; Lulus "Menyelesaikan seluruh modul". Di samping tabel tampilkan "Persentase lulus 100%" dengan rumus "50 lulus dari 50 onboarding", tanpa lencana penilaian seperti "Sesuai".
 
-Sediakan kotak centang "Rincian L dan P tidak tersedia, isi total saja". Bagian sertifikasi (peserta sertifikasi, kompeten) hanya tampil bila pelatihan memiliki sertifikasi; pada contoh ini tertulis "Pelatihan ini tanpa sertifikasi".
+Sediakan kotak centang "Rincian L dan P tidak tersedia, isi total saja". Bagian sertifikasi hanya tampil bila pelatihan memiliki sertifikasi; pada contoh ini tertulis "Pelatihan ini tanpa sertifikasi".
 
-Buat tiga varian lain:
+Buat empat varian lain:
+- Dengan sertifikasi, memakai angka uji: isian Peserta sertifikasi 40 dan Kompeten 36. Dihitung otomatis: Belum kompeten 4, Persentase sertifikasi 80% (40 dari 50 lulus), dan Persentase kompeten 90% (36 dari 40 peserta sertifikasi).
 - Galat: lulus melebihi onboarding (L 41, P 11, total 52), dengan pesan "Jumlah lulus tidak boleh melebihi onboarding (50)." tepat di bawah baris Lulus. Persentase tidak ditampilkan; tulis "Persentase muncul setelah jumlah diperbaiki". Jangan menampilkan 104%.
 - Total saja: kotak centang aktif, kolom L dan P hilang, kolom Total dapat diisi.
 - Belum diisi: semua isian kosong, bukan 0, dan persentase bertuliskan "Belum dapat dihitung".
@@ -341,12 +342,15 @@ Buat keadaan berikut dengan gaya yang sama:
 
 ## Koreksi Hasil Ketiga
 
-Bagian ini menambahkan kolom berkas jadwal yang belum ada di layar, serta merapikan sisa kecil dari 58 layar yang sudah ditinjau. Koreksi K0 sampai K8 dan R0 sampai R5 sudah diterapkan dan tersimpan di riwayat Git. Kirim R6, lalu R7. Prompt 0 tidak perlu ditempel lagi.
+Bagian ini menambahkan kolom berkas jadwal yang belum ada di layar, serta merapikan sisa kecil dari 58 layar yang sudah ditinjau. Koreksi K0 sampai K8 dan R0 sampai R5 sudah diterapkan dan tersimpan di riwayat Git. Kirim R6, R7, lalu R8. Prompt 0 tidak perlu ditempel lagi.
 
 ### R6: Tambah pelaksanaan dan Gabung ke pelaksanaan
 
 ```text
 Perbaiki layar Tambah pelaksanaan dan variannya, Gabung ke pelaksanaan. Ubah hanya bagian yang disebutkan.
+
+Di bagian 1, setelah Lokasi:
+- Tambahkan "Batch lokasi (opsional)", isian angka yang kosong, tanpa tanda wajib. Pada varian Gabung ke pelaksanaan, tampilkan "Batch lokasi: Belum diisi" di ringkasan.
 
 Di dalam pelatihan yang terbuka, setelah isian yang sudah ada:
 - Hapus isian Zonasi dan Sertifikasi dari tempat lamanya. Keduanya pindah ke "Ketentuan pelatihan".
@@ -396,7 +400,7 @@ Untuk Detail pelaksanaan mandiri, tulis Level "Belum diisi" dan Pengajar "Belum 
 Detail pelaksanaan:
 - Pada formulir "Tambah bukti", tambahkan "Tanggal dokumen", opsional, di bawah Tautan bukti.
 - Baris SPF memuat "Pembuat: [Nama pegawai 1]" di samping mitra penerima.
-- Ganti "Tempat" menjadi "Tempat pelatihan" dan tambahkan "Tempat pembukaan: Belum diisi".
+- Ganti "Tempat" menjadi "Tempat pelatihan". Tambahkan "Tempat pembukaan: Belum diisi" dan "Batch lokasi: Belum diisi".
 
 Perbarui SPF:
 - Tambahkan "Pembuat SPF", pilihan dari data pegawai, terisi "[Nama pegawai 1]".
@@ -413,6 +417,19 @@ Dasbor:
 - Dua batang SMK Negeri 3 Semarang diberi tanda bahwa pelatihannya berlanjut sebelum dan sesudah minggu ini.
 
 Dialog Konfirmasi hapus, Tandai tidak berlaku, dan Perubahan belum disimpan dapat ditutup dengan Escape.
+```
+
+### R8: Isi hasil peserta dengan sertifikasi
+
+```text
+Buat satu varian layar Isi hasil peserta untuk pelatihan yang memiliki sertifikasi. Pertahankan tata letak layar aslinya. Pakai judul "Pelatihan contoh dengan sertifikasi" dan penanda "Angka uji", karena data contoh tidak memuat pelatihan bersertifikasi.
+
+- Isian Pendaftar, Diterima, Onboarding, dan Lulus sama seperti layar asli: 51, 50, 50, 50.
+- Ganti teks "Pelatihan ini tanpa sertifikasi" dengan bagian "Sertifikasi", keterangan "SKKNI".
+- Isian "Peserta sertifikasi": 40. Isian "Kompeten": 36. Keduanya hanya jumlah total, tanpa L dan P.
+- Dihitung otomatis dan tidak dapat diubah: "Belum kompeten" 4; "Persentase sertifikasi" 80%, dengan rumus "40 peserta sertifikasi dari 50 lulus"; "Persentase kompeten" 90%, dengan rumus "36 kompeten dari 40 peserta sertifikasi".
+
+Layar Isi hasil peserta yang lain tidak berubah.
 ```
 
 ## Prompt Perbaikan Umum

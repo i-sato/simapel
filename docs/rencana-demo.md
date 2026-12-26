@@ -58,7 +58,7 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 |---|---|
 | `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
 | `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
-| `executions` | Tahun anggaran, periode, lokasi, wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
+| `executions` | Tahun anggaran, periode, lokasi, batch lokasi (opsional), wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
 | `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
 | `training_admins` | Pegawai yang menjadi admin utama Digitalent |
 | `training_instructors` | Nama dan institusi pengajar |
