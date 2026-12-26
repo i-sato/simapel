@@ -41,15 +41,54 @@ window.addEventListener('pageshow', function () {
     originalContent.clear();
 });
 
+// Klik di luar dialog menutupnya. Tekanan harus dimulai di luar juga, agar memblok teks
+// isian sampai melewati tepi dialog tidak ikut menutupnya.
+function closeOnOutsideClick(dialog, close) {
+    var startedOutside = false;
+
+    function isOutside(event) {
+        var box = dialog.getBoundingClientRect();
+        return event.target === dialog
+            && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+    }
+
+    dialog.addEventListener('pointerdown', function (event) { startedOutside = isOutside(event); });
+    dialog.addEventListener('click', function (event) {
+        if (startedOutside && isOutside(event)) {
+            close();
+        }
+    });
+}
+
+function formValues(dialog) {
+    return Array.from(dialog.querySelectorAll('form'), function (form) {
+        return new URLSearchParams(new FormData(form)).toString();
+    }).join('|');
+}
+
 // Panel samping dirender terbuka oleh server; di sini dijadikan modal.
-// Escape membuka alamat data-close-url, sama seperti tombol Batal.
+// Escape dan klik di luar membuka alamat data-close-url, sama seperti tombol Batal.
+// Keduanya mudah terjadi tanpa sengaja, jadi isian yang belum disimpan ditanyakan dulu.
 document.querySelectorAll('dialog[data-close-url]').forEach(function (dialog) {
     dialog.removeAttribute('open');
     dialog.showModal();
+
+    var savedValues = formValues(dialog);
+
+    function leave() {
+        // Setelah penyimpanan ditolak, isian yang tampil juga belum tersimpan.
+        var isUnsaved = formValues(dialog) !== savedValues || dialog.querySelector('[aria-invalid="true"]') !== null;
+
+        if (!isUnsaved || window.confirm('Isian belum disimpan. Tutup tanpa menyimpan?')) {
+            window.location.assign(dialog.dataset.closeUrl);
+        }
+    }
+
     dialog.addEventListener('cancel', function (event) {
         event.preventDefault();
-        window.location.assign(dialog.dataset.closeUrl);
+        leave();
     });
+    closeOnOutsideClick(dialog, leave);
 });
 
 // Panel Perlu tindakan. Escape dan pengembalian fokus ditangani browser.
@@ -79,12 +118,7 @@ document.querySelectorAll('[data-close-dialog]').forEach(function (button) {
     var dialog = button.closest('dialog');
 
     button.addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('click', function (event) {
-        // Klik pada latar mengenai elemen dialog, bukan isinya.
-        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) {
-            dialog.close();
-        }
-    });
+    closeOnOutsideClick(dialog, function () { dialog.close(); });
 });
 
 // Baris linimasa dapat dilipat per lokasi.

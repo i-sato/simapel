@@ -143,7 +143,6 @@
     form.addEventListener('input', function () { isDirty = true; });
     form.addEventListener('submit', function () { isDirty = false; });
     leaveLink.addEventListener('click', function () { isDirty = false; });
-    document.getElementById('leave-cancel').addEventListener('click', function () { dialog.close(); });
     window.addEventListener('beforeunload', function (event) {
         if (isDirty) {
             event.preventDefault();

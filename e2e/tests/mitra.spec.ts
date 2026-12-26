@@ -25,6 +25,7 @@ test.describe('Mitra dan wilayah kerja', { tag: '@mitra' }, () => {
             await panel.getByLabel('Wilayah').selectOption('diy');
             await panel.getByRole('button', { name: 'Simpan mitra' }).click();
             await expect(panel.getByRole('alert')).toContainText('sudah terdaftar');
+            page.once('dialog', (dialog) => dialog.accept());
             await page.keyboard.press('Escape');
             await expect(panel).toHaveCount(0);
 

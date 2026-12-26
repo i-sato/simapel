@@ -53,6 +53,9 @@ test.describe('Dasbor', { tag: '@dashboard' }, () => {
             await page.keyboard.press('Escape');
             await expect(panel).toBeHidden();
             await expect(bell).toBeFocused();
+            await bell.click();
+            await page.mouse.click(200, 400);
+            await expect(panel).toBeHidden();
 
             await page.goto('/dashboard');
             await page.getByRole('button', { name: /^Lihat semua tindakan/ }).click();
