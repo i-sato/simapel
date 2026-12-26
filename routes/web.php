@@ -16,6 +16,8 @@ use App\Http\Controllers\ExecutionPlanController;
 use App\Http\Controllers\ExecutionScheduleController;
 use App\Http\Controllers\FacilitationLetterController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\PerformanceIndicatorController;
+use App\Http\Controllers\ResultController;
 use App\Http\Controllers\SelectedFiscalYearController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\TrainingLinkController;
@@ -46,6 +48,10 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
     // Super Admin atau admin utama pelatihan itu; diperiksa dan dicatat di OpenParticipantList.
     Route::get('/executions/{execution}/trainings/{training}/participant-list', [TrainingLinkController::class, 'openParticipantList'])->scopeBindings()->name('executions.trainings.participant-list');
 
+    // Hasil peserta dan target PK hanya berisi jumlah, sehingga dapat dilihat semua pegawai.
+    Route::get('/results', [ResultController::class, 'index'])->name('results.index');
+    Route::get('/performance-indicators', [PerformanceIndicatorController::class, 'index'])->name('performance-indicators.index');
+
     // Khusus Super Admin.
     Route::middleware('can:manage-organization')->group(function (): void {
         Route::get('/executions/create', [ExecutionController::class, 'create'])->name('executions.create');
@@ -70,6 +76,13 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::post('/evidences/{evidence}/waive', [EvidenceController::class, 'waive'])->name('evidences.waive');
         Route::post('/evidences/{evidence}/restore', [EvidenceController::class, 'restore'])->name('evidences.restore');
         Route::delete('/evidences/{evidence}', [EvidenceController::class, 'destroy'])->name('evidences.destroy');
+
+        Route::get('/results/{training}/edit', [ResultController::class, 'edit'])->name('results.edit');
+        Route::put('/results/{training}', [ResultController::class, 'update'])->name('results.update');
+
+        Route::post('/performance-indicators', [PerformanceIndicatorController::class, 'store'])->name('performance-indicators.store');
+        Route::put('/performance-indicators/{indicator}', [PerformanceIndicatorController::class, 'update'])->name('performance-indicators.update');
+        Route::delete('/performance-indicators/{indicator}', [PerformanceIndicatorController::class, 'destroy'])->name('performance-indicators.destroy');
 
         Route::get('/standard-evidences', [StandardEvidenceController::class, 'index'])->name('standard-evidences.index');
         Route::post('/standard-evidences', [StandardEvidenceController::class, 'store'])->name('standard-evidences.store');

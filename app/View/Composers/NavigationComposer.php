@@ -71,6 +71,10 @@ final readonly class NavigationComposer
                 ['label' => 'Dasbor', 'route' => 'dashboard', 'icon' => 'dashboard', 'pattern' => 'dashboard', 'roles' => null],
                 ['label' => 'Pelatihan', 'route' => 'trainings.index', 'icon' => 'school', 'pattern' => ['trainings.*', 'executions.*'], 'roles' => null],
             ],
+            'Capaian' => [
+                ['label' => 'Hasil peserta', 'route' => 'results.index', 'icon' => 'fact-check', 'pattern' => 'results.*', 'roles' => null],
+                ['label' => 'Target PK', 'route' => 'performance-indicators.index', 'icon' => 'track-changes', 'pattern' => 'performance-indicators.*', 'roles' => null],
+            ],
             'Data' => [
                 ['label' => 'Mitra dan lokasi', 'route' => 'partners.index', 'icon' => 'location-city', 'pattern' => 'partners.*', 'roles' => null],
                 ['label' => 'Pegawai', 'route' => 'employees.index', 'icon' => 'badge', 'pattern' => 'employees.*', 'roles' => [Role::SuperAdmin]],

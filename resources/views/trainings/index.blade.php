@@ -16,14 +16,7 @@
 </div>
 
 @if (! $year)
-    <section class="card card-narrow empty">
-        @can('manage-organization')
-            <p>Belum ada tahun anggaran. Tambahkan TA dan akademinya untuk mulai menyusun jadwal.</p>
-            <a class="btn" href="{{ route('fiscal-years.index', ['tambah' => 1]) }}"><x-icon name="add" />Tambah tahun anggaran</a>
-        @else
-            <p>Belum ada tahun anggaran. Tahun anggaran disiapkan oleh Super Admin.</p>
-        @endcan
-    </section>
+    @include('partials.no-fiscal-year')
 @elseif (! $filters && $trainings->isEmpty())
     <section class="card card-narrow empty">
         <p>Belum ada pelatihan pada {{ $year->label() }}. Pelatihan dicatat di dalam pelaksanaan, yaitu satu periode di satu lokasi.</p>

@@ -18,7 +18,7 @@ final class FiscalYearController extends Controller
     {
         $years = $selected->all();
         $current = $years->firstWhere('id', $request->integer('ta')) ?? $selected->current();
-        $academies = $current?->academies()->withCount('trainings')->get();
+        $academies = $current?->academies()->withCount(['trainings', 'indicators'])->get();
 
         return view('fiscal-years.index', [
             'years' => $years,

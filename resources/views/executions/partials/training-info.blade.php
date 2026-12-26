@@ -1,4 +1,7 @@
 @use(App\Domain\Execution\PlanStatus)
+@use(App\Domain\Execution\TrainingStatus)
+@use(App\Domain\Result\ResultStage)
+@use(App\View\NumberText)
 @use(App\View\PeriodText)
 {{-- Rincian pelatihan yang sedang dipilih. --}}
 @php
@@ -50,6 +53,18 @@
                     Belum diisi
                 @endif
                 @if ($canManage) · <a href="{{ $detailUrl(['panel' => 'daftar-peserta']) }}">{{ $selected->participant_list_url ? 'Ubah tautan' : 'Isi tautan' }}<span class="sr-only"> daftar peserta</span></a>@endif
+            </dd>
+        @endif
+        @if ($status === TrainingStatus::Finished)
+            @php($result = $selected->participantResult())
+            <dt>Hasil peserta</dt>
+            <dd>
+                @if ($result->isEmpty())
+                    Belum diisi
+                @else
+                    {{ collect(ResultStage::cases())->map(fn ($stage) => $stage->label().' '.mb_strtolower($number($result->count($stage)->total)))->implode(', ') }}@if ($result->passRate() !== null). Persentase lulus {{ NumberText::percent($result->passRate()) }}@endif
+                @endif
+                @if ($canManage) · <a href="{{ route('results.edit', $selected) }}">{{ $result->isEmpty() ? 'Isi hasil' : 'Ubah hasil' }}<span class="sr-only"> peserta</span></a>@endif
             </dd>
         @endif
     </dl>
