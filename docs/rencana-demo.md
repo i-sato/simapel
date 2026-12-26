@@ -31,7 +31,7 @@ Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dil
 
 ## 2. Tahap Pembangunan
 
-Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)). Tahap 2 selesai dan sudah di-merge ([perubahan 0024](perubahan/0024-tema-terang.md)). Tahap 3 selesai dan menunggu review ([perubahan 0025](perubahan/0025-pelaksanaan-dan-pelatihan.md)); halaman log audit ikut dibangun pada tahap ini.
+Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)). Tahap 2 selesai dan sudah di-merge ([perubahan 0024](perubahan/0024-tema-terang.md)). Tahap 3 selesai dan sudah di-merge ([perubahan 0025](perubahan/0025-pelaksanaan-dan-pelatihan.md)); halaman log audit ikut dibangun pada tahap ini. Tahap 4 selesai dan menunggu review ([perubahan 0026](perubahan/0026-pendaftaran-dan-persiapan.md)).
 
 Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 

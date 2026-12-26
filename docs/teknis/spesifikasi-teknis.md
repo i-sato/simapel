@@ -1,6 +1,6 @@
 # Spesifikasi teknis SIMAPEL
 
-Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 3 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
+Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 4 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
 
 | Topik | Dokumen |
 |---|---|
@@ -18,9 +18,9 @@ Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya m
 
 SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung administrasi dan pemantauan pelatihan regional BLSDM Komdigi Yogyakarta untuk wilayah kerja DIY, Jawa Tengah, dan Bali. SIMAPEL **tidak menggantikan** DTS/Digitalent pusat; pendaftaran peserta tetap berlangsung di Digitalent.
 
-**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan, log audit, serta dasbor persiapan.
+**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, log audit, serta dasbor persiapan.
 
-**Sedang dibangun ulang:** pendaftaran, persiapan, pertanggungjawaban, hasil, dan capaian PK ([rencana demo](../rencana-demo.md)).
+**Sedang dibangun ulang:** pertanggungjawaban, hasil, dan capaian PK ([rencana demo](../rencana-demo.md)).
 
 **Di luar demo:** MFA, assessment dan sertifikat (ADR 0007), unggah berkas, notifikasi email, serta penyimpanan data peserta.
 
@@ -57,7 +57,7 @@ flowchart LR
 | Identity | `Nip`, `Role`, `EmployeeProfile`, `PasswordPolicy` | buat akun, ubah pegawai, aktif/nonaktif, reset dan ganti kata sandi, impor CSV |
 | Partner | `Partner` | simpan mitra |
 | FiscalYear | `FiscalYear`, `Academy` | buat dan ubah tahun anggaran, kelola akademi, siapkan tahun berikutnya |
-| Execution | `Execution`, `Training`, `TrainingTerms`, status rencana dan pelatihan | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan |
+| Execution | `Execution`, `Training`, `TrainingTerms`, `Enrolment`, `FacilitationLetter`, `Logistics`, status rencana, pelatihan, dan SPF | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan, perbarui SPF |
 | Shared | `WorkRegion`, `DateRange`, `NameKey`, `BusinessRuleViolation` | port `Clock`, `Transaction`, `AuditTrail` |
 
 Prinsip penting:
@@ -124,6 +124,7 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Tahun anggaran | Satu data per tahun; dibuat manual atau otomatis mulai 15 Desember; harus Aktif sebelum rencananya dapat diajukan | ADR 0014 |
 | Pelaksanaan | Minimal satu pelatihan, maksimal 30 per formulir; tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah | ADR 0014 |
 | Pelatihan | Akademi aktif dari tahun anggaran yang sama; tanggal di luar periode hanya diberi pemberitahuan; silabus berupa tautan https | [alur-dan-status.md](alur-dan-status.md) |
+| Pendaftaran dan persiapan | Gelombang boleh melewati tanggal mulai; satu SPF per mitra; tempat dan penyedia hanya untuk luring; petugas dipilih dari pegawai aktif; semua tautan wajib https | [alur-dan-status.md](alur-dan-status.md#6-status-spf) |
 
 Keputusan pemilik proyek untuk alur baru (B1 sampai B42) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
@@ -146,10 +147,11 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | GET | `/executions/day-counts`, `/executions/overlaps` | `executions.day-counts` (JSON), `executions.overlaps` (potongan HTML) | gate `manage-organization` |
 | POST | `/executions/{execution}/submit`, `/approve`, `/return` | `executions.submit`, `.approve`, `.return` | gate `manage-organization` |
 | POST | `/executions/{execution}/trainings/{training}/cancel`, `/restore` | `executions.trainings.*` | gate `manage-organization` |
+| PUT | `/executions/{execution}/letters/{letter}` | `executions.letters.update` | gate `manage-organization` |
 | GET/POST/PUT | `/fiscal-years…` (daftar, tambah, ubah, aktifkan, tambah akademi) | `fiscal-years.*`, `academies.store` | gate `manage-organization` |
 | PUT/POST/DELETE | `/academies/{academy}…` (ubah, aktif/nonaktif, hapus) | `academies.*` | gate `manage-organization` |
 | GET | `/audit-logs` | `audit-logs.index` | gate `manage-organization` |
-| GET/POST/PUT | `/employees…` (daftar, tambah, ubah, impor, aktif/nonaktif, reset kata sandi) | `employees.*` | gate `manage-organization` |
+| GET/POST/PUT | `/employees…` (daftar, detail, tambah, ubah, impor, aktif/nonaktif, reset kata sandi) | `employees.*` | gate `manage-organization` |
 | GET | `/up` | — | Pemeriksaan kesehatan (tanpa login) |
 
 Perintah CLI: `php artisan simapel:fiscal-year:prepare` menyiapkan tahun anggaran berikutnya ([operasional.md](operasional.md#7-penjadwal-dan-pemeriksaan-kesehatan)). `php artisan simapel:user:create` membuat akun. Kata sandi diminta secara tersembunyi, dan opsi `--role` bernilai `super_admin` atau `pegawai`.
@@ -184,6 +186,7 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 | `academy.created`, `academy.updated`, `academy.deleted` | Akademi |
 | `execution.created`, `execution.updated` | Pelaksanaan ditambahkan, diubah, atau ditambah pelatihannya |
 | `execution.plan_submitted`, `execution.plan_approved`, `execution.plan_returned` | Rencana diajukan, ditetapkan, dikembalikan |
+| `facilitation_letter.updated` | SPF satu mitra diperbarui |
 | `training.cancelled`, `training.restored` | Pelatihan dibatalkan, dipulihkan |
 
 ## 10. Kebutuhan non-fungsional
@@ -200,10 +203,10 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 
 | Pemeriksaan | Ketentuan dan hasil 26 Desember 2026 |
 |---|---|
-| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 239 tes lulus |
-| Coverage baris | ≥ 80% wajib (98,68%) |
+| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 279 tes lulus |
+| Coverage baris | ≥ 80% wajib (98,88%) |
 | Larastan level 8, Pint | Bersih |
-| Playwright di Docker, semua area | 66 uji lulus |
+| Playwright di Docker, semua area | 67 uji lulus |
 | Audit dependensi (`composer audit`, `npm audit`) | Tanpa kerentanan |
 | Pemindaian rahasia (gitleaks) | Di CI |
 

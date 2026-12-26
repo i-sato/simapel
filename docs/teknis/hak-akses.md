@@ -10,6 +10,9 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Tambah dan ubah mitra | Tidak | ✓ | gate `manage-organization` dan use case `SavePartner` |
 | Lihat daftar pelatihan dan rincian pelaksanaan, pilih tahun anggaran | ✓ | ✓ | `auth` |
 | Tambah, ubah, ajukan, tetapkan, kembalikan pelaksanaan; batalkan dan pulihkan pelatihan | Tidak | ✓ | gate `manage-organization` dan use case `SaveExecution`, `ReviewPlan` |
+| Perbarui SPF | Tidak | ✓ | gate `manage-organization` dan use case `UpdateFacilitationLetter` |
+| Buka tautan daftar peserta | Tidak | ✓ | gate `manage-organization` di halaman detail (Usulan) |
+| Lihat detail dan kepanitiaan pegawai | Tidak | ✓ | gate `manage-organization` |
 | Kelola tahun anggaran dan akademi | Tidak | ✓ | gate `manage-organization` dan use case `CreateFiscalYear`, `UpdateFiscalYear`, `ManageAcademies` |
 | Baca log audit | Tidak | ✓ | gate `manage-organization` |
 | Kelola pegawai, impor CSV | Tidak | ✓ | gate `manage-organization` |

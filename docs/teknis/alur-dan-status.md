@@ -64,14 +64,27 @@ Status dihitung dari tanggal hari ini (WIB) dan tidak disimpan.
 
 | Status | Syarat |
 |---|---|
-| Akan datang | Belum bertanggal, atau hari ini sebelum tanggal mulai |
+| Akan datang | Belum dimulai dan tidak ada gelombang pendaftaran yang dibuka hari ini |
+| Pendaftaran | Belum dimulai dan ada gelombang yang dibuka hari ini, termasuk hari buka dan hari tutup |
 | Berjalan | Hari ini di antara tanggal mulai dan tanggal selesai, termasuk keduanya |
 | Selesai | Hari ini setelah tanggal selesai |
 | Dibatalkan | Dibatalkan Super Admin setelah rencana ditetapkan; dapat dipulihkan |
 
-Status "Pendaftaran" ditambahkan bersama gelombang pendaftaran pada tahap 4.
+Bila gelombang masih dibuka saat pelatihan sudah dimulai, statusnya Berjalan dengan keterangan "Pendaftaran masih dibuka".
 
-## 6. Tahun anggaran
+## 6. Status SPF
+
+```mermaid
+stateDiagram-v2
+    [*] --> BelumDibuat: mitra dipilih di formulir
+    BelumDibuat --> Draft
+    Draft --> Selesai
+    Selesai --> Terkirim
+```
+
+Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (Usulan).
+
+## 7. Tahun anggaran
 
 ```mermaid
 stateDiagram-v2

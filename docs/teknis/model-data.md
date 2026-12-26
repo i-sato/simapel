@@ -1,6 +1,6 @@
 # Model data (ERD dan kamus data)
 
-Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 3 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
+Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 4 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
 
 ## ERD
 
@@ -15,6 +15,16 @@ erDiagram
     fiscal_years ||--o{ executions : "menaungi"
     executions ||--|{ trainings : "memuat"
     academies ||--o{ trainings : "dipakai"
+    executions ||--o{ facilitation_letters : "memiliki SPF"
+    partners ||--o{ facilitation_letters : "menerima"
+    users |o--o{ facilitation_letters : "membuat"
+    executions ||--o{ execution_committees : "memiliki panitia"
+    users ||--o{ execution_committees : "menjadi panitia"
+    trainings ||--o{ training_admins : "memiliki admin"
+    users ||--o{ training_admins : "menjadi admin"
+    trainings ||--o{ training_instructors : "diajar"
+    trainings ||--o{ registration_waves : "membuka"
+    trainings ||--o{ region_targets : "dibagi"
 
     users {
         bigint id PK
@@ -62,6 +72,43 @@ erDiagram
         date ends_on
         varchar plan_status
         varchar return_note
+        varchar training_venue
+        smallint local_committee_count
+    }
+    facilitation_letters {
+        bigint id PK
+        bigint execution_id FK
+        bigint partner_id FK
+        varchar status
+        bigint creator_id FK
+        varchar url
+    }
+    execution_committees {
+        bigint execution_id PK, FK
+        bigint user_id PK, FK
+    }
+    training_admins {
+        bigint training_id PK, FK
+        bigint user_id PK, FK
+    }
+    training_instructors {
+        bigint id PK
+        bigint training_id FK
+        varchar name
+        varchar institution
+    }
+    registration_waves {
+        bigint id PK
+        bigint training_id FK
+        date opens_on
+        date closes_on
+        varchar url
+    }
+    region_targets {
+        bigint id PK
+        bigint training_id FK
+        varchar area
+        int participants
     }
     trainings {
         bigint id PK
@@ -73,6 +120,7 @@ erDiagram
         date starts_on
         date ends_on
         int target_participants
+        int registration_quota
         timestamp cancelled_at
     }
     audit_logs {
@@ -94,7 +142,7 @@ erDiagram
 
 ## Kamus data
 
-Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh kosong (NULL). Semua tabel bisnis selain `audit_logs` memiliki `created_at` dan `updated_at`.
+Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh kosong (NULL). Semua tabel bisnis selain `audit_logs` dan tabel rincian pelatihan memiliki `created_at` dan `updated_at`.
 
 ### users: akun dan profil pegawai
 
@@ -159,6 +207,9 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | starts_on, ends_on | date N, indeks gabungan | Tanggal periode, diisi manual (B34); wajib saat diajukan |
 | plan_status | varchar(20) | `draf`, `diajukan`, `ditetapkan`, `dikembalikan` |
 | return_note | varchar(1000) N | Catatan perbaikan; dikosongkan saat diajukan lagi |
+| training_venue, opening_venue | varchar(150) N | Tempat pelatihan dan pembukaan; hanya luring |
+| local_committee_count | smallint N | Jumlah panitia daerah; hanya luring |
+| catering_provider, lodging_provider | varchar(150) N | Penyedia katering dan penginapan; hanya luring |
 | created_by, updated_by | FK → users (null on delete) N | |
 
 ### trainings: pelatihan
@@ -185,8 +236,33 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | certification_body | varchar(150) N | LSP |
 | certificate_shows_score | boolean, bawaan false | *Certificate of completion* menampilkan nilai |
 | cancelled_at | timestamp N | Terisi bila dibatalkan |
+| registration_quota | int N | Kuota pendaftar |
+| participant_list_url | varchar(500) N | Tautan https ke daftar peserta (B32) |
 
 Status pelatihan dihitung dari tanggal dan tidak disimpan ([alur dan status](alur-dan-status.md#5-status-pelatihan)).
+
+### facilitation_letters: SPF per mitra
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| execution_id | FK → executions (cascade) | |
+| partner_id | FK → partners (restrict) | Penerima; unik bersama `execution_id` |
+| status | varchar(20) | `belum_dibuat`, `draft`, `selesai`, `terkirim` |
+| creator_id | FK → users (null on delete) N | Pembuat SPF |
+| url | varchar(500) N | Tautan https |
+
+### Penugasan dan rincian pelatihan
+
+Tabel di bawah tidak memiliki `created_at` dan `updated_at`; perubahannya tercatat di audit pelaksanaan. Barisnya ikut terhapus bila pelaksanaan atau pelatihannya dihapus.
+
+| Tabel | Kolom | Keterangan |
+|---|---|---|
+| execution_committees | execution_id, user_id (PK gabungan) | Panitia balai |
+| training_admins | training_id, user_id (PK gabungan) | Admin utama Digitalent (B30) |
+| training_instructors | id, training_id, name varchar(150), institution varchar(150) N | Pengajar tanpa honor (B31) |
+| registration_waves | id, training_id, opens_on, closes_on, url varchar(500) N | Gelombang pendaftaran |
+| region_targets | id, training_id, area varchar(150), participants | Target per wilayah atau kabupaten/kota |
 
 ### audit_logs: jejak audit (append-only)
 
