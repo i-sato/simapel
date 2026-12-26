@@ -13,8 +13,8 @@ use Illuminate\Support\Collection;
  */
 final readonly class TrainingSummary
 {
-    /** @var Collection<int, TrainingRecord> */
-    public Collection $finished;
+    /** @var Collection<string, Collection<int, TrainingRecord>> Berkunci nilai TrainingStatus */
+    private Collection $byStatus;
 
     /** @var Collection<int, TrainingRecord> */
     private Collection $filled;
@@ -22,10 +22,18 @@ final readonly class TrainingSummary
     /**
      * @param  Collection<int, TrainingRecord>  $trainings  Memerlukan relasi waves dan result
      */
-    public function __construct(private Collection $trainings)
+    public function __construct(Collection $trainings)
     {
-        $this->finished = $trainings->filter(fn (TrainingRecord $training): bool => $training->status() === TrainingStatus::Finished);
-        $this->filled = $this->finished->filter(fn (TrainingRecord $training): bool => $training->participantResult()->isComplete($training->hasCertification()));
+        $this->byStatus = $trainings->groupBy(fn (TrainingRecord $training): string => $training->status()->value);
+        $this->filled = $this->having(TrainingStatus::Finished)->filter(fn (TrainingRecord $training): bool => $training->participantResult()->isComplete($training->hasCertification()));
+    }
+
+    /**
+     * @return Collection<int, TrainingRecord>
+     */
+    public function having(TrainingStatus $status): Collection
+    {
+        return $this->byStatus->get($status->value) ?? new Collection;
     }
 
     /**
@@ -33,18 +41,17 @@ final readonly class TrainingSummary
      */
     public function statusCounts(): array
     {
-        $counts = $this->trainings->countBy(fn (TrainingRecord $training): string => $training->status()->value);
         $order = [TrainingStatus::Finished, TrainingStatus::Ongoing, TrainingStatus::Registration, TrainingStatus::Upcoming, TrainingStatus::Cancelled];
 
         return array_filter(array_combine(
             array_column($order, 'value'),
-            array_map(fn (TrainingStatus $status): int => (int) $counts->get($status->value, 0), $order),
+            array_map(fn (TrainingStatus $status): int => $this->having($status)->count(), $order),
         ));
     }
 
     public function finishedCount(?int $academyId = null): int
     {
-        return $this->of($this->finished, $academyId)->count();
+        return $this->of($this->having(TrainingStatus::Finished), $academyId)->count();
     }
 
     public function filledCount(?int $academyId = null): int
