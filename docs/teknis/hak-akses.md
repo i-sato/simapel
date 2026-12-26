@@ -18,6 +18,9 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Isi tautan silabus dan daftar peserta | Tidak | ✓ | gate `manage-organization` dan use case `UpdateTrainingLink` |
 | Hapus draf pelaksanaan | Tidak | ✓ | gate `manage-organization` dan use case `DeleteDraft` (B52) |
 | Kelola daftar bukti standar | Tidak | ✓ | gate `manage-organization` dan use case `ManageStandardEvidence` |
+| Lihat daftar hasil peserta, indikator PK, dan capaiannya | ✓ | ✓ | `auth` |
+| Isi dan ubah hasil peserta | Tidak | ✓ | gate `manage-organization` dan use case `RecordResult` |
+| Tambah, ubah, dan hapus indikator PK | Tidak | ✓ | gate `manage-organization` dan use case `ManageIndicators` |
 | Lihat detail dan kepanitiaan pegawai | Tidak | ✓ | gate `manage-organization` |
 | Kelola tahun anggaran dan akademi | Tidak | ✓ | gate `manage-organization` dan use case `CreateFiscalYear`, `UpdateFiscalYear`, `ManageAcademies` |
 | Baca log audit | Tidak | ✓ | gate `manage-organization` |

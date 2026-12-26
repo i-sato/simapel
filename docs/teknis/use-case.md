@@ -1,6 +1,6 @@
 # Use case SIMAPEL
 
-Dokumen ini memuat use case yang tersedia sampai tahap 5 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat use case yang tersedia sampai tahap 6 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## Aktor
 
@@ -38,6 +38,9 @@ flowchart LR
         UC18(["UC-18 Kelola daftar bukti standar"])
         UC19(["UC-19 Buka daftar peserta"])
         UC20(["UC-20 Hapus draf pelaksanaan"])
+        UC21(["UC-21 Isi hasil peserta"])
+        UC22(["UC-22 Lihat hasil peserta dan capaian PK"])
+        UC23(["UC-23 Kelola indikator PK"])
     end
     P --- UC01
     P --- UC02
@@ -62,6 +65,10 @@ flowchart LR
     SA --- UC18
     SA --- UC19
     SA --- UC20
+    SA --- UC21
+    SA --- UC22
+    SA --- UC23
+    P --- UC22
     P --- UC19
     PJ --- UC09
 ```
@@ -77,7 +84,7 @@ flowchart LR
 | UC-05 | Kelola mitra | Super Admin | Tambah atau ubah nama dan wilayah kerja | Nama dinormalisasi; duplikat ditolak; perubahan dicatat di audit |
 | UC-06 | Lihat dasbor dan mitra | Semua | Buka menu Dasbor atau Mitra dan lokasi | Super Admin juga melihat langkah persiapan data dasar |
 | UC-07 | Buat akun lewat CLI | Operator server | `php artisan simapel:user:create` | Tidak ada kredensial bawaan; dicatat di audit dengan kanal `cli` |
-| UC-08 | Kelola tahun anggaran dan akademi | Super Admin | Tambah tahun, ubah batas *onboarding*, aktifkan; tambah, ubah, nonaktifkan, atau hapus akademi | Satu data per tahun; singkatan akademi unik dalam satu tahun; akademi yang sudah dipakai pelatihan tidak dapat dihapus |
+| UC-08 | Kelola tahun anggaran dan akademi | Super Admin | Tambah tahun, ubah batas *onboarding*, aktifkan; tambah, ubah, nonaktifkan, atau hapus akademi | Satu data per tahun; singkatan akademi unik dalam satu tahun; akademi yang sudah dipakai pelatihan atau indikator PK tidak dapat dihapus |
 | UC-09 | Siapkan tahun anggaran berikutnya | Penjadwal | `simapel:fiscal-year:prepare` setiap hari pukul 00.10 WIB | Mulai 15 Desember membuat tahun berikutnya berstatus Persiapan; menyalin akademi aktif dan batas *onboarding*; aman diulang |
 | UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, mitra, pelatihan beserta pendaftaran dan pengajarnya, petugas, dan logistik; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
 | UC-11 | Tetapkan atau kembalikan rencana | Super Admin | Buka rencana yang diajukan, pilih Tetapkan atau Kembalikan | Pengembalian wajib disertai catatan, maksimal 1.000 karakter |
@@ -90,3 +97,6 @@ flowchart LR
 | UC-18 | Kelola daftar bukti standar | Super Admin | Buka dari menu akun, tambah atau ubah bukti beserta sifatnya per mode | Hanya berlaku untuk pelaksanaan dan pelatihan baru; nama unik |
 | UC-19 | Buka daftar peserta | Super Admin, admin utama pelatihan itu | Pilih "Buka daftar peserta" di halaman detail | Pengguna lain ditolak; setiap pembukaan dicatat di audit tanpa tautannya |
 | UC-20 | Hapus draf pelaksanaan | Super Admin | Pilih "Hapus draf" dan konfirmasi | Hanya status Draf; pelatihan, SPF, dan bukti di dalamnya ikut terhapus |
+| UC-21 | Isi hasil peserta | Super Admin | Pilih pelatihan yang sudah selesai, isi jumlah L dan P atau total saja per tahapan, serta sertifikasi bila ada | Boleh diisi bertahap; jumlah tidak boleh melebihi tahapan sebelumnya; persentase dihitung; perubahan dicatat di audit |
+| UC-22 | Lihat hasil peserta dan capaian PK | Semua | Buka menu Hasil peserta atau Target PK, saring bila perlu | Mengikuti tahun anggaran yang dipilih; hanya jumlah, tanpa nama peserta |
+| UC-23 | Kelola indikator PK | Super Admin | Tambah, ubah, atau hapus indikator beserta target, realisasi, dan tanggal datanya | Nama unik per tahun dan akademi; realisasi diisi manual; tanggal data wajib bila realisasi diisi |

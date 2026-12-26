@@ -1,6 +1,6 @@
 # Model data (ERD dan kamus data)
 
-Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 5 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
+Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 6 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
 
 ## ERD
 
@@ -28,6 +28,9 @@ erDiagram
     executions ||--o{ accountability_items : "memiliki bukti"
     trainings |o--o{ accountability_items : "memiliki bukti"
     accountability_templates |o--o{ accountability_items : "disalin menjadi"
+    trainings ||--o| training_results : "memiliki hasil"
+    fiscal_years ||--o{ performance_indicators : "memiliki target PK"
+    academies |o--o{ performance_indicators : "dibatasi pada"
 
     users {
         bigint id PK
@@ -147,6 +150,27 @@ erDiagram
         varchar url
         date document_date
         varchar waiver_reason
+    }
+    training_results {
+        bigint id PK
+        bigint training_id FK,UK
+        boolean totals_only
+        int registered_total
+        int accepted_total
+        int onboarded_total
+        int passed_total
+        int certified
+        int competent
+    }
+    performance_indicators {
+        bigint id PK
+        bigint fiscal_year_id FK
+        bigint academy_id FK "kosong berarti semua akademi"
+        varchar name
+        varchar unit
+        decimal target
+        decimal realization
+        date data_date
     }
     audit_logs {
         bigint id PK
@@ -321,6 +345,35 @@ Migrasi mengisi tujuh bukti standar dari Tabel 7 [alur bisnis baru](../proses-bi
 | created_by, updated_by | FK → users (null on delete) N | |
 
 Status bukti dan kelengkapan dihitung, tidak disimpan ([alur dan status](alur-dan-status.md#8-bukti-pertanggungjawaban)).
+
+### training_results: hasil peserta
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| training_id | FK → trainings (cascade), unik | Satu hasil per pelatihan |
+| totals_only | boolean, bawaan false | Rincian L dan P tidak tersedia |
+| registered_male, registered_female, registered_total | int unsigned N | Pendaftar |
+| accepted_male, accepted_female, accepted_total | int unsigned N | Diterima |
+| onboarded_male, onboarded_female, onboarded_total | int unsigned N | *Onboarding* |
+| passed_male, passed_female, passed_total | int unsigned N | Lulus |
+| certified, competent | int unsigned N | Peserta sertifikasi dan kompeten |
+| created_by, updated_by | FK → users (null on delete) N | |
+
+Kosong berarti belum diisi, berbeda dari 0. Total dihitung server bila L dan P diisi. Persentase, belum kompeten, dan status pengisian tidak disimpan ([alur dan status](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk)).
+
+### performance_indicators: indikator PK
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| fiscal_year_id | FK → fiscal_years (restrict) | |
+| academy_id | FK → academies (restrict) N | Kosong berarti semua akademi |
+| name | varchar(300) | Keunikannya per tahun dan akademi diperiksa use case |
+| unit | varchar(20) | `orang`, `persen` |
+| target, realization | decimal(12,2) N | Diisi manual (B10, B13) |
+| data_date | date N | Wajib bila realisasi diisi |
+| created_by, updated_by | FK → users (null on delete) N | |
 
 ### audit_logs: jejak audit (append-only)
 
