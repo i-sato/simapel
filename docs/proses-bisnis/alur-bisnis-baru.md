@@ -1,6 +1,6 @@
 # Alur Bisnis SIMAPEL yang Baru
 
-- Status: **rancangan, menunggu tinjauan pemilik proyek**
+- Status: **acuan pembangunan demo**; butir bertanda Usulan masih dapat berubah
 - Tanggal: 25 Desember 2026, diperbarui 26 Desember 2026
 - Sumber: *sheet* "Jadwal DTS" pada dua berkas jadwal (TA 2024 dan TA 2026), keputusan pemilik proyek tanggal 25 Desember 2026, dan [ringkasan tiga SOP resmi](analisis-referensi.md)
 

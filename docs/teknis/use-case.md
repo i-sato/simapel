@@ -1,6 +1,6 @@
 # Use case SIMAPEL
 
-Dokumen ini memuat use case yang tersedia setelah pembersihan modul lama. Use case pelaksanaan dan pelatihan ditambahkan pada tahap berikutnya di [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat use case yang tersedia sampai tahap 3 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## Aktor
 
@@ -9,12 +9,14 @@ Dokumen ini memuat use case yang tersedia setelah pembersihan modul lama. Use ca
 | Pegawai | Setiap pegawai aktif yang login | Peran global `pegawai` |
 | Super Admin | Pengelola sistem | Peran global `super_admin` |
 | Operator server | Petugas teknis yang menjalankan perintah CLI | Akses server, bukan akun aplikasi |
+| Penjadwal | Tugas harian di server | Tanpa akun |
 
 ```mermaid
 flowchart LR
     P["Pegawai"]
     SA["Super Admin"]
     OP["Operator server"]
+    PJ["Penjadwal"]
     subgraph SIM["SIMAPEL"]
         UC01(["UC-01 Masuk / keluar"])
         UC02(["UC-02 Ganti kata sandi"])
@@ -23,6 +25,13 @@ flowchart LR
         UC05(["UC-05 Kelola mitra"])
         UC06(["UC-06 Lihat dasbor dan mitra"])
         UC07(["UC-07 Buat akun lewat CLI"])
+        UC08(["UC-08 Kelola tahun anggaran dan akademi"])
+        UC09(["UC-09 Siapkan tahun anggaran berikutnya"])
+        UC10(["UC-10 Susun dan ajukan pelaksanaan"])
+        UC11(["UC-11 Tetapkan atau kembalikan rencana"])
+        UC12(["UC-12 Batalkan atau pulihkan pelatihan"])
+        UC13(["UC-13 Lihat pelatihan"])
+        UC14(["UC-14 Baca log audit"])
     end
     P --- UC01
     P --- UC02
@@ -34,6 +43,14 @@ flowchart LR
     SA --- UC05
     SA --- UC06
     OP --- UC07
+    P --- UC13
+    SA --- UC08
+    SA --- UC10
+    SA --- UC11
+    SA --- UC12
+    SA --- UC13
+    SA --- UC14
+    PJ --- UC09
 ```
 
 ## Katalog use case
@@ -45,5 +62,12 @@ flowchart LR
 | UC-03 | Kelola pegawai | Super Admin | Tambah, ubah, aktifkan, nonaktifkan, reset kata sandi | NIP 18 digit unik; nonaktif mengakhiri sesi; minimal satu Super Admin aktif |
 | UC-04 | Impor pegawai CSV | Super Admin | Unggah CSV | Semua baris disimpan atau tidak sama sekali; maksimal 2 MB dan 1.000 baris; berkas tidak disimpan |
 | UC-05 | Kelola mitra | Super Admin | Tambah atau ubah nama dan wilayah kerja | Nama dinormalisasi; duplikat ditolak; perubahan dicatat di audit |
-| UC-06 | Lihat dasbor dan mitra | Semua | Buka menu Dashboard atau Mitra | Super Admin juga melihat langkah persiapan data dasar |
+| UC-06 | Lihat dasbor dan mitra | Semua | Buka menu Dasbor atau Mitra dan lokasi | Super Admin juga melihat langkah persiapan data dasar |
 | UC-07 | Buat akun lewat CLI | Operator server | `php artisan simapel:user:create` | Tidak ada kredensial bawaan; dicatat di audit dengan kanal `cli` |
+| UC-08 | Kelola tahun anggaran dan akademi | Super Admin | Tambah tahun, ubah batas *onboarding*, aktifkan; tambah, ubah, nonaktifkan, atau hapus akademi | Satu data per tahun; singkatan akademi unik dalam satu tahun; akademi yang sudah dipakai pelatihan tidak dapat dihapus |
+| UC-09 | Siapkan tahun anggaran berikutnya | Penjadwal | `simapel:fiscal-year:prepare` setiap hari pukul 00.10 WIB | Mulai 15 Desember membuat tahun berikutnya berstatus Persiapan; menyalin akademi aktif dan batas *onboarding*; aman diulang |
+| UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, dan pelatihan; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
+| UC-11 | Tetapkan atau kembalikan rencana | Super Admin | Buka rencana yang diajukan, pilih Tetapkan atau Kembalikan | Pengembalian wajib disertai catatan, maksimal 1.000 karakter |
+| UC-12 | Batalkan atau pulihkan pelatihan | Super Admin | Pilih pelatihan pada rencana yang sudah ditetapkan | Pelatihan tetap tersimpan dengan status Dibatalkan |
+| UC-13 | Lihat pelatihan | Semua | Cari atau saring daftar, lalu buka rinciannya | Mengikuti tahun anggaran yang dipilih di topbar |
+| UC-14 | Baca log audit | Super Admin | Buka dari menu akun, saring menurut tanggal dan aksi | Hanya baca |

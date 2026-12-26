@@ -8,6 +8,10 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Dasbor (ringkasan akun) | ✓ | ✓ | `auth` |
 | Lihat daftar mitra | ✓ | ✓ | `auth` |
 | Tambah dan ubah mitra | Tidak | ✓ | gate `manage-organization` dan use case `SavePartner` |
+| Lihat daftar pelatihan dan rincian pelaksanaan, pilih tahun anggaran | ✓ | ✓ | `auth` |
+| Tambah, ubah, ajukan, tetapkan, kembalikan pelaksanaan; batalkan dan pulihkan pelatihan | Tidak | ✓ | gate `manage-organization` dan use case `SaveExecution`, `ReviewPlan` |
+| Kelola tahun anggaran dan akademi | Tidak | ✓ | gate `manage-organization` dan use case `CreateFiscalYear`, `UpdateFiscalYear`, `ManageAcademies` |
+| Baca log audit | Tidak | ✓ | gate `manage-organization` |
 | Kelola pegawai, impor CSV | Tidak | ✓ | gate `manage-organization` |
 
 - Gate pada rute menolak pengguna tanpa hak dengan status 403. Menyembunyikan menu atau tombol bukan kontrol keamanan.
@@ -15,3 +19,4 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 - Akun yang wajib mengganti kata sandi hanya dapat membuka halaman ganti kata sandi (middleware `password.change-required`).
 - Super Admin tidak dapat menurunkan peran atau menonaktifkan akunnya sendiri. Minimal satu Super Admin aktif selalu dipertahankan.
 - Akun lewat CLI (`simapel:user:create`) hanya dapat dibuat operator dengan akses container.
+- Pembuatan tahun anggaran otomatis dijalankan sistem tanpa akun pelaku, dan tercatat di audit sebagai "Sistem".

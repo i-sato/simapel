@@ -1,6 +1,6 @@
 # Model data (ERD dan kamus data)
 
-Dokumen ini menggambarkan struktur database SIMAPEL setelah pembersihan modul lama (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel pelaksanaan dan pelatihan yang direncanakan ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
+Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 3 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
 
 ## ERD
 
@@ -8,6 +8,13 @@ Dokumen ini menggambarkan struktur database SIMAPEL setelah pembersihan modul la
 erDiagram
     users |o--o{ partners : "membuat dan mengubah"
     users |o--o{ audit_logs : "pelaku"
+    users |o--o{ fiscal_years : "membuat dan mengubah"
+    users |o--o{ academies : "membuat dan mengubah"
+    users |o--o{ executions : "membuat dan mengubah"
+    fiscal_years ||--o{ academies : "memiliki"
+    fiscal_years ||--o{ executions : "menaungi"
+    executions ||--|{ trainings : "memuat"
+    academies ||--o{ trainings : "dipakai"
 
     users {
         bigint id PK
@@ -29,6 +36,45 @@ erDiagram
         varchar normalized_name UK
         varchar region "diy | jawa_tengah | bali"
     }
+    fiscal_years {
+        bigint id PK
+        smallint year UK
+        tinyint onboarding_threshold "persen modul"
+        varchar status "persiapan | aktif"
+        boolean created_automatically
+        smallint academies_copied_from
+    }
+    academies {
+        bigint id PK
+        bigint fiscal_year_id FK
+        varchar code "unik per tahun"
+        varchar name
+        boolean is_active
+    }
+    executions {
+        bigint id PK
+        bigint fiscal_year_id FK
+        varchar location
+        smallint location_batch
+        varchar region
+        varchar delivery_mode
+        date starts_on
+        date ends_on
+        varchar plan_status
+        varchar return_note
+    }
+    trainings {
+        bigint id PK
+        bigint execution_id FK
+        bigint academy_id FK
+        varchar theme
+        varchar level
+        smallint batch
+        date starts_on
+        date ends_on
+        int target_participants
+        timestamp cancelled_at
+    }
     audit_logs {
         bigint id PK
         timestamp occurred_at
@@ -44,11 +90,11 @@ erDiagram
     }
 ```
 
-`audit_logs.subject_type` dan `subject_id` merujuk subjek peristiwa tanpa kunci asing (mis. `user`, `partner`), agar jejak audit tetap ada walaupun subjeknya berubah.
+`audit_logs.subject_type` dan `subject_id` merujuk subjek peristiwa tanpa kunci asing (mis. `user`, `partner`, `execution`), agar jejak audit tetap ada walaupun subjeknya berubah.
 
 ## Kamus data
 
-Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh kosong (NULL). Tabel `users` dan `partners` memiliki `created_at` dan `updated_at`.
+Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh kosong (NULL). Semua tabel bisnis selain `audit_logs` memiliki `created_at` dan `updated_at`.
 
 ### users: akun dan profil pegawai
 
@@ -76,6 +122,71 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | normalized_name | varchar(150) UK | Huruf kecil tanpa tanda baca; mencegah duplikat |
 | region | varchar(20) | `diy`, `jawa_tengah`, `bali` |
 | created_by, updated_by | FK → users (null on delete) N | |
+
+### fiscal_years: tahun anggaran
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| year | smallint UK | 2020 sampai 2100 |
+| onboarding_threshold | tinyint | Batas *onboarding*, 1 sampai 100 persen modul (B6) |
+| status | varchar(20) | `persiapan`, `aktif` |
+| created_automatically | boolean, bawaan false | Dibuat penjadwal (B20) |
+| academies_copied_from | smallint N | Tahun sumber salinan akademi |
+| created_by, updated_by | FK → users (null on delete) N | Kosong bila dibuat penjadwal |
+
+### academies: akademi per tahun anggaran
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| fiscal_year_id | FK → fiscal_years (restrict) | |
+| code | varchar(20) | Singkatan; unik bersama `fiscal_year_id` |
+| name | varchar(150) N | Nama lengkap |
+| is_active | boolean, bawaan true | Akademi nonaktif tidak dapat dipilih untuk pelatihan baru |
+| created_by, updated_by | FK → users (null on delete) N | |
+
+### executions: pelaksanaan
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| fiscal_year_id | FK → fiscal_years (restrict) | Mengikuti tanggal mulai periode (B21) |
+| location | varchar(150) | Lokasi |
+| location_batch | smallint N | Batch lokasi (B33) |
+| region | varchar(20) N | `diy`, `jawa_tengah`, `bali`; wajib saat diajukan |
+| delivery_mode | varchar(20) | `luring`, `daring`, `mandiri` |
+| starts_on, ends_on | date N, indeks gabungan | Tanggal periode, diisi manual (B34); wajib saat diajukan |
+| plan_status | varchar(20) | `draf`, `diajukan`, `ditetapkan`, `dikembalikan` |
+| return_note | varchar(1000) N | Catatan perbaikan; dikosongkan saat diajukan lagi |
+| created_by, updated_by | FK → users (null on delete) N | |
+
+### trainings: pelatihan
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| execution_id | FK → executions (restrict) | |
+| academy_id | FK → academies (restrict) | Dari tahun anggaran yang sama dengan pelaksanaannya |
+| theme | varchar(200) | Tema |
+| level | varchar(20) | `dasar`, `menengah`, `mahir` |
+| batch | smallint N | Batch akademi |
+| starts_on, ends_on | date N | Tanggal pelaksanaan; wajib saat diajukan |
+| target_participants | int N | Target peserta |
+| training_hours | smallint N | JP |
+| syllabus_url | varchar(500) N | Tautan https |
+| method | varchar(20) | `swakelola`, `mitra` |
+| audience | varchar(20) | `umum`, `disabilitas` |
+| zoning | varchar(20) | `wilayah_kerja`, `nasional` |
+| selection_flow | varchar(40) | `administrasi`, `administrasi_substansi`, `substansi_administrasi` |
+| has_mid_test | boolean, bawaan false | *Mid test* |
+| hours_in_syllabus | boolean, bawaan true | JP per materi tercantum di silabus |
+| certification | varchar(20) | `tidak_ada`, `skkni`, `global`, `industri` |
+| certification_body | varchar(150) N | LSP |
+| certificate_shows_score | boolean, bawaan false | *Certificate of completion* menampilkan nilai |
+| cancelled_at | timestamp N | Terisi bila dibatalkan |
+
+Status pelatihan dihitung dari tanggal dan tidak disimpan ([alur dan status](alur-dan-status.md#5-status-pelatihan)).
 
 ### audit_logs: jejak audit (append-only)
 

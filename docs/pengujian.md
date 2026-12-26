@@ -51,12 +51,15 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 |---|---|---|
 | `@auth` | `auth.spec.ts` | Halaman masuk, kredensial salah, akun nonaktif, keluar |
 | `@account` | `account.spec.ts` | Wajib ganti kata sandi awal, kebijakan kata sandi |
-| `@dashboard` | `dashboard.spec.ts` | Ringkasan akun, NIP tersamar, langkah persiapan data dasar untuk Super Admin, tanpa langkah itu untuk pegawai biasa |
+| `@dashboard` | `dashboard.spec.ts` | Ringkasan akun, NIP tersamar, menu Super Admin, dan menu pegawai biasa. Langkah persiapan data dasar diuji di PHPUnit karena hanya tampil saat data kosong |
 | `@layout` | `layout.spec.ts` | Navigasi aktif, tautan lewati konten, tampilan ponsel |
 | `@security` | `security.spec.ts` | Header keamanan, nol pelanggaran CSP, no-store |
 | `@errors` | `errors.spec.ts` | Halaman galat bertema |
 | `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, impor CSV, akses ditolak untuk pegawai biasa |
 | `@mitra` | `mitra.spec.ts` | Daftarkan mitra, tolak duplikat, ubah wilayah, daftar mitra baca saja untuk pegawai biasa |
+| `@tahun-anggaran` | `tahun-anggaran.spec.ts` | Kelola akademi, tolak tahun ganda, pemilih tahun anggaran dengan keyboard, akses pegawai biasa |
+| `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, tampilan ponsel, baca saja untuk pegawai biasa |
+| `@audit` | `audit.spec.ts` | Daftar dan penyaring log audit, akses pegawai biasa |
 | `@setup` | `auth.setup.ts` | Selalu ikut dijalankan |
 
 Uji berjalan dengan **satu worker**. Uji Super Admin berbagi satu sesi dari `auth.setup.ts` (login dibatasi per IP), sehingga eksekusi paralel membuat pesan flash dan error formulir tertukar antaruji.

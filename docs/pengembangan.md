@@ -32,10 +32,11 @@ Tanpa `make`:
 ```sh
 ./scripts/setup-env.sh
 docker compose build
-docker compose up -d --wait
+docker compose up -d --wait db app
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
+docker compose up -d --wait
 docker compose exec app php artisan simapel:user:create
 ```
 

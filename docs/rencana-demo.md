@@ -31,7 +31,7 @@ Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dil
 
 ## 2. Tahap Pembangunan
 
-Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)). Tahap 2 selesai dan menunggu review ([perubahan 0024](perubahan/0024-tema-terang.md)).
+Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)). Tahap 2 selesai dan sudah di-merge ([perubahan 0024](perubahan/0024-tema-terang.md)). Tahap 3 selesai dan menunggu review ([perubahan 0025](perubahan/0025-pelaksanaan-dan-pelatihan.md)); halaman log audit ikut dibangun pada tahap ini.
 
 Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 
@@ -82,7 +82,7 @@ Kedua dokumen juga disediakan dalam format .docx. Markdown di repositori tetap m
 | `performance_indicators` | Indikator PK, satuan, target, realisasi, tanggal data |
 
 - Akademi disimpan sebagai data karena susunannya berbeda antara TA 2024 dan TA 2026.
-- Pembuatan tahun anggaran otomatis memerlukan penjadwal Laravel, yang belum dijalankan di lingkungan Docker saat ini.
+- Pembuatan tahun anggaran otomatis memakai penjadwal Laravel, yang berjalan sebagai layanan `scheduler` di Docker (ADR 0014).
 - Status pelatihan, kelengkapan, dan persentase dihitung, tidak disimpan.
 - Migrasi modul lama diganti dengan migrasi baru. Cara ini aman karena pemilik proyek memastikan belum ada data asli (25 Desember 2026).
 
