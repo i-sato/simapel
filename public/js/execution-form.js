@@ -105,6 +105,62 @@
             }
         });
         updateTrainings();
+
+        if (year !== batchYear) {
+            batchYear = year;
+            refreshBatches();
+        }
+    }
+
+    // --- Batch: melanjutkan nomor tema yang sama pada tahun anggaran yang sama ---
+
+    var batchYear = currentYear();
+
+    function sameTheme(row, theme) {
+        return Array.from(trainings.querySelectorAll('[data-training]')).filter(function (other) {
+            return other !== row && other.querySelector('[data-theme]').value === theme;
+        });
+    }
+
+    function fillBatch(row) {
+        var theme = row.querySelector('[data-theme]').value;
+        var batch = row.querySelector('[data-batch]');
+        var year = currentYear();
+        batch.value = '';
+
+        if (theme === '') {
+            return Promise.resolve();
+        }
+        return fetch(form.dataset.batchUrl + '?' + new URLSearchParams({ tema: theme, tahun: year, kecuali: row.querySelector('[name$="[id]"]').value }), { headers: { Accept: 'application/json' } })
+            .then(function (response) {
+                return response.ok ? response.json() : null;
+            })
+            .then(function (result) {
+                // Tema, tahun, atau batch dapat berubah selagi jawaban ditunggu.
+                if (!result || batch.value !== '' || year !== currentYear() || row.querySelector('[data-theme]').value !== theme) {
+                    return;
+                }
+                batch.value = Math.max.apply(null, [result.batch].concat(sameTheme(row, theme).map(function (other) {
+                    return Number(other.querySelector('[data-batch]').value) + 1;
+                })));
+                row.dataset.autoBatch = batch.value;
+            })
+            .catch(function () {});
+    }
+
+    // Pergantian tahun hanya menghitung ulang batch yang belum diubah pengguna.
+    function refreshBatches() {
+        var rows = Array.from(trainings.querySelectorAll('[data-auto-batch]')).filter(function (row) {
+            return row.querySelector('[data-batch]').value === row.dataset.autoBatch;
+        });
+        rows.forEach(function (row) {
+            row.querySelector('[data-batch]').value = '';
+        });
+        rows.reduce(function (previous, row) {
+            return previous.then(function () {
+                return fillBatch(row);
+            });
+        }, Promise.resolve());
     }
 
     function updateTrainings() {
@@ -113,7 +169,8 @@
 
         trainings.querySelectorAll('[data-training]').forEach(function (row, index) {
             var academy = row.querySelector('[data-academy]');
-            var theme = row.querySelector('[data-theme]').value.trim();
+            var picked = row.querySelector('[data-theme]');
+            var theme = picked.value ? picked.selectedOptions[0].textContent.trim() : '';
             var from = row.querySelector('[data-start]');
             var until = row.querySelector('[data-end]');
             var body = row.querySelector('[data-certification-body]').closest('.field');
@@ -379,6 +436,7 @@
     addButton.addEventListener('click', function () {
         var template = document.getElementById('training-template');
         trainings.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__KEY__', String(nextKey++)));
+        simapelPicker.enhance(trainings.lastElementChild);
         updateYear();
         trainings.lastElementChild.querySelector('[data-academy]').focus();
     });
@@ -395,6 +453,7 @@
         if (repeater && event.target.closest('[data-add-row]')) {
             var rows = repeater.querySelector('[data-rows]');
             rows.insertAdjacentHTML('beforeend', repeater.querySelector('[data-row-template]').innerHTML.replaceAll('__ROW__', String(nextKey++)));
+            simapelPicker.enhance(rows.lastElementChild);
             updateTrainings();
             rows.lastElementChild.querySelector('input, select').focus();
         } else if (repeater && event.target.closest('[data-remove-row]')) {
@@ -404,7 +463,41 @@
         }
     });
     trainings.addEventListener('input', updateTrainings);
-    trainings.addEventListener('change', updateTrainings);
+    trainings.addEventListener('change', function (event) {
+        updateTrainings();
+        if (event.target.matches('[data-theme]')) {
+            fillBatch(event.target.closest('[data-training]'));
+        }
+    });
+
+    // Tema yang baru ditambahkan di tab lain langsung dapat dipilih tanpa memuat ulang formulir.
+    var themesOpened = false;
+
+    trainings.addEventListener('click', function (event) {
+        themesOpened = themesOpened || event.target.closest('[data-manage-themes]') !== null;
+    });
+    window.addEventListener('focus', function () {
+        if (!themesOpened) {
+            return;
+        }
+        fetch(form.dataset.themesUrl, { headers: { Accept: 'application/json' } })
+            .then(function (response) {
+                return response.ok ? response.json() : [];
+            })
+            .then(function (themes) {
+                var template = document.getElementById('training-template').content;
+                [trainings, template].forEach(function (root) {
+                    root.querySelectorAll('[data-theme]').forEach(function (select) {
+                        themes.forEach(function (theme) {
+                            if (!select.querySelector('option[value="' + theme.id + '"]')) {
+                                select.append(new Option(theme.name, theme.id));
+                            }
+                        });
+                    });
+                });
+            })
+            .catch(function () {});
+    });
 
     // --- Mitra, panitia, dan logistik ---
 
@@ -424,15 +517,29 @@
         }
         var search = searchField.querySelector('input');
         searchField.hidden = false;
-        search.addEventListener('input', function () {
+        var box = list.querySelector('.check-options');
+
+        // Yang sudah dipilih selalu tampil di atas; yang lain muncul setelah dicari.
+        function filter() {
             var term = search.value.trim().toLowerCase();
+            var picked = options.filter(function (option) {
+                return option.querySelector('input').checked;
+            });
+            var found = options.filter(function (option) {
+                return term !== '' && !picked.includes(option) && option.textContent.toLowerCase().includes(term);
+            });
+            var shown = picked.concat(found.slice(0, simapelPicker.LIMIT));
             options.forEach(function (option) {
-                option.hidden = !option.textContent.toLowerCase().includes(term);
+                option.hidden = !shown.includes(option);
             });
-            list.querySelector('[data-check-empty]').hidden = options.some(function (option) {
-                return !option.hidden;
-            });
-        });
+            box.prepend.apply(box, shown);
+            box.hidden = shown.length === 0;
+            list.querySelector('[data-check-status]').textContent = term === '' ? 'Ketik nama untuk mencari.'
+                : found.length === 0 ? 'Tidak ada yang cocok.'
+                    : found.length > simapelPicker.LIMIT ? simapelPicker.moreText(simapelPicker.LIMIT, found.length) : '';
+        }
+
+        search.addEventListener('input', filter);
         search.addEventListener('keydown', function (event) {
             if (event.key === 'Enter') {
                 event.preventDefault();
@@ -440,6 +547,7 @@
         });
         list.addEventListener('change', count);
         count();
+        filter();
     });
 
     var mode = document.getElementById('delivery_mode');

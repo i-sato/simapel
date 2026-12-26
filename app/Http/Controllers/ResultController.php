@@ -40,7 +40,7 @@ final class ResultController extends Controller
                 ->when($region !== null, fn (Builder $execution) => $execution->where('region', $region)))
             ->when($academy !== null, fn (Builder $query) => $query->where('academy_id', $academy?->id))
             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $match) => $match
-                ->whereLike('theme', $pattern)
+                ->whereHas('themeRecord', fn (Builder $theme) => $theme->whereLike('name', $pattern))
                 ->orWhereHas('execution', fn (Builder $execution) => $execution->whereLike('location', $pattern))));
 
         // Yang perlu diisi diurutkan dari yang paling lama selesai.

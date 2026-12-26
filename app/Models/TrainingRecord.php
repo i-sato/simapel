@@ -18,6 +18,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,7 +32,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property int $id
  * @property int $execution_id
  * @property int $academy_id
- * @property string $theme
+ * @property int $theme_id
+ * @property-read string $theme Nama tema dari daftar tema
  * @property TrainingLevel $level
  * @property int|null $batch
  * @property CarbonImmutable|null $starts_on
@@ -59,9 +61,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read TrainingResultRecord|null $result
  * @property-read ExecutionRecord $execution
  * @property-read AcademyRecord $academy
+ * @property-read ThemeRecord $themeRecord
  */
 #[Fillable([
-    'execution_id', 'academy_id', 'theme', 'level', 'batch', 'starts_on', 'ends_on', 'target_participants',
+    'execution_id', 'academy_id', 'theme_id', 'level', 'batch', 'starts_on', 'ends_on', 'target_participants',
     'training_hours', 'syllabus_url', 'method', 'audience', 'zoning', 'selection_flow', 'has_mid_test',
     'hours_in_syllabus', 'certification', 'certification_body', 'certificate_shows_score', 'cancelled_at',
     'registration_quota', 'participant_list_url',
@@ -69,6 +72,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class TrainingRecord extends Model
 {
     protected $table = 'trainings';
+
+    /** Nama tema tampil di mana pun pelatihan ditampilkan. */
+    protected $with = ['themeRecord'];
 
     /**
      * @return array<string, string>
@@ -105,6 +111,22 @@ class TrainingRecord extends Model
     public function academy(): BelongsTo
     {
         return $this->belongsTo(AcademyRecord::class, 'academy_id');
+    }
+
+    /**
+     * @return BelongsTo<ThemeRecord, $this>
+     */
+    public function themeRecord(): BelongsTo
+    {
+        return $this->belongsTo(ThemeRecord::class, 'theme_id');
+    }
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function theme(): Attribute
+    {
+        return Attribute::get(fn (): string => $this->themeRecord->name);
     }
 
     /**

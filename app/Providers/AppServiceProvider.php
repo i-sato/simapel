@@ -16,6 +16,7 @@ use App\Application\Performance\Contracts\IndicatorRepository;
 use App\Application\Result\Contracts\ResultRepository;
 use App\Application\Shared\Contracts\Clock;
 use App\Application\Shared\Contracts\Transaction;
+use App\Application\Theme\Contracts\ThemeRepository;
 use App\Domain\Identity\PasswordPolicy;
 use App\Infrastructure\Persistence\DatabaseTransaction;
 use App\Infrastructure\Persistence\EloquentAcademyRepository;
@@ -27,6 +28,7 @@ use App\Infrastructure\Persistence\EloquentIndicatorRepository;
 use App\Infrastructure\Persistence\EloquentPartnerRepository;
 use App\Infrastructure\Persistence\EloquentResultRepository;
 use App\Infrastructure\Persistence\EloquentStandardEvidenceRepository;
+use App\Infrastructure\Persistence\EloquentThemeRepository;
 use App\Infrastructure\Persistence\EloquentUserAccountRepository;
 use App\Infrastructure\Security\LaravelPasswordHasher;
 use App\Infrastructure\Session\DatabaseSessionTerminator;
@@ -55,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
     public array $bindings = [
         UserAccountRepository::class => EloquentUserAccountRepository::class,
         PartnerRepository::class => EloquentPartnerRepository::class,
+        ThemeRepository::class => EloquentThemeRepository::class,
         FiscalYearRepository::class => EloquentFiscalYearRepository::class,
         AcademyRepository::class => EloquentAcademyRepository::class,
         ExecutionRepository::class => EloquentExecutionRepository::class,

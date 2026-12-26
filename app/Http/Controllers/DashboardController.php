@@ -15,6 +15,7 @@ use App\Models\ExecutionRecord;
 use App\Models\FiscalYearRecord;
 use App\Models\PartnerRecord;
 use App\Models\PerformanceIndicatorRecord;
+use App\Models\ThemeRecord;
 use App\Models\TrainingRecord;
 use App\Models\User;
 use App\View\TimelineRow;
@@ -108,6 +109,7 @@ final class DashboardController extends Controller
     {
         $steps = [
             ['url' => route('fiscal-years.index'), 'label' => 'Siapkan tahun anggaran dan akademi', 'note' => 'Pilihan akademi mengikuti tahun anggarannya.', 'done' => AcademyRecord::query()->exists()],
+            ['url' => route('themes.index'), 'label' => 'Tambah tema pelatihan', 'note' => 'Tema dipilih dari daftar saat menyusun pelatihan.', 'done' => ThemeRecord::query()->exists()],
             ['url' => route('partners.index'), 'label' => 'Tambah mitra', 'note' => 'Diperlukan sebagai penerima SPF.', 'done' => PartnerRecord::query()->exists()],
             ['url' => route('employees.index'), 'label' => 'Tambah pegawai untuk panitia', 'note' => 'Pegawai dipilih saat menyusun panitia.', 'done' => User::query()->whereKeyNot($request->user()?->getAuthIdentifier())->exists()],
             ['url' => route('executions.create'), 'label' => 'Tambah pelaksanaan', 'note' => 'Buat periode dan lokasi beserta daftar pelatihan di dalamnya.', 'done' => ExecutionRecord::query()->exists()],

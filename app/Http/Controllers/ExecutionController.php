@@ -9,6 +9,7 @@ use App\Http\Requests\ExecutionRequest;
 use App\Http\Support\EmployeeOptions;
 use App\Http\Support\OverlappingExecutions;
 use App\Http\Support\SelectedFiscalYear;
+use App\Http\Support\ThemeOptions;
 use App\Models\ExecutionRecord;
 use App\Models\PartnerRecord;
 use App\Models\TrainingRecord;
@@ -146,6 +147,7 @@ final class ExecutionController extends Controller
             'partners' => PartnerRecord::query()->orderBy('name')->pluck('name', 'id'),
             'partnerIds' => $picked('partner_ids', $execution?->letters->pluck('partner_id')->all() ?? []),
             'employees' => EmployeeOptions::including($assigned),
+            'themes' => ThemeOptions::including($execution === null ? [] : $execution->trainings->pluck('theme_id')->all()),
             'committeeIds' => $picked('committee_ids', $execution?->committee->modelKeys() ?? []),
             'overlaps' => OverlappingExecutions::find($values['location'], $values['period_start'], $values['period_end'], $execution?->id),
         ]);

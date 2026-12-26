@@ -6,6 +6,7 @@ Istilah yang dipakai di aplikasi dan dokumentasi SIMAPEL.
 |---|---|
 | Akademi | Kelompok pelatihan pada satu tahun anggaran, misalnya DTA |
 | BAP | Berita Acara penetapan peserta |
+| Batch | Nomor urut pelatihan dengan tema yang sama dalam satu tahun anggaran |
 | CoC | Certificate of Completion (sertifikat penyelesaian) |
 | Digitalent / DTS | Platform pelatihan pusat Komdigi (Digital Talent Scholarship) tempat peserta mendaftar |
 | DTA, KDD, GTA | Akademi pada TA 2026. TA 2024 memakai VSGA, DEA, TA, dan GTA |
@@ -27,5 +28,6 @@ Istilah yang dipakai di aplikasi dan dokumentasi SIMAPEL.
 | ST | Surat Tugas |
 | Super Admin | Pengelola sistem dengan akses ke seluruh fitur |
 | Tahun anggaran (TA) | Tahun yang menaungi akademi dan pelaksanaan; berstatus Persiapan atau Aktif |
+| Tema | Nama pelatihan dari daftar Tema pelatihan |
 | UAT | User Acceptance Test (uji penerimaan pengguna) |
 | Wilayah kerja | DIY, Jawa Tengah, atau Bali |

@@ -15,8 +15,8 @@
             @foreach ($options->sortBy(fn ($text, $id) => ! in_array((string) $id, $selected, true)) as $id => $text)
                 <label class="check-option"><input type="checkbox" name="{{ $name }}[]" value="{{ $id }}" @checked(in_array((string) $id, $selected, true))><span>{{ $text }}</span></label>
             @endforeach
-            <p class="muted" data-check-empty role="status" hidden>Tidak ada yang cocok.</p>
-        </div>
+                    </div>
+        <p class="help" data-check-status role="status"></p>
     @endif
     @error($name)<p class="field-error" id="{{ $name }}-error" role="alert">{{ $message }}</p>@enderror
 </fieldset>

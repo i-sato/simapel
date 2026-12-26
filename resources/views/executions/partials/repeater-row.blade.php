@@ -2,7 +2,7 @@
 <div class="repeater-row" data-row>
     @switch($field)
         @case('admin_ids')
-            <x-select-field :name="$name" label="Admin utama Digitalent" placeholder="Pilih pegawai" :value="$item" :options="$employees" />
+            <x-select-field :name="$name" label="Admin utama Digitalent" placeholder="Pilih pegawai" :value="$item" :options="$employees" data-pick="Ketik untuk mencari pegawai" />
             @break
         @case('instructors')
             <x-text-field :name="$name.'.name'" label="Nama pengajar" maxlength="150" :value="$item['name']" />

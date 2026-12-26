@@ -12,16 +12,13 @@ use DateTimeImmutable;
  */
 final readonly class Training
 {
-    public const MAX_THEME = 200;
-
-    public string $theme;
-
     public ?string $syllabusUrl;
 
     /** @var list<int> */
     public array $adminIds;
 
     /**
+     * @param  string  $theme  Nama tema saat dibaca; sumbernya daftar tema
      * @param  int|null  $batch  Batch akademi, bukan batch lokasi
      * @param  int|null  $hours  Jam pelajaran (JP)
      * @param  array<int, int>  $adminIds  Pegawai yang menjadi admin utama Digitalent, boleh lebih dari satu
@@ -32,7 +29,8 @@ final readonly class Training
     public function __construct(
         public ?int $id,
         public int $academyId,
-        string $theme,
+        public int $themeId,
+        public string $theme,
         public TrainingLevel $level,
         public ?int $batch = null,
         public ?DateRange $dates = null,
@@ -45,21 +43,24 @@ final readonly class Training
         array $adminIds = [],
         public array $instructors = [],
     ) {
-        $theme = trim((string) preg_replace('/\s+/u', ' ', $theme));
-
-        if ($theme === '' || mb_strlen($theme) > self::MAX_THEME) {
-            throw new InvalidExecution(sprintf('Tema wajib diisi, maksimal %d karakter.', self::MAX_THEME), 'theme');
-        }
-
         foreach (['batch' => $batch, 'target_participants' => $targetParticipants, 'training_hours' => $hours] as $field => $number) {
             if ($number !== null && $number < 1) {
                 throw new InvalidExecution('Isi dengan angka 1 atau lebih.', $field);
             }
         }
 
-        $this->theme = $theme;
         $this->syllabusUrl = SecureLink::from($syllabusUrl, 'syllabus_url');
         $this->adminIds = IdList::from($adminIds);
+    }
+
+    /**
+     * Batch berikutnya untuk tema yang sama pada satu tahun anggaran.
+     *
+     * @param  int|null  $highest  Batch terbesar yang sudah tercatat, termasuk draf dan yang dibatalkan
+     */
+    public static function nextBatch(?int $highest): int
+    {
+        return ($highest ?? 0) + 1;
     }
 
     /**
@@ -117,7 +118,7 @@ final readonly class Training
         $url = SecureLink::from($url, 'url');
 
         return new self(
-            $this->id, $this->academyId, $this->theme, $this->level, $this->batch, $this->dates, $this->targetParticipants, $this->hours,
+            $this->id, $this->academyId, $this->themeId, $this->theme, $this->level, $this->batch, $this->dates, $this->targetParticipants, $this->hours,
             $link === TrainingLink::Syllabus ? $url : $this->syllabusUrl,
             $this->terms, $this->isCancelled,
             $link === TrainingLink::ParticipantList
@@ -130,7 +131,7 @@ final readonly class Training
     public function withCancelled(bool $cancelled): self
     {
         return new self(
-            $this->id, $this->academyId, $this->theme, $this->level, $this->batch, $this->dates,
+            $this->id, $this->academyId, $this->themeId, $this->theme, $this->level, $this->batch, $this->dates,
             $this->targetParticipants, $this->hours, $this->syllabusUrl, $this->terms, $cancelled,
             $this->enrolment, $this->adminIds, $this->instructors,
         );

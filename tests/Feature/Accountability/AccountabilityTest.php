@@ -16,6 +16,7 @@ use App\Models\TrainingRecord;
 use App\Models\User;
 use App\View\TrainingFormRow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class AccountabilityTest extends TestCase
@@ -48,7 +49,7 @@ final class AccountabilityTest extends TestCase
             'action' => 'draft', 'delivery_mode' => $mode, 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '', 'placement' => 'terpisah',
             'period_start' => '2026-05-11', 'period_end' => '2026-05-15',
             'trainings' => [[
-                ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme' => 'Tema A', 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15',
+                ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme_id' => Themes::id('Tema A'), 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15',
                 'participant_list_url' => 'https://contoh.test/peserta', 'admin_ids' => [(string) $this->mainAdmin->id], ...$training,
             ]],
         ])->assertSessionHasNoErrors();

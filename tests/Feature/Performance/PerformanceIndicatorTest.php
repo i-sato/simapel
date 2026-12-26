@@ -19,6 +19,7 @@ use App\Models\TrainingRecord;
 use App\Models\TrainingResultRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class PerformanceIndicatorTest extends TestCase
@@ -49,7 +50,7 @@ final class PerformanceIndicatorTest extends TestCase
             'fiscal_year_id' => $this->year->id, 'location' => 'Kab. Uji', 'delivery_mode' => DeliveryMode::Onsite, 'plan_status' => PlanStatus::Approved,
         ]);
         $training = TrainingRecord::query()->create([
-            'execution_id' => $execution->id, 'academy_id' => $academy->id, 'theme' => 'Tema', 'level' => TrainingLevel::Basic,
+            'execution_id' => $execution->id, 'academy_id' => $academy->id, 'theme_id' => Themes::id('Tema'), 'level' => TrainingLevel::Basic,
             'method' => TrainingMethod::SelfManaged, 'audience' => TrainingAudience::General, 'zoning' => TrainingZoning::WorkRegion,
             'selection_flow' => SelectionFlow::Administration, 'certification' => Certification::None,
             'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15', 'cancelled_at' => $cancelled ? now() : null,

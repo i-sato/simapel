@@ -736,6 +736,49 @@
             "tags": [
                 "@kalender"
             ]
+        },
+        {
+            "pattern": "app/Domain/Theme/**",
+            "tags": [
+                "@tema",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Application/Theme/**",
+            "tags": [
+                "@tema"
+            ]
+        },
+        {
+            "pattern": "app/Models/ThemeRecord.php",
+            "tags": [
+                "@tema",
+                "@pelaksanaan",
+                "@hasil-peserta",
+                "@dashboard",
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Admin/ThemeController.php",
+            "tags": [
+                "@tema",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/ThemeOptions.php",
+            "tags": [
+                "@tema",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "resources/views/themes/**",
+            "tags": [
+                "@tema"
+            ]
         }
     ],
     "fallbackAllPatterns": [

@@ -9,6 +9,7 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Lonceng dan daftar "Perlu tindakan", peringatan tutup buku | Tidak | ✓ | gate `manage-organization` |
 | Lihat daftar mitra | ✓ | ✓ | `auth` |
 | Tambah dan ubah mitra | Tidak | ✓ | gate `manage-organization` dan use case `SavePartner` |
+| Lihat dan kelola tema pelatihan | Tidak | ✓ | gate `manage-organization` dan use case `ManageThemes` |
 | Lihat daftar pelatihan dan rincian pelaksanaan, pilih tahun anggaran | ✓ | ✓ | `auth` |
 | Tambah, ubah, ajukan, tetapkan, kembalikan pelaksanaan; batalkan dan pulihkan pelatihan | Tidak | ✓ | gate `manage-organization` dan use case `SaveExecution`, `ReviewPlan` |
 | Perbarui SPF | Tidak | ✓ | gate `manage-organization` dan use case `UpdateFacilitationLetter` |

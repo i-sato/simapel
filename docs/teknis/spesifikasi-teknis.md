@@ -18,7 +18,7 @@ Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya m
 
 SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung administrasi dan pemantauan pelatihan regional BLSDM Komdigi Yogyakarta untuk wilayah kerja DIY, Jawa Tengah, dan Bali. SIMAPEL **tidak menggantikan** DTS/Digitalent pusat; pendaftaran peserta tetap berlangsung di Digitalent.
 
-**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, bukti pertanggungjawaban dan daftar bukti standar, hasil peserta, target dan capaian PK, kalender pelaksanaan, dasbor pemantauan, panel "Perlu tindakan", serta log audit.
+**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tema pelatihan, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, bukti pertanggungjawaban dan daftar bukti standar, hasil peserta, target dan capaian PK, kalender pelaksanaan, dasbor pemantauan, panel "Perlu tindakan", serta log audit.
 
 **Di luar demo:** MFA, assessment dan sertifikat (ADR 0007), unggah berkas, notifikasi email, serta penyimpanan data peserta.
 
@@ -30,7 +30,7 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 | Laravel | 13.49 | Blade untuk tampilan; tanpa framework/build frontend |
 | MySQL | 8.4 LTS | `utf8mb4_unicode_ci` (ADR 0002) |
 | nginx | 1.31 (alpine) | Reverse proxy ke PHP-FPM, menyajikan aset statis |
-| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema terang), `public/js/simapel.js`, `public/js/execution-form.js` (kalender dan formulir pelaksanaan), `public/js/result-form.js` dan `public/js/indicator-form.js` (pratinjau hitungan), font Poppins di `public/fonts/`, ikon di `public/icons/` (ADR 0004, ADR 0013) |
+| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema terang), `public/js/simapel.js`, `public/js/combobox.js` (pilihan yang dapat dicari), `public/js/execution-form.js` (kalender, batch, dan formulir pelaksanaan), `public/js/result-form.js` dan `public/js/indicator-form.js` (pratinjau hitungan), font Poppins di `public/fonts/`, ikon di `public/icons/` (ADR 0004, ADR 0013) |
 | PHPUnit | 13.4 | Unit, feature, dan uji arsitektur |
 | Larastan / PHPStan | 3.14 / 2.3 (level 8) | Analisis statis |
 | Laravel Pint | 1.32 | Gaya kode |
@@ -54,6 +54,7 @@ flowchart LR
 |---|---|---|
 | Identity | `Nip`, `Role`, `EmployeeProfile`, `PasswordPolicy` | buat akun, ubah pegawai, aktif/nonaktif, reset dan ganti kata sandi, impor CSV |
 | Partner | `Partner` | simpan mitra |
+| Theme | `Theme` | tambah, ubah nama, aktif/nonaktif tema |
 | FiscalYear | `FiscalYear`, `Academy` | buat dan aktifkan tahun anggaran, kelola akademi, siapkan tahun berikutnya |
 | Execution | `Execution`, `Training`, `TrainingTerms`, `Enrolment`, `FacilitationLetter`, `Logistics`, status rencana, pelatihan, dan SPF | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan, perbarui SPF |
 | Monitoring | `ActionList`, `Urgency`, `WorkingDays`, `TimelineWindow`, `TimelineSpan` | hanya baca, tanpa use case; data disusun `app/Http/Support/MonitoredYear` |
@@ -122,16 +123,17 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Login NIP | NIP 18 digit; pesan gagal seragam (tanpa enumerasi akun); `Auth::attempt` ber-*timebox*; batas 5/5 menit per NIP+IP dan 20/menit per IP; regenerasi sesi | keamanan.md |
 | Pegawai | NIP unik; nonaktif mencabut sesi; minimal satu Super Admin aktif; impor CSV semua-atau-tidak (maks. 2 MB/1.000 baris) | use-case.md |
 | Mitra | Nama dinormalisasi dan unik; wilayah DIY, Jawa Tengah, atau Bali; hanya dikelola Super Admin | ADR 0012 |
+| Tema | Nama dinormalisasi dan unik; tidak terikat akademi atau tahun; tidak dapat dihapus, hanya dinonaktifkan | B69 |
 | Tahun anggaran | Satu data per tahun; dibuat manual atau otomatis mulai 15 Desember; harus Aktif sebelum rencananya dapat diajukan | ADR 0014 |
 | Pelaksanaan | Minimal satu pelatihan, maksimal 30 per formulir; tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah | ADR 0014 |
-| Pelatihan | Akademi aktif dari tahun anggaran yang sama; tanggal di luar periode hanya diberi pemberitahuan; silabus berupa tautan https | [alur-dan-status.md](alur-dan-status.md) |
+| Pelatihan | Akademi aktif dari tahun anggaran yang sama; tema aktif dari daftar; batch diusulkan per tema dan dapat diubah; tanggal di luar periode hanya diberi pemberitahuan; silabus berupa tautan https | [alur-dan-status.md](alur-dan-status.md) |
 | Pendaftaran dan persiapan | Gelombang boleh melewati tanggal mulai; satu SPF per mitra; tempat dan penyedia hanya untuk luring; petugas dipilih dari pegawai aktif; semua tautan wajib https | [alur-dan-status.md](alur-dan-status.md#6-status-spf) |
 | Pertanggungjawaban | Bukti disalin dari daftar bukti standar sesuai mode; kelengkapan menyebut nama bukti yang kurang; SPF dihitung hanya bila ada mitra penerima | [alur-dan-status.md](alur-dan-status.md#8-bukti-pertanggungjawaban) |
 | Hasil peserta | Hanya untuk pelatihan yang sudah selesai; boleh bertahap; jumlah menyempit per tahapan; persentase dihitung | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
 | Target PK | Satuan orang atau persentase; realisasi diisi manual dengan tanggal data; hasil peserta hanya pembanding | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
 | Pemantauan | Tindakan dihitung dari data saat dibuka, tidak disimpan; pengingat BA/SK/ST, ST Panitia, dan silabus mulai H-3 hari kerja; rekap memakai hasil yang seluruh jumlahnya terisi | [alur-dan-status.md](alur-dan-status.md#10-perlu-tindakan) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B68) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B72) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
@@ -147,11 +149,12 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | GET/PUT | `/account/password` | `account.password.*` | Semua |
 | GET | `/partners` | `partners.index` | Semua |
 | POST/PUT | `/partners`, `/partners/{partner}` | `partners.store`, `partners.update` | gate `manage-organization` |
+| GET/POST/PUT | `/themes…` (daftar, pilihan JSON, tambah, ubah, aktif/nonaktif) | `themes.*` | gate `manage-organization` |
 | GET | `/trainings` | `trainings.index` | Semua |
 | GET | `/executions/{execution}` | `executions.show` | Semua |
 | POST | `/fiscal-year/selected` | `fiscal-years.select` | Semua (hanya mengubah pilihan di sesi) |
 | GET/POST/PUT | `/executions/create`, `/executions`, `/executions/{execution}/edit`, `/executions/{execution}` | `executions.create`, `.store`, `.edit`, `.update` | gate `manage-organization` |
-| GET | `/executions/day-counts`, `/executions/overlaps` | `executions.day-counts` (JSON), `executions.overlaps` (potongan HTML) | gate `manage-organization` |
+| GET | `/executions/day-counts`, `/executions/next-batch`, `/executions/overlaps` | `executions.day-counts` dan `executions.next-batch` (JSON), `executions.overlaps` (potongan HTML) | gate `manage-organization` |
 | POST | `/executions/{execution}/submit`, `/approve`, `/return` | `executions.submit`, `.approve`, `.return` | gate `manage-organization` |
 | POST | `/executions/{execution}/trainings/{training}/cancel`, `/restore` | `executions.trainings.*` | gate `manage-organization` |
 | PUT | `/executions/{execution}/letters/{letter}` | `executions.letters.update` | gate `manage-organization` |
@@ -199,6 +202,7 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 | `user.created` | Akun dibuat (web atau CLI) |
 | `employee.updated`, `employee.activated`, `employee.deactivated`, `employee.password_reset`, `employee.imported` | Pengelolaan pegawai |
 | `partner.created`, `partner.updated` | Mitra |
+| `theme.created`, `theme.updated` | Tema pelatihan |
 | `fiscal_year.created`, `fiscal_year.activated` | Tahun anggaran |
 | `academy.created`, `academy.updated`, `academy.deleted` | Akademi |
 | `execution.created`, `execution.updated` | Pelaksanaan ditambahkan, diubah, atau ditambah pelatihannya |

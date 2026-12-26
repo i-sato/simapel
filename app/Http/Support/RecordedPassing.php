@@ -25,7 +25,7 @@ final class RecordedPassing
     public static function texts(FiscalYearRecord $year): array
     {
         $results = TrainingResultRecord::query()
-            ->with('training:id,academy_id')
+            ->with('training:id,academy_id,theme_id')
             ->whereNotNull('passed_total')
             ->whereHas('training', fn (Builder $training) => $training
                 ->whereNull('cancelled_at')

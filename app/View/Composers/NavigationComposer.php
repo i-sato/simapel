@@ -85,6 +85,7 @@ final readonly class NavigationComposer
             ],
             'Data' => [
                 ['label' => 'Mitra dan lokasi', 'route' => 'partners.index', 'icon' => 'location-city', 'pattern' => 'partners.*', 'roles' => null],
+                ['label' => 'Tema pelatihan', 'route' => 'themes.index', 'icon' => 'list-bulleted', 'pattern' => 'themes.*', 'roles' => [Role::SuperAdmin]],
                 ['label' => 'Pegawai', 'route' => 'employees.index', 'icon' => 'badge', 'pattern' => 'employees.*', 'roles' => [Role::SuperAdmin]],
             ],
         ];

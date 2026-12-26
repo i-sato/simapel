@@ -92,7 +92,7 @@ Ketentuan:
 |---|---|---|
 | Log aplikasi | `storage/logs/laravel-YYYY-MM-DD.log` (harian, 30 hari) | Galat aplikasi; level `warning` atau lebih tinggi di production |
 | Log container | `docker compose logs <layanan>` | nginx, PHP-FPM, MySQL |
-| Audit log | Tabel `audit_logs` (append-only) | Login serta perubahan akun, pegawai, mitra, tahun anggaran, akademi, pelaksanaan, dan pelatihan ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
+| Audit log | Tabel `audit_logs` (append-only) | Login serta perubahan akun, pegawai, mitra, tema, tahun anggaran, akademi, pelaksanaan, dan pelatihan ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
 
 Super Admin membaca audit lewat menu akun, Log audit. Halaman itu tidak menampilkan alamat IP dan perangkat. Untuk investigasi yang memerlukannya, gunakan query berikut dengan akses baca saja:
 

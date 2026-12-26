@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\EmployeeImportController;
 use App\Http\Controllers\Admin\FiscalYearController;
 use App\Http\Controllers\Admin\StandardEvidenceController;
+use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CalendarController;
@@ -62,6 +63,7 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::get('/executions/create', [ExecutionController::class, 'create'])->name('executions.create');
         Route::post('/executions', [ExecutionController::class, 'store'])->name('executions.store');
         Route::get('/executions/day-counts', [ExecutionScheduleController::class, 'dayCounts'])->name('executions.day-counts');
+        Route::get('/executions/next-batch', [ExecutionScheduleController::class, 'nextBatch'])->name('executions.next-batch');
         Route::get('/executions/overlaps', [ExecutionScheduleController::class, 'overlaps'])->name('executions.overlaps');
         Route::get('/executions/{execution}/edit', [ExecutionController::class, 'edit'])->name('executions.edit');
         Route::put('/executions/{execution}', [ExecutionController::class, 'update'])->name('executions.update');
@@ -92,6 +94,13 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::get('/standard-evidences', [StandardEvidenceController::class, 'index'])->name('standard-evidences.index');
         Route::post('/standard-evidences', [StandardEvidenceController::class, 'store'])->name('standard-evidences.store');
         Route::put('/standard-evidences/{standardEvidence}', [StandardEvidenceController::class, 'update'])->name('standard-evidences.update');
+
+        Route::get('/themes', [ThemeController::class, 'index'])->name('themes.index');
+        Route::post('/themes', [ThemeController::class, 'store'])->name('themes.store');
+        Route::get('/themes/options', [ThemeController::class, 'options'])->name('themes.options');
+        Route::put('/themes/{theme}', [ThemeController::class, 'update'])->name('themes.update');
+        Route::post('/themes/{theme}/activate', [ThemeController::class, 'activate'])->name('themes.activate');
+        Route::post('/themes/{theme}/deactivate', [ThemeController::class, 'deactivate'])->name('themes.deactivate');
 
         Route::get('/fiscal-years', [FiscalYearController::class, 'index'])->name('fiscal-years.index');
         Route::post('/fiscal-years', [FiscalYearController::class, 'store'])->name('fiscal-years.store');

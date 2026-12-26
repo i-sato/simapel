@@ -51,7 +51,7 @@ final class InMemoryExecutionRepository implements ExecutionRepository
     private function stored(int $id, Execution $execution): Execution
     {
         $trainings = array_map(fn (Training $training): Training => new Training(
-            $training->id ?? $this->nextTrainingId++, $training->academyId, $training->theme, $training->level, $training->batch,
+            $training->id ?? $this->nextTrainingId++, $training->academyId, $training->themeId, $training->theme, $training->level, $training->batch,
             $training->dates, $training->targetParticipants, $training->hours, $training->syllabusUrl, $training->terms, $training->isCancelled,
             $training->enrolment, $training->adminIds, $training->instructors,
         ), array_values($execution->trainings));

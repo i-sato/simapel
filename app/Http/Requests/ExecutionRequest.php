@@ -11,7 +11,6 @@ use App\Domain\Execution\Logistics;
 use App\Domain\Execution\SecureLink;
 use App\Domain\Execution\SelectionFlow;
 use App\Domain\Execution\ShortText;
-use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingAudience;
 use App\Domain\Execution\TrainingLevel;
 use App\Domain\Execution\TrainingMethod;
@@ -88,7 +87,7 @@ final class ExecutionRequest extends FormRequest
             'trainings.*' => ['array'],
             'trainings.*.id' => ['nullable', 'integer'],
             'trainings.*.academy_id' => ['required', 'integer'],
-            'trainings.*.theme' => ['required', 'string', 'max:'.Training::MAX_THEME],
+            'trainings.*.theme_id' => ['required', 'integer'],
             'trainings.*.level' => ['required', Rule::enum(TrainingLevel::class)],
             'trainings.*.batch' => ['nullable', 'integer', 'between:1,999'],
             'trainings.*.starts_on' => $date,
@@ -133,7 +132,7 @@ final class ExecutionRequest extends FormRequest
         return [
             'location' => 'lokasi', 'location_batch' => 'batch lokasi', 'region' => 'wilayah',
             'delivery_mode' => 'mode penyelenggaraan', 'period_start' => 'tanggal mulai', 'period_end' => 'tanggal selesai',
-            'trainings' => 'pelatihan', 'trainings.*.academy_id' => 'akademi', 'trainings.*.theme' => 'tema',
+            'trainings' => 'pelatihan', 'trainings.*.academy_id' => 'akademi', 'trainings.*.theme_id' => 'tema',
             'trainings.*.level' => 'level', 'trainings.*.batch' => 'batch', 'trainings.*.starts_on' => 'tanggal mulai',
             'trainings.*.ends_on' => 'tanggal selesai', 'trainings.*.target_participants' => 'target peserta',
             'trainings.*.training_hours' => 'JP', 'trainings.*.syllabus_url' => 'silabus',
@@ -146,6 +145,19 @@ final class ExecutionRequest extends FormRequest
             'trainings.*.instructors.*.institution' => 'institusi', 'trainings.*.waves.*.opens_on' => 'tanggal buka',
             'trainings.*.waves.*.closes_on' => 'tanggal tutup', 'trainings.*.waves.*.url' => 'tautan pendaftaran',
             'trainings.*.region_targets.*.area' => 'wilayah', 'trainings.*.region_targets.*.participants' => 'jumlah peserta',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'trainings.*.theme_id' => 'Pilih tema dari daftar.',
+            'trainings.*.admin_ids.*' => 'Pilih admin utama dari daftar.',
+            'partner_ids.*' => 'Pilih mitra dari daftar.',
+            'committee_ids.*' => 'Pilih panitia dari daftar.',
         ];
     }
 
@@ -201,7 +213,7 @@ final class ExecutionRequest extends FormRequest
 
         return array_map(fn (array $row): TrainingInput => new TrainingInput(
             academyId: (int) $row['academy_id'],
-            theme: (string) $row['theme'],
+            themeId: (int) $row['theme_id'],
             level: TrainingLevel::from((string) $row['level']),
             id: $this->number($row['id'] ?? null),
             batch: $this->number($row['batch'] ?? null),

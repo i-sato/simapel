@@ -1,4 +1,5 @@
-{{-- Pilihan berlabel. `options` berupa nilai => label; isi slot menggantikannya bila perlu optgroup. --}}
+{{-- Pilihan berlabel. `options` berupa nilai => label; isi slot menggantikannya bila perlu optgroup.
+    Dengan `data-pick`, combobox.js menjadikannya isian dengan pencarian. --}}
 @props(['name', 'label', 'value' => '', 'options' => [], 'placeholder' => null])
 @php
     $id = str_replace('.', '-', $name);
@@ -14,5 +15,6 @@
         @endforeach
         {{ $slot }}
     </select>
+    @isset($help)<p class="help">{{ $help }}</p>@endisset
     @error($name)<p class="field-error" id="{{ $id }}-error" role="alert">{{ $message }}</p>@enderror
 </div>

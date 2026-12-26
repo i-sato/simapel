@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { uniqueSuffix } from './accounts';
 
 interface DraftOptions {
@@ -14,6 +14,12 @@ export function today(): string {
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
 }
 
+/** Mencari lalu mengeklik satu pilihan pada isian yang nilainya harus berasal dari daftar. */
+export async function pick(scope: Page | Locator, field: string, text: string): Promise<void> {
+    await scope.getByRole('combobox', { name: field }).fill(text);
+    await scope.getByRole('option', { name: text, exact: true }).click();
+}
+
 /** Membuat draf daring berisi satu pelatihan GTA, lalu mengembalikan nama lokasinya. */
 export async function createDraft(page: Page, { theme, start, end, certification }: DraftOptions): Promise<string> {
     const location = `Kab. ${theme} ${uniqueSuffix()}`;
@@ -27,7 +33,7 @@ export async function createDraft(page: Page, { theme, start, end, certification
     const training = page.locator('[data-training]').first();
     const academy = training.getByLabel('Akademi').locator('optgroup:not([disabled]) option').filter({ hasText: 'GTA' });
     await training.getByLabel('Akademi').selectOption(await academy.getAttribute('value'));
-    await training.getByLabel('Tema').fill(theme);
+    await pick(training, 'Tema', theme);
     await training.getByLabel('Level').selectOption('dasar');
     await training.getByLabel('Tanggal mulai pelaksanaan').fill(start);
     await training.getByLabel('Tanggal selesai pelaksanaan').fill(end);

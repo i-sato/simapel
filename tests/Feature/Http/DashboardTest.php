@@ -11,6 +11,7 @@ use App\Models\FiscalYearRecord;
 use App\Models\PartnerRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class DashboardTest extends TestCase
@@ -31,6 +32,9 @@ final class DashboardTest extends TestCase
         $year = FiscalYearRecord::query()->create(['year' => now()->year, 'status' => FiscalYearStatus::Active]);
         $year->academies()->create(['code' => 'GTA']);
         $this->assertSame(3, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
+
+        Themes::id('VD');
+        $this->assertSame(4, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
 
         ExecutionRecord::query()->create(['fiscal_year_id' => $year->id, 'location' => 'Kab. Uji', 'delivery_mode' => DeliveryMode::Onsite, 'plan_status' => PlanStatus::Draft]);
         $this->get('/dashboard')->assertDontSee('Mulai dari pelaksanaan pertama');

@@ -131,7 +131,16 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .field-error { margin-top: 4px; color: var(--danger); font-size: 12px; font-weight: 500; }
 .bullets { margin: 0; padding-left: 20px; }
 .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 16px; align-items: end; padding: 16px; }
+.filters-search { grid-template-columns: minmax(0, 1fr) auto; }
 .filters label { color: var(--muted); font-size: 12px; }
+.field .help a { min-height: 44px; display: inline-flex; align-items: center; }
+.combo { position: relative; }
+.combo-panel { position: absolute; inset: 100% 0 auto; z-index: 10; max-height: 272px; margin-top: 4px; overflow-y: auto; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); box-shadow: 0 4px 12px rgb(15 23 42 / .12); }
+.combo-panel ul { margin: 0; padding: 0; list-style: none; }
+.combo-panel .help:not(:empty) { margin: 0; padding: 12px; }
+.combo-option { min-height: 44px; padding: 11px 12px; font-size: 14px; overflow-wrap: anywhere; cursor: pointer; }
+.combo-option:hover, .combo-option.active { background: var(--primary-soft); }
+.combo-option[aria-selected=true] { font-weight: 500; }
 .password-field { position: relative; }
 .password-field input { padding-right: 48px; }
 .password-toggle { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted); }
@@ -247,12 +256,12 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .repeater-row:has(.field-error) { align-items: start; }
 .check-list > .field { max-width: 420px; }
 .check-list .help { margin: 0 0 4px; }
+.check-list [data-check-status] { margin: 8px 0 0; }
 .check-options { max-height: 232px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--outline); border-radius: var(--radius); }
 .check-option { min-height: 44px; display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 12px; font-weight: 400; cursor: pointer; }
 .check-option:hover { background: var(--bg); }
 .check-option[hidden] { display: none; }
 .check-option input { width: 18px; height: 18px; flex: none; accent-color: var(--primary); cursor: inherit; }
-.check-options .muted { padding: 12px; }
 .assignment-group + .assignment-group { margin-top: 24px; }
 .assignment-group h3 { margin-bottom: 8px; }
 .pre-line { white-space: pre-line; }
