@@ -288,7 +288,7 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | academy_id | FK → academies (restrict) | Dari tahun anggaran yang sama dengan pelaksanaannya |
 | theme_id | FK → themes (restrict) | Tema (B69) |
 | level | varchar(20) | `dasar`, `menengah`, `mahir` |
-| batch | smallint N | Batch per tema dalam satu tahun anggaran (B71); dapat diubah manual |
+| batch | smallint N | Batch per tema dan level dalam satu tahun anggaran (B74); dapat diubah manual |
 | starts_on, ends_on | date N | Tanggal pelaksanaan; wajib saat diajukan |
 | target_participants | int N | Target peserta |
 | training_hours | smallint N | JP |

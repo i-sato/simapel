@@ -100,11 +100,13 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B68 | Kriteria *onboarding* dicatat per akademi sebagai teks opsional, karena dapat berbeda antarakademi. Menggantikan batas per tahun anggaran. |
 | B69 | Tema pelatihan memiliki daftar sendiri di menu **Tema pelatihan**, dikelola Super Admin. Daftarnya tidak terikat akademi maupun tahun anggaran, dan nama yang setara ditolak. |
 | B70 | Tema, admin utama Digitalent, mitra penerima SPF, dan panitia balai harus dipilih dari daftar. Teks bebas ditolak. Lokasi, pengajar, institusi, tempat, katering, penginapan, dan LSP tetap diketik bebas karena belum memiliki daftar. |
-| B71 | Batch pelatihan dihitung per tema dalam satu tahun anggaran: batch terbesar ditambah satu, atau 1 bila belum ada. Draf dan pelatihan yang dibatalkan ikut dihitung. |
+| B71 | Batch pelatihan dihitung per tema dalam satu tahun anggaran: batch terbesar ditambah satu, atau 1 bila belum ada. Draf dan pelatihan yang dibatalkan ikut dihitung. Dasarnya diperluas oleh B74. |
 | B72 | Batch tetap dapat diubah manual. Bila temanya diganti, batch dihitung ulang meskipun sebelumnya sudah diubah. Bila hanya tahunnya yang berganti, batch yang sudah diubah manual dipertahankan. |
 | B73 | Hasil pencarian mitra penerima SPF dan panitia balai muncul setelah dua huruf diketik. Daftar tema dan admin utama langsung tampil saat isiannya diklik. |
+| B74 | Batch dihitung per tema **dan level** dalam satu tahun anggaran. Bila tema atau levelnya diganti, batch dihitung ulang meskipun sebelumnya sudah diubah manual. |
+| B75 | Kalender pemilih tanggal di formulir pelaksanaan dimulai dari hari Minggu. |
 
-Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema (B71), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
+Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema dan level (B74), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -218,7 +220,7 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 |---|---|
 | Tanggal (periode), lokasi | Pelaksanaan, sebagai tanggal periode (B34) |
 | Batch lokasi (kolom D) | Pelaksanaan, opsional (B33) |
-| Akademi, tema, batch, level, target peserta, tanggal pelaksanaan | Pelatihan; tema dipilih dari daftar (B69), batch dihitung per tema (B71) |
+| Akademi, tema, batch, level, target peserta, tanggal pelaksanaan | Pelatihan; tema dipilih dari daftar (B69), batch dihitung per tema dan level (B74) |
 | SPF, pembuat SPF | SPF per mitra: status, tautan, dan pembuat |
 | *Venue* pembukaan dan pelatihan | Tempat pembukaan (opsional) dan tempat pelatihan |
 | Katering, penginapan | Penyedia pada pelaksanaan, buktinya di pertanggungjawaban |

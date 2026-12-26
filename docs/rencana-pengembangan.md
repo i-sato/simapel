@@ -29,7 +29,7 @@ Masukan yang lebih dulu dicatat: tanggal tugas dan peringatan jadwal panitia (B2
 1. Pelatihan seperti apa yang tidak dihitung, dan apakah alasannya perlu dicatat?
 2. Apakah tandanya berlaku untuk semua indikator PK, atau dapat berbeda per indikator?
 3. Di rekap dasbor, apakah pesertanya dikeluarkan dari jumlah atau ditampilkan terpisah?
-4. Apakah pelatihan itu tetap ikut dalam penomoran batch (B71)?
+4. Apakah pelatihan itu tetap ikut dalam penomoran batch (B74)?
 
 ## P2. Peringatan Tema yang Mungkin Tidak Sesuai
 
