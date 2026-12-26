@@ -2,6 +2,12 @@
 
 @section('title', 'Dasbor')
 
+@if ($window)
+    @push('scripts')
+    <script src="{{ \App\View\Asset::url('js/timeline.js') }}" defer></script>
+    @endpush
+@endif
+
 @section('content')
 <div class="page-head">
     <div>
@@ -53,7 +59,7 @@
     @endphp
     @includeWhen($incomplete->isNotEmpty(), 'dashboard.partials.closing')
     @includeWhen($canManage, 'dashboard.partials.actions')
-    @include('dashboard.partials.schedule')
+    <div data-range-part="jadwal">@include('dashboard.partials.schedule')</div>
 
     <section class="card" aria-labelledby="pendaftaran-heading">
         <h2 id="pendaftaran-heading">Pendaftaran berlangsung</h2>

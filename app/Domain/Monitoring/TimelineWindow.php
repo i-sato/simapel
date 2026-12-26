@@ -72,7 +72,10 @@ final readonly class TimelineWindow
         return new TimelineSpan($position($first), $position($last), $dates->start < $this->range->start, $dates->end > $this->range->end);
     }
 
-    private function step(): int
+    /**
+     * Jumlah minggu sekali geser.
+     */
+    public function step(): int
     {
         return $this->scale === TimelineScale::Week ? 1 : self::WEEKS_PER_STEP;
     }

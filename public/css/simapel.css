@@ -349,7 +349,8 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .closing-more > summary { min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 500; text-decoration: underline; }
 
 /* --- Linimasa -------------------------------------------------------------- */
-.segmented { display: inline-flex; border: 1px solid var(--outline); border-radius: var(--radius); overflow: hidden; }
+.segmented { display: inline-flex; border: 1px solid var(--outline); border-radius: var(--radius); overflow: hidden; user-select: none; }
+[data-range-part][aria-busy=true] .timeline { opacity: .6; transition: opacity 0s .3s; }
 .segmented a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--text); font-size: 13px; }
 .segmented a + a { border-left: 1px solid var(--line); }
 .segmented a:hover { background: var(--bg); text-decoration: none; }

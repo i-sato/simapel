@@ -5,6 +5,10 @@
 @use(App\View\PeriodText)
 @use(Carbon\CarbonImmutable)
 
+@push('scripts')
+<script src="{{ \App\View\Asset::url('js/timeline.js') }}" defer></script>
+@endpush
+
 @section('content')
 <div class="page-head">
     <div>
@@ -25,6 +29,7 @@
         $barUrl = fn ($training) => $calendarUrl(['pelatihan' => $training->id]).'#ringkasan';
         $emptyText = $filter->query() ? 'Tidak ada pelatihan yang cocok dengan penyaring ini pada periode ini.' : 'Belum ada pelaksanaan pada periode ini.';
     @endphp
+    <div data-range-part="jadwal">
     <div class="card calendar-bar">
         <form method="GET" action="{{ route('calendar.index') }}" class="filters filters-calendar">
             <input type="hidden" name="tampilan" value="{{ $view }}">
@@ -38,11 +43,11 @@
                     <a href="{{ $calendarUrl(['tampilan' => $value]) }}" @if ($value === $view) aria-current="true" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            <h2>{{ PeriodText::of($window->range) }}</h2>
+            <h2 data-range-title>{{ PeriodText::of($window->range) }}</h2>
             <nav class="segmented" aria-label="Rentang tanggal">
-                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}">Sebelumnya</a>
+                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}" data-shift-weeks="-{{ $window->step() }}">Sebelumnya</a>
                 <a href="{{ $calendarUrl(['tanggal' => null]) }}">Hari ini</a>
-                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}">Berikutnya</a>
+                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}" data-shift-weeks="{{ $window->step() }}">Berikutnya</a>
             </nav>
         </div>
     </div>
@@ -83,5 +88,6 @@
             </dl>
         </section>
     @endif
+    </div>
 @endif
 @endsection

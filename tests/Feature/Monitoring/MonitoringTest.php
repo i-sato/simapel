@@ -208,7 +208,7 @@ final class MonitoringTest extends TestCase
         $this->execution('Kab. Jepara', ['VD' => ['2026-05-04', '2026-05-07']]);
         $this->execution('SMK Uji', ['Operator' => ['2026-04-27', '2026-05-27', $this->dta]], ['delivery_mode' => 'mandiri']);
 
-        $this->get('/dashboard')->assertSeeText('Pelaksanaan minggu ini')->assertSeeText('4–10 Mei 2026 (Minggu ini)')->assertSeeText('Berlanjut')->assertSee('from-1 to-5', false);
+        $this->get('/dashboard')->assertSeeText('Pelaksanaan minggu ini')->assertSeeText('Minggu ini: 4–10 Mei 2026')->assertSeeText('3 minggu sebelum dan sesudah minggu ini: 13 April–31 Mei 2026')->assertSeeText('Berlanjut')->assertSee('from-1 to-5', false);
         $this->get('/dashboard?mode=mandiri')->assertDontSeeText('GTA · VD (4–7 Mei)')->assertSeeText('DTA · Operator (27 April–27 Mei)');
         $this->get('/dashboard?rentang=minggu_2026-05-11')->assertSeeText('Pelaksanaan 11–17 Mei 2026')->assertDontSeeText('GTA · VD (4–7 Mei)');
         $this->get('/dashboard?rentang=bulan_2026-05-04&wilayah=diy')->assertSeeText('Pelaksanaan 13 April–31 Mei 2026')->assertSeeText('Tidak ada pelatihan yang cocok dengan penyaring ini pada periode ini.');

@@ -64,6 +64,33 @@ test.describe('Kalender pelaksanaan', { tag: '@kalender' }, () => {
             expect(await findAccessibilityIssues(page)).toEqual([]);
         });
 
+        test('klik beruntun pada tombol geser dijumlahkan tanpa memuat ulang halaman', async ({ page }) => {
+            const weeksAfterToday = (weeks: number) => new Date(Date.parse(today()) + weeks * 7 * 86_400_000).toISOString().slice(0, 10);
+
+            for (const [address, parameter] of [['/calendar?tampilan=minggu', 'tanggal='], ['/dashboard', 'rentang=minggu_']]) {
+                await page.goto(address);
+                await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
+                const next = page.locator('[data-shift-weeks="1"]');
+
+                await next.click({ clickCount: 5 });
+                await expect(page).toHaveURL(new RegExp(parameter + weeksAfterToday(5)));
+                await expect(next).toHaveAttribute('href', new RegExp(parameter + weeksAfterToday(6)));
+                await expect(next).toBeFocused();
+
+                await page.locator('[data-shift-weeks="-1"]').click({ clickCount: 2 });
+                await expect(page).toHaveURL(new RegExp(parameter + weeksAfterToday(3)));
+                await expect(page.locator('body')).toHaveAttribute('data-same-page', '');
+                expect(await findAccessibilityIssues(page)).toEqual([]);
+            }
+        });
+
+        test('sesi yang berakhir saat menggeser rentang membuka halaman masuk', async ({ page }) => {
+            await page.goto('/calendar?tampilan=minggu');
+            await page.context().clearCookies();
+            await page.locator('[data-shift-weeks="1"]').click();
+            await expect(page).toHaveURL(/\/login/);
+        });
+
         test('rentang tanpa jadwal menjelaskan keadaannya', async ({ page }) => {
             // Jauh di luar tahun anggaran mana pun yang dibuat tes lain.
             await page.goto('/calendar?tampilan=bulan&tanggal=2001-01-01');

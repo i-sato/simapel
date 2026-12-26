@@ -1,5 +1,5 @@
 @use(App\View\PeriodText)
-<section class="card" aria-labelledby="berjalan-heading">
+<section class="card" aria-labelledby="berjalan-heading" data-range-part="berjalan">
     <h2 id="berjalan-heading">Sedang berjalan</h2>
     @if ($ongoing->isEmpty())
         <p class="muted">Tidak ada pelatihan yang sedang berjalan.</p>

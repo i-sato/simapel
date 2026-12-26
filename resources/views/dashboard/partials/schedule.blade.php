@@ -6,7 +6,7 @@
     $isWeek = $window->scale === TimelineScale::Week;
     $current = collect(TimelineScale::cases())->map(fn ($scale) => TimelineChoice::window($year, $scale, null, $scale));
     $isCurrent = $current->contains(fn ($option) => $option->scale === $window->scale && $option->range == $window->range);
-    $ranges = $current->mapWithKeys(fn ($option) => [TimelineChoice::key($option) => PeriodText::of($option->range).($option->scale === TimelineScale::Week ? ' (Minggu ini)' : ' (Tujuh minggu)')]);
+    $ranges = $current->mapWithKeys(fn ($option) => [TimelineChoice::key($option) => ($option->scale === TimelineScale::Week ? 'Minggu ini' : '3 minggu sebelum dan sesudah minggu ini').': '.PeriodText::of($option->range)]);
     $selectedRange = $isCurrent ? TimelineChoice::key($current->firstWhere('scale', $window->scale)) : TimelineChoice::key($window);
     $barUrl = $trainingUrl;
     $emptyText = $filter->query() ? 'Tidak ada pelatihan yang cocok dengan penyaring ini pada periode ini.' : 'Belum ada pelaksanaan pada periode ini.';
@@ -20,13 +20,13 @@
 <section class="card" aria-labelledby="linimasa-heading">
     <div class="section-head">
         <div>
-            <h2 id="linimasa-heading">{{ $isWeek && $isCurrent ? 'Pelaksanaan minggu ini' : 'Pelaksanaan '.PeriodText::of($window->range) }}</h2>
+            <h2 id="linimasa-heading" data-range-title>{{ $isWeek && $isCurrent ? 'Pelaksanaan minggu ini' : 'Pelaksanaan '.PeriodText::of($window->range) }}</h2>
             <p class="muted">{{ $isWeek ? 'Senin sampai Minggu, '.PeriodText::of($window->range) : 'Satu kolom mewakili satu minggu, Senin sampai Minggu' }}</p>
         </div>
         <div class="row">
             <nav class="segmented" aria-label="Rentang tanggal">
-                <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->previous())]) }}" aria-label="Rentang sebelumnya"><x-icon name="chevron-left" /></a>
-                <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->next())]) }}" aria-label="Rentang berikutnya"><x-icon name="chevron-right" /></a>
+                <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->previous())]) }}" data-shift-weeks="-{{ $window->step() }}" aria-label="Rentang sebelumnya"><x-icon name="chevron-left" /></a>
+                <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->next())]) }}" data-shift-weeks="{{ $window->step() }}" aria-label="Rentang berikutnya"><x-icon name="chevron-right" /></a>
             </nav>
             <nav class="segmented" aria-label="Lebar linimasa">
                 @foreach (TimelineScale::cases() as $scale)
