@@ -10,9 +10,9 @@
 **Irisan di lokasi yang sama (B80)**
 
 - Formulir tidak lagi mewajibkan pilihan gabung atau terpisah. Pelaksanaan baru dicatat terpisah dan dapat langsung disimpan.
-- Pelaksanaan lain di lokasi dan tanggal yang sama tetap ditampilkan beserta mitra dan pelatihannya, agar pencatatan ganda terlihat.
+- Pelaksanaan lain di lokasi dan tanggal yang sama tetap ditampilkan beserta mode penyelenggaraan, mitra, dan pelatihannya, agar pencatatan ganda terlihat.
 - Bila mitra dan panitianya sama, centang **Tambahkan pelatihan ke pelaksanaan ini**. Melepas centang mengembalikannya menjadi pelaksanaan terpisah.
-- Pelaksanaan lain di lokasi berbeda tetap ditampilkan dalam daftar yang terlipat.
+- Pelaksanaan lain di lokasi berbeda tetap ditampilkan dalam daftar yang terlipat, kini beserta mode penyelenggaraan, mitra, akademi, dan tema pelatihannya. Pelatihan yang dibatalkan tidak disebut.
 
 **Mitra di daftar pelatihan (B81)**
 
