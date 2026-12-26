@@ -222,11 +222,43 @@ final class MonitoringTest extends TestCase
         $training = $this->training('VD');
 
         $this->get('/calendar')->assertOk()->assertSeeText('13 April–31 Mei 2026')->assertSeeText('4–7 Mei 2026 · 2 pelatihan · Rencana: Draf')
-            ->assertSeeText('Pendaftaran VD 13 April–3 Mei')->assertSee('from-22 to-26', false)->assertDontSeeText('Ringkasan pelatihan terpilih');
+            ->assertSeeText('Pendaftaran GTA · VD (13 April–3 Mei)')->assertSee('from-22 to-26', false)->assertDontSeeText('Ringkasan pelatihan terpilih');
         $this->get('/calendar?pelatihan='.$training->id)->assertSeeText('Ringkasan pelatihan terpilih')->assertSeeText('Tanggal pelaksanaan')->assertSeeText('0 dari 7 lengkap');
         $this->get('/calendar?tampilan=daftar')->assertSee('class="schedule-list"', false)->assertDontSee('timeline-head', false);
         $this->get('/calendar?tampilan=minggu&tanggal=2026-05-11')->assertSeeText('11–17 Mei 2026')->assertSeeText('Belum ada pelaksanaan pada periode ini.');
         $this->get('/calendar?tanggal=rusak&wilayah=bali')->assertSeeText('Hapus penyaring');
+    }
+
+    public function test_overlapping_executions_at_one_place_are_grouped_with_their_partner(): void
+    {
+        $partner = PartnerRecord::query()->create(['name' => 'Mitra A', 'normalized_name' => 'mitra a', 'region' => WorkRegion::JawaTengah]);
+        $this->execution('Kab. Cilacap', ['VD' => ['2026-05-04', '2026-05-07']], ['partner_ids' => [$partner->id]]);
+        $this->execution('Kab. Demak', ['AICC' => ['2026-05-05', '2026-05-05']]);
+
+        $this->get('/calendar')->assertDontSeeText('pelaksanaan beririsan')->assertDontSeeText('Mitra A');
+
+        $this->execution('KAB CILACAP', ['PDAI' => ['2026-05-06', '2026-05-08']], ['training_venue' => 'Gedung B']);
+
+        foreach (['/dashboard', '/calendar', '/calendar?tampilan=daftar'] as $page) {
+            $this->get($page)->assertOk()->assertSeeText('2 pelaksanaan beririsan')->assertSeeInOrder(['Kab. Cilacap', 'Mitra A', 'Gedung B', 'Kab. Demak'])
+                ->assertSee('aria-label="Kab. Cilacap, Gedung B"', false);
+        }
+
+        $this->execution('Kab. Cilacap', ['FPDM' => ['2026-05-08', '2026-05-08']]);
+        $this->get('/calendar')->assertSeeText('3 pelaksanaan beririsan')->assertSeeText('Mitra belum dipilih');
+    }
+
+    public function test_registration_always_names_its_trainings(): void
+    {
+        $wave = [['opens_on' => '2026-04-13', 'closes_on' => '2026-05-03']];
+        $row = ['2026-05-04', '2026-05-07', $this->gta, $wave];
+        $this->execution('Kab. Jepara', ['VD' => $row]);
+        $this->execution('Kab. Demak', ['VD' => $row, 'PDAI' => $row, 'AICC' => $row]);
+        $this->execution('Kab. Kudus', ['VD' => $row, 'PDAI' => $row, 'AICC' => $row, 'FPDM' => $row]);
+
+        $this->get('/calendar')->assertSeeText('Pendaftaran GTA · VD (13 April–3 Mei)')
+            ->assertSeeText('Pendaftaran GTA · VD, GTA · PDAI, GTA · AICC (13 April–3 Mei)')
+            ->assertSeeText('Pendaftaran GTA · VD, GTA · PDAI, dan 2 lainnya (13 April–3 Mei)');
     }
 
     public function test_execution_outside_its_training_dates_is_still_listed(): void

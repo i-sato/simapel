@@ -78,7 +78,7 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
 
             await fillPlace(page, location.toUpperCase());
             await expect(page.getByText('Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan')).toBeVisible();
-            await page.getByRole('radio', { name: /Gabung ke pelaksanaan ini/ }).check();
+            await page.getByRole('radio', { name: /Tambahkan pelatihan ke pelaksanaan ini/ }).check();
             await expect(page.getByLabel('Lokasi', { exact: true })).toBeDisabled();
             await fillTraining(page, 0, 'GTA', 'AICC', `${year}-05-05`, `${year}-05-06`);
             await page.getByRole('button', { name: 'Tambahkan ke pelaksanaan' }).click();

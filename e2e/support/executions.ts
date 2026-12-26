@@ -7,6 +7,8 @@ interface DraftOptions {
     start: string;
     end: string;
     certification?: string;
+    /** Lokasi yang sudah ada; draf baru dibuat terpisah dan beririsan dengannya. */
+    besides?: string;
 }
 
 /** Tanggal hari ini di zona waktu aplikasi, dalam bentuk Y-m-d. */
@@ -21,8 +23,8 @@ export async function pick(scope: Page | Locator, field: string, text: string): 
 }
 
 /** Membuat draf daring berisi satu pelatihan GTA, lalu mengembalikan nama lokasinya. */
-export async function createDraft(page: Page, { theme, start, end, certification }: DraftOptions): Promise<string> {
-    const location = `Kab. ${theme} ${uniqueSuffix()}`;
+export async function createDraft(page: Page, { theme, start, end, certification, besides }: DraftOptions): Promise<string> {
+    const location = besides ?? `Kab. ${theme} ${uniqueSuffix()}`;
     await page.goto('/executions/create');
     await page.getByLabel('Mode penyelenggaraan').selectOption('daring');
     await page.getByRole('region', { name: '1. Waktu dan lokasi' }).getByLabel('Wilayah').selectOption('jawa_tengah');
@@ -41,6 +43,10 @@ export async function createDraft(page: Page, { theme, start, end, certification
     if (certification) {
         await training.getByText('Ketentuan pelatihan').click();
         await training.getByLabel('Sertifikasi', { exact: true }).selectOption(certification);
+    }
+
+    if (besides) {
+        await page.getByRole('radio', { name: 'Buat pelaksanaan terpisah' }).check();
     }
 
     await page.getByRole('button', { name: 'Simpan draf' }).click();

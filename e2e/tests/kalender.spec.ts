@@ -47,6 +47,23 @@ test.describe('Kalender pelaksanaan', { tag: '@kalender' }, () => {
             expect(await findAccessibilityIssues(page)).toEqual([]);
         });
 
+        test('pelaksanaan beririsan di lokasi yang sama tampil sebagai satu kelompok', async ({ page }) => {
+            const location = await createDraft(page, { theme: 'VD', start: today(), end: today() });
+            await createDraft(page, { theme: 'AICC', start: today(), end: today(), besides: location });
+            await page.goto('/calendar?tampilan=minggu');
+
+            const timeline = page.locator('.timeline');
+            await expect(timeline.getByRole('heading', { name: location, level: 3 })).toHaveCount(1);
+            await expect(timeline.locator('.timeline-group').filter({ hasText: location })).toContainText('2 pelaksanaan beririsan');
+            await expect(timeline.getByRole('region', { name: location })).toHaveCount(2);
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            const group = page.locator('.schedule-group').filter({ hasText: location });
+            await expect(group.getByRole('link', { name: /^GTA · (VD|AICC)/ })).toHaveCount(2);
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+        });
+
         test('rentang tanpa jadwal menjelaskan keadaannya', async ({ page }) => {
             // Jauh di luar tahun anggaran mana pun yang dibuat tes lain.
             await page.goto('/calendar?tampilan=bulan&tanggal=2001-01-01');

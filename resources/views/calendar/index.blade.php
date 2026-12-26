@@ -59,7 +59,7 @@
             @include('partials.timeline', ['collapsible' => true])
             @include('partials.schedule-list', ['mobileOnly' => true])
         @endif
-        @if ($rows === [] && $filter->query())
+        @if ($groups === [] && $filter->query())
             <a class="btn btn-outline" href="{{ route('calendar.index', ['tampilan' => $view, 'tanggal' => $anchor]) }}">Hapus penyaring</a>
         @endif
     </section>

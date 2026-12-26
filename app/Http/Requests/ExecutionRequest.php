@@ -162,7 +162,7 @@ final class ExecutionRequest extends FormRequest
     }
 
     /**
-     * Pelaksanaan tujuan bila pengguna memilih gabung.
+     * Pelaksanaan tujuan bila pengguna menambahkan pelatihan ke pelaksanaan yang sudah ada.
      */
     public function joinTarget(): ?int
     {

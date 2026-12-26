@@ -40,7 +40,7 @@ a { color: var(--primary); font-weight: 500; text-decoration: none; }
 a:hover { color: var(--primary-hover); text-decoration: underline; }
 button, input, select, textarea { font: inherit; }
 button, select, summary, input[type=file] { cursor: pointer; }
-h1, h2, h3 { margin: 0; font-weight: 600; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 h1 { font-size: 26px; line-height: 1.3; letter-spacing: -.25px; }
 h2 { font-size: 18px; line-height: 1.4; }
 h3 { font-size: 14px; }
@@ -368,7 +368,8 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .timeline-columns .today { background: var(--primary-soft); color: var(--primary); }
 .timeline-row { border-top: 1px solid var(--line); }
 .timeline-place { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding: 12px; overflow-wrap: anywhere; }
-.timeline-place h3 { font-size: 13px; }
+.timeline-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--bg); }
+.timeline-place h3, .timeline-place h4, .timeline-group h3 { font-size: 13px; }
 .timeline-place .muted { font-size: 12px; }
 .timeline-place .btn { border-color: transparent; }
 .timeline-place [aria-expanded=true] .icon { transform: rotate(180deg); }
@@ -396,7 +397,10 @@ a.timeline-item:hover .timeline-bar { border-color: var(--primary); }
 .timeline-label-before { grid-column-start: 1; text-align: right; }
 .timeline-today { position: absolute; inset-block: 0; width: 2px; background: var(--primary); opacity: .55; }
 .timeline-empty { padding: 24px 16px; border-top: 1px solid var(--line); font-size: 13px; }
-.schedule-list > section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.schedule-list > div + div, .schedule-list section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.schedule-group > .muted { margin-bottom: 12px; }
+.schedule-group section { padding-left: 12px; }
+.schedule-list h4 { font-size: 13px; }
 .schedule-list ul { margin: 8px 0 0; padding: 0; list-style: none; }
 .schedule-list li { padding: 2px 0; font-size: 13px; }
 .schedule-list li > a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }

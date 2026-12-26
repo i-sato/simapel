@@ -60,7 +60,7 @@
         element.querySelector('span').textContent = text;
     }
 
-    // --- Gabung ke pelaksanaan lain ---
+    // --- Menambahkan pelatihan ke pelaksanaan lain ---
 
     function joinedChoice() {
         var choice = overlaps.querySelector('input[name=placement]:checked');
@@ -71,7 +71,7 @@
         var choice = joinedChoice();
         document.getElementById('time-and-place').disabled = choice !== null;
         document.getElementById('support').disabled = choice !== null;
-        notice(document.getElementById('joined-summary'), choice ? 'Waktu, lokasi, mitra, petugas, dan logistik mengikuti pelaksanaan yang digabungkan: ' + choice.dataset.summary + '.' : '');
+        notice(document.getElementById('joined-summary'), choice ? 'Waktu, lokasi, mitra, petugas, dan logistik mengikuti pelaksanaan yang dipilih: ' + choice.dataset.summary + '.' : '');
         saveButton.textContent = choice ? 'Tambahkan ke pelaksanaan' : saveLabel;
         saveButton.classList.toggle('btn-outline', choice === null && submitButton !== null);
         if (submitButton) {
