@@ -21,21 +21,13 @@
             @csrf
             <div class="field">
                 <label for="nip">NIP</label>
-                <input id="nip" name="nip" value="{{ old('nip') }}" required pattern="[0-9]{18}" maxlength="18"
+                <input id="nip" name="nip" value="{{ old('nip') }}" required pattern="[0-9]{18}" maxlength="18" title="NIP terdiri dari tepat 18 digit angka." data-digits="nip-note"
                        inputmode="numeric" autocomplete="username" autofocus placeholder="Masukkan 18 digit NIP"
-                       @if ($errors->any()) aria-invalid="true" aria-describedby="login-error" @endif>
+                       aria-describedby="{{ $errors->any() ? 'login-error ' : '' }}nip-note" @if ($errors->any()) aria-invalid="true" @endif>
+                <p class="field-error" id="nip-note" role="status"></p>
             </div>
-            <div class="field">
-                <label for="password">Kata sandi</label>
-                <div class="password-field">
-                    <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
-                           @if ($errors->any()) aria-invalid="true" aria-describedby="login-error" @endif>
-                    <button type="button" class="password-toggle" aria-controls="password" aria-label="Tampilkan kata sandi" hidden>
-                        <x-icon name="visibility" />
-                        <x-icon name="visibility-off" hidden />
-                    </button>
-                </div>
-            </div>
+            <x-password-field name="password" label="Kata sandi" autocomplete="current-password" placeholder="Masukkan kata sandi"
+                              :aria-invalid="$errors->any() ? 'true' : null" :aria-describedby="$errors->any() ? 'login-error' : null" />
             <button type="submit" class="btn">Masuk</button>
             <p class="help">SIMAPEL mencatat waktu akses, alamat IP, dan perangkat yang digunakan saat masuk.</p>
         </form>
