@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Domain\Accountability\Completeness;
+use App\Domain\Accountability\Evidence;
 use App\Domain\Execution\Certification;
 use App\Domain\Execution\SelectionFlow;
 use App\Domain\Execution\Training;
@@ -51,6 +53,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read Collection<int, InstructorRecord> $instructors
  * @property-read Collection<int, RegistrationWaveRecord> $waves
  * @property-read Collection<int, RegionTargetRecord> $regionTargets
+ * @property-read Collection<int, EvidenceRecord> $evidences
  * @property-read ExecutionRecord $execution
  * @property-read AcademyRecord $academy
  */
@@ -136,6 +139,30 @@ class TrainingRecord extends Model
     }
 
     /**
+     * Bukti khusus pelatihan ini.
+     *
+     * @return HasMany<EvidenceRecord, $this>
+     */
+    public function evidences(): HasMany
+    {
+        return $this->hasMany(EvidenceRecord::class, 'training_id')->orderBy('position')->orderBy('id');
+    }
+
+    /**
+     * Dihitung dari SPF, silabus, dan bukti. Memerlukan relasi execution.letters.partner,
+     * execution.evidences, dan evidences.
+     */
+    public function completeness(): Completeness
+    {
+        return Completeness::of(
+            $this->execution->letters->mapWithKeys(fn (FacilitationLetterRecord $letter): array => [$letter->partner->name => $letter->status])->all(),
+            $this->syllabus_url,
+            $this->execution->evidences->concat($this->evidences)->map(fn (EvidenceRecord $evidence): Evidence => $evidence->toDomain())->all(),
+            $this->status() === TrainingStatus::Finished,
+        );
+    }
+
+    /**
      * Padanan SQL untuk Training::statusOn.
      *
      * @param  Builder<self>  $query
@@ -172,6 +199,22 @@ class TrainingRecord extends Model
     public function isRegisteringWhileOngoing(): bool
     {
         return $this->status() === TrainingStatus::Ongoing && Training::isRegistrationOpen(CarbonImmutable::now(), $this->wavePeriods());
+    }
+
+    /**
+     * Mis. "Gelombang 2 dibuka 15 Mei 2026", bila pendaftaran belum dibuka atau sedang jeda.
+     */
+    public function nextWaveNote(): ?string
+    {
+        $next = $this->status() === TrainingStatus::Upcoming ? Training::nextWave(CarbonImmutable::now(), $this->wavePeriods()) : null;
+
+        $wave = $next === null ? null : $this->waves->get($next);
+
+        return $wave === null ? null : sprintf(
+            '%s dibuka %s',
+            $this->waves->count() === 1 ? 'Pendaftaran' : 'Gelombang '.($next + 1),
+            $wave->opens_on->translatedFormat('j F Y'),
+        );
     }
 
     /**

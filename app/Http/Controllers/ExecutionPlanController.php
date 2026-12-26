@@ -43,14 +43,14 @@ final class ExecutionPlanController extends Controller
     {
         $this->review->setTrainingCancelled($this->actorId($request), $execution->id, $training->id, true);
 
-        return $this->done($execution, 'Pelatihan dibatalkan.');
+        return $this->done($execution, 'Pelatihan dibatalkan.', $training);
     }
 
     public function restoreTraining(Request $request, ExecutionRecord $execution, TrainingRecord $training): RedirectResponse
     {
         $this->review->setTrainingCancelled($this->actorId($request), $execution->id, $training->id, false);
 
-        return $this->done($execution, 'Pelatihan dipulihkan.');
+        return $this->done($execution, 'Pelatihan dipulihkan.', $training);
     }
 
     private function actorId(Request $request): int
@@ -58,8 +58,8 @@ final class ExecutionPlanController extends Controller
         return (int) $request->user()?->getAuthIdentifier();
     }
 
-    private function done(ExecutionRecord $execution, string $message): RedirectResponse
+    private function done(ExecutionRecord $execution, string $message, ?TrainingRecord $training = null): RedirectResponse
     {
-        return redirect()->route('executions.show', $execution)->with('success', $message);
+        return redirect()->route('executions.show', array_filter([$execution->id, 'pelatihan' => $training?->id]))->with('success', $message);
     }
 }

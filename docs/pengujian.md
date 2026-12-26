@@ -58,7 +58,8 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 | `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, impor CSV, akses ditolak untuk pegawai biasa |
 | `@mitra` | `mitra.spec.ts` | Daftarkan mitra, tolak duplikat, ubah wilayah, daftar mitra baca saja untuk pegawai biasa |
 | `@tahun-anggaran` | `tahun-anggaran.spec.ts` | Kelola akademi, tolak tahun ganda, pemilih tahun anggaran dengan keyboard, akses pegawai biasa |
-| `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |
+| `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, bukti dan kelengkapannya, hapus draf, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |
+| `@bukti-standar` | `bukti-standar.spec.ts` | Daftar bukti standar dari menu akun, tolak nama ganda, akses pegawai biasa |
 | `@audit` | `audit.spec.ts` | Daftar dan penyaring log audit, akses pegawai biasa |
 | `@setup` | `auth.setup.ts` | Selalu ikut dijalankan |
 

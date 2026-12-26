@@ -25,4 +25,9 @@ interface ExecutionRepository
      * yang tidak lagi disebut dihapus.
      */
     public function update(Execution $execution, int $actorId): void;
+
+    /**
+     * Menghapus pelaksanaan beserta seluruh isinya.
+     */
+    public function delete(int $id): void;
 }

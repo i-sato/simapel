@@ -133,7 +133,7 @@ final class ExecutionManagementTest extends TestCase
         $url = "/executions/{$execution->id}";
 
         $this->get("{$url}/edit")->assertRedirect($url)->assertSessionHas('warning');
-        $this->get("{$url}?kembalikan=1")->assertSee('<dialog', false);
+        $this->get("{$url}?panel=kembalikan")->assertSee('<dialog', false);
         $this->post("{$url}/return", ['return_note' => ''])->assertSessionHasErrors('return_note');
         $this->post("{$url}/return", ['return_note' => 'Perbaiki target.'])->assertSessionHasNoErrors();
         $this->get($url)->assertSee('Catatan perbaikan')->assertSee('Perbaiki target.')->assertSee('Perbaiki rencana');

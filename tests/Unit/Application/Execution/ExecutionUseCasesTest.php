@@ -2,14 +2,18 @@
 
 namespace Tests\Unit\Application\Execution;
 
+use App\Application\Accountability\CopyStandardEvidence;
 use App\Application\Execution\AssignmentGuard;
+use App\Application\Execution\DeleteDraft;
 use App\Application\Execution\ExecutionAudit;
 use App\Application\Execution\ExecutionInput;
+use App\Application\Execution\OpenParticipantList;
 use App\Application\Execution\ReviewPlan;
 use App\Application\Execution\SaveExecution;
 use App\Application\Execution\TrainingFactory;
 use App\Application\Execution\TrainingInput;
 use App\Application\Execution\UpdateFacilitationLetter;
+use App\Application\Execution\UpdateTrainingLink;
 use App\Application\Shared\Exceptions\AccessDenied;
 use App\Application\Shared\SuperAdminGuard;
 use App\Domain\Audit\AuditEventType;
@@ -21,6 +25,7 @@ use App\Domain\Execution\Logistics;
 use App\Domain\Execution\PlanStatus;
 use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingLevel;
+use App\Domain\Execution\TrainingLink;
 use App\Domain\Identity\Role;
 use App\Domain\Partner\Partner;
 use App\Domain\Shared\WorkRegion;
@@ -30,9 +35,11 @@ use Tests\Support\Fakes\FixedClock;
 use Tests\Support\Fakes\ImmediateTransaction;
 use Tests\Support\Fakes\InMemoryAcademyRepository;
 use Tests\Support\Fakes\InMemoryAuditTrail;
+use Tests\Support\Fakes\InMemoryEvidenceRepository;
 use Tests\Support\Fakes\InMemoryExecutionRepository;
 use Tests\Support\Fakes\InMemoryFiscalYearRepository;
 use Tests\Support\Fakes\InMemoryPartnerRepository;
+use Tests\Support\Fakes\InMemoryStandardEvidenceRepository;
 use Tests\Support\Fakes\InMemoryUserAccountRepository;
 
 final class ExecutionUseCasesTest extends TestCase
@@ -53,6 +60,14 @@ final class ExecutionUseCasesTest extends TestCase
 
     private UpdateFacilitationLetter $letters;
 
+    private UpdateTrainingLink $links;
+
+    private OpenParticipantList $participantList;
+
+    private DeleteDraft $deleteDraft;
+
+    private InMemoryEvidenceRepository $evidences;
+
     private InMemoryPartnerRepository $partners;
 
     private int $superAdmin;
@@ -69,16 +84,23 @@ final class ExecutionUseCasesTest extends TestCase
         $this->superAdmin = $this->users->seed('999900000000000941', Role::SuperAdmin);
         $this->gta = $this->academies->seed($this->fiscalYears->seed(2026), 'GTA');
 
+        $standards = new InMemoryStandardEvidenceRepository;
+        $standards->seedBasics();
+        $this->evidences = new InMemoryEvidenceRepository;
         $guard = new SuperAdminGuard($this->users);
         $audit = new ExecutionAudit($this->audit);
         $this->partners = new InMemoryPartnerRepository;
         $assignments = new AssignmentGuard($this->users, $this->partners);
         $this->save = new SaveExecution(
-            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies, $assignments), $assignments, $audit,
+            $guard, $this->executions, $this->fiscalYears, new TrainingFactory($this->academies, $assignments), $assignments,
+            new CopyStandardEvidence($standards, $this->evidences), $audit,
             new ImmediateTransaction, new FixedClock(new DateTimeImmutable('2026-04-01')),
         );
         $this->letters = new UpdateFacilitationLetter($guard, $this->executions, $assignments, $audit, new ImmediateTransaction);
         $this->review = new ReviewPlan($guard, $this->executions, $audit, new ImmediateTransaction);
+        $this->links = new UpdateTrainingLink($guard, $this->executions, $audit, new ImmediateTransaction);
+        $this->participantList = new OpenParticipantList($this->users, $this->executions, $audit);
+        $this->deleteDraft = new DeleteDraft($guard, $this->executions, $audit, new ImmediateTransaction);
     }
 
     public function test_draft_needs_only_location_and_one_training_and_uses_the_running_year(): void
@@ -88,6 +110,68 @@ final class ExecutionUseCasesTest extends TestCase
         $this->assertSame(PlanStatus::Draft, $this->stored($id)->planStatus);
         $this->assertSame(2026, $this->fiscalYears->fiscalYears[$this->stored($id)->fiscalYearId]->year);
         $this->assertEvents([AuditEventType::ExecutionCreated]);
+    }
+
+    public function test_saving_copies_standard_evidence_for_every_training(): void
+    {
+        $id = $this->save->create($this->superAdmin, $this->input(), submit: false);
+        $this->save->join($this->superAdmin, $id, [$this->training()]);
+
+        $this->assertSame(['ST Panitia', 'Bukti katering', '101 BA Peserta', '102 BA Peserta'], $this->evidences->names($id));
+    }
+
+    public function test_only_a_draft_can_be_deleted(): void
+    {
+        $draft = $this->save->create($this->superAdmin, $this->input(), submit: false);
+        $submitted = $this->save->create($this->superAdmin, $this->input(), submit: true, separate: true);
+        $this->audit->events = [];
+
+        $this->assertRejected('plan', fn () => $this->deleteDraft->handle($this->superAdmin, $submitted));
+        $this->deleteDraft->handle($this->superAdmin, $draft);
+        $this->assertRejected('plan', fn () => $this->deleteDraft->handle($this->superAdmin, $draft));
+
+        $this->assertSame([$submitted], array_keys($this->executions->executions));
+        $this->assertEvents([AuditEventType::ExecutionDeleted]);
+    }
+
+    public function test_training_links_can_be_filled_while_the_plan_is_submitted(): void
+    {
+        $id = $this->save->create($this->superAdmin, $this->input(), submit: true);
+        $training = (int) $this->stored($id)->trainings[0]->id;
+        $this->audit->events = [];
+
+        $this->links->handle($this->superAdmin, $id, $training, TrainingLink::Syllabus, 'https://contoh.test/silabus');
+        $this->links->handle($this->superAdmin, $id, $training, TrainingLink::Syllabus, 'https://contoh.test/silabus');
+        $this->links->handle($this->superAdmin, $id, $training, TrainingLink::ParticipantList, 'https://contoh.test/peserta');
+        $this->assertRejected('url', fn () => $this->links->handle($this->superAdmin, $id, $training, TrainingLink::Syllabus, 'http://contoh.test'));
+
+        $this->assertSame('https://contoh.test/silabus', $this->stored($id)->trainings[0]->syllabusUrl);
+        $this->assertSame('https://contoh.test/peserta', $this->stored($id)->trainings[0]->enrolment->participantListUrl);
+        $this->assertEvents([AuditEventType::TrainingLinkUpdated, AuditEventType::TrainingLinkUpdated]);
+    }
+
+    public function test_participant_list_opens_only_for_its_admin_and_is_recorded(): void
+    {
+        $admin = $this->users->seed('999900000000000942', Role::Pegawai);
+        $other = $this->users->seed('999900000000000943', Role::Pegawai);
+        $input = new TrainingInput($this->gta, 'VD', TrainingLevel::Basic, participantListUrl: 'https://contoh.test/peserta', adminIds: [$admin]);
+        $id = $this->save->create($this->superAdmin, new ExecutionInput('Kab. Jepara', DeliveryMode::Onsite, [$input, $this->training()]), submit: false);
+        [$owned, $foreign] = array_map(fn (Training $training): int => (int) $training->id, $this->stored($id)->trainings);
+        $this->audit->events = [];
+
+        $this->assertSame('https://contoh.test/peserta', $this->participantList->handle($admin, $id, $owned));
+        $this->assertSame('https://contoh.test/peserta', $this->participantList->handle($this->superAdmin, $id, $owned));
+        $this->assertNull($this->participantList->handle($this->superAdmin, $id, $foreign));
+        $this->assertEvents([AuditEventType::ParticipantListOpened, AuditEventType::ParticipantListOpened]);
+
+        foreach ([[$other, $owned], [$admin, $foreign]] as [$actor, $training]) {
+            try {
+                $this->participantList->handle($actor, $id, $training);
+                $this->fail('Seharusnya ditolak.');
+            } catch (AccessDenied) {
+                $this->assertCount(2, $this->audit->events);
+            }
+        }
     }
 
     public function test_submitting_incomplete_plan_names_the_missing_field_and_saves_nothing(): void

@@ -1,6 +1,6 @@
 # Use case SIMAPEL
 
-Dokumen ini memuat use case yang tersedia sampai tahap 4 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat use case yang tersedia sampai tahap 5 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## Aktor
 
@@ -34,6 +34,10 @@ flowchart LR
         UC14(["UC-14 Baca log audit"])
         UC15(["UC-15 Perbarui SPF"])
         UC16(["UC-16 Lihat kepanitiaan pegawai"])
+        UC17(["UC-17 Lengkapi bukti"])
+        UC18(["UC-18 Kelola daftar bukti standar"])
+        UC19(["UC-19 Buka daftar peserta"])
+        UC20(["UC-20 Hapus draf pelaksanaan"])
     end
     P --- UC01
     P --- UC02
@@ -54,6 +58,11 @@ flowchart LR
     SA --- UC14
     SA --- UC15
     SA --- UC16
+    SA --- UC17
+    SA --- UC18
+    SA --- UC19
+    SA --- UC20
+    P --- UC19
     PJ --- UC09
 ```
 
@@ -77,3 +86,7 @@ flowchart LR
 | UC-14 | Baca log audit | Super Admin | Buka dari menu akun, saring menurut tanggal dan aksi | Hanya baca |
 | UC-15 | Perbarui SPF | Super Admin | Pilih mitra di halaman detail, isi pembuat, status, dan tautan surat | Boleh pada semua status rencana; perubahan dicatat di audit tanpa nama pembuat dan tautan |
 | UC-16 | Lihat kepanitiaan pegawai | Super Admin | Buka pegawai dari daftar atau dari nama panitia | Mengikuti tahun anggaran yang dipilih; tanpa skor beban kerja |
+| UC-17 | Lengkapi bukti | Super Admin | Pilih pelatihan di halaman detail, isi tautan dan tanggal dokumen, tambah bukti, atau tandai tidak berlaku | Bukti standar tidak dapat dihapus; alasan wajib untuk tidak berlaku; urutan BA, SK, ST hanya diberi pemberitahuan |
+| UC-18 | Kelola daftar bukti standar | Super Admin | Buka dari menu akun, tambah atau ubah bukti beserta sifatnya per mode | Hanya berlaku untuk pelaksanaan dan pelatihan baru; nama unik |
+| UC-19 | Buka daftar peserta | Super Admin, admin utama pelatihan itu | Pilih "Buka daftar peserta" di halaman detail | Pengguna lain ditolak; setiap pembukaan dicatat di audit tanpa tautannya |
+| UC-20 | Hapus draf pelaksanaan | Super Admin | Pilih "Hapus draf" dan konfirmasi | Hanya status Draf; pelatihan, SPF, dan bukti di dalamnya ikut terhapus |

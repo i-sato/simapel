@@ -91,6 +91,42 @@ final readonly class Training
         return array_any($waves, fn (DateRange $wave): bool => $wave->start <= $today && $today <= $wave->end);
     }
 
+    /**
+     * Gelombang yang akan dibuka berikutnya, dipakai untuk menerangkan masa jeda antargelombang.
+     *
+     * @param  array<int, DateRange>  $waves  Terurut dari yang dibuka lebih dulu
+     * @return int|null Kunci gelombang pada $waves
+     */
+    public static function nextWave(DateTimeImmutable $today, array $waves): ?int
+    {
+        $today = $today->setTime(0, 0);
+
+        return array_find_key($waves, fn (DateRange $wave): bool => $wave->start > $today);
+    }
+
+    public function isAdministeredBy(int $employeeId): bool
+    {
+        return in_array($employeeId, $this->adminIds, true);
+    }
+
+    /**
+     * @throws InvalidExecution
+     */
+    public function withLink(TrainingLink $link, ?string $url): self
+    {
+        $url = SecureLink::from($url, 'url');
+
+        return new self(
+            $this->id, $this->academyId, $this->theme, $this->level, $this->batch, $this->dates, $this->targetParticipants, $this->hours,
+            $link === TrainingLink::Syllabus ? $url : $this->syllabusUrl,
+            $this->terms, $this->isCancelled,
+            $link === TrainingLink::ParticipantList
+                ? new Enrolment($this->enrolment->quota, $this->enrolment->waves, $this->enrolment->regionTargets, $url)
+                : $this->enrolment,
+            $this->adminIds, $this->instructors,
+        );
+    }
+
     public function withCancelled(bool $cancelled): self
     {
         return new self(

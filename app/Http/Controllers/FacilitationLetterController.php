@@ -30,6 +30,6 @@ final class FacilitationLetterController extends Controller
             $data['letter_url'] ?? null,
         );
 
-        return redirect()->route('executions.show', $execution)->with('success', 'SPF disimpan.');
+        return redirect()->route('executions.show', array_filter([$execution->id, 'pelatihan' => $request->integer('training_id')]))->with('success', 'SPF disimpan.');
     }
 }

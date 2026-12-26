@@ -75,10 +75,18 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B43 | Rencana yang sedang diajukan tidak dapat diubah. Pelatihan pada rencana yang sudah ditetapkan hanya dapat dibatalkan. |
 | B44 | Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas dari pelaksanaan. |
 | B45 | SPF dapat diperbarui pada semua status rencana. Status Terkirim tidak mewajibkan tautan surat. |
-| B46 | Tautan daftar peserta hanya tampil bagi Super Admin. |
+| B46 | Tautan daftar peserta hanya tampil bagi Super Admin. Diganti B51. |
 | B47 | Di antara dua gelombang pendaftaran, status pelatihan kembali "Akan datang". |
 | B48 | Mengganti mode dari luring menghapus isian tempat, panitia daerah, katering, dan penginapan. |
 | B49 | Pegawai nonaktif tidak dapat dipilih untuk tugas baru, tetapi penugasan lamanya dipertahankan. |
+| B50 | SPF tidak wajib, misalnya untuk pelatihan mandiri. SPF dihitung dalam kelengkapan hanya bila mitra penerima dipilih. |
+| B51 | Tautan daftar peserta dibuka oleh Super Admin dan admin utama pelatihan itu. Setiap pembukaan dicatat di log audit. |
+| B52 | Pelaksanaan dapat dihapus hanya selama berstatus Draf. |
+| B53 | Pegawai tidak dibagi per unit atau tim, dan mitra tidak memiliki status aktif. |
+| B54 | Pelatihan berstatus "Akan datang" menampilkan tanggal pembukaan pendaftaran berikutnya, misalnya "Gelombang 2 dibuka 15 Mei 2026". |
+| B55 | Bukti standar tidak dapat dihapus, dan jenis serta sifat wajibnya terkunci. Bukti yang tidak diperlukan ditandai tidak berlaku dengan alasan. |
+| B56 | Tautan bukti hanya tampil bagi Super Admin dan admin utama pelatihan itu. Pegawai lain melihat statusnya. |
+| B57 | SPF dihitung lengkap setelah berstatus Terkirim. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -351,7 +359,7 @@ Daftar bukti standar dapat diubah melalui pengaturan tanpa mengubah kode.
 
 ### 6.2 Data yang Memiliki Isian Sendiri
 
-Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. SPF dan silabus ikut dihitung dalam kelengkapan.
+Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. Silabus ikut dihitung dalam kelengkapan. SPF dihitung per mitra penerima; tanpa mitra penerima, SPF tidak dihitung (B50).
 
 - SPF: mitra penerima, pembuat, status, dan tautan.
 - Panitia balai, jumlah panda, tempat pelatihan dan pembukaan, serta nama penyedia katering dan penginapan.

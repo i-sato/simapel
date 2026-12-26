@@ -6,9 +6,11 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\EmployeeImportController;
 use App\Http\Controllers\Admin\FiscalYearController;
+use App\Http\Controllers\Admin\StandardEvidenceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\ExecutionController;
 use App\Http\Controllers\ExecutionPlanController;
 use App\Http\Controllers\ExecutionScheduleController;
@@ -16,6 +18,7 @@ use App\Http\Controllers\FacilitationLetterController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\SelectedFiscalYearController;
 use App\Http\Controllers\TrainingController;
+use App\Http\Controllers\TrainingLinkController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -40,6 +43,8 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
     Route::post('/fiscal-year/selected', SelectedFiscalYearController::class)->name('fiscal-years.select');
     Route::get('/trainings', [TrainingController::class, 'index'])->name('trainings.index');
     Route::get('/executions/{execution}', [ExecutionController::class, 'show'])->whereNumber('execution')->name('executions.show');
+    // Super Admin atau admin utama pelatihan itu; diperiksa dan dicatat di OpenParticipantList.
+    Route::get('/executions/{execution}/trainings/{training}/participant-list', [TrainingLinkController::class, 'openParticipantList'])->scopeBindings()->name('executions.trainings.participant-list');
 
     // Khusus Super Admin.
     Route::middleware('can:manage-organization')->group(function (): void {
@@ -56,6 +61,19 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::post('/executions/{execution}/trainings/{training}/restore', [ExecutionPlanController::class, 'restoreTraining'])->name('executions.trainings.restore');
 
         Route::put('/executions/{execution}/letters/{letter}', [FacilitationLetterController::class, 'update'])->scopeBindings()->name('executions.letters.update');
+
+        Route::delete('/executions/{execution}', [ExecutionController::class, 'destroy'])->name('executions.destroy');
+        Route::put('/executions/{execution}/trainings/{training}/links/{link}', [TrainingLinkController::class, 'update'])->name('executions.trainings.links.update');
+
+        Route::post('/executions/{execution}/evidences', [EvidenceController::class, 'store'])->name('evidences.store');
+        Route::put('/evidences/{evidence}', [EvidenceController::class, 'update'])->name('evidences.update');
+        Route::post('/evidences/{evidence}/waive', [EvidenceController::class, 'waive'])->name('evidences.waive');
+        Route::post('/evidences/{evidence}/restore', [EvidenceController::class, 'restore'])->name('evidences.restore');
+        Route::delete('/evidences/{evidence}', [EvidenceController::class, 'destroy'])->name('evidences.destroy');
+
+        Route::get('/standard-evidences', [StandardEvidenceController::class, 'index'])->name('standard-evidences.index');
+        Route::post('/standard-evidences', [StandardEvidenceController::class, 'store'])->name('standard-evidences.store');
+        Route::put('/standard-evidences/{standardEvidence}', [StandardEvidenceController::class, 'update'])->name('standard-evidences.update');
 
         Route::get('/fiscal-years', [FiscalYearController::class, 'index'])->name('fiscal-years.index');
         Route::post('/fiscal-years', [FiscalYearController::class, 'store'])->name('fiscal-years.store');

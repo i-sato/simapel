@@ -36,6 +36,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $lodging_provider
  * @property-read Collection<int, TrainingRecord> $trainings
  * @property-read Collection<int, FacilitationLetterRecord> $letters
+ * @property-read Collection<int, EvidenceRecord> $evidences
  * @property-read Collection<int, User> $committee
  * @property-read FiscalYearRecord $fiscalYear
  */
@@ -84,6 +85,16 @@ class ExecutionRecord extends Model
     public function letters(): HasMany
     {
         return $this->hasMany(FacilitationLetterRecord::class, 'execution_id')->orderBy('partner_id');
+    }
+
+    /**
+     * Bukti yang berlaku untuk seluruh pelaksanaan.
+     *
+     * @return HasMany<EvidenceRecord, $this>
+     */
+    public function evidences(): HasMany
+    {
+        return $this->hasMany(EvidenceRecord::class, 'execution_id')->whereNull('training_id')->orderBy('position')->orderBy('id');
     }
 
     /**

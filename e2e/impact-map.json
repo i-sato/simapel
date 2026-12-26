@@ -224,7 +224,8 @@
                 "@mitra",
                 "@pelaksanaan",
                 "@tahun-anggaran",
-                "@audit"
+                "@audit",
+                "@bukti-standar"
             ]
         },
         {
@@ -237,7 +238,8 @@
                 "@mitra",
                 "@pelaksanaan",
                 "@tahun-anggaran",
-                "@audit"
+                "@audit",
+                "@bukti-standar"
             ]
         },
         {
@@ -405,7 +407,8 @@
                 "@pelaksanaan",
                 "@tahun-anggaran",
                 "@mitra",
-                "@pegawai"
+                "@pegawai",
+                "@bukti-standar"
             ]
         },
         {
@@ -512,6 +515,57 @@
             "pattern": "app/Http/Support/EmployeeOptions.php",
             "tags": [
                 "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Domain/Accountability/**",
+            "tags": [
+                "@pelaksanaan",
+                "@bukti-standar"
+            ]
+        },
+        {
+            "pattern": "app/Application/Accountability/**",
+            "tags": [
+                "@pelaksanaan",
+                "@bukti-standar"
+            ]
+        },
+        {
+            "pattern": "app/Models/EvidenceRecord.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Models/StandardEvidenceRecord.php",
+            "tags": [
+                "@bukti-standar",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/EvidenceController.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/TrainingLinkController.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Admin/StandardEvidenceController.php",
+            "tags": [
+                "@bukti-standar"
+            ]
+        },
+        {
+            "pattern": "resources/views/standard-evidences/**",
+            "tags": [
+                "@bukti-standar"
             ]
         }
     ],
