@@ -167,9 +167,10 @@ tbody tr:hover { background: var(--bg); }
 .step-mark.done { background: var(--success-soft); color: var(--success); }
 .step-body { flex: 1; min-width: 0; }
 .step-body .muted { display: block; font-weight: 400; }
-.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; margin: 0 0 16px; font-size: 13px; }
+.facts { align-items: baseline; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; margin: 0 0 16px; font-size: 13px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts dd a { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* --- Panel samping ------------------------------------------------------- */
 .drawer { position: fixed; inset: 0 0 0 auto; z-index: 30; width: min(100%, 380px); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 24px; border: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-float); }
@@ -204,7 +205,7 @@ td > .row { flex-wrap: nowrap; }
 /* --- Formulir pelaksanaan ------------------------------------------------- */
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 fieldset:disabled { opacity: .6; }
-fieldset[hidden], .notice[hidden], .btn[hidden], .field[hidden] { display: none; }
+fieldset[hidden], .notice[hidden], .btn[hidden], .field[hidden], .form-grid[hidden] { display: none; }
 legend { padding: 0; font-size: 13px; font-weight: 500; }
 .calendar { margin-top: 16px; }
 .calendar-summary { margin-bottom: 12px; }
@@ -220,6 +221,8 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .calendar-count { display: block; color: var(--muted); font-size: 12px; }
 .calendar-day[aria-pressed=true] .calendar-count { color: #fff; }
 .overlap { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.overlap > summary { min-height: 44px; margin: -16px; padding: 10px 16px; }
+.overlap[open] > summary { margin-bottom: 0; }
 .overlap ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
 .choice { min-height: 44px; display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--outline); border-radius: var(--radius); font-weight: 400; cursor: pointer; }
 .choice:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
@@ -234,6 +237,22 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .training .notice { margin: 16px 0 0; }
 .training-more { margin-top: 16px; }
 .terms-facts { padding: 0 16px; }
+.terms-body { padding: 0 16px 16px; }
+.training-body > .field, .repeater, .check-list, #logistics { margin-top: 16px; }
+.repeater legend { margin-bottom: 8px; font-size: 14px; }
+.repeater-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; margin-bottom: 12px; }
+.repeater-row .field { flex: 1 1 180px; }
+.repeater-row:has(.field-error) { align-items: start; }
+.check-list > .field { max-width: 420px; }
+.check-list .help { margin: 0 0 4px; }
+.check-options { max-height: 232px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--outline); border-radius: var(--radius); }
+.check-option { min-height: 44px; display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 12px; font-weight: 400; cursor: pointer; }
+.check-option:hover { background: var(--bg); }
+.check-option[hidden] { display: none; }
+.check-option input { width: 18px; height: 18px; flex: none; accent-color: var(--primary); cursor: inherit; }
+.check-options .muted { padding: 12px; }
+.assignment-group + .assignment-group { margin-top: 24px; }
+.assignment-group h3 { margin-bottom: 8px; }
 .pre-line { white-space: pre-line; }
 #time-and-place + .notice { margin-top: 16px; }
 .card > .notice { margin-bottom: 16px; }

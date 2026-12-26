@@ -56,6 +56,7 @@
             </div>
             <p class="help">Tahun anggaran: <span id="fiscal-year-text">mengikuti tanggal mulai periode</span></p>
             <div class="calendar" id="period-calendar" hidden></div>
+            <x-check-list name="partner_ids" label="Mitra penerima SPF" help="Dapat memilih lebih dari satu mitra penerima SPF." search="Cari mitra" empty="Belum ada mitra terdaftar." :options="$partners" :selected="$partnerIds" />
         </fieldset>
         <div class="notice info" id="preparation-notice" role="status" hidden><x-icon name="info" /><span></span></div>
         <div class="notice info" id="closing-notice" role="status" hidden><x-icon name="info" /><span></span></div>
@@ -74,6 +75,22 @@
             @endforeach
         </div>
         <template id="training-template">@include('executions.partials.training', ['key' => '__KEY__', 'row' => \App\View\TrainingFormRow::blank(), 'open' => true, 'removable' => true])</template>
+    </section>
+
+    <section class="card" aria-labelledby="petugas-heading">
+        <h2 id="petugas-heading">3. Petugas dan logistik</h2>
+        <fieldset id="support">
+            <legend class="sr-only">Petugas dan logistik</legend>
+            <x-check-list name="committee_ids" label="Panitia balai" search="Cari pegawai" empty="Belum ada pegawai aktif." :options="$employees" :selected="$committeeIds" />
+            <div class="form-grid" id="logistics">
+                <x-text-field name="local_committee_count" label="Jumlah panitia daerah" optional type="number" min="0" max="1000" :value="$values['local_committee_count']" />
+                <x-text-field name="training_venue" label="Tempat pelatihan" optional maxlength="150" :value="$values['training_venue']" />
+                <x-text-field name="opening_venue" label="Tempat pembukaan" optional maxlength="150" help="Isi bila berbeda dari tempat pelatihan." :value="$values['opening_venue']" />
+                <x-text-field name="catering_provider" label="Penyedia katering" optional maxlength="150" :value="$values['catering_provider']" />
+                <x-text-field name="lodging_provider" label="Penyedia penginapan" optional maxlength="150" :value="$values['lodging_provider']" />
+            </div>
+            <p class="help" id="logistics-help">Panitia daerah, tempat, katering, dan penginapan hanya dicatat untuk mode luring.</p>
+        </fieldset>
     </section>
 
     <div class="form-actions">

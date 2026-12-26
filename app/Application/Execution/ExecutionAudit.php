@@ -8,6 +8,7 @@ use App\Application\Audit\Contracts\AuditTrail;
 use App\Domain\Audit\AuditEvent;
 use App\Domain\Audit\AuditEventType;
 use App\Domain\Execution\Execution;
+use App\Domain\Execution\FacilitationLetter;
 
 /**
  * Catatan audit pelaksanaan. Isi catatan perbaikan tidak ikut dicatat karena berupa teks bebas.
@@ -43,6 +44,21 @@ final readonly class ExecutionAudit
             subjectType: 'training',
             subjectId: $trainingId,
             context: ['execution_id' => $executionId],
+        ));
+    }
+
+    /**
+     * Pembuat dan tautan suratnya tidak ikut dicatat.
+     */
+    public function recordLetter(FacilitationLetter $letter, Execution $execution, int $executionId, int $actorId): void
+    {
+        $this->audit->record(new AuditEvent(
+            type: AuditEventType::FacilitationLetterUpdated,
+            description: sprintf('SPF pelaksanaan %s diperbarui.', $execution->location),
+            actorId: $actorId,
+            subjectType: 'execution',
+            subjectId: $executionId,
+            context: ['partner_id' => $letter->partnerId, 'letter_status' => $letter->status->value],
         ));
     }
 }

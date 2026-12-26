@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Ditambahkan
 
+- Gelombang pendaftaran, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, tempat, dan penyedia pada pelaksanaan, serta detail kepanitiaan pegawai ([docs/perubahan/0026-pendaftaran-dan-persiapan.md](docs/perubahan/0026-pendaftaran-dan-persiapan.md)).
 - Tahun anggaran dan akademi, pelaksanaan dengan satu atau lebih pelatihan, pemilih tanggal, deteksi irisan dengan pilihan gabung atau pisah, penetapan rencana, pembatalan pelatihan, dan daftar pelatihan ([docs/perubahan/0025-pelaksanaan-dan-pelatihan.md](docs/perubahan/0025-pelaksanaan-dan-pelatihan.md), ADR 0014).
 - Pembuatan tahun anggaran berikutnya secara otomatis mulai 15 Desember, lewat layanan Docker `scheduler`.
 - Halaman log audit untuk Super Admin.
@@ -29,6 +30,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Keamanan
 
+- `nesbot/carbon` diperbarui ke 3.17.0 untuk menutup dua peringatan keamanan ([docs/perubahan/0026-pendaftaran-dan-persiapan.md](docs/perubahan/0026-pendaftaran-dan-persiapan.md)).
 - 12 paket Composer diperbarui untuk menutup 73 celah keamanan, termasuk Laravel 13.49.0, Guzzle 8.8.1, dan komponen Symfony ([docs/perubahan/0020-audit-dependensi.md](docs/perubahan/0020-audit-dependensi.md)).
 
 ## [0.1.0] - 2026-11-07

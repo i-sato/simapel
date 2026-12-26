@@ -24,8 +24,16 @@ final readonly class Execution
 
     public ?string $returnNote;
 
+    /** @var list<int> Pegawai panitia balai */
+    public array $committeeIds;
+
+    public Logistics $logistics;
+
     /**
      * @param  array<int, Training>  $trainings  Kuncinya dipakai menunjuk isian yang salah
+     * @param  list<FacilitationLetter>  $letters  Satu SPF untuk tiap mitra
+     * @param  array<int, int>  $committeeIds
+     * @param  Logistics  $logistics  Dikosongkan bila bukan luring
      *
      * @throws InvalidExecution
      */
@@ -40,6 +48,9 @@ final readonly class Execution
         public ?DateRange $period = null,
         public PlanStatus $planStatus = PlanStatus::Draft,
         ?string $returnNote = null,
+        public array $letters = [],
+        array $committeeIds = [],
+        Logistics $logistics = new Logistics,
     ) {
         $location = trim((string) preg_replace('/\s+/u', ' ', $location));
 
@@ -57,6 +68,8 @@ final readonly class Execution
 
         $this->location = $location;
         $this->returnNote = $returnNote;
+        $this->committeeIds = IdList::from($committeeIds);
+        $this->logistics = $mode === DeliveryMode::Onsite ? $logistics : new Logistics;
 
         if (in_array($planStatus, [PlanStatus::Submitted, PlanStatus::Approved], true)) {
             $this->ensureComplete();
@@ -75,7 +88,10 @@ final readonly class Execution
     {
         return array_values($this->trainings) == array_values($other->trainings)
             && [$this->fiscalYearId, $this->location, $this->locationBatch, $this->region, $this->mode] === [$other->fiscalYearId, $other->location, $other->locationBatch, $other->region, $other->mode]
-            && $this->period == $other->period;
+            && $this->period == $other->period
+            && $this->letters == $other->letters
+            && $this->committeeIds === $other->committeeIds
+            && $this->logistics == $other->logistics;
     }
 
     public static function canEdit(PlanStatus $status): bool
@@ -89,9 +105,12 @@ final readonly class Execution
     }
 
     /**
-     * Mengganti isi pelaksanaan. Status rencana dan pembatalan pelatihan dipertahankan.
+     * Mengganti isi pelaksanaan. Status rencana, pembatalan pelatihan, dan SPF mitra
+     * yang tetap dipilih dipertahankan.
      *
      * @param  array<int, Training>  $trainings
+     * @param  array<int, int>  $partnerIds  Mitra penerima SPF
+     * @param  array<int, int>  $committeeIds
      *
      * @throws InvalidExecution
      */
@@ -103,11 +122,17 @@ final readonly class Execution
         ?int $locationBatch,
         ?WorkRegion $region,
         ?DateRange $period,
+        array $partnerIds = [],
+        array $committeeIds = [],
+        Logistics $logistics = new Logistics,
     ): self {
         $this->ensureEditable();
         $trainings = $this->keepCancellation($trainings);
 
-        return new self($this->id, $fiscalYearId, $location, $mode, $trainings, $locationBatch, $region, $period, $this->planStatus, $this->returnNote);
+        return new self(
+            $this->id, $fiscalYearId, $location, $mode, $trainings, $locationBatch, $region, $period, $this->planStatus,
+            $this->returnNote, $this->lettersFor($partnerIds), $committeeIds, $logistics,
+        );
     }
 
     /**
@@ -144,6 +169,7 @@ final readonly class Execution
         return new self(
             $this->id, $this->fiscalYearId, $this->location, $this->mode, $this->trainings,
             $this->locationBatch, $this->region, $this->period, PlanStatus::Submitted,
+            letters: $this->letters, committeeIds: $this->committeeIds, logistics: $this->logistics,
         );
     }
 
@@ -202,6 +228,63 @@ final readonly class Execution
         }
 
         throw new InvalidExecution('Pelatihan tidak ditemukan pada pelaksanaan ini.', 'trainings');
+    }
+
+    /**
+     * SPF awal untuk mitra yang baru dipilih.
+     *
+     * @param  array<int, int>  $partnerIds
+     * @return list<FacilitationLetter>
+     */
+    public static function newLetters(array $partnerIds): array
+    {
+        return array_map(fn (int $partnerId): FacilitationLetter => new FacilitationLetter($partnerId), IdList::from($partnerIds));
+    }
+
+    /**
+     * Memperbarui SPF satu mitra. Boleh dilakukan pada status rencana apa pun karena
+     * suratnya sering dikerjakan sebelum rencana ditetapkan.
+     *
+     * @throws InvalidExecution bila mitranya bukan penerima SPF pelaksanaan ini
+     */
+    public function updateLetter(FacilitationLetter $letter): self
+    {
+        $this->letter($letter->partnerId);
+
+        return $this->with(letters: array_map(
+            fn (FacilitationLetter $current): FacilitationLetter => $current->partnerId === $letter->partnerId ? $letter : $current,
+            $this->letters,
+        ));
+    }
+
+    /**
+     * @throws InvalidExecution
+     */
+    public function letter(int $partnerId): FacilitationLetter
+    {
+        return array_find($this->letters, fn (FacilitationLetter $letter): bool => $letter->partnerId === $partnerId)
+            ?? throw new InvalidExecution('Mitra ini bukan penerima SPF pada pelaksanaan ini.', 'partner_ids');
+    }
+
+    /**
+     * @param  array<int, int>  $partnerIds
+     * @return list<FacilitationLetter>
+     */
+    private function lettersFor(array $partnerIds): array
+    {
+        $letters = self::newLetters($partnerIds);
+
+        foreach ($this->letters as $current) {
+            $index = array_find_key($letters, fn (FacilitationLetter $letter): bool => $letter->partnerId === $current->partnerId);
+
+            if ($index !== null) {
+                $letters[$index] = $current;
+            } elseif ($current->isStarted()) {
+                throw new InvalidExecution('Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas.', 'partner_ids');
+            }
+        }
+
+        return $letters;
     }
 
     private function ensureEditable(): void
@@ -272,12 +355,14 @@ final readonly class Execution
 
     /**
      * @param  array<int, Training>|null  $trainings
+     * @param  list<FacilitationLetter>|null  $letters
      */
-    private function with(?array $trainings = null, ?PlanStatus $planStatus = null, ?string $returnNote = null): self
+    private function with(?array $trainings = null, ?PlanStatus $planStatus = null, ?string $returnNote = null, ?array $letters = null): self
     {
         return new self(
             $this->id, $this->fiscalYearId, $this->location, $this->mode, $trainings ?? $this->trainings,
             $this->locationBatch, $this->region, $this->period, $planStatus ?? $this->planStatus, $returnNote ?? $this->returnNote,
+            $letters ?? $this->letters, $this->committeeIds, $this->logistics,
         );
     }
 }

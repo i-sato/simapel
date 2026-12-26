@@ -14,15 +14,18 @@ final readonly class Training
 {
     public const MAX_THEME = 200;
 
-    public const MAX_URL = 500;
-
     public string $theme;
 
     public ?string $syllabusUrl;
 
+    /** @var list<int> */
+    public array $adminIds;
+
     /**
      * @param  int|null  $batch  Batch akademi, bukan batch lokasi
      * @param  int|null  $hours  Jam pelajaran (JP)
+     * @param  array<int, int>  $adminIds  Pegawai yang menjadi admin utama Digitalent, boleh lebih dari satu
+     * @param  list<Instructor>  $instructors
      *
      * @throws InvalidExecution
      */
@@ -38,9 +41,11 @@ final readonly class Training
         ?string $syllabusUrl = null,
         public TrainingTerms $terms = new TrainingTerms,
         public bool $isCancelled = false,
+        public Enrolment $enrolment = new Enrolment,
+        array $adminIds = [],
+        public array $instructors = [],
     ) {
         $theme = trim((string) preg_replace('/\s+/u', ' ', $theme));
-        $syllabusUrl = trim((string) $syllabusUrl);
 
         if ($theme === '' || mb_strlen($theme) > self::MAX_THEME) {
             throw new InvalidExecution(sprintf('Tema wajib diisi, maksimal %d karakter.', self::MAX_THEME), 'theme');
@@ -52,31 +57,38 @@ final readonly class Training
             }
         }
 
-        if ($syllabusUrl !== '' && (! str_starts_with(strtolower($syllabusUrl), 'https://') || filter_var($syllabusUrl, FILTER_VALIDATE_URL) === false)) {
-            throw new InvalidExecution('Tautan harus diawali https://.', 'syllabus_url');
-        }
-
-        if (mb_strlen($syllabusUrl) > self::MAX_URL) {
-            throw new InvalidExecution(sprintf('Tautan maksimal %d karakter.', self::MAX_URL), 'syllabus_url');
-        }
-
         $this->theme = $theme;
-        $this->syllabusUrl = $syllabusUrl === '' ? null : $syllabusUrl;
+        $this->syllabusUrl = SecureLink::from($syllabusUrl, 'syllabus_url');
+        $this->adminIds = IdList::from($adminIds);
     }
 
     /**
-     * Status otomatis dari tanggal. Tanpa tanggal dianggap akan datang.
+     * Status otomatis dari tanggal. Pelatihan yang sudah mulai tetap "Berjalan" walau
+     * masih ada gelombang pendaftaran yang dibuka.
+     *
+     * @param  array<int, DateRange>  $waves  Periode tiap gelombang pendaftaran
      */
-    public static function statusOn(DateTimeImmutable $today, ?DateRange $dates, bool $isCancelled): TrainingStatus
+    public static function statusOn(DateTimeImmutable $today, ?DateRange $dates, bool $isCancelled, array $waves = []): TrainingStatus
     {
         $today = $today->setTime(0, 0);
 
         return match (true) {
             $isCancelled => TrainingStatus::Cancelled,
-            $dates === null || $today < $dates->start => TrainingStatus::Upcoming,
-            $today <= $dates->end => TrainingStatus::Ongoing,
-            default => TrainingStatus::Finished,
+            $dates !== null && $today > $dates->end => TrainingStatus::Finished,
+            $dates !== null && $today >= $dates->start => TrainingStatus::Ongoing,
+            self::isRegistrationOpen($today, $waves) => TrainingStatus::Registration,
+            default => TrainingStatus::Upcoming,
         };
+    }
+
+    /**
+     * @param  array<int, DateRange>  $waves
+     */
+    public static function isRegistrationOpen(DateTimeImmutable $today, array $waves): bool
+    {
+        $today = $today->setTime(0, 0);
+
+        return array_any($waves, fn (DateRange $wave): bool => $wave->start <= $today && $today <= $wave->end);
     }
 
     public function withCancelled(bool $cancelled): self
@@ -84,6 +96,7 @@ final readonly class Training
         return new self(
             $this->id, $this->academyId, $this->theme, $this->level, $this->batch, $this->dates,
             $this->targetParticipants, $this->hours, $this->syllabusUrl, $this->terms, $cancelled,
+            $this->enrolment, $this->adminIds, $this->instructors,
         );
     }
 }

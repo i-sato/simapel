@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Application\Partner\SavePartner;
 use App\Domain\Partner\Partner;
 use App\Domain\Shared\WorkRegion;
+use App\Http\Support\SelectedFiscalYear;
 use App\Models\PartnerRecord;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -13,12 +15,14 @@ use Illuminate\View\View;
 
 final class PartnerController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, SelectedFiscalYear $selected): View
     {
+        $year = $selected->current();
         $search = trim($request->string('q')->toString());
         $region = WorkRegion::tryFrom($request->string('wilayah')->toString());
 
         $partners = PartnerRecord::query()
+            ->withCount(['letters as execution_count' => fn (Builder $letters) => $letters->whereRelation('execution', 'fiscal_year_id', $year?->id)])
             ->when($search !== '', fn ($query) => $query->where('normalized_name', 'like', '%'.Partner::normalize($search).'%'))
             ->when($region !== null, fn ($query) => $query->where('region', $region))
             ->orderBy('name')
@@ -27,6 +31,7 @@ final class PartnerController extends Controller
 
         return view('partners.index', [
             'partners' => $partners,
+            'year' => $year,
             'regions' => WorkRegion::cases(),
             'search' => $search,
             'region' => $region,

@@ -12,6 +12,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExecutionController;
 use App\Http\Controllers\ExecutionPlanController;
 use App\Http\Controllers\ExecutionScheduleController;
+use App\Http\Controllers\FacilitationLetterController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\SelectedFiscalYearController;
 use App\Http\Controllers\TrainingController;
@@ -54,6 +55,8 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::post('/executions/{execution}/trainings/{training}/cancel', [ExecutionPlanController::class, 'cancelTraining'])->name('executions.trainings.cancel');
         Route::post('/executions/{execution}/trainings/{training}/restore', [ExecutionPlanController::class, 'restoreTraining'])->name('executions.trainings.restore');
 
+        Route::put('/executions/{execution}/letters/{letter}', [FacilitationLetterController::class, 'update'])->scopeBindings()->name('executions.letters.update');
+
         Route::get('/fiscal-years', [FiscalYearController::class, 'index'])->name('fiscal-years.index');
         Route::post('/fiscal-years', [FiscalYearController::class, 'store'])->name('fiscal-years.store');
         Route::put('/fiscal-years/{fiscalYear}', [FiscalYearController::class, 'update'])->name('fiscal-years.update');
@@ -71,6 +74,7 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
         Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');
         Route::get('/employees/import', [EmployeeImportController::class, 'create'])->name('employees.import.create');
         Route::post('/employees/import', [EmployeeImportController::class, 'store'])->name('employees.import.store');
+        Route::get('/employees/{employee}', [EmployeeController::class, 'show'])->whereNumber('employee')->name('employees.show');
         Route::get('/employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
         Route::put('/employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
         Route::post('/employees/{employee}/activate', [EmployeeController::class, 'activate'])->name('employees.activate');

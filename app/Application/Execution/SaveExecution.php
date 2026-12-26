@@ -29,6 +29,7 @@ final readonly class SaveExecution
         private ExecutionRepository $executions,
         private FiscalYearRepository $fiscalYears,
         private TrainingFactory $trainings,
+        private AssignmentGuard $assignments,
         private ExecutionAudit $audit,
         private Transaction $transaction,
         private Clock $clock,
@@ -51,6 +52,7 @@ final readonly class SaveExecution
                 throw new InvalidExecution('Ada pelaksanaan di lokasi dan tanggal yang beririsan. Pilih gabung atau buat terpisah.', 'placement');
             }
 
+            $this->ensureAssignable($input);
             $execution = new Execution(
                 id: null,
                 fiscalYearId: (int) $fiscalYear->id,
@@ -60,6 +62,9 @@ final readonly class SaveExecution
                 locationBatch: $input->locationBatch,
                 region: $input->region,
                 period: $period,
+                letters: Execution::newLetters($input->partnerIds),
+                committeeIds: $input->committeeIds,
+                logistics: $input->logistics,
             );
             $execution = $submit ? $this->submitTo($fiscalYear, $execution) : $execution;
 
@@ -90,6 +95,7 @@ final readonly class SaveExecution
                 $this->ensureActive($fiscalYear);
             }
 
+            $this->ensureAssignable($input, $current);
             $execution = $current->revise(
                 fiscalYearId: (int) $fiscalYear->id,
                 location: $input->location,
@@ -98,6 +104,9 @@ final readonly class SaveExecution
                 locationBatch: $input->locationBatch,
                 region: $input->region,
                 period: $period,
+                partnerIds: $input->partnerIds,
+                committeeIds: $input->committeeIds,
+                logistics: $input->logistics,
             );
             $changed = ! $execution->hasSameContentAs($current);
             $execution = $submit ? $this->submitTo($fiscalYear, $execution) : $execution;
@@ -159,6 +168,17 @@ final readonly class SaveExecution
     private function get(int $executionId): Execution
     {
         return $this->executions->find($executionId) ?? throw new InvalidExecution('Pelaksanaan tidak ditemukan.', 'placement');
+    }
+
+    private function ensureAssignable(ExecutionInput $input, ?Execution $current = null): void
+    {
+        foreach ($input->partnerIds as $partnerId) {
+            $this->assignments->ensurePartner($partnerId, 'partner_ids');
+        }
+
+        foreach ($input->committeeIds as $employeeId) {
+            $this->assignments->ensureEmployee($employeeId, $current === null ? [] : $current->committeeIds, 'committee_ids');
+        }
     }
 
     private function periodOf(ExecutionInput $input): ?DateRange

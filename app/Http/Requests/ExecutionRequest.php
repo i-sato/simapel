@@ -7,7 +7,10 @@ use App\Application\Execution\TrainingInput;
 use App\Domain\Execution\Certification;
 use App\Domain\Execution\DeliveryMode;
 use App\Domain\Execution\Execution;
+use App\Domain\Execution\Logistics;
+use App\Domain\Execution\SecureLink;
 use App\Domain\Execution\SelectionFlow;
+use App\Domain\Execution\ShortText;
 use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingAudience;
 use App\Domain\Execution\TrainingLevel;
@@ -30,10 +33,36 @@ final class ExecutionRequest extends FormRequest
     private const MAX_TRAININGS = 30;
 
     /**
+     * Baris yang seluruhnya kosong berarti tidak diisi, jadi dibuang sebelum diperiksa.
+     */
+    protected function prepareForValidation(): void
+    {
+        $trainings = $this->input('trainings');
+
+        if (! is_array($trainings)) {
+            return;
+        }
+
+        $isFilled = fn (mixed $row): bool => is_array($row) ? array_filter($row, fn (mixed $value): bool => $value !== null && $value !== '') !== [] : $row !== null && $row !== '';
+
+        foreach ($trainings as $key => $training) {
+            foreach (['admin_ids', 'instructors', 'waves', 'region_targets'] as $field) {
+                if (is_array($training) && is_array($training[$field] ?? null)) {
+                    $trainings[$key][$field] = array_filter($training[$field], $isFilled);
+                }
+            }
+        }
+
+        $this->merge(['trainings' => $trainings]);
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function rules(): array
     {
+        $shortText = ['nullable', 'string', 'max:'.ShortText::MAX_LENGTH];
+        $link = ['nullable', 'string', 'max:'.SecureLink::MAX_LENGTH];
         $date = ['nullable', 'date_format:Y-m-d', 'after_or_equal:2020-01-01', 'before:2101-01-01'];
 
         return [
@@ -44,6 +73,15 @@ final class ExecutionRequest extends FormRequest
                 'delivery_mode' => ['required', Rule::enum(DeliveryMode::class)],
                 'period_start' => $date,
                 'period_end' => $date,
+                'partner_ids' => ['array', 'max:50'],
+                'partner_ids.*' => ['integer'],
+                'committee_ids' => ['array', 'max:200'],
+                'committee_ids.*' => ['integer'],
+                'training_venue' => $shortText,
+                'opening_venue' => $shortText,
+                'local_committee_count' => ['nullable', 'integer', 'between:0,1000'],
+                'catering_provider' => $shortText,
+                'lodging_provider' => $shortText,
             ]),
             'action' => ['required', Rule::in(['draft', 'submit'])],
             'trainings' => ['required', 'array', 'min:1', 'max:'.self::MAX_TRAININGS],
@@ -57,7 +95,7 @@ final class ExecutionRequest extends FormRequest
             'trainings.*.ends_on' => $date,
             'trainings.*.target_participants' => ['nullable', 'integer', 'between:1,1000000'],
             'trainings.*.training_hours' => ['nullable', 'integer', 'between:1,10000'],
-            'trainings.*.syllabus_url' => ['nullable', 'string', 'max:'.Training::MAX_URL],
+            'trainings.*.syllabus_url' => $link,
             'trainings.*.method' => ['required', Rule::enum(TrainingMethod::class)],
             'trainings.*.audience' => ['required', Rule::enum(TrainingAudience::class)],
             'trainings.*.zoning' => ['required', Rule::enum(TrainingZoning::class)],
@@ -67,6 +105,23 @@ final class ExecutionRequest extends FormRequest
             'trainings.*.certification' => ['required', Rule::enum(Certification::class)],
             'trainings.*.certification_body' => ['nullable', 'string', 'max:'.TrainingTerms::MAX_CERTIFICATION_BODY],
             'trainings.*.certificate_shows_score' => ['required', 'boolean'],
+            'trainings.*.registration_quota' => ['nullable', 'integer', 'between:1,1000000'],
+            'trainings.*.participant_list_url' => $link,
+            'trainings.*.admin_ids' => ['array', 'max:20'],
+            'trainings.*.admin_ids.*' => ['integer'],
+            'trainings.*.instructors' => ['array', 'max:50'],
+            'trainings.*.instructors.*' => ['array'],
+            'trainings.*.instructors.*.name' => $shortText,
+            'trainings.*.instructors.*.institution' => $shortText,
+            'trainings.*.waves' => ['array', 'max:20'],
+            'trainings.*.waves.*' => ['array'],
+            'trainings.*.waves.*.opens_on' => $date,
+            'trainings.*.waves.*.closes_on' => $date,
+            'trainings.*.waves.*.url' => $link,
+            'trainings.*.region_targets' => ['array', 'max:50'],
+            'trainings.*.region_targets.*' => ['array'],
+            'trainings.*.region_targets.*.area' => $shortText,
+            'trainings.*.region_targets.*.participants' => ['nullable', 'integer', 'between:1,1000000'],
         ];
     }
 
@@ -83,6 +138,14 @@ final class ExecutionRequest extends FormRequest
             'trainings.*.ends_on' => 'tanggal selesai', 'trainings.*.target_participants' => 'target peserta',
             'trainings.*.training_hours' => 'JP', 'trainings.*.syllabus_url' => 'silabus',
             'trainings.*.certification_body' => 'LSP',
+            'partner_ids' => 'mitra penerima SPF', 'committee_ids' => 'panitia balai', 'training_venue' => 'tempat pelatihan',
+            'opening_venue' => 'tempat pembukaan', 'local_committee_count' => 'jumlah panitia daerah',
+            'catering_provider' => 'penyedia katering', 'lodging_provider' => 'penyedia penginapan',
+            'trainings.*.registration_quota' => 'kuota pendaftar', 'trainings.*.participant_list_url' => 'tautan daftar peserta',
+            'trainings.*.admin_ids.*' => 'admin utama', 'trainings.*.instructors.*.name' => 'nama pengajar',
+            'trainings.*.instructors.*.institution' => 'institusi', 'trainings.*.waves.*.opens_on' => 'tanggal buka',
+            'trainings.*.waves.*.closes_on' => 'tanggal tutup', 'trainings.*.waves.*.url' => 'tautan pendaftaran',
+            'trainings.*.region_targets.*.area' => 'wilayah', 'trainings.*.region_targets.*.participants' => 'jumlah peserta',
         ];
     }
 
@@ -116,6 +179,15 @@ final class ExecutionRequest extends FormRequest
             region: WorkRegion::tryFrom($this->string('region')->toString()),
             periodStart: $this->day($this->input('period_start')),
             periodEnd: $this->day($this->input('period_end')),
+            partnerIds: $this->ids('partner_ids'),
+            committeeIds: $this->ids('committee_ids'),
+            logistics: new Logistics(
+                trainingVenue: $this->string('training_venue')->toString(),
+                openingVenue: $this->string('opening_venue')->toString(),
+                localCommitteeCount: $this->number($this->input('local_committee_count')),
+                cateringProvider: $this->string('catering_provider')->toString(),
+                lodgingProvider: $this->string('lodging_provider')->toString(),
+            ),
         );
     }
 
@@ -124,7 +196,7 @@ final class ExecutionRequest extends FormRequest
      */
     public function trainings(): array
     {
-        /** @var array<int, array<string, string|null>> $rows */
+        /** @var array<int, array<string, mixed>> $rows */
         $rows = $this->validated('trainings');
 
         return array_map(fn (array $row): TrainingInput => new TrainingInput(
@@ -149,7 +221,26 @@ final class ExecutionRequest extends FormRequest
                 certificationBody: $row['certification_body'] ?? null,
                 certificateShowsScore: (bool) $row['certificate_shows_score'],
             ),
+            registrationQuota: $this->number($row['registration_quota'] ?? null),
+            participantListUrl: $row['participant_list_url'] ?? null,
+            adminIds: array_map(intval(...), $row['admin_ids'] ?? []),
+            instructors: array_map(fn (array $item): array => ['name' => $item['name'] ?? null, 'institution' => $item['institution'] ?? null], $row['instructors'] ?? []),
+            waves: array_map(fn (array $item): array => [
+                'opens_on' => $this->day($item['opens_on'] ?? null), 'closes_on' => $this->day($item['closes_on'] ?? null), 'url' => $item['url'] ?? null,
+            ], $row['waves'] ?? []),
+            regionTargets: array_map(fn (array $item): array => ['area' => $item['area'] ?? null, 'participants' => $this->number($item['participants'] ?? null)], $row['region_targets'] ?? []),
         ), $rows);
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function ids(string $field): array
+    {
+        /** @var array<int, int|string> $ids */
+        $ids = $this->validated($field) ?? [];
+
+        return array_values(array_map(intval(...), $ids));
     }
 
     private function number(mixed $value): ?int

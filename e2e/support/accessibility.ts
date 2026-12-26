@@ -27,7 +27,9 @@ export async function findAccessibilityIssues(page: Page): Promise<string[]> {
             if (!isField && name.trim() === '') issues.push(`kontrol tanpa nama: ${control.outerHTML.slice(0, 80)}`);
 
             // Tautan di dalam sel tabel dikecualikan seperti tautan dalam teks (WCAG 2.5.8).
-            if (!control.closest('td') && !control.matches('.brand') && control.getBoundingClientRect().height < 43.5) {
+            // Kotak centang dan pilihan radio diklik lewat label yang membungkusnya.
+            const target = control.matches('[type=checkbox], [type=radio]') ? (control.closest('label') ?? control) : control;
+            if (!control.closest('td') && !control.matches('.brand') && target.getBoundingClientRect().height < 43.5) {
                 issues.push(`target klik kurang dari 44px: ${describe(control)}`);
             }
         }

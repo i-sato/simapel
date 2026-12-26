@@ -54,6 +54,6 @@ test('halaman pegawai dan mitra memicu area masing-masing', () => {
     assert.deepEqual(resolveTags(['resources/views/partners/index.blade.php'], map).tags, ['@mitra']);
 });
 
-test('data mitra juga memicu dasbor yang menampilkan langkah persiapan', () => {
-    assert.deepEqual(resolveTags(['app/Models/PartnerRecord.php'], map).tags, ['@dashboard', '@mitra']);
+test('data mitra juga memicu dasbor dan pelaksanaan yang menampilkannya', () => {
+    assert.deepEqual(resolveTags(['app/Models/PartnerRecord.php'], map).tags, ['@dashboard', '@mitra', '@pelaksanaan']);
 });

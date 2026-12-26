@@ -69,7 +69,8 @@
     function updatePlacement() {
         var choice = joinedChoice();
         document.getElementById('time-and-place').disabled = choice !== null;
-        notice(document.getElementById('joined-summary'), choice ? 'Waktu dan lokasi mengikuti pelaksanaan yang digabungkan: ' + choice.dataset.summary + '.' : '');
+        document.getElementById('support').disabled = choice !== null;
+        notice(document.getElementById('joined-summary'), choice ? 'Waktu, lokasi, mitra, petugas, dan logistik mengikuti pelaksanaan yang digabungkan: ' + choice.dataset.summary + '.' : '');
         saveButton.textContent = choice ? 'Tambahkan ke pelaksanaan' : saveLabel;
         saveButton.classList.toggle('btn-outline', choice === null && submitButton !== null);
         if (submitButton) {
@@ -126,6 +127,22 @@
             var outside = validRange(from.value, until.value) && validRange(start.value, end.value) && (from.value < start.value || until.value > end.value);
             notice(row.querySelector('[data-outside-period]'), outside
                 ? 'Tanggal pelaksanaan berada di luar tanggal periode, ' + rangeText(start.value, end.value) + '.' : '');
+
+            var openLate = false;
+            row.querySelectorAll('[data-closes]').forEach(function (closes) {
+                var opens = closes.closest('[data-row]').querySelector('[data-opens]');
+                closes.setCustomValidity(opens.value && closes.value && closes.value < opens.value ? 'Tanggal tutup tidak boleh sebelum tanggal buka.' : '');
+                openLate = openLate || (from.value !== '' && closes.value > from.value);
+            });
+            notice(row.querySelector('[data-open-after-start]'), openLate ? 'Pendaftaran masih dibuka setelah pelatihan dimulai.' : '');
+
+            row.querySelectorAll('[data-repeater]').forEach(function (repeater) {
+                var removers = repeater.querySelectorAll('[data-remove-row]');
+                repeater.querySelector('[data-add-row]').hidden = false;
+                removers.forEach(function (button) {
+                    button.hidden = removers.length === 1;
+                });
+            });
 
             var remove = row.querySelector('[data-remove-training]');
             if (remove) {
@@ -363,10 +380,67 @@
             event.target.closest('[data-training]').remove();
             updateTrainings();
             addButton.focus();
+            return;
+        }
+
+        var repeater = event.target.closest('[data-repeater]');
+        if (repeater && event.target.closest('[data-add-row]')) {
+            var rows = repeater.querySelector('[data-rows]');
+            rows.insertAdjacentHTML('beforeend', repeater.querySelector('[data-row-template]').innerHTML.replaceAll('__ROW__', String(nextKey++)));
+            updateTrainings();
+            rows.lastElementChild.querySelector('input, select').focus();
+        } else if (repeater && event.target.closest('[data-remove-row]')) {
+            event.target.closest('[data-row]').remove();
+            updateTrainings();
+            repeater.querySelector('[data-add-row]').focus();
         }
     });
     trainings.addEventListener('input', updateTrainings);
     trainings.addEventListener('change', updateTrainings);
+
+    // --- Mitra, panitia, dan logistik ---
+
+    document.querySelectorAll('[data-check-list]').forEach(function (list) {
+        var searchField = list.querySelector('[data-check-search]');
+        var options = Array.from(list.querySelectorAll('.check-option'));
+
+        function count() {
+            var picked = options.filter(function (option) {
+                return option.querySelector('input').checked;
+            }).length;
+            list.querySelector('[data-check-count]').textContent = '(' + picked + ' dipilih)';
+        }
+
+        if (!searchField) {
+            return;
+        }
+        var search = searchField.querySelector('input');
+        searchField.hidden = false;
+        search.addEventListener('input', function () {
+            var term = search.value.trim().toLowerCase();
+            options.forEach(function (option) {
+                option.hidden = !option.textContent.toLowerCase().includes(term);
+            });
+            list.querySelector('[data-check-empty]').hidden = options.some(function (option) {
+                return !option.hidden;
+            });
+        });
+        search.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+            }
+        });
+        list.addEventListener('change', count);
+        count();
+    });
+
+    var mode = document.getElementById('delivery_mode');
+
+    function updateMode() {
+        document.getElementById('logistics').hidden = mode.value !== 'luring';
+    }
+
+    mode.addEventListener('change', updateMode);
 
     // Isian wajib di dalam rincian tertutup tidak dapat difokuskan browser.
     form.addEventListener('invalid', function (event) {
@@ -391,5 +465,6 @@
     checkOrder(start, end);
     updateYear();
     updatePlacement();
+    updateMode();
     drawCalendar();
 })();

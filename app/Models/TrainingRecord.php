@@ -15,8 +15,11 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Persistensi pelatihan. Aturan ada di App\Domain\Execution.
@@ -42,6 +45,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $certification_body
  * @property bool $certificate_shows_score
  * @property CarbonImmutable|null $cancelled_at
+ * @property int|null $registration_quota
+ * @property string|null $participant_list_url
+ * @property-read Collection<int, User> $admins
+ * @property-read Collection<int, InstructorRecord> $instructors
+ * @property-read Collection<int, RegistrationWaveRecord> $waves
+ * @property-read Collection<int, RegionTargetRecord> $regionTargets
  * @property-read ExecutionRecord $execution
  * @property-read AcademyRecord $academy
  */
@@ -49,6 +58,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'execution_id', 'academy_id', 'theme', 'level', 'batch', 'starts_on', 'ends_on', 'target_participants',
     'training_hours', 'syllabus_url', 'method', 'audience', 'zoning', 'selection_flow', 'has_mid_test',
     'hours_in_syllabus', 'certification', 'certification_body', 'certificate_shows_score', 'cancelled_at',
+    'registration_quota', 'participant_list_url',
 ])]
 class TrainingRecord extends Model
 {
@@ -92,6 +102,40 @@ class TrainingRecord extends Model
     }
 
     /**
+     * Admin utama Digitalent.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function admins(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'training_admins', 'training_id', 'user_id')->orderBy('name');
+    }
+
+    /**
+     * @return HasMany<InstructorRecord, $this>
+     */
+    public function instructors(): HasMany
+    {
+        return $this->hasMany(InstructorRecord::class, 'training_id')->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<RegistrationWaveRecord, $this>
+     */
+    public function waves(): HasMany
+    {
+        return $this->hasMany(RegistrationWaveRecord::class, 'training_id')->orderBy('opens_on')->orderBy('closes_on')->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<RegionTargetRecord, $this>
+     */
+    public function regionTargets(): HasMany
+    {
+        return $this->hasMany(RegionTargetRecord::class, 'training_id')->orderBy('id');
+    }
+
+    /**
      * Padanan SQL untuk Training::statusOn.
      *
      * @param  Builder<self>  $query
@@ -100,11 +144,13 @@ class TrainingRecord extends Model
     protected function havingStatus(Builder $query, TrainingStatus $status, CarbonImmutable $today): void
     {
         $day = $today->format('Y-m-d');
+        $notStarted = fn (Builder $dates) => $dates->whereNull('starts_on')->orWhere('starts_on', '>', $day);
+        $openWave = fn (Builder $waves) => $waves->where('opens_on', '<=', $day)->where('closes_on', '>=', $day);
 
         match ($status) {
             TrainingStatus::Cancelled => $query->whereNotNull('cancelled_at'),
-            TrainingStatus::Upcoming => $query->whereNull('cancelled_at')
-                ->where(fn (Builder $dates) => $dates->whereNull('starts_on')->orWhere('starts_on', '>', $day)),
+            TrainingStatus::Upcoming => $query->whereNull('cancelled_at')->where($notStarted)->whereDoesntHave('waves', $openWave),
+            TrainingStatus::Registration => $query->whereNull('cancelled_at')->where($notStarted)->whereHas('waves', $openWave),
             TrainingStatus::Ongoing => $query->whereNull('cancelled_at')->where('starts_on', '<=', $day)->where('ends_on', '>=', $day),
             TrainingStatus::Finished => $query->whereNull('cancelled_at')->where('ends_on', '<', $day),
         };
@@ -117,7 +163,23 @@ class TrainingRecord extends Model
 
     public function status(): TrainingStatus
     {
-        return Training::statusOn(CarbonImmutable::now(), $this->dates(), $this->cancelled_at !== null);
+        return Training::statusOn(CarbonImmutable::now(), $this->dates(), $this->cancelled_at !== null, $this->wavePeriods());
+    }
+
+    /**
+     * Pendaftaran masih dibuka walau pelatihannya sudah berjalan.
+     */
+    public function isRegisteringWhileOngoing(): bool
+    {
+        return $this->status() === TrainingStatus::Ongoing && Training::isRegistrationOpen(CarbonImmutable::now(), $this->wavePeriods());
+    }
+
+    /**
+     * @return array<int, DateRange>
+     */
+    private function wavePeriods(): array
+    {
+        return $this->waves->map(fn (RegistrationWaveRecord $wave): DateRange => $wave->period())->all();
     }
 
     /**

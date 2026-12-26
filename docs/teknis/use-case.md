@@ -1,6 +1,6 @@
 # Use case SIMAPEL
 
-Dokumen ini memuat use case yang tersedia sampai tahap 3 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat use case yang tersedia sampai tahap 4 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## Aktor
 
@@ -32,6 +32,8 @@ flowchart LR
         UC12(["UC-12 Batalkan atau pulihkan pelatihan"])
         UC13(["UC-13 Lihat pelatihan"])
         UC14(["UC-14 Baca log audit"])
+        UC15(["UC-15 Perbarui SPF"])
+        UC16(["UC-16 Lihat kepanitiaan pegawai"])
     end
     P --- UC01
     P --- UC02
@@ -50,6 +52,8 @@ flowchart LR
     SA --- UC12
     SA --- UC13
     SA --- UC14
+    SA --- UC15
+    SA --- UC16
     PJ --- UC09
 ```
 
@@ -66,8 +70,10 @@ flowchart LR
 | UC-07 | Buat akun lewat CLI | Operator server | `php artisan simapel:user:create` | Tidak ada kredensial bawaan; dicatat di audit dengan kanal `cli` |
 | UC-08 | Kelola tahun anggaran dan akademi | Super Admin | Tambah tahun, ubah batas *onboarding*, aktifkan; tambah, ubah, nonaktifkan, atau hapus akademi | Satu data per tahun; singkatan akademi unik dalam satu tahun; akademi yang sudah dipakai pelatihan tidak dapat dihapus |
 | UC-09 | Siapkan tahun anggaran berikutnya | Penjadwal | `simapel:fiscal-year:prepare` setiap hari pukul 00.10 WIB | Mulai 15 Desember membuat tahun berikutnya berstatus Persiapan; menyalin akademi aktif dan batas *onboarding*; aman diulang |
-| UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, dan pelatihan; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
+| UC-10 | Susun dan ajukan pelaksanaan | Super Admin | Isi waktu, lokasi, mitra, pelatihan beserta pendaftaran dan pengajarnya, petugas, dan logistik; simpan draf atau ajukan | Tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah; tanggal di luar periode dan lewat 15 Desember hanya diberi pemberitahuan |
 | UC-11 | Tetapkan atau kembalikan rencana | Super Admin | Buka rencana yang diajukan, pilih Tetapkan atau Kembalikan | Pengembalian wajib disertai catatan, maksimal 1.000 karakter |
 | UC-12 | Batalkan atau pulihkan pelatihan | Super Admin | Pilih pelatihan pada rencana yang sudah ditetapkan | Pelatihan tetap tersimpan dengan status Dibatalkan |
 | UC-13 | Lihat pelatihan | Semua | Cari atau saring daftar, lalu buka rinciannya | Mengikuti tahun anggaran yang dipilih di topbar |
 | UC-14 | Baca log audit | Super Admin | Buka dari menu akun, saring menurut tanggal dan aksi | Hanya baca |
+| UC-15 | Perbarui SPF | Super Admin | Pilih mitra di halaman detail, isi pembuat, status, dan tautan surat | Boleh pada semua status rencana; perubahan dicatat di audit tanpa nama pembuat dan tautan |
+| UC-16 | Lihat kepanitiaan pegawai | Super Admin | Buka pegawai dari daftar atau dari nama panitia | Mengikuti tahun anggaran yang dipilih; tanpa skor beban kerja |

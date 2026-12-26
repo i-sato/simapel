@@ -46,11 +46,13 @@ final class InMemoryExecutionRepository implements ExecutionRepository
         $trainings = array_map(fn (Training $training): Training => new Training(
             $training->id ?? $this->nextTrainingId++, $training->academyId, $training->theme, $training->level, $training->batch,
             $training->dates, $training->targetParticipants, $training->hours, $training->syllabusUrl, $training->terms, $training->isCancelled,
+            $training->enrolment, $training->adminIds, $training->instructors,
         ), array_values($execution->trainings));
 
         return new Execution(
             $id, $execution->fiscalYearId, $execution->location, $execution->mode, $trainings, $execution->locationBatch,
             $execution->region, $execution->period, $execution->planStatus, $execution->returnNote,
+            $execution->letters, $execution->committeeIds, $execution->logistics,
         );
     }
 }

@@ -31,9 +31,22 @@
         <div class="notice info" data-outside-period role="status" hidden><x-icon name="info" /><span></span></div>
         <div class="form-grid training-more">
             <x-text-field :name="$prefix.'.target_participants'" label="Target peserta" optional type="number" min="1" max="1000000" :value="$row['target_participants']" />
+            <x-text-field :name="$prefix.'.registration_quota'" label="Kuota pendaftar" optional type="number" min="1" max="1000000" :value="$row['registration_quota']" />
             <x-text-field :name="$prefix.'.training_hours'" label="JP" optional type="number" min="1" max="10000" :value="$row['training_hours']" />
-            <x-text-field :name="$prefix.'.syllabus_url'" label="Silabus" optional full type="url" pattern="https://.*" title="Tautan harus diawali https://." maxlength="500" placeholder="https://" :value="$row['syllabus_url']" />
+            <x-text-field :name="$prefix.'.syllabus_url'" label="Silabus" optional type="url" pattern="https://.*" title="Tautan harus diawali https://." maxlength="500" placeholder="https://" :value="$row['syllabus_url']" />
         </div>
+        @include('executions.partials.repeater', ['field' => 'waves', 'legend' => 'Tanggal pendaftaran', 'unit' => 'gelombang'])
+        <div class="notice info" data-open-after-start role="status" hidden><x-icon name="info" /><span></span></div>
+        @include('executions.partials.repeater', ['field' => 'admin_ids', 'legend' => 'Admin utama Digitalent', 'unit' => 'admin', 'hideLegend' => true])
+        @include('executions.partials.repeater', ['field' => 'instructors', 'legend' => 'Pengajar', 'unit' => 'pengajar'])
+        <x-text-field :name="$prefix.'.participant_list_url'" label="Tautan daftar peserta" optional type="url" pattern="https://.*" title="Tautan harus diawali https://." maxlength="500" placeholder="https://" :value="$row['participant_list_url']" help="Tautan ke spreadsheet daftar peserta. Batasi akses berkasnya karena memuat data pribadi." />
+        <details class="terms" @if ($errors->has($prefix.'.region_targets.*')) open @endif>
+            <summary>Target per wilayah (opsional)</summary>
+            <div class="terms-body">
+                <p class="help">Isi bila target peserta dibagi menurut wilayah.</p>
+                @include('executions.partials.repeater', ['field' => 'region_targets', 'legend' => 'Target per wilayah', 'unit' => 'wilayah', 'hideLegend' => true])
+            </div>
+        </details>
         <details class="terms">
             <summary>Ketentuan pelatihan</summary>
             <div class="form-grid">

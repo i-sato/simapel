@@ -5,18 +5,30 @@ declare(strict_types=1);
 namespace App\Infrastructure\Persistence;
 
 use App\Application\Execution\Contracts\ExecutionRepository;
+use App\Domain\Execution\Enrolment;
 use App\Domain\Execution\Execution;
+use App\Domain\Execution\FacilitationLetter;
+use App\Domain\Execution\Instructor;
+use App\Domain\Execution\Logistics;
+use App\Domain\Execution\RegionTarget;
+use App\Domain\Execution\RegistrationWave;
 use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingTerms;
 use App\Domain\Shared\DateRange;
 use App\Models\ExecutionRecord;
+use App\Models\FacilitationLetterRecord;
+use App\Models\InstructorRecord;
+use App\Models\RegionTargetRecord;
+use App\Models\RegistrationWaveRecord;
 use App\Models\TrainingRecord;
 
 final class EloquentExecutionRepository implements ExecutionRepository
 {
+    private const RELATIONS = ['trainings.waves', 'trainings.regionTargets', 'trainings.instructors', 'trainings.admins', 'letters', 'committee'];
+
     public function find(int $id): ?Execution
     {
-        $record = ExecutionRecord::query()->with('trainings')->lockForUpdate()->find($id);
+        $record = ExecutionRecord::query()->with(self::RELATIONS)->lockForUpdate()->find($id);
 
         return $record === null ? null : $this->toDomain($record);
     }
@@ -25,7 +37,7 @@ final class EloquentExecutionRepository implements ExecutionRepository
     {
         return array_values(ExecutionRecord::query()
             ->scheduledWithin($period)
-            ->with('trainings')
+            ->with(self::RELATIONS)
             ->orderBy('starts_on')
             ->get()
             ->map($this->toDomain(...))
@@ -37,8 +49,10 @@ final class EloquentExecutionRepository implements ExecutionRepository
         $record = ExecutionRecord::query()->create([...$this->attributes($execution), 'created_by' => $actorId, 'updated_by' => $actorId]);
 
         foreach ($execution->trainings as $training) {
-            $record->trainings()->create($this->trainingAttributes($training));
+            $this->saveTraining($record->trainings()->make(), $training);
         }
+
+        $this->savePreparation($record, $execution);
 
         return $record->id;
     }
@@ -52,14 +66,57 @@ final class EloquentExecutionRepository implements ExecutionRepository
         $stored = $record->trainings()->get()->keyBy('id');
 
         foreach ($execution->trainings as $training) {
-            $row = $training->id === null ? $record->trainings()->make() : $stored->get($training->id);
-            $row?->fill($this->trainingAttributes($training));
+            $this->saveTraining($training->id === null ? $record->trainings()->make() : $stored->findOrFail($training->id), $training);
+        }
 
-            if ($training->isCancelled !== ($row?->cancelled_at !== null)) {
-                $row?->fill(['cancelled_at' => $training->isCancelled ? now() : null]);
-            }
+        $this->savePreparation($record, $execution);
+    }
 
-            $row?->save();
+    private function saveTraining(TrainingRecord $row, Training $training): void
+    {
+        $row->fill($this->trainingAttributes($training));
+
+        if ($training->isCancelled !== ($row->cancelled_at !== null)) {
+            $row->fill(['cancelled_at' => $training->isCancelled ? now() : null]);
+        }
+
+        $isNew = ! $row->exists;
+        $row->save();
+        $before = $isNew ? null : $this->toTraining($row->load(['waves', 'regionTargets', 'instructors', 'admins']));
+        $row->admins()->sync($training->adminIds);
+
+        // Baris rincian ditulis ulang hanya bila isinya berubah.
+        if ($before?->instructors != $training->instructors) {
+            $row->instructors()->delete();
+            $row->instructors()->createMany(array_map(fn (Instructor $instructor): array => [
+                'name' => $instructor->name, 'institution' => $instructor->institution,
+            ], $training->instructors));
+        }
+
+        if ($before?->enrolment->waves != $training->enrolment->waves) {
+            $row->waves()->delete();
+            $row->waves()->createMany(array_map(fn (RegistrationWave $wave): array => [
+                'opens_on' => $wave->period->start, 'closes_on' => $wave->period->end, 'url' => $wave->url,
+            ], $training->enrolment->waves));
+        }
+
+        if ($before?->enrolment->regionTargets != $training->enrolment->regionTargets) {
+            $row->regionTargets()->delete();
+            $row->regionTargets()->createMany(array_map(fn (RegionTarget $target): array => [
+                'area' => $target->area, 'participants' => $target->participants,
+            ], $training->enrolment->regionTargets));
+        }
+    }
+
+    private function savePreparation(ExecutionRecord $record, Execution $execution): void
+    {
+        $record->committee()->sync($execution->committeeIds);
+        $record->letters()->whereNotIn('partner_id', array_column($execution->letters, 'partnerId'))->delete();
+
+        foreach ($execution->letters as $letter) {
+            $record->letters()->updateOrCreate(['partner_id' => $letter->partnerId], [
+                'status' => $letter->status, 'creator_id' => $letter->creatorId, 'url' => $letter->url,
+            ]);
         }
     }
 
@@ -78,6 +135,11 @@ final class EloquentExecutionRepository implements ExecutionRepository
             'ends_on' => $execution->period?->end,
             'plan_status' => $execution->planStatus,
             'return_note' => $execution->returnNote,
+            'training_venue' => $execution->logistics->trainingVenue,
+            'opening_venue' => $execution->logistics->openingVenue,
+            'local_committee_count' => $execution->logistics->localCommitteeCount,
+            'catering_provider' => $execution->logistics->cateringProvider,
+            'lodging_provider' => $execution->logistics->lodgingProvider,
         ];
     }
 
@@ -105,6 +167,8 @@ final class EloquentExecutionRepository implements ExecutionRepository
             'certification' => $training->terms->certification,
             'certification_body' => $training->terms->certificationBody,
             'certificate_shows_score' => $training->terms->certificateShowsScore,
+            'registration_quota' => $training->enrolment->quota,
+            'participant_list_url' => $training->enrolment->participantListUrl,
         ];
     }
 
@@ -121,6 +185,13 @@ final class EloquentExecutionRepository implements ExecutionRepository
             period: $record->period(),
             planStatus: $record->plan_status,
             returnNote: $record->return_note,
+            letters: array_values($record->letters->map(fn (FacilitationLetterRecord $letter): FacilitationLetter => new FacilitationLetter(
+                $letter->partner_id, $letter->status, $letter->creator_id, $letter->url,
+            ))->all()),
+            committeeIds: $record->committee->modelKeys(),
+            logistics: new Logistics(
+                $record->training_venue, $record->opening_venue, $record->local_committee_count, $record->catering_provider, $record->lodging_provider,
+            ),
         );
     }
 
@@ -148,6 +219,14 @@ final class EloquentExecutionRepository implements ExecutionRepository
                 $record->certificate_shows_score,
             ),
             isCancelled: $record->cancelled_at !== null,
+            enrolment: new Enrolment(
+                quota: $record->registration_quota,
+                waves: $record->waves->map(fn (RegistrationWaveRecord $wave): RegistrationWave => new RegistrationWave($wave->period(), $wave->url))->all(),
+                regionTargets: array_values($record->regionTargets->map(fn (RegionTargetRecord $target): RegionTarget => new RegionTarget($target->area, $target->participants))->all()),
+                participantListUrl: $record->participant_list_url,
+            ),
+            adminIds: $record->admins->modelKeys(),
+            instructors: array_values($record->instructors->map(fn (InstructorRecord $instructor): Instructor => new Instructor($instructor->name, $instructor->institution))->all()),
         );
     }
 }

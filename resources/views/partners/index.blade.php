@@ -53,7 +53,7 @@
             <p class="table-meta">Menampilkan {{ $partners->firstItem() }} sampai {{ $partners->lastItem() }} dari {{ $partners->total() }} mitra</p>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th scope="col">Mitra</th><th scope="col">Wilayah</th></tr></thead>
+                    <thead><tr><th scope="col">Mitra</th><th scope="col">Wilayah</th><th scope="col">Jumlah pelaksanaan{{ $year ? ' '.$year->label() : '' }}</th></tr></thead>
                     <tbody>
                         @foreach ($partners as $partner)
                             <tr>
@@ -65,6 +65,7 @@
                                     @endif
                                 </td>
                                 <td>{{ $partner->region->label() }}</td>
+                                <td class="nowrap">{{ $partner->execution_count }}</td>
                             </tr>
                         @endforeach
                     </tbody>

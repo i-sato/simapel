@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -28,12 +29,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $ends_on
  * @property PlanStatus $plan_status
  * @property string|null $return_note
+ * @property string|null $training_venue
+ * @property string|null $opening_venue
+ * @property int|null $local_committee_count
+ * @property string|null $catering_provider
+ * @property string|null $lodging_provider
  * @property-read Collection<int, TrainingRecord> $trainings
+ * @property-read Collection<int, FacilitationLetterRecord> $letters
+ * @property-read Collection<int, User> $committee
  * @property-read FiscalYearRecord $fiscalYear
  */
 #[Fillable([
     'fiscal_year_id', 'location', 'location_batch', 'region', 'delivery_mode', 'starts_on', 'ends_on',
-    'plan_status', 'return_note', 'created_by', 'updated_by',
+    'plan_status', 'return_note', 'training_venue', 'opening_venue', 'local_committee_count', 'catering_provider',
+    'lodging_provider', 'created_by', 'updated_by',
 ])]
 class ExecutionRecord extends Model
 {
@@ -67,6 +76,24 @@ class ExecutionRecord extends Model
     public function trainings(): HasMany
     {
         return $this->hasMany(TrainingRecord::class, 'execution_id')->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<FacilitationLetterRecord, $this>
+     */
+    public function letters(): HasMany
+    {
+        return $this->hasMany(FacilitationLetterRecord::class, 'execution_id')->orderBy('partner_id');
+    }
+
+    /**
+     * Pegawai panitia balai.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function committee(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'execution_committees', 'execution_id', 'user_id')->orderBy('name');
     }
 
     /**
