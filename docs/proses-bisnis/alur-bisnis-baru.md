@@ -67,6 +67,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B35 | Dasbor menampilkan pendaftaran yang sedang berlangsung beserta tanggal tutup dan sisa harinya. |
 | B36 | BA, SK, dan ST Peserta yang belum ada diperingatkan mulai tiga hari kerja sebelum pelatihan (H-3). Ini pengingat internal, bukan tenggat SOP. |
 | B37 | Tahun anggaran manual dibuat lewat panel "Tambah tahun anggaran". Layarnya dibuka dari menu akun atau tautan "Kelola tahun anggaran" di pemilih tahun anggaran. |
+| B38 | Daftar lengkap tindakan dibuka dari lonceng di topbar, di semua halaman. Dasbor hanya menampilkan tiga tindakan teratas, lalu kalender minggu ini. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -368,7 +369,7 @@ Ketentuan Tabel 17 (Usulan, kecuali awal H-3):
 
 - acuannya tanggal pelaksanaan pelatihan, bukan tanggal periode;
 - satu pelatihan tampil dalam satu baris yang menyebut bukti yang belum ada, misalnya "SK dan ST Peserta belum ada";
-- urutannya Prioritas, Perlu dilengkapi, lalu Perlu disiapkan;
+- urutannya Prioritas, Perlu disiapkan, lalu Perlu dilengkapi dari yang paling baru dimulai, agar pelatihan yang akan datang tidak tertutup oleh yang sudah lama berjalan;
 - bila pendaftaran masih berlangsung, tanggal tutupnya ikut ditampilkan, karena BA wajar belum ada;
 - hari kerja dihitung Senin sampai Jumat; libur nasional belum diperhitungkan;
 - bukti bertanda Tidak berlaku dan pelatihan yang dibatalkan tidak diperingatkan; dan
@@ -440,7 +441,7 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 
 | Bagian | Isi | Saat diklik |
 |---|---|---|
-| Perlu tindakan | BA, SK, dan ST Peserta belum ada (B36), SPF belum terkirim, bukti lain yang kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
+| Perlu tindakan | Tiga tindakan teratas dan jumlah seluruhnya; daftar lengkap di panel lonceng (B38). Jenisnya: BA, SK, dan ST Peserta belum ada (B36), SPF belum terkirim, bukti lain yang kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
 | Pendaftaran berlangsung (B35) | Pelatihan, lokasi, tanggal tutup, sisa hari; diurutkan dari yang paling dekat tutup | Membuka pelatihan |
 | Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
 | Sedang berjalan | Tema, akademi, tanggal pelaksanaan, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
@@ -448,6 +449,16 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 | Pelatihan selesai (diminta pemilik proyek, 26 Desember 2026) | Diagram donat status pelatihan dan kelulusan; jumlah pendaftar, diterima, *onboarding*, dan lulus beserta L/P; rincian per akademi dan wilayah | Menyaring menurut rincian |
 
 Penyaring: tahun anggaran, rentang waktu, akademi, wilayah, dan mode. Setiap angka menyebutkan cakupan datanya, misalnya "hasil terisi pada 1 dari 20 pelatihan". Pada berkas TA 2026 yang dibaca, baru satu pelatihan yang hasil pesertanya terisi.
+
+Susunan dasbor dari atas: Perlu tindakan, penyaring, Pelaksanaan sesuai periode, Pendaftaran berlangsung, Sedang berjalan dan Capaian PK, lalu Pelatihan selesai (B38). Penyaring tidak memengaruhi Perlu tindakan.
+
+Ketentuan panel lonceng (B38; rinciannya Usulan):
+
+- isinya mengikuti tahun anggaran yang dipilih dan dikelompokkan menjadi BA, SK, dan ST Peserta, SPF, bukti lain, serta hasil peserta;
+- bukti lain tampil sejak pelatihan dimulai, sedangkan laporan dan hasil peserta tampil setelah pelatihan selesai;
+- bukti tingkat pelaksanaan dan SPF tampil satu kali per pelaksanaan, bukan per pelatihan;
+- tindakan hilang setelah datanya dilengkapi, bukan setelah dibaca; dan
+- jumlahnya dihitung saat halaman dibuka, tanpa email atau pesan.
 
 ## 9. Perlu Konfirmasi
 

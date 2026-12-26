@@ -45,7 +45,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 4. Pendaftaran dan persiapan | Gelombang, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
 | 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
-| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
+| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan dengan panel lonceng, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
 Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; pembangunannya menunggu desain dinyatakan final oleh pemilik proyek (26 Desember 2026).

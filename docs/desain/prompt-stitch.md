@@ -1,20 +1,20 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau enam hasil Stitch
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau tujuh hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R13 di bagian [Koreksi Hasil Keenam](#koreksi-hasil-keenam).
+Untuk **proyek Stitch yang sudah ada**, kirim R14 di bagian [Koreksi Hasil Ketujuh](#koreksi-hasil-ketujuh).
 
 Untuk **proyek Stitch baru**:
 
 1. Buat proyek dengan mode web atau desktop.
 2. Tempel **Prompt 0** bersama **Prompt 1** sebagai pesan pertama.
-3. Kirim Prompt 2 sampai Prompt 12 satu per satu, agar hasil tiap layar mudah dikoreksi. Bagian koreksi tidak diperlukan karena isinya sudah masuk ke prompt.
+3. Kirim Prompt 2 sampai Prompt 13 satu per satu, agar hasil tiap layar mudah dikoreksi. Bagian koreksi tidak diperlukan karena isinya sudah masuk ke prompt.
 4. Periksa setiap layar dengan daftar di [Pemeriksaan Hasil](#pemeriksaan-hasil).
 
 Jangan menempelkan nama pegawai, NIP, daftar peserta, atau tautan dokumen asli ke Stitch, karena isinya diproses layanan di luar SIMAPEL.
@@ -61,7 +61,7 @@ Navigasi kiri, dikelompokkan:
 - Kerja harian: Dasbor, Kalender pelaksanaan, Pelatihan
 - Capaian: Hasil peserta, Target PK
 - Data: Mitra dan lokasi, Pegawai
-Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Saat dibuka, pemilih tahun anggaran memuat daftar tahun dan tautan "Kelola tahun anggaran" di bagian bawahnya. Judul halaman berada di area isi, di bawah topbar.
+Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026), lonceng "Perlu tindakan", dan menu akun di kanan. Lonceng berupa tombol ikon dengan jumlah tindakan (12 pada 4 Mei 2026) berwarna #854d0e di atas #fef3c7, tanpa merah. Bila tidak ada tindakan, angkanya tidak tampil. Saat dibuka, pemilih tahun anggaran memuat daftar tahun dan tautan "Kelola tahun anggaran" di bagian bawahnya. Judul halaman berada di area isi, di bawah topbar.
 
 Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
 
@@ -112,20 +112,17 @@ Buat empat varian. Varian A: tanpa panel samping, dan semua bagian terlihat penu
 
 Susunan varian A dari atas:
 
-1. "Perlu tindakan", bagian yang paling menonjol, selebar halaman. Daftar berisi masalah, pelatihan atau pelaksanaan, keterangan waktu bila ada, dan satu aksi. Isinya:
-   - "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini", aksi "Lengkapi bukti"
-   - "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini", aksi "Lengkapi bukti"
-   - "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", aksi "Lengkapi bukti"
-   - "BA, SK, dan ST Peserta belum ada", DTA · Junior Graphic Designer, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", aksi "Lengkapi bukti"
-   - "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF"
-   - "Hasil peserta belum diisi", GTA · PAIP, BKD DIY, aksi "Isi hasil"
-   Baris BA, SK, dan ST memakai label kuning "Perlu dilengkapi". Baris lain tanpa label. Di bawah daftar ada tautan "Lihat semua tindakan", tanpa angka jumlah.
-   Tepat di bawahnya ada bagian ringkas "Pendaftaran berlangsung", berisi daftar pelatihan, lokasi, tanggal tutup, dan sisa hari. Pada hari ini isinya "Tidak ada pendaftaran yang sedang berlangsung."
+1. "Perlu tindakan", bagian yang paling menonjol, selebar halaman. Hanya tiga tindakan teratas. Setiap baris memuat masalah, pelatihan dan lokasi, keterangan waktu, label kuning "Perlu dilengkapi", dan satu aksi "Lengkapi bukti":
+   - "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini"
+   - "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini"
+   - "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026"
+   Di bawah daftar ada tautan "Lihat semua tindakan (12)", yang membuka panel lonceng. Setelah itu baris penyaring.
 
 2. "Pelaksanaan minggu ini", selebar halaman. Linimasa Senin 4 Mei sampai Minggu 10 Mei, baris dikelompokkan per lokasi, dengan tombol sebelumnya, berikutnya, dan pilihan Minggu atau Bulan.
    - Kab. Jepara: "GTA · VD" tepat empat kolom (Senin sampai Kamis); "KDD · PDAI" dan "KDD · Affiliate marketing" masing-masing tepat satu kolom (Senin).
    - SMK Negeri 3 Semarang: dua batang DTA selebar tujuh kolom, dengan tanda bahwa batang berlanjut sebelum dan sesudah minggu ini.
    Panjang batang selalu sama dengan jumlah harinya. Bila teks tidak muat, letakkan teks di sebelah kanan batang; jangan memanjangkan batang.
+   Di bawahnya ada bagian ringkas "Pendaftaran berlangsung", berisi daftar pelatihan, lokasi, tanggal tutup, dan sisa hari. Pada hari ini isinya "Tidak ada pendaftaran yang sedang berlangsung."
 
 3. Dua kolom. Kiri, lebih lebar: "Sedang berjalan", tabel dengan kolom Pelatihan, Lokasi, Tanggal pelaksanaan, Kelengkapan, berisi lima pelatihan yang berjalan. Kolom Kelengkapan memuat "5 dari 8 lengkap" dan batang kecil. Nama pelatihan berupa tombol untuk membuka panel. Kanan: "Capaian PK 2026" dalam keadaan kosong, hanya berisi "Target PK 2026 belum diisi" dan tombol "Isi target PK". Jangan menampilkan nama indikator atau batang kosong.
 
@@ -140,7 +137,7 @@ Susunan varian A dari atas:
 
 Varian B: baris GTA · VD terpilih. Panel samping selebar 400px muncul di atas halaman yang diredupkan, dengan judul "GTA · VD", "Kab. Jepara, 4–7 Mei 2026", dan "5 dari 8 lengkap". Isi daftarnya sama persis dengan layar Detail pelaksanaan: SPF Terkirim, ST Panitia Ada, Bukti katering Ada, Bukti penginapan Belum ada, Silabus Ada, BA Peserta Ada, SK Peserta Belum ada, ST Peserta Belum ada, lalu Laporan "Diisi setelah pelatihan selesai". Bukti yang belum ada punya aksi "Isi tautan". Di bawah panel ada tombol "Buka detail pelaksanaan".
 
-Varian C dan D hanya menampilkan bagian atas sampai "Pendaftaran berlangsung". "Perlu tindakan" berisi dua baris "BA, SK, dan ST Peserta belum ada" untuk GTA · VD dan KDD · PDAI di Kab. Jepara, dengan aksi "Lengkapi bukti".
+Varian C dan D hanya menampilkan "Perlu tindakan" dan "Pendaftaran berlangsung". "Perlu tindakan" berisi tiga baris "BA, SK, dan ST Peserta belum ada" dengan aksi "Lengkapi bukti": GTA · VD dan KDD · PDAI di Kab. Jepara, lalu DTA · Computer Operator Technician dengan label "Perlu dilengkapi" dan "Dimulai 27 April 2026". Jumlah tindakan pada lonceng dan tautan: 5 untuk varian C, 11 untuk varian D. Label di bawah ini untuk dua baris Kab. Jepara.
 - Varian C, Rabu 29 April 2026: label "Perlu disiapkan". GTA · VD: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 3 Mei 2026." KDD · PDAI: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 1 Mei 2026." Pendaftaran berlangsung: KDD · PDAI "Tutup 1 Mei 2026, 2 hari lagi", GTA · VD "Tutup 3 Mei 2026, 4 hari lagi".
 - Varian D, Jumat 1 Mei 2026: label "Prioritas", keterangan "1 hari kerja lagi", dan pendaftaran KDD · PDAI "tutup hari ini". Pendaftaran berlangsung: KDD · PDAI "Tutup hari ini", GTA · VD "Tutup 3 Mei 2026, 2 hari lagi".
 ```
@@ -268,7 +265,7 @@ Buat juga keadaan kosong, rata kiri di dalam panel dan tanpa ikon besar: "Target
 Buat versi ponsel lebar 390px untuk Dasbor, Detail pelaksanaan, dan Isi hasil peserta dengan gaya dan data contoh yang sama dengan versi desktop.
 
 - Navigasi dibuka dengan tombol "Menu". Buat satu layar tambahan saat menu terbuka: berisi semua kelompok navigasi, menu akun, dan tombol "Tutup".
-- Urutan dasbor: Perlu tindakan, Pendaftaran berlangsung, Sedang berjalan, Pelaksanaan minggu ini, Capaian PK, Pelatihan selesai. Kedua donat tersusun ke bawah, dan tabel per akademi menjadi baris bertumpuk.
+- Urutan dasbor: Perlu tindakan, penyaring, Pelaksanaan minggu ini, Pendaftaran berlangsung, Sedang berjalan, Capaian PK, Pelatihan selesai. Kedua donat tersusun ke bawah, dan tabel per akademi menjadi baris bertumpuk.
 - Linimasa berubah menjadi daftar per hari yang dikelompokkan per lokasi.
 - Tabel berubah menjadi baris bertumpuk dengan label, tanpa geser mendatar.
 - Setiap pelatihan di "Sedang berjalan" dapat dibuka, bukan hanya yang pertama.
@@ -362,29 +359,64 @@ Buat keadaan berikut dengan gaya yang sama:
 7. Tidak punya akses: "Anda tidak memiliki akses ke halaman ini." dengan tautan "Kembali ke Dasbor".
 ```
 
-## Koreksi Hasil Keenam
-
-Koreksi sampai R12 sudah diterapkan dan tersimpan di riwayat Git. Kirim R13 saja. Prompt 0 tidak perlu ditempel lagi.
-
-### R13: Tambah Tahun Anggaran
+## Prompt 13: Panel Perlu Tindakan
 
 ```text
-Lengkapi alur menambah tahun anggaran secara manual. Buat empat layar baru dan jangan mengubah layar lain. Jangan menambah isian, tahun, atau angka lain.
+Buat panel yang terbuka dari lonceng di topbar, dengan gaya dan data contoh yang sama. Lebarnya 400px di kanan, di atas Dasbor yang diredupkan. Judul "Perlu tindakan", keterangan "12 tindakan, TA 2026", dan tombol tutup. Isinya dikelompokkan dan dapat digulir; setiap baris memuat nama pelatihan, lokasi, masalah, dan satu aksi:
+- "BA, SK, dan ST Peserta" (4), aksi "Lengkapi bukti": GTA · VD (SK dan ST, "Dimulai hari ini"), KDD · PDAI (BA, SK, dan ST, "Dimulai hari ini"), DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (BA, SK, dan ST, "Dimulai 27 April 2026"). Semuanya berlabel "Perlu dilengkapi".
+- "SPF" (1), aksi "Perbarui SPF": SMK Negeri 3 Semarang, "SPF belum terkirim".
+- "Bukti lain" (4), aksi "Lengkapi bukti": Kab. Jepara "Bukti penginapan belum ada"; GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY "Laporan belum ada".
+- "Hasil peserta" (3), aksi "Isi hasil": GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY "Hasil peserta belum diisi".
 
-1. "Tahun anggaran (Tambah tahun anggaran)". Dasarnya layar Tahun anggaran dan akademi saat TA 2026 terpilih, tetapi daftarnya hanya berisi TA 2026 "Aktif", karena TA 2027 belum dibuat. Tampilkan panel samping "Tambah tahun anggaran" dengan gaya yang sama seperti panel "Tambah akademi". Isian:
-   - "Tahun": 2027.
-   - "Batas onboarding (% modul)": 90, dengan keterangan "Terisi dari TA 2026 dan dapat diubah."
-   - "Salin akademi dari": pilihan "TA 2026" (terpilih) dan "Tanpa menyalin". Keterangan di bawahnya: "Akademi aktif yang disalin: DTA, KDD, GTA."
-   - Kalimat di atas tombol: "Tahun anggaran baru berstatus Persiapan sampai Anda mengaktifkannya."
-   - Tombol "Simpan tahun anggaran" dan "Batal".
+Jangan menambahkan "Tandai sudah dibaca", waktu kirim, atau tab. Panel dapat ditutup dengan Escape, dan fokus kembali ke lonceng.
 
-2. "Tahun anggaran (Tahun sudah ada)". Panel yang sama, dengan Tahun 2026 dan pesan galat tepat di bawah isian Tahun: "TA 2026 sudah ada." Batas onboarding kosong dan pilihan salin belum dipilih.
+Buat dua varian: panel kosong di atas Dasbor keadaan kosong, dengan lonceng tanpa angka dan teks "Tidak ada yang perlu ditindaklanjuti."; dan versi ponsel 390px sebagai halaman penuh dengan tombol "Tutup".
+```
 
-3. "Tahun anggaran (Tahun pertama)". Dasarnya layar Tahun anggaran dan akademi dalam keadaan kosong. Panelnya hanya berisi "Tahun" dan "Batas onboarding (% modul)", keduanya kosong. Bagian "Salin akademi dari" tidak tampil karena belum ada tahun sebelumnya. Ganti dengan kalimat "Tambahkan akademinya setelah tahun anggaran disimpan." Kalimat status Persiapan dan kedua tombol tetap ada. Jangan memakai penanda "Data contoh".
+## Koreksi Hasil Ketujuh
 
-4. "Pemilih tahun anggaran terbuka". Dasarnya bagian atas Dasbor, Senin, 4 Mei 2026. Pemilih tahun anggaran di topbar terbuka sebagai menu putih kecil. Isinya "TA 2026" dengan tanda terpilih, garis pemisah tipis, lalu tautan "Kelola tahun anggaran" menuju layar Tahun anggaran dan akademi.
+Koreksi sampai R13 sudah diterapkan dan tersimpan di riwayat Git. Kirim R14 saja. Prompt 0 tidak perlu ditempel lagi.
 
-Semua isian punya label tetap. Panel dan menu dapat ditutup dengan Escape. Merah hanya untuk pesan "TA 2026 sudah ada."
+### R14: Lonceng dan Urutan Dasbor
+
+```text
+Tambahkan lonceng "Perlu tindakan" di topbar dan susun ulang Dasbor. Ubah hanya layar yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
+
+Lonceng:
+- Tombol ikon lonceng di topbar, di antara pemilih tahun anggaran dan menu Super Admin. Ukuran minimal 44px, ikon putih, dan nama untuk pembaca layar "Perlu tindakan, 12 tindakan".
+- Jumlah tindakan tertulis di sudut ikon, berwarna #854d0e di atas #fef3c7. Jangan memakai merah, titik tanpa angka, atau animasi. Bila tidak ada tindakan, angkanya tidak tampil.
+
+Ubah empat layar ini:
+
+1. Dasbor, Senin, 4 Mei 2026. Lonceng berisi angka 12. Urutan bagian dari atas:
+   a. "Perlu tindakan", hanya tiga baris: GTA · VD, KDD · PDAI, dan DTA · Computer Operator Technician, dengan isi yang sama seperti sekarang. Di bawahnya tautan "Lihat semua tindakan (12)", yang membuka panel lonceng.
+   b. Baris penyaring.
+   c. "Pelaksanaan minggu ini".
+   d. "Pendaftaran berlangsung".
+   e. "Sedang berjalan" dan "Capaian PK 2026".
+   f. "Pelatihan selesai".
+   Isi bagian b sampai f tidak berubah.
+
+2. Dasbor ponsel, lebar 390px: urutan dan isi "Perlu tindakan" sama dengan nomor 1. Lonceng berada di antara nama SIMAPEL dan pemilih tahun anggaran. Topbar tetap satu baris tanpa geser mendatar.
+
+3. Dasbor Rabu, 29 April 2026. Lonceng berisi angka 5. "Perlu tindakan" berisi tiga baris: dua baris Kab. Jepara yang sudah ada, lalu "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti". Tautannya "Lihat semua tindakan (5)". "Pendaftaran berlangsung" tidak berubah.
+
+4. Dasbor Jumat, 1 Mei 2026. Lonceng berisi angka 11. Tambahkan baris ketiga yang sama seperti nomor 3. Tautannya "Lihat semua tindakan (11)". "Pendaftaran berlangsung" tidak berubah.
+
+Buat tiga layar baru:
+
+5. "Perlu tindakan (Panel terbuka)". Dasarnya Dasbor nomor 1. Panel samping selebar 400px di kanan, di atas halaman yang diredupkan, dengan judul "Perlu tindakan", keterangan "12 tindakan, TA 2026", dan tombol tutup. Isinya dikelompokkan, dan daftarnya dapat digulir:
+   - "BA, SK, dan ST Peserta" (4): GTA · VD, "SK dan ST Peserta belum ada", "Dimulai hari ini". KDD · PDAI, "BA, SK, dan ST Peserta belum ada", "Dimulai hari ini". DTA · Computer Operator Technician dan DTA · Junior Graphic Designer, masing-masing "BA, SK, dan ST Peserta belum ada", "Dimulai 27 April 2026". Semuanya berlabel "Perlu dilengkapi" dengan aksi "Lengkapi bukti".
+   - "SPF" (1): SMK Negeri 3 Semarang, "SPF belum terkirim", aksi "Perbarui SPF".
+   - "Bukti lain" (4): Kab. Jepara, "Bukti penginapan belum ada". GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY, masing-masing "Laporan belum ada". Aksi "Lengkapi bukti".
+   - "Hasil peserta" (3): GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY, masing-masing "Hasil peserta belum diisi", aksi "Isi hasil".
+   Setiap baris memuat nama pelatihan dan lokasinya. Jangan menambahkan "Tandai sudah dibaca", waktu kirim, atau tab.
+
+6. "Perlu tindakan (Panel kosong)". Dasarnya Dasbor keadaan kosong. Lonceng tanpa angka. Isi panel: "Tidak ada yang perlu ditindaklanjuti." Jangan memakai ikon besar atau penanda "Data contoh".
+
+7. "Perlu tindakan (Ponsel)". Lebar 390px, satu halaman penuh dengan judul "Perlu tindakan", isi yang sama seperti nomor 5, dan tombol "Tutup".
+
+Panel dapat ditutup dengan Escape, dan fokus kembali ke lonceng.
 ```
 
 ## Prompt Perbaikan Umum
@@ -416,6 +448,8 @@ Alur bisnis:
 - [ ] Pelatihan yang beririsan terbaca jelas dan tidak tampil sebagai galat.
 - [ ] Tanggal periode, tanggal pendaftaran, dan tanggal pelaksanaan memakai label masing-masing.
 - [ ] Peringatan BA, SK, dan ST Peserta tampil sejak H-3 hari kerja dan menyebut bukti yang belum ada.
+- [ ] Jumlah pada lonceng sama dengan isi panelnya, dan tindakan hilang setelah diselesaikan, bukan setelah dibaca.
+- [ ] Kalender minggu ini terlihat tepat di bawah tiga tindakan teratas dan penyaring.
 - [ ] Pendaftaran berlangsung menampilkan tanggal tutup dan sisa hari, dan punya keadaan kosong.
 - [ ] Panjang batang linimasa sesuai dengan jumlah hari pelatihan.
 - [ ] Kelengkapan menyebutkan bukti yang kurang, bukan hanya persentase.
