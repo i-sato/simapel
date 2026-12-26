@@ -41,7 +41,7 @@
                     <span class="badge">Diisi setelah selesai</span>
                 @else
                     <x-status-badge :status="$item['status']" />
-                    @if ($canManage && ! in_array($item['status'], [EvidenceStatus::Available, EvidenceStatus::NotApplicable, LetterStatus::Sent], true))
+                    @if ($canManage && ! in_array($item['status'], [EvidenceStatus::Available, EvidenceStatus::NotApplicable, LetterStatus::Sent, LetterStatus::NotRequired], true))
                         <a href="{{ $item['url'] }}">{{ $item['action'] }}<span class="sr-only"> {{ $item['name'] }}</span></a>
                     @endif
                 @endif

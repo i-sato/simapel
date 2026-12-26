@@ -80,7 +80,7 @@
                         <h2 id="bukti-panel-heading">{{ $evidence ? 'Ubah bukti' : 'Tambah bukti' }}</h2>
                         <a class="btn btn-outline btn-icon" href="{{ $closeUrl }}" aria-label="Tutup"><x-icon name="close" /></a>
                     </div>
-                    <p class="muted">{{ ! $evidence ? $selected->title() : ($evidence->training_id ? 'Khusus '.$selected->title() : 'Berlaku untuk seluruh pelaksanaan') }}</p>
+                    <p class="muted">{{ ! $evidence ? $selected->title() : ($evidence->training_id ? 'Khusus '.$selected->title() : 'Berlaku untuk semua pelatihan di pelaksanaan ini') }}</p>
                     <x-text-field name="name" label="Nama bukti" maxlength="150" required :autofocus="! $evidence" :value="old('name', $evidence?->name)" />
                     @if ($evidence?->standard_evidence_id)
                         <p class="help">Bukti standar. Jenis {{ $evidence->kind->label() }} dan sifat wajibnya tidak dapat diubah.</p>
@@ -88,7 +88,7 @@
                         <x-select-field name="kind" label="Jenis" required placeholder="Pilih jenis" :value="old('kind', $evidence?->kind->value ?? '')" :options="$kinds" />
                     @endif
                     @unless ($evidence)
-                        <x-select-field name="scope" label="Berlaku untuk" required :value="old('scope', EvidenceScope::Training->value)" :options="[EvidenceScope::Training->value => 'Pelatihan ini', EvidenceScope::Execution->value => 'Seluruh pelaksanaan']" />
+                        <x-select-field name="scope" label="Berlaku untuk" required :value="old('scope', EvidenceScope::Training->value)" :options="[EvidenceScope::Training->value => 'Pelatihan ini', EvidenceScope::Execution->value => 'Semua pelatihan di pelaksanaan ini']" />
                     @endunless
                     <x-text-field name="url" label="Tautan bukti" optional type="url" pattern="https://.*" title="Tautan harus diawali https://." maxlength="500" placeholder="https://" :autofocus="(bool) $evidence" :value="old('url', $evidence?->url)" />
                     <x-text-field name="document_date" label="Tanggal dokumen" optional type="date" :value="old('document_date', $evidence?->document_date?->format('Y-m-d'))" />

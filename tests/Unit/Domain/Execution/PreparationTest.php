@@ -132,6 +132,8 @@ final class PreparationTest extends TestCase
     {
         $this->assertTrue(new FacilitationLetter(1, url: 'https://contoh.test/spf')->isStarted());
         $this->assertFalse(new FacilitationLetter(1, creatorId: 4)->isStarted());
+        $this->assertFalse(new FacilitationLetter(1, LetterStatus::NotRequired)->isStarted());
+        $this->assertTrue(new FacilitationLetter(1, LetterStatus::NotRequired, url: 'https://contoh.test/spf')->isStarted());
     }
 
     public function test_submission_keeps_letters_committee_and_logistics(): void
@@ -152,7 +154,7 @@ final class PreparationTest extends TestCase
 
     public function test_every_letter_status_has_a_label(): void
     {
-        $this->assertSame(['Belum dibuat', 'Draft', 'Selesai', 'Terkirim'], array_map(fn (LetterStatus $status): string => $status->label(), LetterStatus::cases()));
+        $this->assertSame(['Belum dibuat', 'Draft', 'Selesai', 'Terkirim', 'Tidak diperlukan'], array_map(fn (LetterStatus $status): string => $status->label(), LetterStatus::cases()));
     }
 
     /**

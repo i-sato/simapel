@@ -83,7 +83,7 @@ final readonly class ActionList
             return $actions;
         }
 
-        $unsent = array_filter($execution->letters, fn (LetterStatus $status): bool => $status !== LetterStatus::Sent);
+        $unsent = array_filter($execution->letters, fn (LetterStatus $status): bool => $status->isPending());
 
         if ($execution->planStatus === PlanStatus::Approved && $unsent !== []) {
             $actions[] = new Action(ActionKind::SendFacilitationLetter, $execution->id, subjectId: array_key_first($unsent), startsOn: $start);

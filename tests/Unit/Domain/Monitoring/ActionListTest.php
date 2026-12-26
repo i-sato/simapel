@@ -161,7 +161,7 @@ final class ActionListTest extends TestCase
 
     public function test_plan_and_facilitation_letter_follow_the_plan_status(): void
     {
-        $letters = [3 => LetterStatus::Sent, 4 => LetterStatus::Completed];
+        $letters = [2 => LetterStatus::NotRequired, 3 => LetterStatus::Sent, 4 => LetterStatus::Completed];
         $of = fn (PlanStatus $plan): array => $this->kinds($this->execution([$this->training()], letters: $letters, plan: $plan), '2026-03-02');
 
         $this->assertSame([], $of(PlanStatus::Draft));
@@ -169,6 +169,7 @@ final class ActionListTest extends TestCase
         $this->assertSame([ActionKind::RevisePlan], $of(PlanStatus::Returned));
         $this->assertSame([ActionKind::SendFacilitationLetter], $of(PlanStatus::Approved));
         $this->assertSame(4, ActionList::of([$this->execution([$this->training()], letters: $letters)], new DateTimeImmutable('2026-03-02'))->actions[0]->subjectId);
+        $this->assertSame([], $this->kinds($this->execution([$this->training()], letters: [2 => LetterStatus::NotRequired]), '2026-03-02'));
     }
 
     public function test_dashboard_order_puts_priority_first_and_results_last(): void

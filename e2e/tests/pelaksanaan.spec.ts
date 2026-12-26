@@ -112,7 +112,7 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await fillPlace(page, partner);
             await page.getByRole('searchbox', { name: 'Cari mitra' }).fill(partner);
             await page.getByRole('checkbox', { name: partner }).check();
-            await expect(page.getByRole('group', { name: 'Mitra penerima SPF (1 dipilih)' })).toBeVisible();
+            await expect(page.getByRole('group', { name: 'Mitra (1 dipilih)' })).toBeVisible();
 
             await fillTraining(page, 0, 'DTA', 'Tema A', `${year}-05-04`, `${year}-05-08`);
             const training = page.locator('[data-training]').first();
@@ -154,10 +154,19 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await page.getByRole('link', { name: `Perbarui SPF ${partner}` }).click();
             const panel = page.getByRole('dialog', { name: 'Perbarui SPF' });
             expect(await findAccessibilityIssues(page)).toEqual([]);
+            const letter = page.getByRole('listitem').filter({ hasText: `Penerima: ${partner}` });
+            const evidence = page.getByRole('region', { name: 'Pertanggungjawaban' });
+            await panel.getByLabel('Status').selectOption('tidak_diperlukan');
+            await panel.getByRole('button', { name: 'Simpan SPF' }).click();
+            await expect(letter).toContainText('Tidak diperlukan');
+            await expect(evidence).toContainText('Belum ada: ST Panitia');
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+
+            await page.getByRole('link', { name: `Perbarui SPF ${partner}` }).click();
             await panel.getByLabel('Status').selectOption('terkirim');
             await panel.getByLabel('Tautan surat').fill('https://contoh.test/spf');
             await panel.getByRole('button', { name: 'Simpan SPF' }).click();
-            await expect(page.getByRole('listitem').filter({ hasText: `Penerima: ${partner}` })).toContainText('Terkirim');
+            await expect(letter).toContainText('Terkirim');
 
             await page.getByRole('link', { name: 'Pengguna E2E Pegawai' }).first().click();
             await expect(page.getByRole('heading', { name: `Kepanitiaan TA ${year}` })).toBeVisible();
@@ -215,6 +224,8 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await batch.nth(1).fill('7');
             await page.getByRole('button', { name: 'Simpan draf' }).click();
             await expect(page.getByText('Pelaksanaan disimpan.')).toBeVisible();
+            await expect(page.getByRole('heading', { name: 'Berlaku untuk semua pelatihan di pelaksanaan ini' })).toBeVisible();
+            await expect(page.getByRole('heading', { name: 'Khusus pelatihan ini' })).toBeVisible();
 
             await fillPlace(page, `Kab. Lanjutan ${theme}`);
             const training = page.locator('[data-training]').first();
@@ -245,7 +256,8 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             const row = (name: string) => evidence.getByRole('listitem').filter({ hasText: name });
             const panel = page.getByRole('dialog');
             await expect(evidence).toContainText('0 dari');
-            await expect(evidence).toContainText('Tidak dihitung karena tidak ada mitra penerima');
+            await expect(evidence).toContainText('Tidak dihitung karena mitra belum dipilih');
+            await expect(evidence.getByRole('heading', { level: 3 })).toHaveCount(0);
 
             await evidence.getByRole('link', { name: 'Isi tautan SK Peserta' }).click();
             await expect(panel.getByLabel('Tautan bukti')).toBeFocused();

@@ -17,7 +17,8 @@ final readonly class Completeness
     private function __construct(public int $total, public array $missing) {}
 
     /**
-     * SPF dihitung per mitra dan baru lengkap setelah terkirim. Tanpa mitra, SPF tidak dihitung.
+     * SPF dihitung per mitra dan baru lengkap setelah terkirim. Tanpa mitra,
+     * atau bila ditandai tidak diperlukan, SPF tidak dihitung.
      *
      * @param  array<string, LetterStatus>  $letters  Nama mitra => status SPF
      * @param  array<int, Evidence>  $evidences  Bukti pelaksanaan, lalu bukti pelatihan
@@ -29,7 +30,9 @@ final readonly class Completeness
         $items = [];
 
         foreach ($letters as $partner => $status) {
-            $items[] = [count($letters) === 1 ? 'SPF' : "SPF {$partner}", $status === LetterStatus::Sent];
+            if ($status !== LetterStatus::NotRequired) {
+                $items[] = [count($letters) === 1 ? 'SPF' : "SPF {$partner}", ! $status->isPending()];
+            }
         }
 
         $items = [...$items, ...self::counted($common, $trainingFinished), ['Silabus', $syllabusUrl !== null], ...self::counted($own, $trainingFinished)];

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Execution;
 
 /**
- * Status SPF, sesuai pilihan pada berkas jadwal TA 2026.
+ * Status SPF, sesuai pilihan pada berkas jadwal TA 2026, ditambah Tidak diperlukan (B82).
  */
 enum LetterStatus: string
 {
@@ -13,6 +13,7 @@ enum LetterStatus: string
     case Draft = 'draft';
     case Completed = 'selesai';
     case Sent = 'terkirim';
+    case NotRequired = 'tidak_diperlukan';
 
     public function label(): string
     {
@@ -21,6 +22,15 @@ enum LetterStatus: string
             self::Draft => 'Draft',
             self::Completed => 'Selesai',
             self::Sent => 'Terkirim',
+            self::NotRequired => 'Tidak diperlukan',
         };
+    }
+
+    /**
+     * Masih perlu dikerjakan, sehingga ditagih pada kelengkapan dan daftar tindakan.
+     */
+    public function isPending(): bool
+    {
+        return $this !== self::Sent && $this !== self::NotRequired;
     }
 }

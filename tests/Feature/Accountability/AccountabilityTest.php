@@ -67,8 +67,13 @@ final class AccountabilityTest extends TestCase
         $onsite = $this->saved();
         $this->get("/executions/{$onsite->id}")->assertOk()
             ->assertSeeText('0 dari 7 lengkap. Belum ada: ST Panitia, Bukti katering, Bukti penginapan, Silabus, BA Peserta, SK Peserta, ST Peserta.')
-            ->assertSeeText('Tidak dihitung karena tidak ada mitra penerima')->assertSeeText('Diisi setelah pelatihan selesai');
+            ->assertSeeText('Tidak dihitung karena mitra belum dipilih')->assertSeeText('Diisi setelah pelatihan selesai')->assertDontSeeText('Khusus pelatihan ini');
         $this->get('/trainings')->assertOk()->assertSeeText('0 dari 7 lengkap');
+
+        $second = $onsite->trainings()->sole()->replicate();
+        $second->save();
+        $this->get("/executions/{$onsite->id}")->assertSeeTextInOrder(['Berlaku untuk semua pelatihan di pelaksanaan ini', 'ST Panitia', 'Khusus pelatihan ini', 'Silabus']);
+        $second->delete();
 
         $selfPaced = $this->saved('mandiri');
         $this->assertSame(0, EvidenceRecord::query()->where('execution_id', $selfPaced->id)->whereIn('kind', ['katering', 'penginapan'])->count());
