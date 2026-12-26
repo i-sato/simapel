@@ -10,7 +10,7 @@ ARG PHP_VERSION=8.5
 ARG DEBIAN_RELEASE=trixie
 
 FROM composer:2.11.1 AS composer
-FROM mlocati/php-extension-installer:2.13.2 AS php-ext
+FROM mlocati/php-extension-installer:2.13.4 AS php-ext
 
 # ---------------------------------------------------------------------------
 FROM php:${PHP_VERSION}-fpm-${DEBIAN_RELEASE} AS base
