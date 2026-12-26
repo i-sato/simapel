@@ -37,6 +37,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Dokumentasi
 
+- Dokumen rencana pengembangan untuk masukan yang belum dibuat: pelatihan di luar capaian dan peringatan tema ([docs/perubahan/0033-rencana-pengembangan.md](docs/perubahan/0033-rencana-pengembangan.md)).
 - Desain antarmuka final dari Stitch (72 layar) beserta promptnya, termasuk tiga jenis tanggal, lonceng "Perlu tindakan", peringatan BA/SK/ST mulai H-3, serta pengelolaan tahun anggaran dan akademi ([docs/perubahan/0023-tinjauan-desain-stitch.md](docs/perubahan/0023-tinjauan-desain-stitch.md)).
 - Rencana pembangunan demo dalam delapan tahap ([docs/perubahan/0021-rencana-demo.md](docs/perubahan/0021-rencana-demo.md)).
 - Rancangan alur bisnis baru berbasis tanggal pelaksanaan dan prompt desain Stitch ([docs/perubahan/0019-alur-bisnis-baru.md](docs/perubahan/0019-alur-bisnis-baru.md)).
