@@ -315,7 +315,7 @@ Status pelatihan dihitung dari tanggal dan tidak disimpan ([alur dan status](alu
 | id | bigint PK | |
 | execution_id | FK → executions (cascade) | |
 | partner_id | FK → partners (restrict) | Penerima; unik bersama `execution_id` |
-| status | varchar(20) | `belum_dibuat`, `draft`, `selesai`, `terkirim` |
+| status | varchar(20) | `belum_dibuat`, `draft`, `selesai`, `terkirim`, `tidak_diperlukan` |
 | creator_id | FK → users (null on delete) N | Pembuat SPF |
 | url | varchar(500) N | Tautan https |
 

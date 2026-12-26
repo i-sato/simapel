@@ -79,7 +79,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B47 | Di antara dua gelombang pendaftaran, status pelatihan kembali "Akan datang". |
 | B48 | Mengganti mode dari luring menghapus isian tempat, panitia daerah, katering, dan penginapan. |
 | B49 | Pegawai nonaktif tidak dapat dipilih untuk tugas baru, tetapi penugasan lamanya dipertahankan. |
-| B50 | SPF tidak wajib, misalnya untuk pelatihan mandiri. SPF dihitung dalam kelengkapan hanya bila mitra penerima dipilih. |
+| B50 | SPF tidak wajib, misalnya untuk pelatihan mandiri. SPF dihitung dalam kelengkapan hanya bila mitra penerima dipilih dan suratnya diperlukan (B82). |
 | B51 | Tautan daftar peserta dibuka oleh Super Admin dan admin utama pelatihan itu. Setiap pembukaan dicatat di log audit. |
 | B52 | Pelaksanaan dapat dihapus hanya selama berstatus Draf. |
 | B53 | Pegawai tidak dibagi per unit atau tim, dan mitra tidak memiliki status aktif. |
@@ -111,6 +111,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B79 | Setiap pelatihan memiliki batang pendaftaran sendiri di linimasa. Batangnya dapat diklik untuk membuka pelatihan dan tautan pendaftarannya. |
 | B80 | Irisan di lokasi yang sama cukup diberitahukan dan tidak lagi wajib dipilih. Pelaksanaan baru dicatat terpisah, kecuali pengguna mencentang **Tambahkan pelatihan ke pelaksanaan ini**. |
 | B81 | Daftar pelatihan menampilkan mitra penerima SPF di bawah nama pelatihan, dan pencariannya mencakup nama mitra. |
+| B82 | Mitra boleh dipilih tanpa SPF. SPF yang tidak dibutuhkan ditandai **Tidak diperlukan** tanpa alasan, lalu tidak dihitung dan tidak ditagih. SPF mitra yang baru dipilih tetap berstatus Belum dibuat. |
+| B83 | Bukti dibagi menjadi "Berlaku untuk semua pelatihan di pelaksanaan ini" dan "Khusus pelatihan ini" hanya bila pelatihannya lebih dari satu. |
 
 Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema dan level (B74), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
 
@@ -315,7 +317,7 @@ Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode di
 | Tahun anggaran | Persiapan → Aktif | Dibuat otomatis atau manual; diaktifkan Super Admin (B20) |
 | Rencana | Draf → Diajukan → Ditetapkan; Dikembalikan | Diisi pengguna (Usulan) |
 | Pelatihan | Akan datang → Pendaftaran → Berjalan → Selesai; Dibatalkan | Otomatis dari tanggal, kecuali Dibatalkan (Usulan) |
-| SPF | Belum dibuat → Draft → Selesai → Terkirim | Diisi pengguna, sesuai pilihan pada berkas TA 2026 |
+| SPF | Belum dibuat → Draft → Selesai → Terkirim; Tidak diperlukan | Diisi pengguna, sesuai pilihan pada berkas TA 2026, kecuali Tidak diperlukan (B82) |
 | Bukti pertanggungjawaban | Belum ada, Ada, Tidak berlaku | Mengikuti isian tautan (Usulan) |
 
 Bila pendaftaran masih terbuka saat pelatihan sudah dimulai, statusnya **Berjalan** dengan keterangan "pendaftaran masih dibuka".
@@ -384,7 +386,7 @@ Daftar bukti standar dapat diubah melalui pengaturan tanpa mengubah kode.
 
 ### 6.2 Data yang Memiliki Isian Sendiri
 
-Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. Silabus ikut dihitung dalam kelengkapan. SPF dihitung per mitra penerima; tanpa mitra penerima, SPF tidak dihitung (B50).
+Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. Silabus ikut dihitung dalam kelengkapan. SPF dihitung per mitra penerima; tanpa mitra penerima, atau bila ditandai tidak diperlukan, SPF tidak dihitung (B50, B82).
 
 - SPF: mitra penerima, pembuat, status, dan tautan.
 - Panitia balai, jumlah panda, tempat pelatihan dan pembukaan, serta nama penyedia katering dan penginapan.

@@ -21,6 +21,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- SPF dapat ditandai Tidak diperlukan sehingga tidak dihitung, dan pembagian daftar bukti hanya tampil bila pelatihannya lebih dari satu ([docs/perubahan/0038-spf-tidak-diperlukan.md](docs/perubahan/0038-spf-tidak-diperlukan.md)).
 - Linimasa dasbor menampilkan masa pendaftaran, dan batang pendaftaran di dasbor maupun kalender dapat diklik untuk membuka pelatihannya ([docs/perubahan/0036-pilih-tanggal.md](docs/perubahan/0036-pilih-tanggal.md)).
 - Irisan di lokasi yang sama menjadi pemberitahuan tanpa pilihan wajib, dan daftar pelatihan menampilkan mitranya ([docs/perubahan/0037-irisan-dan-mitra.md](docs/perubahan/0037-irisan-dan-mitra.md)).
 - Tombol Pilih tanggal di dasbor dan kalender untuk melompat ke tanggal tertentu, dengan jumlah pelaksanaan per tanggal ([docs/perubahan/0036-pilih-tanggal.md](docs/perubahan/0036-pilih-tanggal.md)).
