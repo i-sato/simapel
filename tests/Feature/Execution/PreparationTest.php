@@ -161,6 +161,17 @@ final class PreparationTest extends TestCase
         $this->get("/employees/{$this->employee->id}")->assertForbidden();
     }
 
+    public function test_training_list_shows_and_finds_the_partner(): void
+    {
+        $execution = $this->saved();
+        $this->partner->update(['name' => 'Dinas Uji']);
+
+        $this->get('/trainings?q=dinas')->assertSeeInOrder(['DTA · Tema A', 'Dinas Uji']);
+        $execution->letters()->delete();
+        $this->get('/trainings')->assertSeeText('Mitra belum dipilih');
+        $this->get('/trainings?q=dinas')->assertSee('Tidak ada pelatihan yang cocok');
+    }
+
     public function test_registration_status_is_filtered_like_it_is_shown(): void
     {
         $execution = $this->saved();

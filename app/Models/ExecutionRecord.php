@@ -120,6 +120,14 @@ class ExecutionRecord extends Model
             ->whereHas('trainings', fn (Builder $trainings) => $trainings->whereNull('cancelled_at'));
     }
 
+    /**
+     * Nama mitra penerima SPF; kosong bila belum dipilih. Memerlukan relasi letters.partner.
+     */
+    public function partnerNames(): string
+    {
+        return $this->letters->map(fn (FacilitationLetterRecord $letter): string => $letter->partner->name)->implode(', ');
+    }
+
     public function period(): ?DateRange
     {
         return $this->starts_on === null || $this->ends_on === null ? null : new DateRange($this->starts_on, $this->ends_on);

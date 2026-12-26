@@ -6,7 +6,6 @@ use App\Domain\Execution\DeliveryMode;
 use App\Domain\Execution\PlanStatus;
 use App\Domain\Monitoring\TimelineWindow;
 use App\Models\ExecutionRecord;
-use App\Models\FacilitationLetterRecord;
 use App\Models\TrainingRecord;
 use Illuminate\Support\Collection;
 
@@ -76,8 +75,7 @@ final readonly class TimelineRow
      */
     public function partnerText(): string
     {
-        return $this->execution->letters->map(fn (FacilitationLetterRecord $letter): string => $letter->partner->name)->implode(', ')
-            ?: $this->execution->training_venue ?? 'Mitra belum dipilih';
+        return $this->execution->partnerNames() ?: $this->execution->training_venue ?? 'Mitra belum dipilih';
     }
 
     /**

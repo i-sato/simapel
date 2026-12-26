@@ -26,7 +26,7 @@
     </section>
 @else
     <form method="GET" action="{{ route('trainings.index') }}" class="card filters filters-wide">
-        <div class="field"><label for="q">Cari pelatihan</label><input id="q" name="q" value="{{ $filters['q'] ?? '' }}" maxlength="200" placeholder="Tema atau lokasi"></div>
+        <div class="field"><label for="q">Cari pelatihan</label><input id="q" name="q" value="{{ $filters['q'] ?? '' }}" maxlength="200" placeholder="Tema, lokasi, atau mitra"></div>
         @foreach ([
             'akademi' => ['Akademi', $academies->mapWithKeys(fn ($academy) => [$academy->id => $academy->code])],
             'wilayah' => ['Wilayah', collect($regions)->mapWithKeys(fn ($option) => [$option->value => $option->label()])],
@@ -60,7 +60,7 @@
                     <tbody>
                         @foreach ($trainings as $training)
                             <tr>
-                                <td><a href="{{ route('executions.show', [$training->execution_id, 'pelatihan' => $training->id]) }}">{{ $training->title() }}</a></td>
+                                <td><a href="{{ route('executions.show', [$training->execution_id, 'pelatihan' => $training->id]) }}">{{ $training->title() }}</a><div class="muted">{{ $training->execution->partnerNames() ?: 'Mitra belum dipilih' }}</div></td>
                                 <td>
                                     <x-status-badge :status="$training->status()" />
                                     @if ($training->nextWaveNote())<div class="muted">{{ $training->nextWaveNote() }}</div>@endif
