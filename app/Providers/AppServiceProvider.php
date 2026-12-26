@@ -12,6 +12,8 @@ use App\Application\Identity\Contracts\PasswordHasher;
 use App\Application\Identity\Contracts\SessionTerminator;
 use App\Application\Identity\Contracts\UserAccountRepository;
 use App\Application\Partner\Contracts\PartnerRepository;
+use App\Application\Performance\Contracts\IndicatorRepository;
+use App\Application\Result\Contracts\ResultRepository;
 use App\Application\Shared\Contracts\Clock;
 use App\Application\Shared\Contracts\Transaction;
 use App\Domain\Identity\PasswordPolicy;
@@ -21,7 +23,9 @@ use App\Infrastructure\Persistence\EloquentAuditTrail;
 use App\Infrastructure\Persistence\EloquentEvidenceRepository;
 use App\Infrastructure\Persistence\EloquentExecutionRepository;
 use App\Infrastructure\Persistence\EloquentFiscalYearRepository;
+use App\Infrastructure\Persistence\EloquentIndicatorRepository;
 use App\Infrastructure\Persistence\EloquentPartnerRepository;
+use App\Infrastructure\Persistence\EloquentResultRepository;
 use App\Infrastructure\Persistence\EloquentStandardEvidenceRepository;
 use App\Infrastructure\Persistence\EloquentUserAccountRepository;
 use App\Infrastructure\Security\LaravelPasswordHasher;
@@ -56,6 +60,8 @@ class AppServiceProvider extends ServiceProvider
         ExecutionRepository::class => EloquentExecutionRepository::class,
         EvidenceRepository::class => EloquentEvidenceRepository::class,
         StandardEvidenceRepository::class => EloquentStandardEvidenceRepository::class,
+        ResultRepository::class => EloquentResultRepository::class,
+        IndicatorRepository::class => EloquentIndicatorRepository::class,
         AuditTrail::class => EloquentAuditTrail::class,
         PasswordHasher::class => LaravelPasswordHasher::class,
         SessionTerminator::class => DatabaseSessionTerminator::class,
