@@ -58,8 +58,9 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 | `@errors` | `errors.spec.ts` | Halaman galat bertema |
 | `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, isian NIP hanya angka, impor CSV, akses ditolak untuk pegawai biasa |
 | `@mitra` | `mitra.spec.ts` | Daftarkan mitra, tolak duplikat, ubah wilayah, daftar mitra baca saja untuk pegawai biasa |
+| `@tema` | `tema.spec.ts` | Tambah, ubah, dan nonaktifkan tema, tolak nama setara, akses pegawai biasa |
 | `@tahun-anggaran` | `tahun-anggaran.spec.ts` | Kelola akademi, tolak tahun ganda, pemilih tahun anggaran dengan keyboard, akses pegawai biasa |
-| `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, bukti dan kelengkapannya, hapus draf, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |
+| `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, tema dan petugas hanya dari daftar, batch otomatis, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, bukti dan kelengkapannya, hapus draf, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |
 | `@bukti-standar` | `bukti-standar.spec.ts` | Daftar bukti standar dari menu akun, tolak nama ganda, akses pegawai biasa |
 | `@hasil-peserta` | `hasil-peserta.spec.ts` | Isi dan perbaiki jumlah, persentase otomatis, total saja, konfirmasi isian yang belum disimpan, tampilan ponsel, baca saja untuk pegawai biasa |
 | `@target-pk` | `target-pk.spec.ts` | Tambah, ubah, dan hapus indikator, capaian, tampilan ponsel, baca saja untuk pegawai biasa |
