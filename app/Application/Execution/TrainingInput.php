@@ -26,7 +26,7 @@ final readonly class TrainingInput
      */
     public function __construct(
         public int $academyId,
-        public string $theme,
+        public int $themeId,
         public TrainingLevel $level,
         public ?int $id = null,
         public ?int $batch = null,
@@ -45,14 +45,17 @@ final readonly class TrainingInput
     ) {}
 
     /**
+     * @param  string  $theme  Nama tema untuk $themeId
+     *
      * @throws InvalidExecution
      */
-    public function toTraining(): Training
+    public function toTraining(string $theme): Training
     {
         return new Training(
             id: $this->id,
             academyId: $this->academyId,
-            theme: $this->theme,
+            themeId: $this->themeId,
+            theme: $theme,
             level: $this->level,
             batch: $this->batch,
             dates: OptionalPeriod::from($this->startsOn, $this->endsOn, 'starts_on', 'ends_on'),

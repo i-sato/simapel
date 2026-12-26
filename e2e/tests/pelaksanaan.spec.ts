@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { findAccessibilityIssues } from '../support/accessibility';
 import { accounts, adminStorageState, login, uniqueSuffix } from '../support/accounts';
+import { pick } from '../support/executions';
 
 const year = new Date().getFullYear();
 
@@ -10,7 +11,7 @@ async function fillTraining(page: Page, index: number, academy: string, theme: s
     const choice = training.getByLabel('Akademi').locator('optgroup:not([disabled]) option').filter({ hasText: academy });
     await expect(choice).toHaveCount(1);
     await training.getByLabel('Akademi').selectOption(await choice.getAttribute('value'));
-    await training.getByLabel('Tema').fill(theme);
+    await pick(training, 'Tema', theme);
     await training.getByLabel('Level').selectOption('dasar');
     await training.getByLabel('Tanggal mulai pelaksanaan').fill(from);
     await training.getByLabel('Tanggal selesai pelaksanaan').fill(until);
@@ -117,13 +118,19 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await training.getByLabel('Tanggal buka').nth(1).fill(`${year}-04-20`);
             await training.getByLabel('Tanggal tutup').nth(1).fill(`${year}-05-05`);
             await expect(training.getByText('Pendaftaran masih dibuka setelah pelatihan dimulai.')).toBeVisible();
-            await training.getByLabel('Admin utama Digitalent').selectOption({ label: 'Pengguna E2E Pegawai' });
+            await pick(training, 'Admin utama Digitalent', 'Pengguna E2E Pegawai');
             await training.getByLabel('Nama pengajar').fill('Pengajar Uji');
             await training.getByRole('button', { name: 'Tambah pengajar' }).click();
             await training.getByRole('button', { name: 'Hapus pengajar ini' }).nth(1).click();
             await expect(training.getByLabel('Nama pengajar')).toHaveCount(1);
 
-            await page.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' }).check();
+            const committee = page.getByRole('group', { name: 'Panitia balai' });
+            await expect(committee.getByRole('checkbox')).toHaveCount(0);
+            await committee.getByRole('searchbox').fill('E2E Pegawai');
+            await committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' }).check();
+            await committee.getByRole('searchbox').fill('tidak ada');
+            await expect(committee.getByText('Tidak ada yang cocok.')).toBeVisible();
+            await expect(committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' })).toBeChecked();
             await page.getByLabel('Tempat pelatihan').fill('Gedung Uji');
             await page.getByLabel('Mode penyelenggaraan').selectOption('daring');
             await expect(page.getByLabel('Tempat pelatihan')).toBeHidden();
@@ -145,6 +152,70 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await expect(page.getByRole('heading', { name: `Kepanitiaan TA ${year}` })).toBeVisible();
             await expect(page.getByRole('link', { name: partner })).toBeVisible();
             expect(await findAccessibilityIssues(page)).toEqual([]);
+        });
+
+        test('tema wajib dipilih dari daftar, dengan klik atau keyboard', async ({ page }) => {
+            await fillPlace(page, `Kab. Tema ${uniqueSuffix()}`);
+            const theme = page.getByRole('combobox', { name: 'Tema' });
+            const options = page.locator('.combo').getByRole('option');
+
+            await theme.fill('VD');
+            await expect(options).toHaveText(['VD']);
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+            await theme.press('Tab');
+            await expect(options).toHaveCount(0);
+            await expect(page.getByText('Pilih dari daftar.')).toBeVisible();
+            await page.getByRole('button', { name: 'Simpan draf' }).click();
+            await expect(page).toHaveURL(/\/executions\/create$/);
+            expect(await theme.evaluate((input: HTMLInputElement) => input.validationMessage)).toBe('Pilih dari daftar.');
+
+            await theme.fill('tema yang tidak ada');
+            await expect(page.getByText('Tidak ada yang cocok.')).toBeVisible();
+            await theme.fill('aic');
+            await theme.press('ArrowDown');
+            await theme.press('Enter');
+            await expect(theme).toHaveValue('AICC');
+            await expect(page.locator('[data-training-title]').first()).toHaveText('Pelatihan 1: AICC');
+            await theme.press('ArrowDown');
+            await theme.press('Escape');
+            await expect(options).toHaveCount(0);
+            await expect(theme).toHaveValue('AICC');
+        });
+
+        test('batch melanjutkan tema yang sama dan dihitung ulang saat tema berganti', async ({ page, context }) => {
+            const theme = `Batch ${uniqueSuffix()}`;
+            await fillPlace(page, `Kab. ${theme}`);
+
+            const [themes] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', { name: 'Tambah tema' }).click()]);
+            await themes.getByLabel('Nama tema').fill(theme);
+            await themes.getByRole('button', { name: 'Simpan tema' }).click();
+            await expect(themes.getByText('Tema ditambahkan.')).toBeVisible();
+            await themes.close();
+            await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+            await expect(page.locator('[data-theme] option').filter({ hasText: theme })).toHaveCount(1);
+
+            const batch = page.getByLabel('Batch', { exact: false }).and(page.locator('[data-batch]'));
+            await fillTraining(page, 0, 'GTA', theme, `${year}-05-04`, `${year}-05-05`);
+            await expect(batch.nth(0)).toHaveValue('1');
+            await page.getByRole('button', { name: 'Tambah pelatihan' }).click();
+            await fillTraining(page, 1, 'KDD', theme, `${year}-05-04`, `${year}-05-05`);
+            await expect(batch.nth(1)).toHaveValue('2');
+
+            await batch.nth(1).fill('7');
+            await page.getByRole('button', { name: 'Simpan draf' }).click();
+            await expect(page.getByText('Pelaksanaan disimpan.')).toBeVisible();
+
+            await fillPlace(page, `Kab. Lanjutan ${theme}`);
+            const training = page.locator('[data-training]').first();
+            await pick(training, 'Tema', theme);
+            await expect(batch).toHaveValue('8');
+            await batch.fill('3');
+            await page.getByLabel('Tanggal selesai periode').fill(`${year}-05-09`);
+            await expect(batch).toHaveValue('3');
+            await pick(training, 'Tema', 'VD');
+            await expect(batch).not.toHaveValue('3');
+            await pick(training, 'Tema', theme);
+            await expect(batch).toHaveValue('8');
         });
 
         test('bukti diisi, ditambah, dan ditandai tidak berlaku', async ({ page }) => {

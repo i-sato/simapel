@@ -67,7 +67,7 @@ final class AccountabilityUseCasesTest extends TestCase
 
     private function execution(DeliveryMode $mode, int ...$trainingIds): Execution
     {
-        return new Execution(1, 1, 'Kab. Jepara', $mode, array_map(fn (int $id): Training => new Training($id, 1, "Tema {$id}", TrainingLevel::Basic), array_values($trainingIds)));
+        return new Execution(1, 1, 'Kab. Jepara', $mode, array_map(fn (int $id): Training => new Training($id, 1, 1, "Tema {$id}", TrainingLevel::Basic), array_values($trainingIds)));
     }
 
     public function test_new_execution_and_new_trainings_get_the_standard_list(): void

@@ -35,18 +35,9 @@
     <form method="POST" action="{{ route('account.password.update') }}" class="form-grid">
         @csrf
         @method('PUT')
-        <div class="field full">
-            <label for="current_password">Kata sandi saat ini</label>
-            <input id="current_password" type="password" name="current_password" required autocomplete="current-password">
-        </div>
-        <div class="field">
-            <label for="password">Kata sandi baru</label>
-            <input id="password" type="password" name="password" required autocomplete="new-password" aria-describedby="password-policy">
-        </div>
-        <div class="field">
-            <label for="password_confirmation">Ulangi kata sandi baru</label>
-            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
-        </div>
+        <x-password-field name="current_password" label="Kata sandi saat ini" autocomplete="current-password" full />
+        <x-password-field name="password" label="Kata sandi baru" autocomplete="new-password" aria-describedby="password-policy" />
+        <x-password-field name="password_confirmation" label="Ulangi kata sandi baru" autocomplete="new-password" />
         <div class="field full">
             <ul class="help bullets" id="password-policy">
                 @foreach ($policy as $rule)

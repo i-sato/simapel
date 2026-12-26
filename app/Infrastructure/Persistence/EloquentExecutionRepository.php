@@ -157,7 +157,7 @@ final class EloquentExecutionRepository implements ExecutionRepository
     {
         return [
             'academy_id' => $training->academyId,
-            'theme' => $training->theme,
+            'theme_id' => $training->themeId,
             'level' => $training->level,
             'batch' => $training->batch,
             'starts_on' => $training->dates?->start,
@@ -207,6 +207,7 @@ final class EloquentExecutionRepository implements ExecutionRepository
         return new Training(
             id: $record->id,
             academyId: $record->academy_id,
+            themeId: $record->theme_id,
             theme: $record->theme,
             level: $record->level,
             batch: $record->batch,
