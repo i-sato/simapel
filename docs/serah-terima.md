@@ -74,7 +74,8 @@ Tanggal keputusan awal: 4 November 2026.
 1. Jawab bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md) dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md).
 2. Uji manual seluruh fitur oleh pemilik proyek dari database kosong (`make fresh`, lalu `make user`), kemudian kerjakan tahap 8 di [rencana-demo.md](rencana-demo.md).
 3. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
-4. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
+4. Jawab pertanyaan pada masukan P1 dan P2 di [rencana-pengembangan.md](rencana-pengembangan.md) sebelum fiturnya dibuat.
+5. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
 
 ## Cara melanjutkan
 
