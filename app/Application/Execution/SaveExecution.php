@@ -51,7 +51,7 @@ final readonly class SaveExecution
             $fiscalYear = $this->fiscalYearFor($period);
 
             if (! $separate && $period !== null && $this->hasOverlapAt($input->location, $period)) {
-                throw new InvalidExecution('Ada pelaksanaan di lokasi dan tanggal yang beririsan. Pilih gabung atau buat terpisah.', 'placement');
+                throw new InvalidExecution('Ada pelaksanaan di lokasi dan tanggal yang beririsan. Pilih tambahkan pelatihan atau buat terpisah.', 'placement');
             }
 
             $this->ensureAssignable($input);
@@ -128,7 +128,7 @@ final readonly class SaveExecution
     }
 
     /**
-     * Gabung: menambahkan pelatihan ke pelaksanaan yang sudah ada.
+     * Menambahkan pelatihan ke pelaksanaan yang sudah ada.
      *
      * @param  array<int, TrainingInput>  $trainings
      *

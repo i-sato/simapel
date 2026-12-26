@@ -147,16 +147,6 @@ document.querySelectorAll('[data-digits]').forEach(function (input) {
     });
 });
 
-// Baris linimasa dapat dilipat per lokasi.
-document.querySelectorAll('[data-collapse]').forEach(function (button) {
-    button.hidden = false;
-    button.addEventListener('click', function () {
-        var expanded = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!expanded));
-        document.getElementById(button.dataset.collapse).hidden = expanded;
-    });
-});
-
 document.querySelectorAll('.password-toggle').forEach(function (button) {
     var input = document.getElementById(button.getAttribute('aria-controls'));
     var icons = button.querySelectorAll('.icon');

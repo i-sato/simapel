@@ -7,6 +7,7 @@ use App\Domain\Execution\PlanStatus;
 use App\Domain\Monitoring\TimelineWindow;
 use App\Domain\Shared\DateRange;
 use App\Models\ExecutionRecord;
+use App\Models\FacilitationLetterRecord;
 use App\Models\RegistrationWaveRecord;
 use App\Models\TrainingRecord;
 use Illuminate\Support\Collection;
@@ -16,6 +17,8 @@ use Illuminate\Support\Collection;
  */
 final readonly class TimelineRow
 {
+    private const NAMED_TRAININGS = 2;
+
     /**
      * @param  Collection<int, TrainingRecord>  $trainings  Pelatihan yang tampil pada rentang ini
      * @param  list<TimelineBar>  $bars
@@ -73,36 +76,59 @@ final readonly class TimelineRow
     }
 
     /**
-     * Masa pendaftaran yang sama digabung. Temanya disebut bila tidak berlaku untuk semua pelatihan.
+     * Mitra penerima SPF, atau tempat pelatihannya selama mitra belum dipilih.
+     */
+    public function partnerText(): string
+    {
+        return $this->execution->letters->map(fn (FacilitationLetterRecord $letter): string => $letter->partner->name)->implode(', ')
+            ?: $this->execution->training_venue ?? 'Mitra belum dipilih';
+    }
+
+    /**
+     * Masa pendaftaran yang sama digabung dan selalu menyebut akademi dan temanya.
      *
      * @param  Collection<int, TrainingRecord>  $trainings
      * @return list<TimelineBar>
      */
     private static function registrations(Collection $trainings, TimelineWindow $window): array
     {
-        /** @var array<string, array{period: DateRange, themes: list<string>}> $waves */
+        /** @var array<string, array{period: DateRange, titles: list<string>}> $waves */
         $waves = [];
 
         foreach ($trainings as $training) {
             $training->waves->each(function (RegistrationWaveRecord $wave) use (&$waves, $training): void {
                 $period = $wave->period();
                 $key = $period->start->format('Ymd').$period->end->format('Ymd');
-                $waves[$key] = ['period' => $period, 'themes' => [...($waves[$key]['themes'] ?? []), $training->theme]];
+                $waves[$key] = ['period' => $period, 'titles' => [...($waves[$key]['titles'] ?? []), $training->title()]];
             });
         }
 
         ksort($waves);
         $bars = [];
 
-        foreach ($waves as ['period' => $period, 'themes' => $themes]) {
+        foreach ($waves as ['period' => $period, 'titles' => $titles]) {
             $span = $window->spanOf($period);
-            $scope = count(array_unique($themes)) === $trainings->unique('theme')->count() ? '' : implode(', ', array_unique($themes)).' ';
 
             if ($span !== null) {
-                $bars[] = new TimelineBar("Pendaftaran {$scope}".PeriodText::short($period), $span, $window->scale);
+                $bars[] = new TimelineBar(sprintf('Pendaftaran %s (%s)', self::titlesText($titles), PeriodText::short($period)), $span, $window->scale);
             }
         }
 
         return $bars;
+    }
+
+    /**
+     * Mis. "GTA · VD, KDD · PDAI" atau "GTA · VD, KDD · PDAI, dan 3 lainnya" agar tetap muat di linimasa.
+     *
+     * @param  list<string>  $titles
+     */
+    private static function titlesText(array $titles): string
+    {
+        $titles = array_values(array_unique($titles));
+        $hidden = count($titles) - self::NAMED_TRAININGS;
+
+        return $hidden > 1
+            ? implode(', ', array_slice($titles, 0, self::NAMED_TRAININGS)).", dan {$hidden} lainnya"
+            : implode(', ', $titles);
     }
 }

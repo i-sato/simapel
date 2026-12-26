@@ -11,13 +11,14 @@
                 <label class="choice">
                     <input type="radio" name="placement" value="{{ $other->id }}" data-summary="{{ $other->location }}, {{ PeriodText::of($other->period()) }}" @checked($joinable && $placement === (string) $other->id) @disabled(! $joinable)>
                     <span>
-                        <strong>Gabung ke pelaksanaan ini</strong><br>
+                        <strong>Tambahkan pelatihan ke pelaksanaan ini</strong><br>
                         {{ $other->location }}, {{ PeriodText::of($other->period()) }} ({{ $other->trainings->map->title()->implode(', ') }})
+                        <br><span class="muted">Pilih bila mitra dan panitianya sama.</span>
                         @unless ($joinable)<br><span class="muted">Rencananya sedang diajukan, jadi belum dapat ditambah.</span>@endunless
                     </span>
                 </label>
             @endforeach
-            <label class="choice"><input type="radio" name="placement" value="terpisah" @checked($placement === 'terpisah')><strong>Buat pelaksanaan terpisah</strong></label>
+            <label class="choice"><input type="radio" name="placement" value="terpisah" @checked($placement === 'terpisah')><span><strong>Buat pelaksanaan terpisah</strong><br><span class="muted">Pilih bila mitra atau panitianya berbeda. Petugas dan logistiknya diisi sendiri.</span></span></label>
         @else
             <ul>
                 @foreach ($overlaps->sameLocation as $other)

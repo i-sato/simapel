@@ -100,7 +100,7 @@
                 </div>
                 <div class="notice info"><x-icon name="info" /><span id="comparison" aria-live="polite">{{ $comparisons[$academyId][$unit->value] ?? $comparisons[''][$unit->value] }}</span></div>
                 <dl class="facts"><dt>Capaian otomatis</dt><dd id="achievement" aria-live="polite">{{ NumberText::percent($editing?->toDomain()->achievement()) }}</dd></dl>
-                <x-text-field name="data_date" label="Tanggal data" type="date" :value="old('data_date', $editing?->data_date?->format('Y-m-d'))" help="Tanggal posisi realisasi. Wajib bila realisasi diisi." />
+                <x-text-field name="data_date" label="Tanggal data" type="date" :value="old('data_date', $editing?->data_date?->format('Y-m-d'))" help="Realisasi dihitung sampai tanggal ini. Wajib bila realisasi diisi." />
                 <div class="drawer-actions">
                     <a class="btn btn-outline" href="{{ $closeUrl }}">Batal</a>
                     <button type="submit" class="btn">Simpan indikator</button>

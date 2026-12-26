@@ -18,6 +18,7 @@ use App\Models\PerformanceIndicatorRecord;
 use App\Models\ThemeRecord;
 use App\Models\TrainingRecord;
 use App\Models\User;
+use App\View\TimelineGroup;
 use App\View\TimelineRow;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -56,6 +57,7 @@ final class DashboardController extends Controller
         $window = TimelineChoice::fromKey($year, $request->string('rentang')->toString());
         $trainings = $filter->apply($monitored->trainings());
         $active = $trainings->whereNull('cancelled_at');
+        $summary = new TrainingSummary($trainings);
 
         return [
             'window' => $window,
@@ -63,10 +65,10 @@ final class DashboardController extends Controller
             'filter' => $filter,
             'incomplete' => $canManage && FiscalYear::isClosingReminderDue($year->year, $today) ? $this->incomplete($monitored) : collect(),
             'closingDate' => CarbonImmutable::instance(FiscalYear::closingDateOf($year->year)),
-            'rows' => TimelineRow::build($trainings, $window, withRegistration: false),
+            'groups' => TimelineGroup::build(TimelineRow::build($trainings, $window, withRegistration: false)),
             'registrations' => $this->registrations($active, $today),
-            'ongoing' => $active->filter(fn (TrainingRecord $training): bool => $training->status() === TrainingStatus::Ongoing)->sortBy([['starts_on', 'desc'], ['id', 'asc']]),
-            'summary' => new TrainingSummary($trainings),
+            'ongoing' => $summary->having(TrainingStatus::Ongoing)->sortBy([['starts_on', 'desc'], ['id', 'asc']]),
+            'summary' => $summary,
             'opened' => $monitored->trainings()->firstWhere('id', $request->integer('pertanggungjawaban')),
         ];
     }

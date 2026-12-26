@@ -9,7 +9,7 @@
     $registered = $totals->count(ResultStage::Registered);
     $pending = $summary->finishedCount() - $summary->filledCount();
 @endphp
-<section class="card" aria-labelledby="selesai-heading">
+<section class="card" aria-labelledby="selesai-heading" data-range-part="selesai">
     <div class="section-head">
         <h2 id="selesai-heading">Pelatihan selesai</h2>
         <p class="muted">{{ $year->label() }}. {{ $summary->finishedCount() === 0 ? 'Belum ada pelatihan yang selesai' : 'Hasil terisi pada '.$summary->filledCount().' dari '.$summary->finishedCount().' pelatihan selesai' }}</p>

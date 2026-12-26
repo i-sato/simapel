@@ -25,6 +25,8 @@ final class MonitoredYear
     /** @var Collection<int, ExecutionRecord>|null */
     private ?Collection $executions = null;
 
+    private ?ActionList $actions = null;
+
     public function __construct(private readonly SelectedFiscalYear $selected) {}
 
     public function year(): ?FiscalYearRecord
@@ -61,9 +63,12 @@ final class MonitoredYear
         return new Collection($this->executions()->flatMap(fn (ExecutionRecord $execution): Collection => $execution->trainings)->all());
     }
 
+    /**
+     * Dihitung satu kali per halaman, karena dasbor dan lonceng sama-sama memakainya.
+     */
     public function actions(): ActionList
     {
-        return ActionList::of($this->executions()->map($this->monitored(...)), CarbonImmutable::now());
+        return $this->actions ??= ActionList::of($this->executions()->map($this->monitored(...)), CarbonImmutable::now());
     }
 
     private function monitored(ExecutionRecord $execution): MonitoredExecution
