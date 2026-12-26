@@ -26,7 +26,7 @@ final class ExecutionController extends Controller
     {
         $execution->load([
             'fiscalYear', 'trainings.academy', 'trainings.waves', 'trainings.regionTargets', 'trainings.instructors', 'trainings.admins',
-            'trainings.evidences', 'letters.partner', 'letters.creator', 'committee', 'evidences',
+            'trainings.evidences', 'trainings.result', 'letters.partner', 'letters.creator', 'committee', 'evidences',
         ]);
         // Kelengkapan tiap pelatihan membaca SPF dan bukti pelaksanaan ini.
         $execution->trainings->each(fn (TrainingRecord $training) => $training->setRelation('execution', $execution));

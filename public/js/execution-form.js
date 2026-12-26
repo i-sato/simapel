@@ -191,6 +191,14 @@
         }, 300);
     }
 
+    // Permintaan yang tiba setelah penyimpanan akan menghabiskan pesan sukses di sesi.
+    form.addEventListener('submit', function () {
+        clearTimeout(overlapTimer);
+        if (overlapRequest) {
+            overlapRequest.abort();
+        }
+    });
+
     // --- Kalender dua bulan ---
 
     var calendar = document.getElementById('period-calendar');

@@ -77,7 +77,7 @@
                                                 @csrf
                                                 <button type="submit" class="link-button">{{ $academy->is_active ? 'Nonaktifkan' : 'Aktifkan' }}<span class="sr-only"> {{ $academy->code }}</span></button>
                                             </form>
-                                            @if ($academy->trainings_count === 0)
+                                            @if ($academy->trainings_count + $academy->indicators_count === 0)
                                                 <form method="POST" action="{{ route('academies.destroy', $academy) }}">
                                                     @csrf
                                                     @method('DELETE')

@@ -5,11 +5,12 @@
 @use(App\Domain\Execution\DeliveryMode)
 @use(App\Domain\Execution\Execution)
 @use(App\Domain\Execution\PlanStatus)
+@use(App\View\NumberText)
 @use(App\View\PeriodText)
 
 @php
     $plan = $execution->plan_status;
-    $number = fn (?int $value) => $value === null ? 'Belum diisi' : number_format($value, 0, ',', '.');
+    $number = NumberText::count(...);
     $detailUrl = fn (array $query = []) => route('executions.show', [$execution, 'pelatihan' => $selected->id, ...$query]);
 @endphp
 

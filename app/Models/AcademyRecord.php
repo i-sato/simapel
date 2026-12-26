@@ -35,4 +35,12 @@ class AcademyRecord extends Model
     {
         return $this->hasMany(TrainingRecord::class, 'academy_id');
     }
+
+    /**
+     * @return HasMany<PerformanceIndicatorRecord, $this>
+     */
+    public function indicators(): HasMany
+    {
+        return $this->hasMany(PerformanceIndicatorRecord::class, 'academy_id');
+    }
 }

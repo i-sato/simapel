@@ -60,6 +60,8 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 | `@tahun-anggaran` | `tahun-anggaran.spec.ts` | Kelola akademi, tolak tahun ganda, pemilih tahun anggaran dengan keyboard, akses pegawai biasa |
 | `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, bukti dan kelengkapannya, hapus draf, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |
 | `@bukti-standar` | `bukti-standar.spec.ts` | Daftar bukti standar dari menu akun, tolak nama ganda, akses pegawai biasa |
+| `@hasil-peserta` | `hasil-peserta.spec.ts` | Isi dan perbaiki jumlah, persentase otomatis, total saja, konfirmasi isian yang belum disimpan, tampilan ponsel, baca saja untuk pegawai biasa |
+| `@target-pk` | `target-pk.spec.ts` | Tambah, ubah, dan hapus indikator, capaian, tampilan ponsel, baca saja untuk pegawai biasa |
 | `@audit` | `audit.spec.ts` | Daftar dan penyaring log audit, akses pegawai biasa |
 | `@setup` | `auth.setup.ts` | Selalu ikut dijalankan |
 

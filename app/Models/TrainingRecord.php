@@ -12,6 +12,7 @@ use App\Domain\Execution\TrainingLevel;
 use App\Domain\Execution\TrainingMethod;
 use App\Domain\Execution\TrainingStatus;
 use App\Domain\Execution\TrainingZoning;
+use App\Domain\Result\ParticipantResult;
 use App\Domain\Shared\DateRange;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Persistensi pelatihan. Aturan ada di App\Domain\Execution.
@@ -54,6 +56,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read Collection<int, RegistrationWaveRecord> $waves
  * @property-read Collection<int, RegionTargetRecord> $regionTargets
  * @property-read Collection<int, EvidenceRecord> $evidences
+ * @property-read TrainingResultRecord|null $result
  * @property-read ExecutionRecord $execution
  * @property-read AcademyRecord $academy
  */
@@ -149,6 +152,27 @@ class TrainingRecord extends Model
     }
 
     /**
+     * @return HasOne<TrainingResultRecord, $this>
+     */
+    public function result(): HasOne
+    {
+        return $this->hasOne(TrainingResultRecord::class, 'training_id');
+    }
+
+    public function hasCertification(): bool
+    {
+        return $this->certification !== Certification::None;
+    }
+
+    /**
+     * Hasil peserta; seluruh jumlahnya kosong bila belum pernah disimpan. Memerlukan relasi result.
+     */
+    public function participantResult(): ParticipantResult
+    {
+        return $this->result?->toDomain() ?? ParticipantResult::empty();
+    }
+
+    /**
      * Dihitung dari SPF, silabus, dan bukti. Memerlukan relasi execution.letters.partner,
      * execution.evidences, dan evidences.
      */
@@ -181,6 +205,21 @@ class TrainingRecord extends Model
             TrainingStatus::Ongoing => $query->whereNull('cancelled_at')->where('starts_on', '<=', $day)->where('ends_on', '>=', $day),
             TrainingStatus::Finished => $query->whereNull('cancelled_at')->where('ends_on', '<', $day),
         };
+    }
+
+    /**
+     * Padanan SQL untuk ParticipantResult::isComplete.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function resultComplete(Builder $query, bool $complete = true): void
+    {
+        $query->{$complete ? 'whereHas' : 'whereDoesntHave'}('result', fn (Builder $result) => $result
+            ->whereNotNull(['registered_total', 'accepted_total', 'onboarded_total', 'passed_total'])
+            ->where(fn (Builder $certification) => $certification
+                ->where('trainings.certification', Certification::None)
+                ->orWhere(fn (Builder $counts) => $counts->whereNotNull(['certified', 'competent']))));
     }
 
     public function dates(): ?DateRange

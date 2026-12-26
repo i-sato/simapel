@@ -8,6 +8,7 @@ use App\Application\FiscalYear\Contracts\AcademyRepository;
 use App\Domain\FiscalYear\Academy;
 use App\Domain\FiscalYear\InvalidAcademy;
 use App\Models\AcademyRecord;
+use App\Models\PerformanceIndicatorRecord;
 use App\Models\TrainingRecord;
 use Illuminate\Database\UniqueConstraintViolationException;
 
@@ -69,7 +70,8 @@ final class EloquentAcademyRepository implements AcademyRepository
 
     public function usageCount(int $id): int
     {
-        return TrainingRecord::query()->where('academy_id', $id)->count();
+        return TrainingRecord::query()->where('academy_id', $id)->count()
+            + PerformanceIndicatorRecord::query()->where('academy_id', $id)->count();
     }
 
     private function toDomain(AcademyRecord $record): Academy

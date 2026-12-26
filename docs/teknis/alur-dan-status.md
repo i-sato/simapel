@@ -116,3 +116,27 @@ Status bukti dihitung dari tautan dan alasannya, tidak disimpan. Kelengkapan sat
 - bukti "wajib setelah selesai", mulai sehari setelah tanggal selesai.
 
 Bukti opsional dan bukti yang tidak berlaku tidak dihitung. Urutan BA, SK, dan ST Peserta tidak dikunci; urutan yang terlewati hanya diberi pemberitahuan.
+
+## 9. Hasil peserta dan capaian PK
+
+```mermaid
+stateDiagram-v2
+    [*] --> PerluDiisi: pelatihan selesai
+    PerluDiisi --> PerluDiisi: disimpan sebagian
+    PerluDiisi --> SudahDiisi: seluruh jumlah terisi
+    SudahDiisi --> PerluDiisi: salah satu jumlah dikosongkan
+```
+
+Seluruh jumlah berarti pendaftar, diterima, *onboarding*, dan lulus. Pelatihan dengan sertifikasi juga memerlukan jumlah sertifikasi dan kompeten. Status pengisian dihitung, tidak disimpan. Angka 0 dibedakan dari kolom yang belum diisi.
+
+Jumlah setiap tahapan tidak boleh melebihi tahapan terisi sebelumnya, baik total, L, maupun P. Jumlah kompeten tidak boleh melebihi peserta sertifikasi. Peserta sertifikasi boleh melebihi jumlah lulus dan hanya diberi pemberitahuan.
+
+| Ukuran | Rumus |
+|---|---|
+| Persentase lulus | Lulus ÷ *onboarding* × 100% |
+| Persentase sertifikasi | Peserta sertifikasi ÷ lulus × 100% |
+| Persentase kompeten | Kompeten ÷ peserta sertifikasi × 100% |
+| Belum kompeten | Peserta sertifikasi − kompeten |
+| Capaian indikator PK | Realisasi ÷ target × 100% |
+
+Persentase dibulatkan satu angka desimal. Bila pembaginya kosong atau 0, hasilnya tidak dihitung. Realisasi PK selalu diisi manual; jumlah lulus dari hasil peserta hanya menjadi pembanding di formulir.
