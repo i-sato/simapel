@@ -123,8 +123,8 @@ final class ExecutionUseCasesTest extends TestCase
         $this->themes->themes[$theme] = $this->themes->themes[$theme]->withActive(false);
         $unknown = new TrainingInput($this->gta, 99, TrainingLevel::Basic);
 
-        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input([$unknown]), submit: false, separate: true));
-        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input(), submit: false, separate: true));
+        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input([$unknown]), submit: false));
+        $this->assertRejected('trainings.0.theme_id', fn () => $this->save->create($this->superAdmin, $this->input(), submit: false));
 
         $this->save->update($this->superAdmin, $id, $this->input([$this->training(id: (int) $this->stored($id)->trainings[0]->id)]), submit: false);
         $this->assertSame('VD', $this->stored($id)->trainings[0]->theme);
@@ -141,7 +141,7 @@ final class ExecutionUseCasesTest extends TestCase
     public function test_only_a_draft_can_be_deleted(): void
     {
         $draft = $this->save->create($this->superAdmin, $this->input(), submit: false);
-        $submitted = $this->save->create($this->superAdmin, $this->input(), submit: true, separate: true);
+        $submitted = $this->save->create($this->superAdmin, $this->input(), submit: true);
         $this->audit->events = [];
 
         $this->assertRejected('plan', fn () => $this->deleteDraft->handle($this->superAdmin, $submitted));
@@ -234,16 +234,12 @@ final class ExecutionUseCasesTest extends TestCase
         }
     }
 
-    public function test_same_location_overlap_asks_for_a_choice(): void
+    public function test_overlap_at_the_same_location_does_not_block_saving(): void
     {
         $this->save->create($this->superAdmin, $this->input(), submit: false);
+        $this->save->create($this->superAdmin, $this->input(location: 'kab jepara', start: '2026-05-08', end: '2026-05-10'), submit: false);
 
-        $this->assertRejected('placement', fn () => $this->save->create($this->superAdmin, $this->input(location: 'kab jepara', start: '2026-05-08', end: '2026-05-10'), submit: false));
-
-        $this->save->create($this->superAdmin, $this->input(start: '2026-05-09', end: '2026-05-10'), submit: false);
-        $this->save->create($this->superAdmin, $this->input(location: 'BKD DIY'), submit: false);
-        $this->save->create($this->superAdmin, $this->input(), submit: false, separate: true);
-        $this->assertCount(4, $this->executions->executions);
+        $this->assertCount(2, $this->executions->executions);
     }
 
     public function test_joining_adds_trainings_without_changing_time_and_location(): void
@@ -352,9 +348,6 @@ final class ExecutionUseCasesTest extends TestCase
         // Pelatihan yang dibatalkan tetap batal walau pelaksanaannya disunting.
         $this->save->update($this->superAdmin, $id, $this->input([$this->training('VD Ubah', id: $training)], location: 'BKD DIY'), submit: false);
         $this->assertTrue($this->stored($id)->trainings[0]->isCancelled);
-
-        // Seluruh pelatihannya batal, sehingga tidak lagi dianggap beririsan.
-        $this->save->create($this->superAdmin, $this->input(location: 'BKD DIY'), submit: false);
 
         $this->review->setTrainingCancelled($this->superAdmin, $id, $training, false);
         $this->assertFalse($this->stored($id)->trainings[0]->isCancelled);

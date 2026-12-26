@@ -14,7 +14,6 @@ use App\Domain\Execution\RegionTarget;
 use App\Domain\Execution\RegistrationWave;
 use App\Domain\Execution\Training;
 use App\Domain\Execution\TrainingTerms;
-use App\Domain\Shared\DateRange;
 use App\Models\ExecutionRecord;
 use App\Models\FacilitationLetterRecord;
 use App\Models\InstructorRecord;
@@ -31,17 +30,6 @@ final class EloquentExecutionRepository implements ExecutionRepository
         $record = ExecutionRecord::query()->with(self::RELATIONS)->lockForUpdate()->find($id);
 
         return $record === null ? null : $this->toDomain($record);
-    }
-
-    public function overlapping(DateRange $period): array
-    {
-        return array_values(ExecutionRecord::query()
-            ->scheduledWithin($period)
-            ->with(self::RELATIONS)
-            ->orderBy('starts_on')
-            ->get()
-            ->map($this->toDomain(...))
-            ->all());
     }
 
     public function insert(Execution $execution, int $actorId): int

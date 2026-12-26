@@ -53,10 +53,6 @@ export async function createDraft(page: Page, { theme, start, end, certification
         await training.getByLabel('Sertifikasi', { exact: true }).selectOption(certification);
     }
 
-    if (besides) {
-        await page.getByRole('radio', { name: 'Buat pelaksanaan terpisah' }).check();
-    }
-
     await page.getByRole('button', { name: 'Simpan draf' }).click();
     await expect(page.getByText('Pelaksanaan disimpan.')).toBeVisible();
 

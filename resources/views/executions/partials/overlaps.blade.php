@@ -1,31 +1,24 @@
 {{-- Dirender saat halaman dibuka dan diambil ulang oleh execution-form.js ketika lokasi atau tanggal berubah. --}}
 @use(App\Domain\Execution\Execution)
 @use(App\View\PeriodText)
+@php($details = fn ($execution) => ($execution->partnerNames() ?: 'Mitra belum dipilih').' · '.$execution->trainings->whereNull('cancelled_at')->map->title()->implode(', '))
 @if ($overlaps->sameLocation->isNotEmpty())
     <fieldset class="overlap">
-        <legend><strong>Ada {{ $overlaps->sameLocation->count() }} pelaksanaan di lokasi dan tanggal yang beririsan</strong></legend>
-        @if ($canJoin)
-            <p class="muted">Pilih salah satu sebelum menyimpan.</p>
-            @foreach ($overlaps->sameLocation as $other)
-                @php($joinable = Execution::canEdit($other->plan_status))
-                <label class="choice">
-                    <input type="radio" name="placement" value="{{ $other->id }}" data-summary="{{ $other->location }}, {{ PeriodText::of($other->period()) }}" @checked($joinable && $placement === (string) $other->id) @disabled(! $joinable)>
-                    <span>
-                        <strong>Tambahkan pelatihan ke pelaksanaan ini</strong><br>
-                        {{ $other->location }}, {{ PeriodText::of($other->period()) }} ({{ $other->trainings->map->title()->implode(', ') }})
-                        <br><span class="muted">Pilih bila mitra dan panitianya sama.</span>
-                        @unless ($joinable)<br><span class="muted">Rencananya sedang diajukan, jadi belum dapat ditambah.</span>@endunless
-                    </span>
-                </label>
-            @endforeach
-            <label class="choice"><input type="radio" name="placement" value="terpisah" @checked($placement === 'terpisah')><span><strong>Buat pelaksanaan terpisah</strong><br><span class="muted">Pilih bila mitra atau panitianya berbeda. Petugas dan logistiknya diisi sendiri.</span></span></label>
-        @else
-            <ul>
-                @foreach ($overlaps->sameLocation as $other)
-                    <li>{{ $other->location }}, {{ PeriodText::of($other->period()) }} ({{ $other->trainings->map->title()->implode(', ') }})</li>
-                @endforeach
-            </ul>
-        @endif
+        <legend><strong>Ada {{ $overlaps->sameLocation->count() }} pelaksanaan lain di lokasi dan tanggal ini</strong></legend>
+        <p class="muted">Semuanya tampil dalam satu kelompok di kalender.@if ($canJoin) Bila mitra dan panitianya sama, pelatihan cukup ditambahkan ke pelaksanaan yang sudah ada.@endif</p>
+        @foreach ($overlaps->sameLocation as $other)
+            @php($summary = $other->location.', '.PeriodText::of($other->period()))
+            @php($joinable = Execution::canEdit($other->plan_status))
+            <div class="overlap-item">
+                <p><strong>{{ $summary }}</strong> · {{ $other->delivery_mode->label() }}</p>
+                <p class="muted">{{ $details($other) }}</p>
+                @if ($canJoin && $joinable)
+                    <label class="choice"><input type="checkbox" name="placement" value="{{ $other->id }}" data-summary="{{ $summary }}" @checked($placement === (string) $other->id)><span>Tambahkan pelatihan ke pelaksanaan ini<span class="sr-only">: {{ $summary }}</span></span></label>
+                @elseif ($canJoin)
+                    <p class="muted">Rencananya sedang diajukan, jadi belum dapat ditambah.</p>
+                @endif
+            </div>
+        @endforeach
     </fieldset>
 @endif
 @if ($overlaps->elsewhere->isNotEmpty())
@@ -33,7 +26,7 @@
         <summary>{{ $overlaps->elsewhere->count() }} pelaksanaan lain di tanggal yang beririsan</summary>
         <ul>
             @foreach ($overlaps->elsewhere as $other)
-                <li>{{ $other->location }}, {{ PeriodText::of($other->period()) }}</li>
+                <li>{{ $other->location }}, {{ PeriodText::of($other->period()) }} · {{ $other->delivery_mode->label() }}<br><span class="muted">{{ $details($other) }}</span></li>
             @endforeach
         </ul>
     </details>

@@ -18,14 +18,14 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Tahap 5: pertanggungjawaban | Selesai dan sudah di-merge ([perubahan 0027](perubahan/0027-pertanggungjawaban.md)) |
 | Tahap 6: hasil dan PK | Selesai dan sudah di-merge ([perubahan 0028](perubahan/0028-hasil-dan-pk.md)) |
 | Tahap 7: kalender dan dasbor | Selesai dan sudah di-merge ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
-| Perbaikan dari uji manual | Berjalan: [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sudah di-merge; [0031](perubahan/0031-isian-nip-angka.md), [0032](perubahan/0032-tema-pelatihan.md), [0034](perubahan/0034-formulir-pelaksanaan.md), [0035](perubahan/0035-kelompok-kalender.md), dan [0036](perubahan/0036-pilih-tanggal.md) menunggu merge |
+| Perbaikan dari uji manual | Berjalan: [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sudah di-merge; [0031](perubahan/0031-isian-nip-angka.md), [0032](perubahan/0032-tema-pelatihan.md), [0034](perubahan/0034-formulir-pelaksanaan.md), [0035](perubahan/0035-kelompok-kalender.md), [0036](perubahan/0036-pilih-tanggal.md), dan [0037](perubahan/0037-irisan-dan-mitra.md) menunggu merge |
 | Tahap 8: uji seluruh alur dan dokumentasi | Belum dimulai |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B79 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B81 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 

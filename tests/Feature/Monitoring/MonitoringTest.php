@@ -54,7 +54,7 @@ final class MonitoringTest extends TestCase
     private function execution(string $location, array $trainings, array $input = [], PlanStatus $plan = PlanStatus::Approved): ExecutionRecord
     {
         $this->post('/executions', [
-            'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => $location, 'location_batch' => '', 'placement' => 'terpisah',
+            'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => $location, 'location_batch' => '',
             'period_start' => collect(array_column($trainings, 0))->min(), 'period_end' => collect(array_column($trainings, 1))->max(),
             'trainings' => array_map(fn (string $theme, array $row): array => [
                 ...TrainingFormRow::blank(), 'academy_id' => ($row[2] ?? $this->gta)->id, 'theme_id' => Themes::id($theme), 'level' => 'dasar',

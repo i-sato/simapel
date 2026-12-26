@@ -34,7 +34,7 @@ final readonly class OverlappingExecutions
         $executions = ExecutionRecord::query()
             ->scheduledWithin($period)
             ->when($exceptId !== null, fn ($query) => $query->whereKeyNot($exceptId))
-            ->with('trainings.academy')
+            ->with(['trainings.academy', 'letters.partner'])
             ->orderBy('starts_on')
             ->orderBy('location')
             ->get();

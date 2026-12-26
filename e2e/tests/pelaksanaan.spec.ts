@@ -77,9 +77,16 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await expect(page.getByText('Pelaksanaan disimpan.')).toBeVisible();
 
             await fillPlace(page, location.toUpperCase());
-            await expect(page.getByText('Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan')).toBeVisible();
-            await page.getByRole('radio', { name: /Tambahkan pelatihan ke pelaksanaan ini/ }).check();
+            await expect(page.getByText('Ada 1 pelaksanaan lain di lokasi dan tanggal ini')).toBeVisible();
+            const join = page.getByRole('checkbox', { name: /^Tambahkan pelatihan ke pelaksanaan ini/ });
+            await join.check();
             await expect(page.getByLabel('Lokasi', { exact: true })).toBeDisabled();
+            // Warna tombol bertransisi singkat; diukur setelah selesai.
+            await expect(page.getByRole('button', { name: 'Tambahkan ke pelaksanaan' })).toHaveCSS('background-color', 'rgb(16, 78, 152)');
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+            await join.uncheck();
+            await expect(page.getByLabel('Lokasi', { exact: true })).toBeEnabled();
+            await join.check();
             await fillTraining(page, 0, 'GTA', 'AICC', `${year}-05-05`, `${year}-05-06`);
             await page.getByRole('button', { name: 'Tambahkan ke pelaksanaan' }).click();
             const trainings = page.getByRole('navigation', { name: 'Pelatihan di pelaksanaan ini' }).getByRole('listitem');
@@ -87,7 +94,6 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
 
             await fillPlace(page, location);
             await fillTraining(page, 0, 'KDD', 'PDAI', `${year}-05-04`, `${year}-05-04`);
-            await page.getByRole('radio', { name: 'Buat pelaksanaan terpisah' }).check();
             await page.getByRole('button', { name: 'Simpan draf' }).click();
             await expect(trainings).toHaveCount(1);
 

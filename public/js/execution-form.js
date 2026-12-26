@@ -55,8 +55,7 @@
     // --- Menambahkan pelatihan ke pelaksanaan lain ---
 
     function joinedChoice() {
-        var choice = overlaps.querySelector('input[name=placement]:checked');
-        return choice && choice.value !== 'terpisah' ? choice : null;
+        return overlaps.querySelector('input[name=placement]:checked');
     }
 
     function updatePlacement() {
@@ -217,7 +216,7 @@
     function loadOverlaps() {
         clearTimeout(overlapTimer);
         overlapTimer = setTimeout(function () {
-            var choice = overlaps.querySelector('input[name=placement]:checked');
+            var choice = joinedChoice();
             var query = new URLSearchParams({
                 location: place.value, period_start: start.value, period_end: end.value,
                 placement: choice ? choice.value : '', kecuali: form.dataset.execution,
@@ -240,7 +239,7 @@
                 })
                 .catch(function (error) {
                     if (error.name !== 'AbortError') {
-                        overlaps.textContent = 'Jadwal lain belum dapat diperiksa. Irisan tetap diperiksa saat disimpan.';
+                        overlaps.textContent = 'Jadwal lain belum dapat diperiksa. Pelaksanaan tetap dapat disimpan.';
                     }
                 });
         }, 300);
@@ -465,7 +464,13 @@
         });
     });
     place.addEventListener('input', loadOverlaps);
-    overlaps.addEventListener('change', updatePlacement);
+    overlaps.addEventListener('change', function (event) {
+        // Hanya satu pelaksanaan tujuan; centang dilepas berarti dicatat terpisah.
+        overlaps.querySelectorAll('input[name=placement]').forEach(function (choice) {
+            choice.checked = choice === event.target && choice.checked;
+        });
+        updatePlacement();
+    });
 
     checkOrder(start, end);
     updateYear();
