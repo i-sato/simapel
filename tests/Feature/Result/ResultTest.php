@@ -12,6 +12,7 @@ use App\Models\TrainingResultRecord;
 use App\Models\User;
 use App\View\TrainingFormRow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class ResultTest extends TestCase
@@ -40,7 +41,7 @@ final class ResultTest extends TestCase
             'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '', 'placement' => 'terpisah',
             'period_start' => '2026-05-11', 'period_end' => $endsOn,
             'trainings' => [[
-                ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme' => $theme, 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => $endsOn,
+                ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme_id' => Themes::id($theme), 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => $endsOn,
                 'certification' => $certification,
             ]],
         ])->assertSessionHasNoErrors();

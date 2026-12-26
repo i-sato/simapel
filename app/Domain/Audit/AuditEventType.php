@@ -20,6 +20,8 @@ enum AuditEventType: string
     case EmployeesImported = 'employee.imported';
     case PartnerCreated = 'partner.created';
     case PartnerUpdated = 'partner.updated';
+    case ThemeCreated = 'theme.created';
+    case ThemeUpdated = 'theme.updated';
     case FiscalYearCreated = 'fiscal_year.created';
     case FiscalYearActivated = 'fiscal_year.activated';
     case AcademyCreated = 'academy.created';
@@ -66,6 +68,8 @@ enum AuditEventType: string
             self::EmployeesImported => 'Impor pegawai',
             self::PartnerCreated => 'Mitra didaftarkan',
             self::PartnerUpdated => 'Mitra diubah',
+            self::ThemeCreated => 'Tema ditambahkan',
+            self::ThemeUpdated => 'Tema diubah',
             self::FiscalYearCreated => 'Tahun anggaran ditambahkan',
             self::FiscalYearActivated => 'Tahun anggaran diaktifkan',
             self::AcademyCreated => 'Akademi ditambahkan',

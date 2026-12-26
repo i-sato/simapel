@@ -14,6 +14,7 @@ use App\Models\TrainingRecord;
 use App\Models\User;
 use App\View\TrainingFormRow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class PreparationTest extends TestCase
@@ -47,7 +48,7 @@ final class PreparationTest extends TestCase
     private function training(array $values = []): array
     {
         return [
-            ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme' => 'Tema A', 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15',
+            ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme_id' => Themes::id('Tema A'), 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15',
             'registration_quota' => '123', 'participant_list_url' => 'https://contoh.test/peserta', 'admin_ids' => [(string) $this->employee->id, ''],
             'instructors' => [['name' => 'Pengajar Uji', 'institution' => 'Kampus Uji'], ['name' => '', 'institution' => '']],
             'waves' => [['opens_on' => '2026-05-04', 'closes_on' => '2026-05-12', 'url' => 'https://contoh.test/daftar'], ['opens_on' => '2026-04-01', 'closes_on' => '2026-04-10', 'url' => '']],
@@ -80,7 +81,7 @@ final class PreparationTest extends TestCase
     public function test_five_themes_of_one_execution_are_recorded_and_shown(): void
     {
         $quotas = [123, 86, 90, 208, 242];
-        $trainings = array_map(fn (int $quota): array => $this->training(['theme' => "Tema {$quota}", 'registration_quota' => (string) $quota]), $quotas);
+        $trainings = array_map(fn (int $quota): array => $this->training(['theme_id' => Themes::id("Tema {$quota}"), 'registration_quota' => (string) $quota]), $quotas);
         $this->post('/executions', $this->payload(['trainings' => $trainings]))->assertSessionHasNoErrors();
         $execution = ExecutionRecord::query()->sole();
 

@@ -17,6 +17,7 @@ use App\Models\User;
 use App\View\TrainingFormRow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class MonitoringTest extends TestCase
@@ -56,7 +57,7 @@ final class MonitoringTest extends TestCase
             'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => $location, 'location_batch' => '', 'placement' => 'terpisah',
             'period_start' => collect(array_column($trainings, 0))->min(), 'period_end' => collect(array_column($trainings, 1))->max(),
             'trainings' => array_map(fn (string $theme, array $row): array => [
-                ...TrainingFormRow::blank(), 'academy_id' => ($row[2] ?? $this->gta)->id, 'theme' => $theme, 'level' => 'dasar',
+                ...TrainingFormRow::blank(), 'academy_id' => ($row[2] ?? $this->gta)->id, 'theme_id' => Themes::id($theme), 'level' => 'dasar',
                 'starts_on' => $row[0], 'ends_on' => $row[1], 'waves' => array_map(fn (array $wave): array => [...$wave, 'url' => ''], $row[3] ?? []),
             ], array_keys($trainings), $trainings),
             ...$input,
@@ -70,7 +71,7 @@ final class MonitoringTest extends TestCase
 
     private function training(string $theme): TrainingRecord
     {
-        return TrainingRecord::query()->where('theme', $theme)->firstOrFail();
+        return TrainingRecord::query()->where('theme_id', Themes::id($theme))->firstOrFail();
     }
 
     public function test_bell_lists_actions_on_every_page_and_links_to_the_missing_field(): void
