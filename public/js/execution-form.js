@@ -3,6 +3,7 @@
 'use strict';
 
 (function () {
+    var MIN_SEARCH_LENGTH = 2;
     var form = document.getElementById('execution-form');
 
     if (!form) {
@@ -519,14 +520,15 @@
         searchField.hidden = false;
         var box = list.querySelector('.check-options');
 
-        // Yang sudah dipilih selalu tampil di atas; yang lain muncul setelah dicari.
+        // Yang sudah dipilih selalu tampil di atas; yang lain muncul setelah dua huruf diketik.
         function filter() {
             var term = search.value.trim().toLowerCase();
+            var ready = term.length >= MIN_SEARCH_LENGTH;
             var picked = options.filter(function (option) {
                 return option.querySelector('input').checked;
             });
             var found = options.filter(function (option) {
-                return term !== '' && !picked.includes(option) && option.textContent.toLowerCase().includes(term);
+                return ready && !picked.includes(option) && option.textContent.toLowerCase().includes(term);
             });
             var shown = picked.concat(found.slice(0, simapelPicker.LIMIT));
             options.forEach(function (option) {
@@ -534,7 +536,7 @@
             });
             box.prepend.apply(box, shown);
             box.hidden = shown.length === 0;
-            list.querySelector('[data-check-status]').textContent = term === '' ? 'Ketik nama untuk mencari.'
+            list.querySelector('[data-check-status]').textContent = !ready ? 'Ketik minimal ' + MIN_SEARCH_LENGTH + ' huruf untuk mencari.'
                 : found.length === 0 ? 'Tidak ada yang cocok.'
                     : found.length > simapelPicker.LIMIT ? simapelPicker.moreText(simapelPicker.LIMIT, found.length) : '';
         }

@@ -126,6 +126,11 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
 
             const committee = page.getByRole('group', { name: 'Panitia balai' });
             await expect(committee.getByRole('checkbox')).toHaveCount(0);
+            await committee.getByRole('searchbox').fill('E');
+            await expect(committee.getByText('Ketik minimal 2 huruf untuk mencari.')).toBeVisible();
+            await expect(committee.getByRole('checkbox')).toHaveCount(0);
+            await committee.getByRole('searchbox').fill('E2');
+            await expect(committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' })).toBeVisible();
             await committee.getByRole('searchbox').fill('E2E Pegawai');
             await committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' }).check();
             await committee.getByRole('searchbox').fill('tidak ada');

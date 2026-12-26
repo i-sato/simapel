@@ -102,6 +102,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B70 | Tema, admin utama Digitalent, mitra penerima SPF, dan panitia balai harus dipilih dari daftar. Teks bebas ditolak. Lokasi, pengajar, institusi, tempat, katering, penginapan, dan LSP tetap diketik bebas karena belum memiliki daftar. |
 | B71 | Batch pelatihan dihitung per tema dalam satu tahun anggaran: batch terbesar ditambah satu, atau 1 bila belum ada. Draf dan pelatihan yang dibatalkan ikut dihitung. |
 | B72 | Batch tetap dapat diubah manual. Bila temanya diganti, batch dihitung ulang meskipun sebelumnya sudah diubah. Bila hanya tahunnya yang berganti, batch yang sudah diubah manual dipertahankan. |
+| B73 | Hasil pencarian mitra penerima SPF dan panitia balai muncul setelah dua huruf diketik. Daftar tema dan admin utama langsung tampil saat isiannya diklik. |
 
 Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema (B71), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
 
