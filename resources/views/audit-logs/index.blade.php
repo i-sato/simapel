@@ -35,7 +35,7 @@
         <p class="table-meta">Menampilkan {{ $logs->firstItem() }} sampai {{ $logs->lastItem() }} dari {{ $logs->total() }} catatan, urut dari waktu terbaru</p>
         <div class="table-wrap">
             <table>
-                <thead><tr><th scope="col">Waktu</th><th scope="col">Pengguna</th><th scope="col">Aksi</th><th scope="col">Objek</th></tr></thead>
+                <thead><tr><th scope="col">Waktu</th><th scope="col">Pengguna</th><th scope="col">Aksi</th><th scope="col">Keterangan</th></tr></thead>
                 <tbody>
                     @foreach ($logs as $log)
                         <tr>
