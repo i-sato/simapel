@@ -63,15 +63,25 @@
             <p class="table-meta">Menampilkan {{ $trainings->firstItem() }} sampai {{ $trainings->lastItem() }} dari {{ $trainings->total() }} pelatihan, urut dari tanggal terbaru</p>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th scope="col">Pelatihan</th><th scope="col">Status</th><th scope="col">Lokasi</th><th scope="col">Tanggal pelaksanaan</th><th scope="col">Mode</th></tr></thead>
+                    <thead><tr><th scope="col">Pelatihan</th><th scope="col">Status</th><th scope="col">Kelengkapan</th><th scope="col">Lokasi</th><th scope="col">Tanggal pelaksanaan</th><th scope="col">Mode</th></tr></thead>
                     <tbody>
                         @foreach ($trainings as $training)
                             <tr>
-                                <td><a href="{{ route('executions.show', $training->execution_id) }}">{{ $training->title() }}</a></td>
+                                <td><a href="{{ route('executions.show', [$training->execution_id, 'pelatihan' => $training->id]) }}">{{ $training->title() }}</a></td>
                                 <td>
                                     <x-status-badge :status="$training->status()" />
+                                    @if ($training->nextWaveNote())<div class="muted">{{ $training->nextWaveNote() }}</div>@endif
                                     @if ($training->execution->plan_status !== \App\Domain\Execution\PlanStatus::Approved)
                                         <span class="muted">Rencana: {{ $training->execution->plan_status->label() }}</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($training->cancelled_at)
+                                        <span class="muted">Tidak dihitung</span>
+                                    @else
+                                        @php($completeness = $training->completeness())
+                                        {{ $completeness->label() }}
+                                        @if (count($completeness->missing) === 1)<div class="muted">Belum ada: {{ $completeness->missing[0] }}</div>@endif
                                     @endif
                                 </td>
                                 <td>{{ $training->execution->location }}</td>

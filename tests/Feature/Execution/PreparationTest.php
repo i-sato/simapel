@@ -90,7 +90,7 @@ final class PreparationTest extends TestCase
 
         $this->get("/executions/{$execution->id}")->assertOk()
             ->assertSeeText('Mitra: Politeknik Negeri Cilacap')->assertSeeText('Belum dibuat')->assertSeeText('Pendaftaran')->assertSeeText('4–12 Mei 2026')
-            ->assertSeeText('Pengajar Uji, Kampus Uji')->assertSeeText('Kab. Cilacap 30')->assertSee('https://contoh.test/peserta')
+            ->assertSeeText('Pengajar Uji, Kampus Uji')->assertSeeText('Kab. Cilacap 30')->assertDontSee('https://contoh.test/peserta')
             ->assertSeeText('Gedung Uji')->assertSee("/employees/{$this->employee->id}");
     }
 

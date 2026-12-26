@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\Execution\DeleteDraft;
 use App\Application\Execution\SaveExecution;
 use App\Domain\Execution\Execution;
 use App\Http\Requests\ExecutionRequest;
@@ -25,17 +26,33 @@ final class ExecutionController extends Controller
     {
         $execution->load([
             'fiscalYear', 'trainings.academy', 'trainings.waves', 'trainings.regionTargets', 'trainings.instructors', 'trainings.admins',
-            'letters.partner', 'letters.creator', 'committee',
+            'trainings.evidences', 'letters.partner', 'letters.creator', 'committee', 'evidences',
         ]);
-        $editedLetter = $request->user()?->can('manage-organization') ? $execution->letters->find($request->integer('spf')) : null;
+        // Kelengkapan tiap pelatihan membaca SPF dan bukti pelaksanaan ini.
+        $execution->trainings->each(fn (TrainingRecord $training) => $training->setRelation('execution', $execution));
+        $canManage = $request->user()?->can('manage-organization') === true;
+        $selected = $execution->trainings->find($request->integer('pelatihan')) ?? $execution->trainings->firstOrFail();
+        $editedLetter = $canManage ? $execution->letters->find($request->integer('spf')) : null;
+        $evidences = $execution->evidences->concat($selected->evidences);
 
         return view('executions.show', [
             'execution' => $execution,
             'notices' => ScheduleNotices::for($execution),
-            'returning' => $request->boolean('kembalikan'),
+            'selected' => $selected,
+            'canManage' => $canManage,
+            'canOpenDocuments' => $canManage || $selected->admins->contains('id', $request->user()?->getAuthIdentifier()),
+            'panel' => $canManage ? $this->panel($request) : null,
+            'editedEvidence' => $evidences->firstWhere('id', $request->integer('bukti')),
             'editedLetter' => $editedLetter,
             'employees' => $editedLetter === null ? collect() : EmployeeOptions::including([$editedLetter->creator_id]),
         ]);
+    }
+
+    public function destroy(Request $request, ExecutionRecord $execution, DeleteDraft $delete): RedirectResponse
+    {
+        $delete->handle((int) $request->user()?->getAuthIdentifier(), $execution->id);
+
+        return redirect()->route('trainings.index')->with('success', "Draf pelaksanaan {$execution->location} dihapus.");
     }
 
     public function create(Request $request): View
@@ -73,6 +90,16 @@ final class ExecutionController extends Controller
         $save->update((int) $request->user()?->getAuthIdentifier(), $execution->id, $request->toInput(), $request->wantsSubmission());
 
         return redirect()->route('executions.show', $execution)->with('success', $this->message($request));
+    }
+
+    /**
+     * Dialog atau panel samping yang diminta lewat alamat halaman.
+     */
+    private function panel(Request $request): ?string
+    {
+        $panel = $request->string('panel')->toString();
+
+        return in_array($panel, ['kembalikan', 'hapus', 'tambah-bukti', 'ubah-bukti', 'tidak-berlaku', 'hapus-bukti', 'silabus', 'daftar-peserta'], true) ? $panel : null;
     }
 
     private function message(ExecutionRequest $request): string

@@ -66,7 +66,7 @@ document.querySelectorAll('.password-toggle').forEach(function (button) {
     });
 });
 
-var menus = document.querySelectorAll('.topbar .menu');
+var menus = document.querySelectorAll('.menu');
 var sidebar = document.getElementById('menu-navigasi');
 var menuToggle = document.querySelector('.menu-toggle');
 
