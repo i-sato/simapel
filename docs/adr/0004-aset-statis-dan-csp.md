@@ -1,6 +1,6 @@
 # ADR 0004 — Aset statis tanpa build dan CSP ketat
 
-- Status: Diterima (4 November 2026)
+- Status: Diterima (4 November 2026); bagian tema gelap digantikan [ADR 0013](0013-tema-terang-dan-aset-lokal.md)
 
 ## Konteks
 

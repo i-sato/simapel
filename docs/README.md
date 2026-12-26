@@ -22,7 +22,7 @@
 | [proses-bisnis/analisis-referensi.md](proses-bisnis/analisis-referensi.md) | Ringkasan tiga SOP dan temuan dari aplikasi referensi |
 | [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) | **Rancangan** alur bisnis baru berbasis tanggal pelaksanaan (menunggu tinjauan) |
 | [rencana-demo.md](rencana-demo.md) | Tahap pembangunan demo |
-| [desain/prompt-stitch.md](desain/prompt-stitch.md) | **Rancangan** prompt desain antarmuka untuk Stitch |
+| [desain/prompt-stitch.md](desain/prompt-stitch.md) | Prompt desain antarmuka untuk Stitch (final) |
 | [desain/stitch/README.md](desain/stitch/README.md) | Desain antarmuka final: 72 layar hasil Stitch |
 | [agent-rules-usulan.md](agent-rules-usulan.md) | Usulan aturan tambahan untuk AI agent (menunggu keputusan) |
 | [adr/](adr/) | Catatan keputusan arsitektur (ADR) |

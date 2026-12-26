@@ -10,7 +10,7 @@ SIMAPEL adalah sistem pendukung administrasi dan pemantauan pelatihan regional B
 
 Ditetapkan pemilik proyek pada 4 November 2026.
 
-1. **Stack tetap**: Laravel 13, PHP 8.5, Blade, MySQL 8.4, CSS/JS statis di `public/`. Tanpa framework/build frontend baru. UI memakai token dan komponen `public/css/simapel.css` (tema gelap referensi).
+1. **Stack tetap**: Laravel 13, PHP 8.5, Blade, MySQL 8.4, CSS/JS statis di `public/`. Tanpa framework/build frontend baru. UI memakai token dan komponen `public/css/simapel.css` (tema terang, ADR 0013).
 2. **Clean architecture** (`docs/arsitektur.md`):
    - Domain murni, tanpa framework.
    - Application berisi use case dan port; tanpa framework, Eloquent, maupun Infrastructure.
