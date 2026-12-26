@@ -54,6 +54,7 @@ stateDiagram-v2
     Diajukan --> Ditetapkan: ditetapkan Super Admin
     Diajukan --> Dikembalikan: catatan perbaikan wajib
     Dikembalikan --> Diajukan: diajukan lagi
+    Draf --> [*]: dihapus
 ```
 
 Syarat pengajuan: wilayah, tanggal periode, dan tanggal setiap pelatihan sudah diisi. Rencana yang sedang diajukan tidak dapat diubah (B43).
@@ -70,7 +71,7 @@ Status dihitung dari tanggal hari ini (WIB) dan tidak disimpan.
 | Selesai | Hari ini setelah tanggal selesai |
 | Dibatalkan | Dibatalkan Super Admin setelah rencana ditetapkan; dapat dipulihkan |
 
-Bila gelombang masih dibuka saat pelatihan sudah dimulai, statusnya Berjalan dengan keterangan "Pendaftaran masih dibuka".
+Bila gelombang masih dibuka saat pelatihan sudah dimulai, statusnya Berjalan dengan keterangan "Pendaftaran masih dibuka". Status Akan datang disertai tanggal pembukaan berikutnya bila ada (B54).
 
 ## 6. Status SPF
 
@@ -82,7 +83,7 @@ stateDiagram-v2
     Selesai --> Terkirim
 ```
 
-Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (B44).
+Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. SPF tidak wajib; tanpa mitra penerima, tidak ada SPF yang dihitung (B50). Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (B44).
 
 ## 7. Tahun anggaran
 
@@ -93,3 +94,25 @@ stateDiagram-v2
 ```
 
 Pembuatan otomatis hanya berjalan bila tahun berjalan sudah tercatat dan tahun berikutnya belum ada.
+
+## 8. Bukti pertanggungjawaban
+
+```mermaid
+stateDiagram-v2
+    [*] --> BelumAda: disalin dari daftar bukti standar, atau ditambahkan
+    BelumAda --> Ada: tautan diisi
+    Ada --> BelumAda: tautan dikosongkan
+    BelumAda --> TidakBerlaku: alasan wajib
+    Ada --> TidakBerlaku: alasan wajib
+    TidakBerlaku --> BelumAda: diberlakukan kembali tanpa tautan
+    TidakBerlaku --> Ada: diberlakukan kembali dengan tautan
+```
+
+Status bukti dihitung dari tautan dan alasannya, tidak disimpan. Kelengkapan satu pelatihan menghitung:
+
+- SPF setiap mitra penerima, lengkap bila berstatus Terkirim;
+- silabus;
+- bukti wajib tingkat pelaksanaan dan bukti wajib pelatihan itu; dan
+- bukti "wajib setelah selesai", mulai sehari setelah tanggal selesai.
+
+Bukti opsional dan bukti yang tidak berlaku tidak dihitung. Urutan BA, SK, dan ST Peserta tidak dikunci; urutan yang terlewati hanya diberi pemberitahuan.

@@ -1,6 +1,6 @@
 # Model data (ERD dan kamus data)
 
-Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 4 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
+Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 5 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
 
 ## ERD
 
@@ -25,6 +25,9 @@ erDiagram
     trainings ||--o{ training_instructors : "diajar"
     trainings ||--o{ registration_waves : "membuka"
     trainings ||--o{ region_targets : "dibagi"
+    executions ||--o{ accountability_items : "memiliki bukti"
+    trainings |o--o{ accountability_items : "memiliki bukti"
+    accountability_templates |o--o{ accountability_items : "disalin menjadi"
 
     users {
         bigint id PK
@@ -122,6 +125,28 @@ erDiagram
         int target_participants
         int registration_quota
         timestamp cancelled_at
+    }
+    accountability_templates {
+        bigint id PK
+        varchar name
+        varchar kind
+        varchar scope "pelaksanaan | pelatihan"
+        varchar onsite_requirement
+        varchar remote_requirement
+        smallint position
+    }
+    accountability_items {
+        bigint id PK
+        bigint execution_id FK
+        bigint training_id FK "kosong bila tingkat pelaksanaan"
+        bigint standard_evidence_id FK
+        varchar kind
+        varchar name
+        varchar requirement
+        smallint position
+        varchar url
+        date document_date
+        varchar waiver_reason
     }
     audit_logs {
         bigint id PK
@@ -237,7 +262,7 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | certificate_shows_score | boolean, bawaan false | *Certificate of completion* menampilkan nilai |
 | cancelled_at | timestamp N | Terisi bila dibatalkan |
 | registration_quota | int N | Kuota pendaftar |
-| participant_list_url | varchar(500) N | Tautan https ke daftar peserta (B32) |
+| participant_list_url | varchar(500) N | Tautan https ke daftar peserta (B32, B51) |
 
 Status pelatihan dihitung dari tanggal dan tidak disimpan ([alur dan status](alur-dan-status.md#5-status-pelatihan)).
 
@@ -263,6 +288,39 @@ Tabel di bawah tidak memiliki `created_at` dan `updated_at`; perubahannya tercat
 | training_instructors | id, training_id, name varchar(150), institution varchar(150) N | Pengajar tanpa honor (B31) |
 | registration_waves | id, training_id, opens_on, closes_on, url varchar(500) N | Gelombang pendaftaran |
 | region_targets | id, training_id, area varchar(150), participants | Target per wilayah atau kabupaten/kota |
+
+### accountability_templates: daftar bukti standar
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| name | varchar(150) | Nama bukti; keunikannya diperiksa use case |
+| kind | varchar(20) | `st`, `sk`, `ba`, `katering`, `penginapan`, `laporan`, `lainnya` |
+| scope | varchar(20) | `pelaksanaan`, `pelatihan` |
+| onsite_requirement, remote_requirement | varchar(30) N | `wajib`, `wajib_setelah_selesai`, `opsional`; kosong berarti tidak dibuat pada mode itu |
+| position | smallint | Urutan tampil |
+| created_by, updated_by | FK → users (null on delete) N | |
+
+Migrasi mengisi tujuh bukti standar dari Tabel 7 [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+
+### accountability_items: bukti pertanggungjawaban
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| execution_id | FK → executions (cascade) | |
+| training_id | FK → trainings (cascade) N | Kosong bila berlaku untuk seluruh pelaksanaan |
+| standard_evidence_id | FK → accountability_templates (restrict) N | Terisi bila berasal dari daftar bukti standar |
+| kind | varchar(20), indeks | Sama dengan `accountability_templates.kind` |
+| name | varchar(150) | Nama bebas |
+| requirement | varchar(30) | `wajib`, `wajib_setelah_selesai`, `opsional` |
+| position | smallint | Urutan tampil |
+| url | varchar(500) N | Tautan https; kosong berarti belum ada |
+| document_date | date N | Tanggal dokumen |
+| waiver_reason | varchar(500) N | Terisi berarti tidak berlaku |
+| created_by, updated_by | FK → users (null on delete) N | |
+
+Status bukti dan kelengkapan dihitung, tidak disimpan ([alur dan status](alur-dan-status.md#8-bukti-pertanggungjawaban)).
 
 ### audit_logs: jejak audit (append-only)
 

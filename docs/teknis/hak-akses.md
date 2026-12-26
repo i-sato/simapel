@@ -11,7 +11,13 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Lihat daftar pelatihan dan rincian pelaksanaan, pilih tahun anggaran | ✓ | ✓ | `auth` |
 | Tambah, ubah, ajukan, tetapkan, kembalikan pelaksanaan; batalkan dan pulihkan pelatihan | Tidak | ✓ | gate `manage-organization` dan use case `SaveExecution`, `ReviewPlan` |
 | Perbarui SPF | Tidak | ✓ | gate `manage-organization` dan use case `UpdateFacilitationLetter` |
-| Buka tautan daftar peserta | Tidak | ✓ | gate `manage-organization` di halaman detail (B46) |
+| Buka tautan daftar peserta | Hanya admin utama pelatihan itu | ✓ | use case `OpenParticipantList`, dicatat di audit (B51) |
+| Lihat kelengkapan dan status bukti | ✓ | ✓ | `auth` |
+| Buka tautan bukti pertanggungjawaban | Hanya admin utama pelatihan itu | ✓ | halaman detail tidak menuliskan tautannya bagi pengguna lain |
+| Isi, tambah, hapus bukti, dan tandai tidak berlaku | Tidak | ✓ | gate `manage-organization` dan use case `ManageEvidence` |
+| Isi tautan silabus dan daftar peserta | Tidak | ✓ | gate `manage-organization` dan use case `UpdateTrainingLink` |
+| Hapus draf pelaksanaan | Tidak | ✓ | gate `manage-organization` dan use case `DeleteDraft` (B52) |
+| Kelola daftar bukti standar | Tidak | ✓ | gate `manage-organization` dan use case `ManageStandardEvidence` |
 | Lihat detail dan kepanitiaan pegawai | Tidak | ✓ | gate `manage-organization` |
 | Kelola tahun anggaran dan akademi | Tidak | ✓ | gate `manage-organization` dan use case `CreateFiscalYear`, `UpdateFiscalYear`, `ManageAcademies` |
 | Baca log audit | Tidak | ✓ | gate `manage-organization` |

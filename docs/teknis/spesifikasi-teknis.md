@@ -1,6 +1,6 @@
 # Spesifikasi teknis SIMAPEL
 
-Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 4 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
+Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 5 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
 
 | Topik | Dokumen |
 |---|---|
@@ -18,7 +18,7 @@ Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya m
 
 SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung administrasi dan pemantauan pelatihan regional BLSDM Komdigi Yogyakarta untuk wilayah kerja DIY, Jawa Tengah, dan Bali. SIMAPEL **tidak menggantikan** DTS/Digitalent pusat; pendaftaran peserta tetap berlangsung di Digitalent.
 
-**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, log audit, serta dasbor persiapan.
+**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, bukti pertanggungjawaban dan daftar bukti standar, log audit, serta dasbor persiapan.
 
 **Sedang dibangun ulang:** pertanggungjawaban, hasil, dan capaian PK ([rencana demo](../rencana-demo.md)).
 
@@ -125,8 +125,9 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Pelaksanaan | Minimal satu pelatihan, maksimal 30 per formulir; tahun anggaran mengikuti tanggal mulai; irisan di lokasi yang sama harus dipilih gabung atau pisah | ADR 0014 |
 | Pelatihan | Akademi aktif dari tahun anggaran yang sama; tanggal di luar periode hanya diberi pemberitahuan; silabus berupa tautan https | [alur-dan-status.md](alur-dan-status.md) |
 | Pendaftaran dan persiapan | Gelombang boleh melewati tanggal mulai; satu SPF per mitra; tempat dan penyedia hanya untuk luring; petugas dipilih dari pegawai aktif; semua tautan wajib https | [alur-dan-status.md](alur-dan-status.md#6-status-spf) |
+| Pertanggungjawaban | Bukti disalin dari daftar bukti standar sesuai mode; kelengkapan menyebut nama bukti yang kurang; SPF dihitung hanya bila ada mitra penerima | [alur-dan-status.md](alur-dan-status.md#8-bukti-pertanggungjawaban) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B49) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B54) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
@@ -148,6 +149,12 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | POST | `/executions/{execution}/submit`, `/approve`, `/return` | `executions.submit`, `.approve`, `.return` | gate `manage-organization` |
 | POST | `/executions/{execution}/trainings/{training}/cancel`, `/restore` | `executions.trainings.*` | gate `manage-organization` |
 | PUT | `/executions/{execution}/letters/{letter}` | `executions.letters.update` | gate `manage-organization` |
+| DELETE | `/executions/{execution}` | `executions.destroy` | gate `manage-organization` |
+| PUT | `/executions/{execution}/trainings/{training}/links/{link}` (`silabus`, `daftar-peserta`) | `executions.trainings.links.update` | gate `manage-organization` |
+| GET | `/executions/{execution}/trainings/{training}/participant-list` | `executions.trainings.participant-list` | Super Admin dan admin utama pelatihan itu (use case) |
+| POST | `/executions/{execution}/evidences` | `evidences.store` | gate `manage-organization` |
+| PUT/POST/DELETE | `/evidences/{evidence}…` (ubah, tidak berlaku, berlakukan kembali, hapus) | `evidences.*` | gate `manage-organization` |
+| GET/POST/PUT | `/standard-evidences…` | `standard-evidences.*` | gate `manage-organization` |
 | GET/POST/PUT | `/fiscal-years…` (daftar, tambah, ubah, aktifkan, tambah akademi) | `fiscal-years.*`, `academies.store` | gate `manage-organization` |
 | PUT/POST/DELETE | `/academies/{academy}…` (ubah, aktif/nonaktif, hapus) | `academies.*` | gate `manage-organization` |
 | GET | `/audit-logs` | `audit-logs.index` | gate `manage-organization` |
@@ -187,7 +194,12 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 | `execution.created`, `execution.updated` | Pelaksanaan ditambahkan, diubah, atau ditambah pelatihannya |
 | `execution.plan_submitted`, `execution.plan_approved`, `execution.plan_returned` | Rencana diajukan, ditetapkan, dikembalikan |
 | `facilitation_letter.updated` | SPF satu mitra diperbarui |
+| `execution.deleted` | Draf pelaksanaan dihapus |
 | `training.cancelled`, `training.restored` | Pelatihan dibatalkan, dipulihkan |
+| `training.link_updated` | Tautan silabus atau daftar peserta diubah |
+| `training.participant_list_opened` | Daftar peserta dibuka lewat SIMAPEL |
+| `evidence.added`, `evidence.updated`, `evidence.waived`, `evidence.restored`, `evidence.deleted` | Bukti ditambahkan, diubah, ditandai tidak berlaku, diberlakukan kembali, dihapus |
+| `standard_evidence.created`, `standard_evidence.updated` | Daftar bukti standar |
 
 ## 10. Kebutuhan non-fungsional
 
@@ -203,10 +215,10 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 
 | Pemeriksaan | Ketentuan dan hasil 26 Desember 2026 |
 |---|---|
-| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 279 tes lulus |
-| Coverage baris | ≥ 80% wajib (98,88%) |
+| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 309 tes lulus |
+| Coverage baris | ≥ 80% wajib (99,07%) |
 | Larastan level 8, Pint | Bersih |
-| Playwright di Docker, semua area | 67 uji lulus |
+| Playwright di Docker, semua area | 71 uji lulus |
 | Audit dependensi (`composer audit`, `npm audit`) | Tanpa kerentanan |
 | Pemindaian rahasia (gitleaks) | Di CI |
 
