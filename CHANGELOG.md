@@ -21,6 +21,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Dasbor dan kalender mengelompokkan pelaksanaan di lokasi yang sama, menyebut nama pelatihan pada masa pendaftaran, dan bergeser antarperiode tanpa memuat ulang halaman ([docs/perubahan/0035-kelompok-kalender.md](docs/perubahan/0035-kelompok-kalender.md)).
 - Di formulir pelaksanaan, batch otomatis dihitung per tema dan level, pencarian mitra dan panitia dimulai setelah dua huruf, dan kalender dimulai dari hari Minggu ([docs/perubahan/0034-formulir-pelaksanaan.md](docs/perubahan/0034-formulir-pelaksanaan.md)).
 - Isian NIP saat menambah pegawai, mengubah pegawai, dan masuk hanya menerima angka. Setiap isian kata sandi memiliki tombol tampilkan ([docs/perubahan/0031-isian-nip-angka.md](docs/perubahan/0031-isian-nip-angka.md)).
 - Kriteria *onboarding* dicatat per akademi, menggantikan batas per tahun anggaran ([docs/perubahan/0030-kriteria-onboarding-akademi.md](docs/perubahan/0030-kriteria-onboarding-akademi.md)).

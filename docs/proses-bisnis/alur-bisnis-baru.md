@@ -105,6 +105,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B73 | Hasil pencarian mitra penerima SPF dan panitia balai muncul setelah dua huruf diketik. Daftar tema dan admin utama langsung tampil saat isiannya diklik. |
 | B74 | Batch dihitung per tema **dan level** dalam satu tahun anggaran. Bila tema atau levelnya diganti, batch dihitung ulang meskipun sebelumnya sudah diubah manual. |
 | B75 | Kalender pemilih tanggal di formulir pelaksanaan dimulai dari hari Minggu. |
+| B76 | Pelaksanaan di lokasi yang sama dengan periode beririsan dikelompokkan otomatis di dasbor dan kalender, hanya untuk tampilan. Bila mitra atau panitianya berbeda, pelaksanaannya dicatat terpisah karena panitia, ST Panitia, dan katering mengikuti mitra; yang dapat dipakai bersama hanya penginapan dan transportasi. Rincian transportasi belum dicatat. |
+| B77 | Masa pendaftaran di linimasa kalender menyebut akademi dan tema pelatihannya. |
 
 Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema dan level (B74), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
 
@@ -294,7 +296,7 @@ Alur pengisian tanggal (Usulan, berdasarkan B1, B2, dan B34):
 
 1. Pengguna mengisi lokasi dan tanggal periode.
 2. SIMAPEL menampilkan pelaksanaan lain yang tanggalnya beririsan, dengan lokasi yang sama di urutan teratas.
-3. Bila lokasinya sama, pengguna memilih **Gabung ke pelaksanaan ini** atau **Buat pelaksanaan terpisah**.
+3. Bila lokasinya sama, pengguna memilih **Tambahkan pelatihan ke pelaksanaan ini** bila mitra dan panitianya sama, atau **Buat pelaksanaan terpisah** bila berbeda (B76).
 4. Pengguna mengisi tanggal pendaftaran dan tanggal pelaksanaan pada setiap pelatihan.
 5. Bila tanggal pelaksanaan berada di luar periode, SIMAPEL menampilkan pemberitahuan dan tetap menyimpannya.
 
@@ -453,7 +455,7 @@ Target diisi manual per tahun anggaran (B10). Satu tahun dapat memiliki beberapa
 | Satuan | **Jumlah** (misalnya orang) atau **persentase** |
 | Target | Angka sesuai satuan |
 | Realisasi | Diisi manual (B13) |
-| Tanggal data | Tanggal posisi realisasi yang diisi |
+| Tanggal data | Realisasi yang diisi dihitung sampai tanggal ini |
 
 **Tabel 10** Cara Menghitung
 
