@@ -1,14 +1,14 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau tujuh hasil Stitch
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau delapan hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R14 di bagian [Koreksi Hasil Ketujuh](#koreksi-hasil-ketujuh).
+Untuk **proyek Stitch yang sudah ada**, kirim R15 di bagian [Koreksi Hasil Kedelapan](#koreksi-hasil-kedelapan).
 
 Untuk **proyek Stitch baru**:
 
@@ -61,7 +61,7 @@ Navigasi kiri, dikelompokkan:
 - Kerja harian: Dasbor, Kalender pelaksanaan, Pelatihan
 - Capaian: Hasil peserta, Target PK
 - Data: Mitra dan lokasi, Pegawai
-Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026), lonceng "Perlu tindakan", dan menu akun di kanan. Lonceng berupa tombol ikon dengan jumlah tindakan (12 pada 4 Mei 2026) berwarna #854d0e di atas #fef3c7, tanpa merah. Bila tidak ada tindakan, angkanya tidak tampil. Saat dibuka, pemilih tahun anggaran memuat daftar tahun dan tautan "Kelola tahun anggaran" di bagian bawahnya. Judul halaman berada di area isi, di bawah topbar.
+Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026), lonceng "Perlu tindakan", dan menu akun di kanan. Lonceng berupa tombol ikon dengan jumlah tindakan (9 pada 4 Mei 2026) berwarna #854d0e di atas #fef3c7, tanpa merah. Bila tidak ada tindakan, angkanya tidak tampil. Saat dibuka, pemilih tahun anggaran memuat daftar tahun dan tautan "Kelola tahun anggaran" di bagian bawahnya. Judul halaman berada di area isi, di bawah topbar.
 
 Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
 
@@ -116,7 +116,7 @@ Susunan varian A dari atas:
    - "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini"
    - "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini"
    - "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026"
-   Di bawah daftar ada tautan "Lihat semua tindakan (12)", yang membuka panel lonceng. Setelah itu baris penyaring.
+   Di bawah daftar ada tautan "Lihat semua tindakan (9)", yang membuka panel lonceng. Setelah itu baris penyaring.
 
 2. "Pelaksanaan minggu ini", selebar halaman. Linimasa Senin 4 Mei sampai Minggu 10 Mei, baris dikelompokkan per lokasi, dengan tombol sebelumnya, berikutnya, dan pilihan Minggu atau Bulan.
    - Kab. Jepara: "GTA · VD" tepat empat kolom (Senin sampai Kamis); "KDD · PDAI" dan "KDD · Affiliate marketing" masing-masing tepat satu kolom (Senin).
@@ -137,7 +137,7 @@ Susunan varian A dari atas:
 
 Varian B: baris GTA · VD terpilih. Panel samping selebar 400px muncul di atas halaman yang diredupkan, dengan judul "GTA · VD", "Kab. Jepara, 4–7 Mei 2026", dan "5 dari 8 lengkap". Isi daftarnya sama persis dengan layar Detail pelaksanaan: SPF Terkirim, ST Panitia Ada, Bukti katering Ada, Bukti penginapan Belum ada, Silabus Ada, BA Peserta Ada, SK Peserta Belum ada, ST Peserta Belum ada, lalu Laporan "Diisi setelah pelatihan selesai". Bukti yang belum ada punya aksi "Isi tautan". Di bawah panel ada tombol "Buka detail pelaksanaan".
 
-Varian C dan D hanya menampilkan "Perlu tindakan" dan "Pendaftaran berlangsung". "Perlu tindakan" berisi tiga baris "BA, SK, dan ST Peserta belum ada" dengan aksi "Lengkapi bukti": GTA · VD dan KDD · PDAI di Kab. Jepara, lalu DTA · Computer Operator Technician dengan label "Perlu dilengkapi" dan "Dimulai 27 April 2026". Jumlah tindakan pada lonceng dan tautan: 5 untuk varian C, 11 untuk varian D. Label di bawah ini untuk dua baris Kab. Jepara.
+Varian C dan D hanya menampilkan "Perlu tindakan" dan "Pendaftaran berlangsung". "Perlu tindakan" berisi tiga baris "BA, SK, dan ST Peserta belum ada" dengan aksi "Lengkapi bukti": GTA · VD dan KDD · PDAI di Kab. Jepara, lalu DTA · Computer Operator Technician dengan label "Perlu dilengkapi" dan "Dimulai 27 April 2026". Jumlah tindakan pada lonceng dan tautan: 5 untuk varian C, 8 untuk varian D. Label di bawah ini untuk dua baris Kab. Jepara.
 - Varian C, Rabu 29 April 2026: label "Perlu disiapkan". GTA · VD: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 3 Mei 2026." KDD · PDAI: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 1 Mei 2026." Pendaftaran berlangsung: KDD · PDAI "Tutup 1 Mei 2026, 2 hari lagi", GTA · VD "Tutup 3 Mei 2026, 4 hari lagi".
 - Varian D, Jumat 1 Mei 2026: label "Prioritas", keterangan "1 hari kerja lagi", dan pendaftaran KDD · PDAI "tutup hari ini". Pendaftaran berlangsung: KDD · PDAI "Tutup hari ini", GTA · VD "Tutup 3 Mei 2026, 2 hari lagi".
 ```
@@ -362,61 +362,58 @@ Buat keadaan berikut dengan gaya yang sama:
 ## Prompt 13: Panel Perlu Tindakan
 
 ```text
-Buat panel yang terbuka dari lonceng di topbar, dengan gaya dan data contoh yang sama. Lebarnya 400px di kanan, di atas Dasbor yang diredupkan. Judul "Perlu tindakan", keterangan "12 tindakan, TA 2026", dan tombol tutup. Isinya dikelompokkan dan dapat digulir; setiap baris memuat nama pelatihan, lokasi, masalah, dan satu aksi:
+Buat panel yang terbuka dari lonceng di topbar, dengan gaya dan data contoh yang sama. Lebarnya 400px di kanan, di atas Dasbor yang diredupkan. Judul "Perlu tindakan", keterangan "9 tindakan, TA 2026", dan tombol tutup. Isinya dikelompokkan dan dapat digulir; setiap baris memuat nama pelatihan, lokasi, masalah, dan satu aksi:
 - "BA, SK, dan ST Peserta" (4), aksi "Lengkapi bukti": GTA · VD (SK dan ST, "Dimulai hari ini"), KDD · PDAI (BA, SK, dan ST, "Dimulai hari ini"), DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (BA, SK, dan ST, "Dimulai 27 April 2026"). Semuanya berlabel "Perlu dilengkapi".
 - "SPF" (1), aksi "Perbarui SPF": SMK Negeri 3 Semarang, "SPF belum terkirim".
-- "Bukti lain" (4), aksi "Lengkapi bukti": Kab. Jepara "Bukti penginapan belum ada"; GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY "Laporan belum ada".
+- "Bukti lain" (1), aksi "Lengkapi bukti": Kab. Jepara, seluruh pelaksanaan, "Bukti penginapan belum ada". Laporan belum tampil karena hasil pelatihannya belum diisi.
 - "Hasil peserta" (3), aksi "Isi hasil": GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY "Hasil peserta belum diisi".
 
 Jangan menambahkan "Tandai sudah dibaca", waktu kirim, atau tab. Panel dapat ditutup dengan Escape, dan fokus kembali ke lonceng.
 
-Buat dua varian: panel kosong di atas Dasbor keadaan kosong, dengan lonceng tanpa angka dan teks "Tidak ada yang perlu ditindaklanjuti."; dan versi ponsel 390px sebagai halaman penuh dengan tombol "Tutup".
+Buat dua varian keadaan uji:
+- Setelah hasil GTA · PAIP diisi: "Tautan laporan pelatihan belum diisi", GTA · PAIP, BKD DIY, aksi "Isi tautan", masuk ke "Bukti lain" (2), dan "Hasil peserta" menjadi (2). Jumlahnya tetap 9.
+- Rabu, 29 April 2026, 8 tindakan: "Rencana" (1), "Rencana menunggu penetapan", Kab. Jepara, aksi "Tinjau rencana"; "BA, SK, dan ST Peserta" (4); "SPF" (1); dan "Bukti lain" (2), yaitu "ST Panitia belum ada" untuk Kab. Jepara dan "Silabus belum ada" untuk GTA · VD, keduanya "Perlu disiapkan" dengan keterangan "3 hari kerja lagi".
+
+Buat dua varian lain: panel kosong di atas Dasbor keadaan kosong, dengan lonceng tanpa angka dan teks "Tidak ada yang perlu ditindaklanjuti."; dan versi ponsel 390px sebagai halaman penuh dengan tombol "Tutup".
 ```
 
-## Koreksi Hasil Ketujuh
+## Koreksi Hasil Kedelapan
 
-Koreksi sampai R13 sudah diterapkan dan tersimpan di riwayat Git. Kirim R14 saja. Prompt 0 tidak perlu ditempel lagi.
+Koreksi sampai R14 sudah diterapkan dan tersimpan di riwayat Git. Kirim R15 saja. Prompt 0 tidak perlu ditempel lagi.
 
-### R14: Lonceng dan Urutan Dasbor
+### R15: Isi Lonceng
 
 ```text
-Tambahkan lonceng "Perlu tindakan" di topbar dan susun ulang Dasbor. Ubah hanya layar yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
+Perbaiki isi lonceng "Perlu tindakan". Ubah hanya bagian yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
 
-Lonceng:
-- Tombol ikon lonceng di topbar, di antara pemilih tahun anggaran dan menu Super Admin. Ukuran minimal 44px, ikon putih, dan nama untuk pembaca layar "Perlu tindakan, 12 tindakan".
-- Jumlah tindakan tertulis di sudut ikon, berwarna #854d0e di atas #fef3c7. Jangan memakai merah, titik tanpa angka, atau animasi. Bila tidak ada tindakan, angkanya tidak tampil.
+Aturan yang berubah: laporan baru diminta setelah hasil peserta diisi. Karena hasil GTA · PAIP, GTA · AICC, dan GTA · FPDM belum diisi, laporannya belum tampil di daftar.
 
-Ubah empat layar ini:
+Ubah layar ini:
 
-1. Dasbor, Senin, 4 Mei 2026. Lonceng berisi angka 12. Urutan bagian dari atas:
-   a. "Perlu tindakan", hanya tiga baris: GTA · VD, KDD · PDAI, dan DTA · Computer Operator Technician, dengan isi yang sama seperti sekarang. Di bawahnya tautan "Lihat semua tindakan (12)", yang membuka panel lonceng.
-   b. Baris penyaring.
-   c. "Pelaksanaan minggu ini".
-   d. "Pendaftaran berlangsung".
-   e. "Sedang berjalan" dan "Capaian PK 2026".
-   f. "Pelatihan selesai".
-   Isi bagian b sampai f tidak berubah.
+1. Dasbor dan Dasbor ponsel, 4 Mei 2026: angka lonceng menjadi 9, dan tautannya "Lihat semua tindakan (9)". Tiga baris tindakan tidak berubah.
 
-2. Dasbor ponsel, lebar 390px: urutan dan isi "Perlu tindakan" sama dengan nomor 1. Lonceng berada di antara nama SIMAPEL dan pemilih tahun anggaran. Topbar tetap satu baris tanpa geser mendatar.
+2. Dasbor Jumat, 1 Mei 2026: angka lonceng menjadi 8, dan tautannya "Lihat semua tindakan (8)".
 
-3. Dasbor Rabu, 29 April 2026. Lonceng berisi angka 5. "Perlu tindakan" berisi tiga baris: dua baris Kab. Jepara yang sudah ada, lalu "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti". Tautannya "Lihat semua tindakan (5)". "Pendaftaran berlangsung" tidak berubah.
+3. "Perlu tindakan (Panel terbuka)" dan "Perlu tindakan (Ponsel)":
+   - Keterangan di bawah judul menjadi "9 tindakan, TA 2026". Angka lonceng dan tautan di halaman belakangnya juga 9.
+   - Kelompok "Bukti lain" menjadi (1), hanya berisi "Bukti penginapan belum ada" dengan keterangan "Kab. Jepara, seluruh pelaksanaan". Hapus "GTA · VD" dari baris itu, dan hapus tiga baris "Laporan belum ada".
+   - Kelompok lain tidak berubah.
+   Terapkan juga pada panel yang tersembunyi di layar Dasbor.
 
-4. Dasbor Jumat, 1 Mei 2026. Lonceng berisi angka 11. Tambahkan baris ketiga yang sama seperti nomor 3. Tautannya "Lihat semua tindakan (11)". "Pendaftaran berlangsung" tidak berubah.
+Nama untuk pembaca layar pada lonceng mengikuti angka barunya.
 
-Buat tiga layar baru:
+Buat dua varian panel desktop. Keduanya memakai keadaan uji untuk memeriksa jenis tindakan lain:
 
-5. "Perlu tindakan (Panel terbuka)". Dasarnya Dasbor nomor 1. Panel samping selebar 400px di kanan, di atas halaman yang diredupkan, dengan judul "Perlu tindakan", keterangan "12 tindakan, TA 2026", dan tombol tutup. Isinya dikelompokkan, dan daftarnya dapat digulir:
-   - "BA, SK, dan ST Peserta" (4): GTA · VD, "SK dan ST Peserta belum ada", "Dimulai hari ini". KDD · PDAI, "BA, SK, dan ST Peserta belum ada", "Dimulai hari ini". DTA · Computer Operator Technician dan DTA · Junior Graphic Designer, masing-masing "BA, SK, dan ST Peserta belum ada", "Dimulai 27 April 2026". Semuanya berlabel "Perlu dilengkapi" dengan aksi "Lengkapi bukti".
-   - "SPF" (1): SMK Negeri 3 Semarang, "SPF belum terkirim", aksi "Perbarui SPF".
-   - "Bukti lain" (4): Kab. Jepara, "Bukti penginapan belum ada". GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY, masing-masing "Laporan belum ada". Aksi "Lengkapi bukti".
-   - "Hasil peserta" (3): GTA · PAIP, GTA · AICC, dan GTA · FPDM di BKD DIY, masing-masing "Hasil peserta belum diisi", aksi "Isi hasil".
-   Setiap baris memuat nama pelatihan dan lokasinya. Jangan menambahkan "Tandai sudah dibaca", waktu kirim, atau tab.
+4. "Perlu tindakan (Laporan)", 4 Mei 2026, setelah hasil GTA · PAIP diisi. Keterangannya "9 tindakan, TA 2026". Isinya sama seperti nomor 3, kecuali:
+   - "Bukti lain" (2): Bukti penginapan Kab. Jepara, lalu "Tautan laporan pelatihan belum diisi", GTA · PAIP, BKD DIY, aksi "Isi tautan".
+   - "Hasil peserta" (2): GTA · AICC dan GTA · FPDM.
 
-6. "Perlu tindakan (Panel kosong)". Dasarnya Dasbor keadaan kosong. Lonceng tanpa angka. Isi panel: "Tidak ada yang perlu ditindaklanjuti." Jangan memakai ikon besar atau penanda "Data contoh".
-
-7. "Perlu tindakan (Ponsel)". Lebar 390px, satu halaman penuh dengan judul "Perlu tindakan", isi yang sama seperti nomor 5, dan tombol "Tutup".
-
-Panel dapat ditutup dengan Escape, dan fokus kembali ke lonceng.
+5. "Perlu tindakan (Persiapan)", Rabu, 29 April 2026, dengan rencana Kab. Jepara belum ditetapkan. Keterangannya "8 tindakan, TA 2026". Urutan kelompok:
+   - "Rencana" (1): "Rencana menunggu penetapan", Kab. Jepara, aksi "Tinjau rencana".
+   - "BA, SK, dan ST Peserta" (4): GTA · VD dan KDD · PDAI di Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi", label "Perlu disiapkan". DTA · Computer Operator Technician dan DTA · Junior Graphic Designer di SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi". Aksi "Lengkapi bukti".
+   - "SPF" (1): "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF".
+   - "Bukti lain" (2): "ST Panitia belum ada", Kab. Jepara, seluruh pelaksanaan, dan "Silabus belum ada", GTA · VD, Kab. Jepara. Keduanya "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi", label "Perlu disiapkan", aksi "Lengkapi bukti".
+   Halaman di belakang panel cukup diredupkan. Angka loncengnya 8.
 ```
 
 ## Prompt Perbaikan Umum
@@ -449,6 +446,7 @@ Alur bisnis:
 - [ ] Tanggal periode, tanggal pendaftaran, dan tanggal pelaksanaan memakai label masing-masing.
 - [ ] Peringatan BA, SK, dan ST Peserta tampil sejak H-3 hari kerja dan menyebut bukti yang belum ada.
 - [ ] Jumlah pada lonceng sama dengan isi panelnya, dan tindakan hilang setelah diselesaikan, bukan setelah dibaca.
+- [ ] Laporan diminta setelah hasil peserta diisi, dan ST Panitia serta silabus diingatkan sejak H-3 hari kerja.
 - [ ] Kalender minggu ini terlihat tepat di bawah tiga tindakan teratas dan penyaring.
 - [ ] Pendaftaran berlangsung menampilkan tanggal tutup dan sisa hari, dan punya keadaan kosong.
 - [ ] Panjang batang linimasa sesuai dengan jumlah hari pelatihan.

@@ -68,6 +68,10 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B36 | BA, SK, dan ST Peserta yang belum ada diperingatkan mulai tiga hari kerja sebelum pelatihan (H-3). Ini pengingat internal, bukan tenggat SOP. |
 | B37 | Tahun anggaran manual dibuat lewat panel "Tambah tahun anggaran". Layarnya dibuka dari menu akun atau tautan "Kelola tahun anggaran" di pemilih tahun anggaran. |
 | B38 | Daftar lengkap tindakan dibuka dari lonceng di topbar, di semua halaman. Dasbor hanya menampilkan tiga tindakan teratas, lalu kalender minggu ini. |
+| B39 | Acuan waktu dari SOP ditunda dan belum dipakai untuk peringatan. Rancangan saat ini mengikuti berkas jadwal dan keputusan pemilik proyek. |
+| B40 | Tautan laporan pelatihan diminta setelah hasil peserta diisi. Peringatan tutup buku (B24) tetap berlaku. |
+| B41 | ST Panitia dan silabus yang belum ada diperingatkan mulai H-3 hari kerja, sama seperti BA, SK, dan ST Peserta. |
+| B42 | Rencana yang diajukan atau dikembalikan tampil sebagai tindakan. SPF tampil sejak rencana ditetapkan sampai terkirim. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -357,7 +361,7 @@ Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, peny
 - BA, SK, dan ST Peserta yang belum ada diperingatkan di dasbor sebelum pelatihan dimulai, sesuai Tabel 17 (B36). Peringatan tidak menghalangi pelatihan atau pengisian data.
 - Tautan harus memakai `https`. SIMAPEL tidak memeriksa isi berkas, jadi "Ada" berarti tautannya terisi.
 
-**Tabel 17** Peringatan BA, SK, dan ST Peserta
+**Tabel 17** Peringatan BA, SK, dan ST Peserta, ST Panitia, serta Silabus
 
 | Waktu | Label | Keterangan waktu |
 |---|---|---|
@@ -367,7 +371,7 @@ Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, peny
 
 Ketentuan Tabel 17 (Usulan, kecuali awal H-3):
 
-- acuannya tanggal pelaksanaan pelatihan, bukan tanggal periode;
+- acuannya tanggal pelaksanaan pelatihan, bukan tanggal periode; untuk ST Panitia, dipakai pelatihan yang paling awal dimulai dalam pelaksanaan itu;
 - satu pelatihan tampil dalam satu baris yang menyebut bukti yang belum ada, misalnya "SK dan ST Peserta belum ada";
 - urutannya Prioritas, Perlu disiapkan, lalu Perlu dilengkapi dari yang paling baru dimulai, agar pelatihan yang akan datang tidak tertutup oleh yang sudah lama berjalan;
 - bila pendaftaran masih berlangsung, tanggal tutupnya ikut ditampilkan, karena BA wajar belum ada;
@@ -441,7 +445,7 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 
 | Bagian | Isi | Saat diklik |
 |---|---|---|
-| Perlu tindakan | Tiga tindakan teratas dan jumlah seluruhnya; daftar lengkap di panel lonceng (B38). Jenisnya: BA, SK, dan ST Peserta belum ada (B36), SPF belum terkirim, bukti lain yang kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
+| Perlu tindakan | Tiga tindakan teratas dan jumlah seluruhnya; daftar lengkap di panel lonceng (B38). Jenisnya: rencana menunggu penetapan atau dikembalikan, SPF belum terkirim (B42), BA, SK, dan ST Peserta belum ada (B36), bukti lain yang kurang (B40, B41), hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
 | Pendaftaran berlangsung (B35) | Pelatihan, lokasi, tanggal tutup, sisa hari; diurutkan dari yang paling dekat tutup | Membuka pelatihan |
 | Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
 | Sedang berjalan | Tema, akademi, tanggal pelaksanaan, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
@@ -454,8 +458,10 @@ Susunan dasbor dari atas: Perlu tindakan, penyaring, Pelaksanaan sesuai periode,
 
 Ketentuan panel lonceng (B38; rinciannya Usulan):
 
-- isinya mengikuti tahun anggaran yang dipilih dan dikelompokkan menjadi BA, SK, dan ST Peserta, SPF, bukti lain, serta hasil peserta;
-- bukti lain tampil sejak pelatihan dimulai, sedangkan laporan dan hasil peserta tampil setelah pelatihan selesai;
+- isinya mengikuti tahun anggaran yang dipilih dan dikelompokkan menjadi rencana, BA, SK, dan ST Peserta, SPF, bukti lain, serta hasil peserta;
+- pada dasbor, urutannya label Prioritas, rencana, Perlu disiapkan, Perlu dilengkapi, SPF, bukti lain, lalu hasil peserta;
+- ST Panitia dan silabus tampil sejak H-3 (B41), sedangkan bukti katering, bukti penginapan, dan bukti wajib tambahan tampil sejak pelatihan dimulai;
+- hasil peserta tampil setelah pelatihan selesai, dan laporan tampil setelah hasilnya diisi dengan teks "Tautan laporan pelatihan belum diisi" (B40);
 - bukti tingkat pelaksanaan dan SPF tampil satu kali per pelaksanaan, bukan per pelatihan;
 - tindakan hilang setelah datanya dilengkapi, bukan setelah dibaca; dan
 - jumlahnya dihitung saat halaman dibuka, tanpa email atau pesan.
