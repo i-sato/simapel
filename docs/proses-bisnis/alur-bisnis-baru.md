@@ -57,6 +57,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B25 | Peringatan bukti menjelang tutup buku tampil mulai 1 Desember. |
 | B26 | Riwayat kepanitiaan pegawai dilihat dari detail pegawai sesuai tahun anggaran yang dipilih. Nama panitia di detail pelaksanaan dapat diklik menuju detail itu. |
 | B27 | Peringatan jadwal panitia belum dibuat. Kebutuhannya dicatat sebagai masukan di bagian 4.3. |
+| B28 | Daftar yang disalin otomatis ke setiap pelaksanaan dan pelatihan dinamai "Daftar bukti standar". Di antarmuka, isinya disebut "bukti", bukan "objek". |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -74,7 +75,7 @@ flowchart TD
     L["Pelatihan: akademi, tema, level, tanggal"]
     G["Gelombang pendaftaran"]
     W["Kuota per wilayah"]
-    A["Objek pertanggungjawaban dan tautan"]
+    A["Bukti pertanggungjawaban dan tautan"]
     H["Hasil peserta: jumlah L dan P"]
     P --> SPF
     P --> LOG
@@ -184,7 +185,7 @@ Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode di
 | Rencana | Draf → Diajukan → Ditetapkan; Dikembalikan | Diisi pengguna (Usulan) |
 | Pelatihan | Akan datang → Pendaftaran → Berjalan → Selesai; Dibatalkan | Otomatis dari tanggal, kecuali Dibatalkan (Usulan) |
 | SPF | Belum dibuat → Draft → Selesai → Terkirim | Diisi pengguna, sesuai pilihan pada berkas TA 2026 |
-| Objek pertanggungjawaban | Belum ada, Ada, Tidak berlaku | Mengikuti isian tautan (Usulan) |
+| Bukti pertanggungjawaban | Belum ada, Ada, Tidak berlaku | Mengikuti isian tautan (Usulan) |
 
 Bila pendaftaran masih terbuka saat pelatihan sudah dimulai, statusnya **Berjalan** dengan keterangan "pendaftaran masih dibuka".
 
@@ -218,22 +219,22 @@ Ketentuan pengisian (Usulan):
 
 ## 6. Pertanggungjawaban
 
-Kelengkapan ditampilkan saat pengguna mengeklik pelatihan yang berjalan. Sesuai B14, isinya adalah daftar objek bebas: pengguna menambahkan nama objek dan tautan buktinya.
+Kelengkapan ditampilkan saat pengguna mengeklik pelatihan yang berjalan. Sesuai B14, isinya adalah daftar bukti bernama bebas: pengguna menambahkan nama bukti dan tautannya.
 
-### 6.1 Objek Bebas dengan Daftar Bawaan
+### 6.1 Bukti Bernama Bebas dan Daftar Bukti Standar
 
-Objek yang sepenuhnya bebas memiliki dua kelemahan. SIMAPEL tidak dapat mengetahui bukti yang **belum** dibuat, sehingga pelatihan dengan satu objek akan terbaca 100% lengkap. Selain itu, "ST Panitia", "Surtug panitia", dan "Surat Tugas Panitia" akan terhitung sebagai tiga hal berbeda.
+Bukti yang sepenuhnya bebas memiliki dua kelemahan. SIMAPEL tidak dapat mengetahui bukti yang **belum** dibuat, sehingga pelatihan dengan satu bukti akan terbaca 100% lengkap. Selain itu, "ST Panitia", "Surtug panitia", dan "Surat Tugas Panitia" akan terhitung sebagai tiga hal berbeda.
 
-Karena itu, rancangan ini menambahkan daftar bawaan (Usulan):
+Karena itu, rancangan ini menambahkan daftar bukti standar (B28):
 
-1. Saat pelaksanaan atau pelatihan dibuat, SIMAPEL menyalin objek bawaan yang sesuai dengan modenya.
-2. Pengguna mengisi tautan, mengganti nama objek, atau menambah objek sendiri.
-3. Setiap objek memiliki **jenis** dari pilihan tetap, sedangkan **namanya** bebas. Rekap memakai jenis.
-4. Kelengkapan dihitung dari objek wajib. Objek tambahan bersifat opsional, kecuali ditandai wajib.
+1. Saat pelaksanaan atau pelatihan dibuat, SIMAPEL menyalin bukti standar yang sesuai dengan modenya.
+2. Pengguna mengisi tautan, mengganti nama bukti, atau menambah bukti sendiri.
+3. Setiap bukti memiliki **jenis** dari pilihan tetap, sedangkan **namanya** bebas. Rekap memakai jenis.
+4. Kelengkapan dihitung dari bukti wajib. Bukti tambahan bersifat opsional, kecuali ditandai wajib.
 
-**Tabel 7** Daftar Objek Bawaan (Usulan)
+**Tabel 7** Daftar Bukti Standar (Usulan)
 
-| Nama objek bawaan | Jenis | Berlaku untuk | Luring | Daring atau mandiri |
+| Nama bukti standar | Jenis | Berlaku untuk | Luring | Daring atau mandiri |
 |---|---|---|---|---|
 | ST Panitia | ST | Pelaksanaan | Wajib | Wajib |
 | Bukti katering | Katering | Pelaksanaan | Wajib | Tidak dibuat |
@@ -247,11 +248,11 @@ BA, SK, dan ST Peserta berlaku untuk semua akademi (B15) dan selalu ditampilkan 
 
 Pada ringkasan SOP, ST peserta hanya tertulis di SOP Talenta Digital (tahap 7). Kewajibannya untuk KDD dan GTA mengikuti keputusan pemilik proyek (B15).
 
-Daftar bawaan dapat diubah melalui pengaturan tanpa mengubah kode.
+Daftar bukti standar dapat diubah melalui pengaturan tanpa mengubah kode.
 
-### 6.2 Data yang Tidak Menjadi Objek Bebas
+### 6.2 Data yang Memiliki Isian Sendiri
 
-Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaringan, atau perhitungan. SPF dan silabus ikut dihitung dalam kelengkapan.
+Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, penyaringan, atau perhitungan. SPF dan silabus ikut dihitung dalam kelengkapan.
 
 - SPF: mitra penerima, status, dan tautan.
 - Panitia balai, jumlah panda, tempat, serta nama penyedia katering dan penginapan.
@@ -260,38 +261,38 @@ Data berikut tetap memiliki isian sendiri karena dipakai untuk status, penyaring
 ### 6.3 Ketentuan
 
 - Kelengkapan ditulis sebagai jumlah, misalnya "5 dari 8 lengkap", beserta nama bukti yang kurang.
-- Objek pada tingkat pelaksanaan cukup diisi sekali dan berlaku untuk semua pelatihan di dalamnya.
-- Satu objek memuat satu tautan. Bukti lain ditambahkan sebagai objek baru, misalnya "Bukti katering hari ke-2".
-- Objek wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Objek itu tidak ikut dihitung.
+- Bukti pada tingkat pelaksanaan cukup diisi sekali dan berlaku untuk semua pelatihan di dalamnya.
+- Satu bukti memuat satu tautan. Bukti lain ditambahkan sebagai bukti baru, misalnya "Bukti katering hari ke-2".
+- Bukti wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Bukti itu tidak ikut dihitung.
 - Bukti seluruh pelatihan dalam satu tahun anggaran harus lengkap paling lambat 15 Desember (B24). Menjelang tanggal itu, dasbor menampilkan jumlah pelatihan yang buktinya belum lengkap, sisa hari, dan nama bukti yang kurang. Peringatan dimulai 1 Desember (B25).
 - Setelah 15 Desember, peringatan tetap tampil sampai buktinya lengkap. Tautan masih dapat diisi (Usulan).
 - Tautan harus memakai `https`. SIMAPEL tidak memeriksa isi berkas, jadi "Ada" berarti tautannya terisi.
 
 ### 6.4 Rancangan Tabel
 
-**Tabel 8** Tabel Objek Pertanggungjawaban (Usulan)
+**Tabel 8** Tabel Bukti Pertanggungjawaban (Usulan)
 
 | Kolom | Isi |
 |---|---|
 | Pelaksanaan | Wajib diisi |
-| Pelatihan | Kosong bila objek berlaku untuk seluruh pelaksanaan |
+| Pelatihan | Kosong bila bukti berlaku untuk seluruh pelaksanaan |
 | Jenis | ST, SK, BA, Katering, Penginapan, Laporan, Lainnya |
-| Nama objek | Teks bebas |
+| Nama bukti | Teks bebas |
 | Urutan | Posisi tampil; menjaga urutan BA → SK → ST |
 | Tautan bukti | Boleh kosong; kosong berarti "Belum ada" |
 | Tanggal dokumen | Opsional |
 | Wajib | Ya atau tidak |
 | Wajib sejak | Awal, atau setelah pelatihan selesai |
-| Alasan tidak berlaku | Kosong bila objek berlaku |
+| Alasan tidak berlaku | Kosong bila bukti berlaku |
 | Pembuat, pengubah, dan waktunya | Untuk jejak audit |
 
-Tabel kedua menyimpan **daftar bawaan**: nama, jenis, tingkat (pelaksanaan atau pelatihan), mode, urutan, dan sifat wajib. Pertimbangannya:
+Tabel kedua menyimpan **daftar bukti standar**: nama, jenis, tingkat (pelaksanaan atau pelatihan), mode, urutan, dan sifat wajib. Pertimbangannya:
 
 - **Satu tabel untuk semua jenis.** Jenis bukti baru cukup ditambah sebagai data, tanpa kolom atau tabel baru.
-- **Objek disalin dari daftar bawaan, bukan dirujuk.** Perubahan daftar bawaan tidak mengubah kelengkapan pelatihan lama.
+- **Bukti disalin dari daftar bukti standar, bukan dirujuk.** Perubahan daftar bukti standar tidak mengubah kelengkapan pelatihan lama.
 - **Status tidak disimpan.** Status diturunkan dari tautan dan alasan, sehingga tidak dapat saling bertentangan.
-- **Bukan kolom JSON.** Objek perlu disaring dan direkap, misalnya "semua SK yang belum ada", dan perubahannya perlu dicatat per baris.
-- **Pelatihan harus berada di pelaksanaan yang sama.** Aturan ini diperiksa di server saat objek disimpan.
+- **Bukan kolom JSON.** Bukti perlu disaring dan direkap, misalnya "semua SK yang belum ada", dan perubahannya perlu dicatat per baris.
+- **Pelatihan harus berada di pelaksanaan yang sama.** Aturan ini diperiksa di server saat bukti disimpan.
 
 ## 7. Target PK dan Capaian
 
@@ -355,7 +356,7 @@ T3, T4, T6, dan T10 sudah terjawab melalui B13 sampai B16.
 
 ## 10. Peran Pengguna
 
-Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar objek bawaan. Database dimulai kosong (B19), dan Super Admin mengisi data simulasi, bukan data pegawai atau peserta asli.
+Demo awal hanya memakai **Super Admin** (B16), yang dapat mengisi semua tahap, menetapkan rencana, serta mengubah target PK dan daftar bukti standar. Database dimulai kosong (B19), dan Super Admin mengisi data simulasi, bukan data pegawai atau peserta asli.
 
 **Tabel 13** Peran Setelah Demo (Usulan)
 

@@ -1,14 +1,14 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau hasil Stitch pertama
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau dua hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim bagian [Koreksi Hasil Pertama](#koreksi-hasil-pertama) secara berurutan: K0 lebih dulu, lalu K1 sampai K8 pada layar yang disebutkan. Setelah itu, lanjutkan dengan Prompt 9 sampai Prompt 12 untuk layar yang belum ada.
+Untuk **proyek Stitch yang sudah ada**, kirim bagian [Koreksi Hasil Kedua](#koreksi-hasil-kedua) secara berurutan: R0 lebih dulu, lalu R1 sampai R5 pada layar yang disebutkan.
 
 Untuk **proyek Stitch baru**:
 
@@ -57,7 +57,7 @@ Navigasi kiri, dikelompokkan:
 - Data: Mitra dan lokasi, Pegawai
 Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Judul halaman berada di area isi, di bawah topbar.
 
-Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar objek bawaan, Log audit, Keluar.
+Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
 
 Hindari: gradasi ungu atau biru, efek kaca, cahaya neon, emoji, ilustrasi hias, foto orang, garis warna di sisi kiri kartu, deretan empat kartu statistik yang seragam, persentase naik-turun tanpa pembanding, dan nama orang karangan. Hindari juga lencana kecil di atas judul, titik status hias, panah hias pada tombol, dan animasi yang berulang.
 
@@ -75,13 +75,16 @@ Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi
 - Hari ini: Senin, 4 Mei 2026.
 - TA 2026: Aktif, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
 - Kab. Jepara, 4–8 Mei 2026, Luring, mitra Dinas Kominfo Kab. Jepara, Jawa Tengah:
+  - Ketiganya berlevel Dasar. Pendaftaran 13–24 April dan 25–30 April.
   - GTA · VD, 4–7 Mei, Berjalan, 5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta.
   - KDD · PDAI, 4 Mei, Berjalan, 4 dari 8 lengkap. Belum ada: Bukti penginapan, BA Peserta, SK Peserta, ST Peserta.
   - KDD · Affiliate marketing, 4 Mei, Berjalan, 7 dari 8 lengkap. Belum ada: Bukti penginapan.
-- BKD DIY, 27–30 April 2026, Luring, DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Ketiganya Selesai dan hasilnya belum diisi.
+- BKD DIY, 27–30 April 2026, Luring, DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Ketiganya Selesai, 8 dari 9 lengkap, belum ada Laporan, dan hasilnya belum diisi.
 - SMK Negeri 3 Semarang, 27 April–27 Mei 2026, Mandiri, Jawa Tengah: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer. Keduanya Berjalan, 2 dari 6 lengkap. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta.
-- SMK Muhammadiyah Pakem, DIY: DTA · Assistant Web Developer, Dasar, Selesai. Ini satu-satunya pelatihan yang hasilnya terisi: pendaftar 51 (L 40, P 11), diterima 50 (L 39, P 11), onboarding 50 (L 39, P 11), lulus 50 (L 39, P 11).
-- Objek tingkat pelaksanaan (SPF, ST Panitia, Bukti katering, Bukti penginapan) berlaku untuk semua pelatihan di dalamnya, jadi statusnya sama pada setiap pelatihan.
+- SMK Muhammadiyah Pakem, 1–20 April 2026, Mandiri, DIY: DTA · Assistant Web Developer, Dasar, Selesai, 7 dari 7 lengkap. Ini satu-satunya pelatihan yang hasilnya terisi: pendaftar 51 (L 40, P 11), diterima 50 (L 39, P 11), onboarding 50 (L 39, P 11), lulus 50 (L 39, P 11).
+- Bukti tingkat pelaksanaan (SPF, ST Panitia, Bukti katering, Bukti penginapan) berlaku untuk semua pelatihan di dalamnya, jadi statusnya sama pada setiap pelatihan.
+- Laporan baru dihitung setelah pelatihan selesai. Karena itu, penyebutnya 8 lalu 9 untuk luring, dan 6 lalu 7 untuk mandiri.
+- Tim pegawai ditulis "[Nama tim 1]" dan seterusnya. Jangan menampilkan NIP utuh di layar mana pun, termasuk isian masuk.
 - Target PK 2026 belum diisi.
 
 Bila data yang diperlukan tidak ada di atas, tulis "Belum diisi". Angka 0 berarti benar-benar nol, jadi jangan dipakai sebagai pengganti data kosong. Beri penanda kecil "Data contoh" pada layar yang memakai data ini, dan jangan pada layar keadaan kosong.
@@ -120,7 +123,7 @@ Susunan varian A dari atas:
    Aturan donat: paling banyak lima bagian, datar tanpa efek 3D atau bayangan, tanpa animasi berulang. Bagian utama berwarna #104e98 dan bagian lain #7488a3, dipisahkan celah putih 2px. Setiap bagian punya label dan jumlah yang selalu terlihat, bukan hanya saat disorot. Bila belum ada hasil, donat Kelulusan diganti teks "Belum ada hasil peserta yang diisi".
    Buat satu varian kecil donat Kelulusan dengan angka uji 40 lulus dan 10 belum lulus (80%), khusus untuk memeriksa tampilan dua bagian.
 
-Varian B: baris GTA · VD terpilih. Panel samping selebar 400px muncul di atas halaman yang diredupkan, dengan judul "GTA · VD", "Kab. Jepara, 4–7 Mei 2026", dan "5 dari 8 lengkap". Isi daftarnya sama persis dengan layar Detail pelaksanaan: SPF Terkirim, ST Panitia Ada, Bukti katering Ada, Bukti penginapan Belum ada, Silabus Ada, BA Peserta Ada, SK Peserta Belum ada, ST Peserta Belum ada, lalu Laporan "Diisi setelah pelatihan selesai". Objek yang belum ada punya aksi "Isi tautan". Di bawah panel ada tombol "Buka detail pelaksanaan".
+Varian B: baris GTA · VD terpilih. Panel samping selebar 400px muncul di atas halaman yang diredupkan, dengan judul "GTA · VD", "Kab. Jepara, 4–7 Mei 2026", dan "5 dari 8 lengkap". Isi daftarnya sama persis dengan layar Detail pelaksanaan: SPF Terkirim, ST Panitia Ada, Bukti katering Ada, Bukti penginapan Belum ada, Silabus Ada, BA Peserta Ada, SK Peserta Belum ada, ST Peserta Belum ada, lalu Laporan "Diisi setelah pelatihan selesai". Bukti yang belum ada punya aksi "Isi tautan". Di bawah panel ada tombol "Buka detail pelaksanaan".
 ```
 
 ## Prompt 2: Kalender Pelaksanaan
@@ -141,7 +144,7 @@ Masa pendaftaran tampil sebagai batang tipis bergaris tepi, masa pelatihan sebag
 
 Sediakan tombol sebelumnya, "Hari ini", dan berikutnya di samping judul rentang; pilihan Minggu, Bulan, dan Daftar; penyaring akademi, wilayah, dan mode; serta tombol utama "Tambah pelaksanaan".
 
-Klik batang menampilkan ringkasan di dekat batang itu: GTA · VD, tanggal 4–7 Mei 2026, tempat Kab. Jepara, level "Belum diisi", status "Berjalan", kelengkapan "5 dari 8 lengkap", dan tautan "Buka detail". Status memakai salah satu dari: Akan datang, Pendaftaran, Berjalan, Selesai, Dibatalkan. Jangan memakai "Perlu perhatian" sebagai status pelatihan.
+Klik batang menampilkan ringkasan di dekat batang itu: GTA · VD, tanggal 4–7 Mei 2026, tempat Kab. Jepara, level "Dasar", status "Berjalan", kelengkapan "5 dari 8 lengkap", dan tautan "Buka detail". Status memakai salah satu dari: Akan datang, Pendaftaran, Berjalan, Selesai, Dibatalkan. Jangan memakai "Perlu perhatian" sebagai status pelatihan.
 ```
 
 ## Prompt 3: Detail Pelaksanaan dan Pertanggungjawaban
@@ -153,14 +156,14 @@ Kepala halaman: "Kab. Jepara, 4–8 Mei 2026", mitra, mode Luring, status Berjal
 
 Kolom kiri: daftar tiga pelatihan di pelaksanaan ini (GTA VD, KDD PDAI, KDD Affiliate marketing) dengan tanggal dan kelengkapan sesuai data contoh. GTA · VD terpilih.
 
-Kolom kanan: "Pertanggungjawaban". Isinya daftar objek; setiap objek punya nama bebas dan satu tautan bukti. Ringkasan di atasnya: "5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta".
+Kolom kanan: "Pertanggungjawaban". Isinya daftar bukti; setiap bukti punya nama bebas dan satu tautan. Ringkasan di atasnya: "5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta".
 
 Kelompok "Berlaku untuk seluruh pelaksanaan": SPF, ST Panitia, Bukti katering, Bukti penginapan. Baris SPF menampilkan mitra penerima dan statusnya (Belum dibuat, Draft, Selesai, atau Terkirim); satu pelaksanaan dapat memiliki lebih dari satu SPF. Pada contoh ini SPF berstatus Terkirim.
 Kelompok "Khusus pelatihan ini": Silabus, lalu BA Peserta, SK Peserta, ST Peserta, dan Laporan. Tampilkan BA, SK, dan ST sebagai tiga langkah bernomor yang berurutan; BA sudah ada, SK dan ST belum. Ketiganya tetap dapat diisi kapan saja, jadi jangan tampilkan langkah yang terkunci. Laporan bertuliskan "Diisi setelah pelatihan selesai" dan belum dihitung. Susunan kolom baris Laporan sama dengan baris lain.
 
-Setiap baris memuat nama objek, status (Ada, Belum ada, Tidak berlaku), dan aksi "Buka tautan" atau "Isi tautan". Jenis objek (ST, SK, BA, Katering, Penginapan, Laporan, Lainnya) tidak perlu ditulis bila sudah terbaca dari namanya; cukup muncul di formulir.
+Setiap baris memuat nama bukti, status (Ada, Belum ada, Tidak berlaku), dan aksi "Buka tautan" atau "Isi tautan". Jenis bukti (ST, SK, BA, Katering, Penginapan, Laporan, Lainnya) tidak perlu ditulis bila sudah terbaca dari namanya; cukup muncul di formulir.
 
-Di bawah daftar ada tombol "Tambah objek". Tampilkan formulirnya dalam keadaan terbuka: Nama objek (contoh isian "Bukti katering hari ke-2"), Jenis, Berlaku untuk (seluruh pelaksanaan atau pelatihan ini), Tautan bukti (contoh "https://"), kotak centang "Wajib untuk kelengkapan", tombol "Simpan objek" dan "Batal".
+Di bawah daftar ada tombol "Tambah bukti". Tampilkan formulirnya dalam keadaan terbuka: Nama bukti (contoh isian "Bukti katering hari ke-2"), Jenis, Berlaku untuk (seluruh pelaksanaan atau pelatihan ini), Tautan bukti (contoh "https://"), kotak centang "Wajib untuk kelengkapan", tombol "Simpan bukti" dan "Batal".
 
 Tombol tiga titik pada tiap baris membuka menu: Ubah, Tandai tidak berlaku, Hapus. Tampilkan satu menu dalam keadaan terbuka, dan jangan menulis isi menu sebagai keterangan di halaman. Buat juga dialog "Tandai tidak berlaku" dengan isian wajib "Alasan". Bukti berupa tautan; jangan buat area unggah berkas.
 
@@ -234,7 +237,7 @@ Buat versi ponsel lebar 390px untuk Dasbor, Detail pelaksanaan, dan Isi hasil pe
 - Linimasa berubah menjadi daftar per hari yang dikelompokkan per lokasi.
 - Tabel berubah menjadi baris bertumpuk dengan label, tanpa geser mendatar.
 - Setiap pelatihan di "Sedang berjalan" dapat dibuka, bukan hanya yang pertama.
-- Daftar pertanggungjawaban tampil sebagai halaman penuh. Setiap objek tetap punya menu Ubah, Tandai tidak berlaku, dan Hapus.
+- Daftar pertanggungjawaban tampil sebagai halaman penuh. Setiap bukti tetap punya menu Ubah, Tandai tidak berlaku, dan Hapus.
 - Tombol simpan tetap terlihat di bawah layar dan tidak menutupi isian.
 ```
 
@@ -276,11 +279,11 @@ Lokasi berupa tautan ke Detail pelaksanaan. Jangan menampilkan skor, peringkat, 
 ```text
 Buat tiga layar SIMAPEL berdasarkan layar Detail pelaksanaan, dengan gaya yang sama.
 
-1. Rencana menunggu penetapan. Status rencana "Diajukan". Di kepala halaman ada tombol "Tetapkan rencana" dan "Kembalikan". Tampilkan dialog "Kembalikan rencana" yang terbuka, dengan isian wajib "Catatan perbaikan". Tampilkan juga varian "Dikembalikan" yang memuat catatan itu dan tombol "Perbaiki rencana". Status rencana: Draf, Diajukan, Ditetapkan, Dikembalikan.
+1. Rencana menunggu penetapan. Status rencana "Diajukan". Di kepala halaman ada tombol "Tetapkan rencana" dan "Kembalikan". Tampilkan dialog "Kembalikan rencana" yang terbuka, dengan isian wajib "Catatan perbaikan". Tampilkan juga varian "Dikembalikan" yang memuat catatan itu dan tombol "Perbaiki rencana". Status rencana: Draf, Diajukan, Ditetapkan, Dikembalikan. Bukti tetap dapat diisi sebelum rencana ditetapkan.
 
-2. Panel samping "Perbarui SPF". SPF adalah Surat Permohonan Fasilitasi kepada mitra. Isian: mitra penerima, status (Belum dibuat, Draft, Selesai, Terkirim), dan tautan surat. Tombol "Simpan SPF" dan "Batal". Pelaksanaan dengan beberapa mitra menampilkan satu baris SPF per mitra.
+2. Panel samping "Perbarui SPF" di atas pelaksanaan SMK Negeri 3 Semarang, dengan status Draft terpilih. SPF adalah Surat Permohonan Fasilitasi kepada mitra. Isian: mitra penerima, status (Belum dibuat, Draft, Selesai, Terkirim), dan tautan surat. Tombol "Simpan SPF" dan "Batal". Pelaksanaan dengan beberapa mitra menampilkan satu baris SPF per mitra.
 
-3. Detail pelaksanaan mandiri: "SMK Negeri 3 Semarang, 27 April–27 Mei 2026", mode Mandiri, status Berjalan, dua pelatihan DTA, masing-masing "2 dari 6 lengkap". Objek: SPF, ST Panitia, Silabus, BA Peserta, SK Peserta, ST Peserta, lalu Laporan yang belum dihitung. Bukti katering, bukti penginapan, tempat, dan penyedia tidak tampil sama sekali. Tampilkan satu contoh ketika SK Peserta diisi lebih dahulu, dengan pemberitahuan netral "SK Peserta sudah ada, BA Peserta belum ada."
+3. Detail pelaksanaan mandiri: "SMK Negeri 3 Semarang, 27 April–27 Mei 2026", mode Mandiri, status Berjalan, dua pelatihan DTA, masing-masing "2 dari 6 lengkap". Bukti: SPF, ST Panitia, Silabus, BA Peserta, SK Peserta, ST Peserta, lalu Laporan yang belum dihitung. Bukti katering, bukti penginapan, tempat, dan penyedia tidak tampil sama sekali. SPF berstatus Draft, ST Panitia dan Silabus Ada, lainnya Belum ada. Panitia daerah juga tidak tampil. Buat varian terpisah ketika SK Peserta diisi lebih dahulu: "3 dari 6 lengkap", dengan pemberitahuan netral "SK Peserta sudah ada, BA Peserta belum ada."
 ```
 
 ## Prompt 11: Masuk dan Menu Akun
@@ -288,10 +291,10 @@ Buat tiga layar SIMAPEL berdasarkan layar Detail pelaksanaan, dengan gaya yang s
 ```text
 Buat layar berikut dengan gaya yang sama:
 
-1. Masuk: nama SIMAPEL sebagai teks, "BLSDM Komdigi Yogyakarta", isian "NIP" (18 digit) dan "Kata sandi", tombol "Masuk". Satu panel putih di atas latar #f5f8fc, tanpa gambar, tanpa slogan, dan tanpa tautan pendaftaran. Varian galat: "NIP atau kata sandi tidak sesuai."
-2. Menu akun dalam keadaan terbuka di topbar: Keamanan akun, Tahun anggaran dan akademi, Daftar objek bawaan, Log audit, Keluar.
+1. Masuk: nama SIMAPEL sebagai teks, "BLSDM Komdigi Yogyakarta", isian "NIP" (18 digit) dan "Kata sandi", tombol "Masuk". Satu panel putih di atas latar #f5f8fc, tanpa gambar, tanpa slogan, dan tanpa tautan pendaftaran. Varian galat: "NIP atau kata sandi tidak sesuai.", dengan isian NIP "000000000000000000".
+2. Menu akun dalam keadaan terbuka di topbar: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
 3. Log audit: tabel Waktu, Pengguna, Aksi, Objek, dengan penyaring tanggal dan aksi. Pengguna ditulis "Super Admin". Data tidak dapat diubah atau dihapus.
-4. Daftar objek bawaan: tabel Nama objek, Jenis, Berlaku untuk (pelaksanaan atau pelatihan), Luring, Daring atau mandiri, Urutan. Keterangan singkat: "Perubahan hanya berlaku untuk pelaksanaan dan pelatihan baru." Isi: ST Panitia, Bukti katering, Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan. Bukti katering dan Bukti penginapan "Tidak dibuat" untuk daring atau mandiri. Laporan "Wajib setelah selesai". Objek lainnya "Wajib".
+4. Daftar bukti standar: tabel Nama bukti, Jenis, Berlaku untuk (pelaksanaan atau pelatihan), Luring, Daring atau mandiri, Urutan, dan aksi "Ubah". Jenis memakai pilihan tetap: ST, SK, BA, Katering, Penginapan, Laporan, Lainnya. Di samping judul ada tombol "Tambah bukti standar". Keterangan singkat: "Perubahan hanya berlaku untuk pelaksanaan dan pelatihan baru." Isi: ST Panitia, Bukti katering, Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan. Bukti katering dan Bukti penginapan "Tidak dibuat" untuk daring atau mandiri. Laporan "Wajib setelah selesai". Bukti lainnya "Wajib".
 5. Tahun anggaran dan akademi. Kiri: daftar tahun anggaran dengan statusnya, yaitu TA 2027 "Persiapan" dan TA 2026 "Aktif", serta tombol "Tambah tahun anggaran". Kanan: rincian tahun yang terpilih, berisi batas onboarding dan tabel akademi dengan kolom Singkatan, Nama lengkap, Dipakai pelatihan, Status, dan tombol "Tambah akademi". Nama lengkap bertuliskan "Belum diisi".
    Buat tiga keadaan:
    - TA 2027 terpilih, dengan hari ini 15 Desember 2026: keterangan "Dibuat otomatis pada 15 Desember 2026. Akademi disalin dari TA 2026. Periksa sebelum mengaktifkan." dan tombol utama "Aktifkan TA 2027". Akademi DTA, KDD, GTA, masing-masing dipakai 0 pelatihan.
@@ -313,128 +316,149 @@ Buat keadaan berikut dengan gaya yang sama:
 1. Memuat: Dasbor dan layar daftar Pelatihan, dengan teks "Memuat pelatihan…" dan kerangka baris yang ukurannya sama dengan isi aslinya, tanpa kilau berulang.
 2. Gagal memuat: di dalam panel yang gagal saja, "Data pelatihan gagal dimuat. Periksa koneksi, lalu coba lagi." dengan tombol "Muat ulang". Bagian lain tetap dapat dipakai.
 3. Berhasil disimpan: pemberitahuan "Tautan BA Peserta tersimpan." di atas isi halaman, dengan tombol tutup.
-4. Konfirmasi hapus: dialog "Hapus objek Bukti katering hari ke-2?" dengan penjelasan "Tautannya ikut terhapus dari SIMAPEL. Berkas aslinya tidak terhapus." Tombol "Hapus objek" dan "Batal".
+4. Konfirmasi hapus: dialog "Hapus Bukti katering hari ke-2?" dengan penjelasan "Tautannya ikut terhapus dari SIMAPEL. Berkas aslinya tidak terhapus." Tombol "Hapus bukti" dan "Batal".
 5. Perubahan belum disimpan: dialog "Tinggalkan halaman tanpa menyimpan?" dengan tombol "Tetap di halaman" dan "Tinggalkan".
 6. Tautan salah: pesan di bawah isian, "Tautan harus diawali https://."
 7. Tidak punya akses: "Anda tidak memiliki akses ke halaman ini." dengan tautan "Kembali ke Dasbor".
 ```
 
-## Koreksi Hasil Pertama
+## Koreksi Hasil Kedua
 
-Bagian ini memperbaiki layar yang sudah dibuat di Stitch. Kirim **K0** lebih dulu, lalu pilih layarnya dan kirim koreksi yang sesuai. Bila hasil koreksi masih meleset, buat ulang layar dengan prompt utamanya.
+Bagian ini memperbaiki 54 layar yang diekspor pada 26 Desember 2026. Koreksi pertama (K0 sampai K8) sudah diterapkan dan tersimpan di riwayat Git. Kirim R0 lebih dulu, lalu R1 sampai R5 pada layar yang disebutkan. Setiap kotak adalah satu pesan. Prompt 0 tidak perlu ditempel lagi.
 
-### K0: Semua layar
-
-Gabungkan dalam **satu pesan**: tempel teks K0 di bawah ini, lalu tempel seluruh isi kotak Prompt 0 tepat di bawahnya. Data contoh yang dirujuk K0 ada di Prompt 0.
+### R0: Semua layar
 
 ```text
-Perbarui sistem desain dan semua layar mengikuti aturan di bawah ini. Pertahankan warna, font, topbar, dan navigasi yang sudah ada.
+Perbarui semua layar yang sudah ada. Pertahankan tata letak, warna, font, dan navigasi. Jangan membuat layar baru.
 
-- Samakan data semua layar dengan bagian "Data contoh". Hapus pelatihan, lokasi, indikator, tautan, dan angka yang tidak ada di sana.
-- Hapus semua tanda pisah panjang (em dash), termasuk di judul tab.
-- Ubah semua tanggal menjadi format "4 Mei 2026", termasuk di dalam isian.
-- Hapus status "Terlambat".
-- Kotak centang berbentuk persegi dengan radius 4px, bukan bulat.
-- "Kalender pelaksanaan" di navigasi muat dalam satu baris.
-- Ikon panah pada pemilih TA 2026 berwarna putih.
-- Hapus kalimat yang menjelaskan desain, bukan isi.
+Istilah:
+- Ganti "Daftar objek bawaan" menjadi "Daftar bukti standar", termasuk di menu akun.
+- Ganti "Tambah objek", "Nama objek", "Simpan objek", dan "Hapus objek" menjadi "Tambah bukti", "Nama bukti", "Simpan bukti", dan "Hapus bukti".
+- Kolom "Objek" pada Log audit tetap.
 
-Jangan membuat layar baru. Teks di bawah ini adalah dasar desain dan data contoh terbaru yang menggantikan versi sebelumnya:
+Data:
+- GTA · VD, KDD · PDAI, dan KDD · Affiliate marketing berlevel Dasar di semua layar.
+- GTA · AICC dan GTA · FPDM bertanggal 28–30 April 2026. Hanya GTA · PAIP yang bertanggal 27–30 April 2026.
+- Mitra Kab. Jepara hanya Dinas Kominfo Kab. Jepara. Hapus "BKD Kab. Jepara" dan "BKD DIY" dari pelaksanaan Kab. Jepara.
+- Pilihan wilayah di semua penyaring dan formulir: DIY, Jawa Tengah, Bali.
+
+Teks:
+- Hapus lencana "Perlu perhatian" di daftar "Perlu tindakan" pada semua layar Dasbor.
+- Hapus "Tanggal beririsan normal" dan "bersusun paralel". Cukup tulis jumlahnya, misalnya "3 pelatihan".
 ```
 
-### K1: Dasbor
+### R1: Dasbor, Dasbor dengan panel, dan Dasbor ponsel
 
 ```text
-Perbaiki layar Dasbor.
-- Panel samping menutupi "Perlu tindakan", penyaring, dan capaian PK. Pisahkan menjadi dua varian: tanpa panel, dan dengan panel di atas halaman yang diredupkan.
-- Pindahkan "Perlu tindakan" ke bagian paling atas, selebar halaman.
-- Isi panel harus sama dengan Detail pelaksanaan: SPF, ST Panitia, Bukti katering, Bukti penginapan, Silabus, BA Peserta, SK Peserta, ST Peserta, dan Laporan. Hapus "Konfirmasi lokasi", "Daftar hadir peserta", "Dokumentasi kegiatan", dan "Hasil peserta" dari daftar itu.
-- Linimasa: hapus Kota Yogyakarta dan Kab. Banyumas. KDD · PDAI dan KDD · Affiliate marketing hanya mengisi kolom Senin.
-- Capaian PK: hapus tiga indikator karangan. Sisakan "Target PK 2026 belum diisi" dan tombolnya.
-- Ganti empat kartu "Hasil peserta" dengan satu panel "Pelatihan selesai", selebar halaman, bertuliskan "TA 2026. Hasil terisi pada 1 dari 4 pelatihan selesai". Isinya:
-  - donat "Status pelatihan": Selesai 4, Berjalan 5, dengan "9 pelatihan" di tengah;
-  - donat "Kelulusan": Lulus 50, Belum lulus 0, dengan "100%" di tengah dan "50 lulus dari 50 onboarding" di bawahnya;
-  - empat batang mendatar: Pendaftar 51, Diterima 50, Onboarding 50, Lulus 50, dengan rincian L dan P;
-  - tabel per akademi: Selesai, Hasil terisi, Lulus, Persentase lulus. DTA 1, 1, 50, 100%. GTA 3, 0, "Belum diisi", "Belum dapat dihitung". KDD 0, 0, "Belum ada", "Belum dapat dihitung".
-  Donat datar, warna #104e98 dan #7488a3 dengan celah putih 2px, label dan jumlah selalu terlihat.
-- Nama pelatihan di tabel menjadi tombol yang dapat dibuka dengan papan ketik.
-- Hilangkan ruang kosong besar di bawah "Sedang berjalan".
+Perbaiki tiga layar Dasbor.
+
+Dasbor dan Dasbor dengan panel:
+- "Sedang berjalan" harus berisi lima baris. Tambahkan DTA · Computer Operator Technician dan DTA · Junior Graphic Designer, SMK Negeri 3 Semarang, 27 April–27 Mei 2026, masing-masing "2 dari 6 lengkap".
+- Tambahkan tautan "Isi hasil 3 pelatihan" di bawah tabel per akademi.
+
+Dasbor dengan panel:
+- Bukti penginapan, SK Peserta, dan ST Peserta masing-masing punya aksi "Isi tautan".
+- Tambahkan tombol "Buka detail pelaksanaan" di bagian bawah panel.
+
+Dasbor ponsel:
+- Tambahkan SMK Negeri 3 Semarang dengan dua pelatihan DTA di "Pelaksanaan minggu ini".
 ```
 
-### K2: Kalender pelaksanaan
+### R2: Kalender pelaksanaan, Pelatihan, dan Hasil peserta
 
 ```text
-Perbaiki layar Kalender pelaksanaan.
-- Setiap kolom tepat satu minggu. Pisahkan kolom 18–31 Mei menjadi 18–24 Mei dan 25–31 Mei.
-- Panjang batang mengikuti jumlah hari. KDD · Affiliate marketing hanya 4 Mei, tetapi sekarang tampil sampai minggu berikutnya. KDD · PDAI juga hanya satu hari.
-- Tambahkan tombol sebelumnya, "Hari ini", dan berikutnya.
-- Status GTA · VD adalah "Berjalan", bukan "Perlu perhatian". Judul ringkasan "GTA · VD", tanpa kepanjangan.
-- Hapus panah pada tombol "Buka detail".
-- Keterangan simbol cukup "Pendaftaran", "Pelatihan", dan "Hari ini, 4 Mei 2026".
+Perbaiki tiga layar ini.
+
+Kalender pelaksanaan:
+- Pendaftaran Kab. Jepara terdiri atas dua batang: 13–24 April dan 25–30 April. Sekarang tertulis 20–30 April.
+- Garis hari ini tidak melewati teks. Beri latar putih pada teks di samping batang, atau geser teksnya.
+- Level pada ringkasan GTA · VD: "Dasar".
+
+Pelatihan, kolom Kelengkapan. Laporan ikut dihitung setelah pelatihan selesai, jadi penyebutnya bertambah satu:
+- GTA · PAIP, GTA · AICC, dan GTA · FPDM: "8 dari 9 lengkap", dengan teks kecil "Belum ada: Laporan".
+- DTA · Assistant Web Developer: "7 dari 7 lengkap".
+
+Hasil peserta:
+- Untuk pelatihan yang belum diisi, kolom Persentase lulus bertuliskan "Belum dapat dihitung". Empat kolom jumlah tetap "Belum diisi".
+
+Buat satu layar tambahan, Hasil peserta dalam keadaan kosong: "Belum ada pelatihan yang dapat diisi hasilnya." dengan tautan "Buka kalender pelaksanaan". Pemilih tahun anggaran bertuliskan "TA 2026", tanpa penanda "Data contoh".
 ```
 
-### K3: Detail pelaksanaan
+### R3: Detail pelaksanaan
 
 ```text
-Perbaiki layar Detail pelaksanaan. Tata letaknya dipertahankan.
-- Bukti penginapan berlaku untuk seluruh pelaksanaan dan belum ada, jadi tidak ada pelatihan yang bisa lengkap. Ubah KDD · PDAI menjadi "4 dari 8 lengkap" dan KDD · Affiliate marketing menjadi "7 dari 8 lengkap".
-- Samakan susunan kolom baris Laporan dengan baris lain.
-- Hapus teks "Menu tiap baris: Ubah, Tandai tidak berlaku, Hapus". Tampilkan satu menu tiga titik yang terbuka.
-- Hapus label jenis yang mengulang nama objek, misalnya "BA" di samping "BA Peserta".
-- Baris SPF menampilkan mitra penerima.
-- Panitia balai menampilkan nama yang dapat diklik, "[Nama pegawai 1]" dan "[Nama pegawai 2]", bukan hanya jumlah.
-- Bukti katering sudah ada, jadi penyedia katering diisi "[Nama penyedia katering]".
+Perbaiki layar turunan Detail pelaksanaan.
+
+Detail pelaksanaan mandiri, SMK Negeri 3 Semarang:
+- SPF berstatus "Draft" dengan aksi "Perbarui SPF". ST Panitia dan Silabus "Ada". BA Peserta, SK Peserta, dan ST Peserta "Belum ada".
+- Ringkasan: "2 dari 6 lengkap. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta".
+- Hapus pemberitahuan "SK Peserta sudah ada, BA Peserta belum ada." dari layar ini.
+- Pindahkan pemberitahuan itu ke varian terpisah: DTA · Computer Operator Technician dengan SK Peserta "Ada", ringkasan "3 dari 6 lengkap. Belum ada: SPF, BA Peserta, ST Peserta".
+- Hapus "Panitia daerah", karena hanya berlaku untuk mode luring.
+
+Perbarui SPF:
+- Pakai pelaksanaan SMK Negeri 3 Semarang di belakang panel, dengan satu mitra penerima, yaitu SMK Negeri 3 Semarang. Status yang terpilih "Draft".
+
+Rencana diajukan:
+- Hapus "Daftar pertanggungjawaban aktif setelah rencana ditetapkan." Setiap baris tetap punya aksi "Isi tautan".
+- Baris Laporan bertuliskan "Diisi setelah pelatihan selesai".
+
+Konfirmasi hapus:
+- Judul dialog: "Hapus Bukti katering hari ke-2?". Tombol: "Hapus bukti" dan "Batal".
+
+Buat satu layar tambahan, dialog "Tandai tidak berlaku" untuk Bukti penginapan di Kab. Jepara: keterangan "Bukti ini tidak dihitung dalam kelengkapan.", isian wajib "Alasan", tombol "Tandai tidak berlaku" dan "Batal".
 ```
 
-### K4: Tambah pelaksanaan
+### R4: Tambah pelaksanaan
 
 ```text
-Perbaiki layar Tambah pelaksanaan.
-- Pilihan "Buat pelaksanaan terpisah" yang aktif pada layar ini. Buat varian untuk "Gabung ke pelaksanaan ini": bagian 1 dan 3 menjadi ringkasan, dan tombol utamanya "Tambahkan ke pelaksanaan".
-- Tanda jumlah di kalender: 27–30 April 2, 1–3 Mei 1, 4–8 Mei 2, 9–27 Mei 1.
-- Panitia balai dipilih dari data pegawai, bukan diketik sebagai angka.
-- Mitra penerima SPF dapat lebih dari satu.
-- Tambahkan "TA 2026, mengikuti tanggal mulai" di bagian 1. Isinya otomatis dan tidak diketik.
-- Buat varian pemberitahuan netral bila tanggal selesai melewati 15 Desember: "Tanggal selesai melewati 15 Desember, batas tutup buku TA 2026."
-- Tema ditulis "VD" dan "PDAI", tanpa kepanjangan.
-- Sertifikasi hanya "Ada" atau "Tidak ada". Kosongkan JP, target, kuota, dan tautan yang tidak saya berikan.
+Perbaiki layar Tambah pelaksanaan beserta variannya.
+- Mitra penerima SPF yang terpilih hanya Dinas Kominfo Kab. Jepara. Pilihan untuk menambah mitra lain tetap ada.
+- Zonasi berupa isian teks bebas yang kosong, bukan pilihan.
+- Contoh isian Tema: "Contoh: VD".
+
+Varian yang melewati 15 Desember:
+- Hanya tampilkan bagian 1, dengan rentang 10–18 Desember 2026 dan pemberitahuannya. Hapus data bulan April dan Mei.
+
+Buat satu varian tambahan untuk tanggal mulai 11 Januari 2027, bagian 1 saja:
+- Tahun anggaran: "TA 2027, mengikuti tanggal mulai".
+- Pemberitahuan netral: "TA 2027 masih dalam persiapan. Rencana dapat disimpan sebagai draf dan diajukan setelah TA 2027 aktif."
+- "Simpan draf" aktif. "Ajukan rencana" tidak aktif.
 ```
 
-### K5: Isi hasil peserta (normal dan galat)
+### R5: Pengaturan, masuk, dan pegawai
 
 ```text
-Perbaiki layar Isi hasil peserta.
-- Hapus lencana "Sesuai".
-- Pada keadaan galat, jangan menampilkan 104% atau batang penuh. Tulis "Persentase muncul setelah jumlah diperbaiki". Letakkan pesan galat tepat di bawah baris Lulus.
-- Tambahkan varian "isi total saja" dan varian belum diisi dengan isian kosong, bukan 0.
-```
+Perbaiki layar berikut.
 
-### K6: Target PK (berisi dan kosong)
+Masuk, keadaan galat:
+- Hapus nomor 18 digit di isian NIP dan ganti dengan "000000000000000000".
 
-```text
-Perbaiki layar Target PK.
-- Target, realisasi, capaian, dan tanggal yang belum tersedia bertuliskan "Belum diisi". Jangan menulis 0 atau 0%.
-- Di panel, capaian bertuliskan "Belum dapat dihitung" selama target kosong atau 0.
-- Keadaan kosong: rata kiri, tanpa ikon dalam lingkaran, tanpa penanda "Data contoh", tanpa kalimat yang mengulang judul, dan hanya satu tombol "Tambah indikator".
-```
+Tahun anggaran dan akademi, TA 2026 dan TA 2027:
+- Batas onboarding: "90% modul". Hapus "7 hari setelah mulai".
 
-### K7: Keadaan kosong
+Daftar bukti standar:
+- Kolom Jenis memakai pilihan tetap: ST Panitia "ST", Bukti katering "Katering", Bukti penginapan "Penginapan", BA Peserta "BA", SK Peserta "SK", ST Peserta "ST", Laporan "Laporan".
+- Tambahkan tombol "Tambah bukti standar" di samping judul dan aksi "Ubah" pada setiap baris.
 
-```text
-Perbaiki layar keadaan kosong.
-- Dasbor: tambahkan langkah pertama "Siapkan tahun anggaran dan akademi", sehingga ada empat langkah. Keempatnya belum selesai, dan pemilih di topbar bertuliskan "Belum ada TA". Buat varian terpisah untuk langkah pertama yang sudah selesai. Ganti "Basis data belum memiliki jadwal pelatihan untuk TA 2026" dengan "Belum ada pelaksanaan untuk TA 2026".
-- Kalender: tampilkan tombol periode, pilihan tampilan, dan penyaring. Rentang di judul harus sama dengan kisi tanggalnya.
-- Kalender, Mitra, dan Pegawai: tombol tambah cukup satu kali, di dalam panel.
-```
+Log audit, ganti isinya:
+- 4 Mei 2026, 14:22, Ubah, Bukti katering, pelaksanaan Kab. Jepara
+- 27 April 2026, 10:15, Ubah, Hasil peserta, DTA · Assistant Web Developer
+- 24 April 2026, 16:40, Tetapkan, Rencana pelaksanaan, Kab. Jepara
+- 10 April 2026, 15:18, Tetapkan, Rencana pelaksanaan, SMK Negeri 3 Semarang
+- 9 April 2026, 10:30, Tambah, Pelaksanaan, SMK Negeri 3 Semarang
+- 8 April 2026, 09:12, Ubah, SPF, Dinas Kominfo Kab. Jepara
 
-### K8: Ponsel
+Pegawai dan Detail pegawai:
+- Ganti nama tim dengan "[Nama tim 1]", "[Nama tim 2]", dan "[Nama tim 3]".
+- Detail pegawai: beri judul kelompok "Akan datang", "Berjalan", dan "Selesai". Kab. Jepara di bawah "Berjalan", BKD DIY di bawah "Selesai", dan "Belum ada penugasan" di bawah "Akan datang".
+- Hapus "Belum ada kepanitiaan pada TA 2025."
 
-```text
-Perbaiki tiga layar ponsel.
-- Dasbor: ganti "Hasil peserta" dengan panel "Pelatihan selesai" dari versi desktop, dengan kedua donat tersusun ke bawah.
-- Dasbor: semua pelatihan di "Sedang berjalan" punya tombol untuk membuka pertanggungjawaban. Kelengkapannya 5, 4, dan 7 dari 8. Tambahkan dua pelatihan DTA di SMK Negeri 3 Semarang dengan 2 dari 6. "SPF belum terkirim" merujuk ke SMK Negeri 3 Semarang.
-- Detail: setiap objek punya menu Ubah, Tandai tidak berlaku, dan Hapus. Tambahkan penyedia katering dan penginapan.
-- Buat layar saat menu navigasi terbuka.
+Dasbor keadaan kosong, database baru:
+- Ganti kalimat yang menyebut TA 2026 dengan "Belum ada tahun anggaran."
+
+Panel Tambah akademi:
+- Contoh isian Singkatan: "Contoh: DTA". Hapus nama akademi lain dari contoh isian.
 ```
 
 ## Prompt Perbaikan Umum
@@ -466,8 +490,8 @@ Alur bisnis:
 - [ ] Pelatihan yang beririsan terbaca jelas dan tidak tampil sebagai galat.
 - [ ] Panjang batang linimasa sesuai dengan jumlah hari pelatihan.
 - [ ] Kelengkapan menyebutkan bukti yang kurang, bukan hanya persentase.
-- [ ] Objek tingkat pelaksanaan berstatus sama pada semua pelatihan di dalamnya, dan jumlah kelengkapannya cocok.
-- [ ] Objek pertanggungjawaban dapat ditambah dengan nama bebas.
+- [ ] Bukti tingkat pelaksanaan berstatus sama pada semua pelatihan di dalamnya, dan jumlah kelengkapannya cocok.
+- [ ] Bukti pertanggungjawaban dapat ditambah dengan nama bebas.
 - [ ] BA, SK, dan ST Peserta tampil berurutan dan tidak terkunci.
 - [ ] Target PK dapat menampilkan jumlah dan persentase.
 - [ ] Layar pelatihan mandiri tidak meminta katering atau penginapan.
@@ -478,6 +502,7 @@ Alur bisnis:
 
 Isi dan teks:
 
+- [ ] Tidak ada NIP utuh, termasuk di isian layar masuk.
 - [ ] Tidak ada nama orang, pelatihan, indikator, tautan, tren, atau angka di luar data contoh.
 - [ ] Data yang sama bernilai sama di semua layar, termasuk versi ponsel.
 - [ ] Tidak ada tanda pisah panjang (em dash), dan tidak ada kalimat yang menjelaskan desainnya.
@@ -499,6 +524,6 @@ Usulan berikut muncul dari tinjauan dan belum diputuskan pemilik proyek:
 
 - **Gabung ke pelaksanaan.** Bagian waktu, lokasi, petugas, dan logistik mengikuti pelaksanaan yang sudah ada dan tidak dapat diubah dari formulir ini.
 - **Diagram kelulusan.** "Belum lulus" dihitung dari *onboarding* dikurangi lulus, mengikuti rumus persentase lulus (B7).
-- **Menu akun.** Tahun anggaran dan akademi, Daftar objek bawaan, dan Log audit ditempatkan di menu akun, bukan di navigasi kiri.
+- **Menu akun.** Tahun anggaran dan akademi, Daftar bukti standar, dan Log audit ditempatkan di menu akun, bukan di navigasi kiri.
 - **Peringatan setelah tutup buku.** Peringatan bukti tetap tampil setelah 15 Desember sampai buktinya lengkap.
 - **Status "Terlambat".** Tidak dipakai pada tiap dokumen sampai tenggat BA, SK, dan ST per akademi ditetapkan (T5 di [alur bisnis](../proses-bisnis/alur-bisnis-baru.md#9-perlu-konfirmasi)).

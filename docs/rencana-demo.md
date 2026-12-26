@@ -21,10 +21,10 @@ Seluruh modul bisnis, tabel bisnis, dan tampilan dibuat ulang. Fondasi teknis di
 | Beban kerja dan peringatan bentrok | Dihapus | B17 |
 | *Learning path* | Dihapus | B17; level tetap menjadi isian pelatihan |
 | Pelatihan dan penugasan lama | Dihapus, diganti | Struktur baru berbasis pelaksanaan |
-| Administrasi BAP/SK/ST lama | Dihapus, diganti | Menjadi objek pertanggungjawaban |
+| Administrasi BAP/SK/ST lama | Dihapus, diganti | Menjadi bukti pertanggungjawaban |
 | Ketentuan SOP berversi dan tenggatnya | Dihapus | Tenggat belum ditetapkan (T5) |
 | Tim kerja dan perannya | Dihapus | Demo hanya memakai Super Admin (B16) |
-| Halaman pengaturan lama | Dihapus, diganti | Menjadi daftar objek bawaan dan akademi |
+| Halaman pengaturan lama | Dihapus, diganti | Menjadi daftar bukti standar dan akademi |
 | Tema gelap | Dihapus, diganti | Tema terang, biru `#104e98`, Poppins |
 
 Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dilemahkan, dan ambang cakupan 80% tetap berlaku.
@@ -43,7 +43,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 2. Tema baru | Token warna, Poppins, topbar, navigasi, formulir, tabel | Semua halaman yang tersisa memakai tema baru dan lolos uji aksesibilitas dasar |
 | 3. Pelaksanaan dan pelatihan | Tahun anggaran dan akademi, pembuatan tahun anggaran otomatis, formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
 | 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
-| 5. Pertanggungjawaban | Objek bebas, daftar bawaan, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
+| 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, peringatan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
@@ -64,8 +64,8 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 | `region_quotas` | Wilayah atau kabupaten/kota dan kuotanya |
 | `facilitation_letters` | SPF: mitra, status, tautan |
 | `execution_committees` | Pegawai yang menjadi panitia |
-| `accountability_items` | Objek pertanggungjawaban dan tautan bukti |
-| `accountability_templates` | Daftar objek bawaan |
+| `accountability_items` | Bukti pertanggungjawaban dan tautan bukti |
+| `accountability_templates` | Daftar bukti standar |
 | `training_results` | Jumlah pendaftar, diterima, *onboarding*, lulus, sertifikasi, kompeten |
 | `performance_indicators` | Indikator PK, satuan, target, realisasi, tanggal data |
 
