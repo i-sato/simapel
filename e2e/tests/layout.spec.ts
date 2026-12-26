@@ -64,6 +64,50 @@ test.describe('Tata letak', { tag: '@layout' }, () => {
         expect([...new Set(requested)]).toEqual([new URL(page.url()).origin]);
     });
 
+    for (const path of ['/partners', '/fiscal-years', '/standard-evidences', '/performance-indicators']) {
+        test(`panel tambah di ${path} tertutup dengan klik di luar`, async ({ page }) => {
+            const panel = page.getByRole('dialog');
+            const input = panel.locator('input:not([type=hidden]), textarea').first();
+            const questions: string[] = [];
+            let answer = false;
+            page.on('dialog', async (dialog) => {
+                questions.push(dialog.message());
+                await (answer ? dialog.accept() : dialog.dismiss());
+            });
+
+            await page.goto(`${path}?tambah=1`);
+            await panel.getByRole('heading').first().click();
+            await expect(panel).toBeVisible();
+            await page.mouse.click(200, 400);
+            await expect(panel).toHaveCount(0);
+            await expect(page).toHaveURL(new RegExp(`${path}(\\?ta=\\d+)?$`));
+            expect(questions).toEqual([]);
+
+            // Isian yang belum disimpan tidak hilang tanpa persetujuan.
+            await page.goto(`${path}?tambah=1`);
+            await input.fill('2099');
+            await page.mouse.click(200, 400);
+            await expect.poll(() => questions).toEqual(['Isian belum disimpan. Tutup tanpa menyimpan?']);
+            await expect(input).toHaveValue('2099');
+            answer = true;
+            await page.mouse.click(200, 400);
+            await expect(panel).toHaveCount(0);
+        });
+    }
+
+    test('memblok teks isian sampai keluar panel tidak menutupnya', async ({ page }) => {
+        await page.goto('/partners?tambah=1');
+        const input = page.getByRole('dialog').getByLabel('Nama mitra');
+        const box = await input.boundingBox();
+        await page.mouse.move(box!.x + 40, box!.y + box!.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(200, 400);
+        await page.mouse.up();
+
+        await expect(input).toBeVisible();
+        await expect(page).toHaveURL(/tambah=1/);
+    });
+
     for (const width of [1280, 390]) {
         for (const path of ['/dashboard', '/partners', '/partners?tambah=1', '/employees', '/employees/create', '/employees/import', '/account/password', '/trainings', '/executions/create', '/fiscal-years', '/fiscal-years?tambah=1', '/fiscal-years?tambah-akademi=1', '/audit-logs']) {
             test(`aksesibilitas dasar ${path} pada lebar ${width}px`, async ({ page }) => {

@@ -27,15 +27,15 @@ final readonly class CreateFiscalYear
      *
      * @throws AccessDenied|InvalidFiscalYear
      */
-    public function handle(int $actorId, int $year, int $onboardingThreshold, ?int $copyFromId): int
+    public function handle(int $actorId, int $year, ?int $copyFromId): int
     {
         $this->guard->ensure($actorId);
 
-        return $this->transaction->run(function () use ($actorId, $year, $onboardingThreshold, $copyFromId): int {
+        return $this->transaction->run(function () use ($actorId, $year, $copyFromId): int {
             $source = $copyFromId === null ? null : ($this->fiscalYears->find($copyFromId)
                 ?? throw new InvalidFiscalYear('Tahun anggaran sumber tidak ditemukan.', 'copy_from'));
 
-            return $this->creator->create($year, $onboardingThreshold, $source, $actorId);
+            return $this->creator->create($year, $source, $actorId);
         });
     }
 }

@@ -30,7 +30,7 @@
                 </form>
             @endif
             @can('manage-organization')
-                <a class="account-link menu-foot" href="{{ route('fiscal-years.index') }}">Kelola tahun anggaran</a>
+                <a class="account-link menu-foot" href="{{ route('fiscal-years.index') }}">Kelola tahun anggaran dan akademi</a>
             @endcan
         </div>
     </details>

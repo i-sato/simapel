@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Application\FiscalYear\ActivateFiscalYear;
 use App\Application\FiscalYear\CreateFiscalYear;
-use App\Application\FiscalYear\UpdateFiscalYear;
 use App\Http\Controllers\Controller;
 use App\Http\Support\SelectedFiscalYear;
 use App\Models\AcademyRecord;
@@ -35,31 +35,21 @@ final class FiscalYearController extends Controller
     {
         $data = $request->validate([
             'year' => ['required', 'integer'],
-            'onboarding_threshold' => ['required', 'integer'],
             'copy_from' => ['nullable', 'integer'],
-        ], [], ['year' => 'tahun', 'onboarding_threshold' => 'batas onboarding', 'copy_from' => 'sumber akademi']);
+        ], [], ['year' => 'tahun', 'copy_from' => 'sumber akademi']);
 
         $id = $create->handle(
             (int) $request->user()?->getAuthIdentifier(),
             (int) $data['year'],
-            (int) $data['onboarding_threshold'],
             isset($data['copy_from']) ? (int) $data['copy_from'] : null,
         );
 
         return redirect()->route('fiscal-years.index', ['ta' => $id])->with('success', 'Tahun anggaran ditambahkan.');
     }
 
-    public function update(Request $request, FiscalYearRecord $fiscalYear, UpdateFiscalYear $update): RedirectResponse
+    public function activate(Request $request, FiscalYearRecord $fiscalYear, ActivateFiscalYear $activate): RedirectResponse
     {
-        $data = $request->validate(['onboarding_threshold' => ['required', 'integer']], [], ['onboarding_threshold' => 'batas onboarding']);
-        $update->changeOnboardingThreshold((int) $request->user()?->getAuthIdentifier(), $fiscalYear->id, (int) $data['onboarding_threshold']);
-
-        return redirect()->route('fiscal-years.index', ['ta' => $fiscalYear->id])->with('success', 'Batas onboarding disimpan.');
-    }
-
-    public function activate(Request $request, FiscalYearRecord $fiscalYear, UpdateFiscalYear $update): RedirectResponse
-    {
-        $update->activate((int) $request->user()?->getAuthIdentifier(), $fiscalYear->id);
+        $activate->handle((int) $request->user()?->getAuthIdentifier(), $fiscalYear->id);
 
         return redirect()->route('fiscal-years.index', ['ta' => $fiscalYear->id])->with('success', $fiscalYear->label().' diaktifkan.');
     }

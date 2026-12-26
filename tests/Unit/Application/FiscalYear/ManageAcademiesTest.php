@@ -42,15 +42,17 @@ final class ManageAcademiesTest extends TestCase
 
     public function test_adds_describes_deactivates_and_removes_with_audit(): void
     {
-        $id = $this->manage->add($this->superAdmin, $this->fiscalYear, ' DTA ', '');
+        $id = $this->manage->add($this->superAdmin, $this->fiscalYear, ' DTA ', '', ' ');
         $this->assertSame('DTA', $this->academies->academies[$id]->code);
         $this->assertNull($this->academies->academies[$id]->name);
+        $this->assertNull($this->academies->academies[$id]->onboardingCriterion);
 
-        $this->manage->describe($this->superAdmin, $id, 'DTA', 'Nama Lengkap Uji');
-        $this->manage->describe($this->superAdmin, $id, 'DTA', 'Nama Lengkap Uji');
+        $this->manage->describe($this->superAdmin, $id, 'DTA', 'Nama Lengkap Uji', ' Minimal 90% modul ');
+        $this->manage->describe($this->superAdmin, $id, 'DTA', 'Nama Lengkap Uji', ' Minimal 90% modul ');
         $this->manage->setActive($this->superAdmin, $id, false);
         $this->assertFalse($this->academies->academies[$id]->isActive);
         $this->assertSame('Nama Lengkap Uji', $this->academies->academies[$id]->name);
+        $this->assertSame('Minimal 90% modul', $this->academies->academies[$id]->onboardingCriterion);
 
         $this->manage->remove($this->superAdmin, $id);
         $this->assertSame([], $this->academies->academies);
@@ -65,8 +67,8 @@ final class ManageAcademiesTest extends TestCase
         $this->academies->seed($this->fiscalYear, 'DTA');
         $other = $this->academies->seed($this->fiscalYear, 'GTA');
 
-        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, 'dta', null));
-        $this->assertRejected('code', fn () => $this->manage->describe($this->superAdmin, $other, 'dta', null));
+        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, 'dta', null, null));
+        $this->assertRejected('code', fn () => $this->manage->describe($this->superAdmin, $other, 'dta', null, null));
     }
 
     public function test_used_academy_can_only_be_deactivated(): void
@@ -81,17 +83,18 @@ final class ManageAcademiesTest extends TestCase
 
     public function test_rejects_invalid_or_unknown_targets(): void
     {
-        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, 99, 'DTA', null));
-        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, ' ', null));
-        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, str_repeat('A', 21), null));
-        $this->assertRejected('name', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, 'DTA', str_repeat('a', 151)));
+        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, 99, 'DTA', null, null));
+        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, ' ', null, null));
+        $this->assertRejected('code', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, str_repeat('A', 21), null, null));
+        $this->assertRejected('name', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, 'DTA', str_repeat('a', 151), null));
+        $this->assertRejected('onboarding_criterion', fn () => $this->manage->add($this->superAdmin, $this->fiscalYear, 'DTA', null, str_repeat('a', 101)));
         $this->assertRejected('academy', fn () => $this->manage->setActive($this->superAdmin, 99, true));
     }
 
     public function test_employee_cannot_manage_academies(): void
     {
         $this->expectException(AccessDenied::class);
-        $this->manage->add($this->users->seed('999900000000000942'), $this->fiscalYear, 'DTA', null);
+        $this->manage->add($this->users->seed('999900000000000942'), $this->fiscalYear, 'DTA', null, null);
     }
 
     private function assertRejected(string $field, callable $action): void

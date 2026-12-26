@@ -146,6 +146,7 @@ Nama folder berpola `kelompok-urutan-nama`. Kelompok mengikuti alur kerja, mulai
 - Layar turunan dasbor (02-04, 02-07, 02-08, 02-10, 02-12, 02-14) dan 03-01 masih memuat "Perlu tindakan" versi lama. Layar 03-10 memuat enam baris tindakan. Isi yang benar ada di 02-03.
 - Lonceng "Perlu tindakan" (B38) ada di topbar semua halaman, walau hanya digambar pada 02-03, 02-05, 02-06, 02-13, dan 02-15 sampai 02-18.
 - Baris SPF pada detail mandiri (09-04) menampilkan pembuatnya, sama seperti 09-03.
+- Batas onboarding pada 03-03, 03-04, dan 03-07 sampai 03-09 tidak lagi dipakai. Kriterianya dicatat per akademi pada panel 03-05 (B68).
 - Isian Tahun pada 03-08 memakai garis merah seperti isian galat lain, misalnya 06-01.
 - Isian Target peserta, Kuota pendaftar, dan JP pada 06-01 disejajarkan dengan isian tanggal.
 - Tailwind, Poppins, dan Material Symbols di `code.html` berasal dari layanan luar. Aplikasi menyimpan font dan ikonnya sendiri.

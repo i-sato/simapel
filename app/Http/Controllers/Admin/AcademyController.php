@@ -17,7 +17,7 @@ final class AcademyController extends Controller
     public function store(Request $request, FiscalYearRecord $fiscalYear): RedirectResponse
     {
         $data = $this->validated($request);
-        $this->manage->add($this->actorId($request), $fiscalYear->id, $data['code'], $data['name'] ?? null);
+        $this->manage->add($this->actorId($request), $fiscalYear->id, $data['code'], $data['name'] ?? null, $data['onboarding_criterion'] ?? null);
 
         return $this->backTo($fiscalYear->id, 'Akademi ditambahkan.');
     }
@@ -25,7 +25,7 @@ final class AcademyController extends Controller
     public function update(Request $request, AcademyRecord $academy): RedirectResponse
     {
         $data = $this->validated($request);
-        $this->manage->describe($this->actorId($request), $academy->id, $data['code'], $data['name'] ?? null);
+        $this->manage->describe($this->actorId($request), $academy->id, $data['code'], $data['name'] ?? null, $data['onboarding_criterion'] ?? null);
 
         return $this->backTo($academy->fiscal_year_id, 'Akademi diperbarui.');
     }
@@ -52,15 +52,16 @@ final class AcademyController extends Controller
     }
 
     /**
-     * @return array{code: string, name?: string|null}
+     * @return array{code: string, name?: string|null, onboarding_criterion?: string|null}
      */
     private function validated(Request $request): array
     {
-        /** @var array{code: string, name?: string|null} $data */
+        /** @var array{code: string, name?: string|null, onboarding_criterion?: string|null} $data */
         $data = $request->validate([
             'code' => ['required', 'string', 'max:'.Academy::MAX_CODE],
             'name' => ['nullable', 'string', 'max:'.Academy::MAX_NAME],
-        ], [], ['code' => 'singkatan', 'name' => 'nama lengkap']);
+            'onboarding_criterion' => ['nullable', 'string', 'max:'.Academy::MAX_CRITERION],
+        ], [], ['code' => 'singkatan', 'name' => 'nama lengkap', 'onboarding_criterion' => 'kriteria onboarding']);
 
         return $data;
     }

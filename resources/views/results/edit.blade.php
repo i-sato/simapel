@@ -10,11 +10,10 @@
 
 @php
     $totalsOnly = $errors->any() ? (bool) old('totals_only') : $result->totalsOnly;
-    $threshold = $training->execution->fiscalYear->onboarding_threshold;
-    $hints = [
-        ResultStage::Onboarded->value => "Menyelesaikan minimal {$threshold}% modul",
+    $hints = array_filter([
+        ResultStage::Onboarded->value => $training->academy->onboarding_criterion,
         ResultStage::Passed->value => 'Menyelesaikan seluruh modul',
-    ];
+    ]);
 @endphp
 
 @section('content')
@@ -110,7 +109,7 @@
     <p>Perubahan yang sudah Anda isi akan hilang.</p>
     <div class="drawer-actions">
         <a class="btn btn-outline" id="leave-confirm" href="{{ route('results.index') }}">Tinggalkan</a>
-        <button type="button" class="btn" id="leave-cancel">Tetap di halaman</button>
+        <button type="button" class="btn" data-close-dialog>Tetap di halaman</button>
     </div>
 </dialog>
 @endsection

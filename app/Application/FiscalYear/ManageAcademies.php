@@ -32,16 +32,16 @@ final readonly class ManageAcademies
     /**
      * @throws AccessDenied|InvalidAcademy
      */
-    public function add(int $actorId, int $fiscalYearId, string $code, ?string $name): int
+    public function add(int $actorId, int $fiscalYearId, string $code, ?string $name, ?string $onboardingCriterion): int
     {
         $this->guard->ensure($actorId);
 
-        return $this->transaction->run(function () use ($actorId, $fiscalYearId, $code, $name): int {
+        return $this->transaction->run(function () use ($actorId, $fiscalYearId, $code, $name, $onboardingCriterion): int {
             if ($this->fiscalYears->find($fiscalYearId) === null) {
                 throw new InvalidAcademy('Tahun anggaran tidak ditemukan.', 'code');
             }
 
-            $academy = new Academy(null, $fiscalYearId, $code, $name);
+            $academy = new Academy(null, $fiscalYearId, $code, $name, onboardingCriterion: $onboardingCriterion);
             $this->ensureCodeIsFree($academy);
             $id = $this->academies->insert($academy, $actorId);
             $this->record(AuditEventType::AcademyCreated, $actorId, $id, $academy, 'ditambahkan');
@@ -53,9 +53,9 @@ final readonly class ManageAcademies
     /**
      * @throws AccessDenied|InvalidAcademy
      */
-    public function describe(int $actorId, int $academyId, string $code, ?string $name): void
+    public function describe(int $actorId, int $academyId, string $code, ?string $name, ?string $onboardingCriterion): void
     {
-        $this->change($actorId, $academyId, 'diubah', fn (Academy $current): Academy => $current->describe($code, $name));
+        $this->change($actorId, $academyId, 'diubah', fn (Academy $current): Academy => $current->describe($code, $name, $onboardingCriterion));
     }
 
     /**
@@ -128,7 +128,7 @@ final readonly class ManageAcademies
             actorId: $actorId,
             subjectType: 'academy',
             subjectId: $academyId,
-            context: ['code' => $academy->code, 'name' => $academy->name, 'is_active' => $academy->isActive, 'fiscal_year_id' => $academy->fiscalYearId],
+            context: ['code' => $academy->code, 'name' => $academy->name, 'onboarding_criterion' => $academy->onboardingCriterion, 'is_active' => $academy->isActive, 'fiscal_year_id' => $academy->fiscalYearId],
         ));
     }
 }

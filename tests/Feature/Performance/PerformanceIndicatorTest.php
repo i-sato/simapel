@@ -37,7 +37,7 @@ final class PerformanceIndicatorTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-07-01 09:00');
-        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $this->year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->dta = AcademyRecord::query()->create(['fiscal_year_id' => $this->year->id, 'code' => 'DTA']);
         $this->gta = AcademyRecord::query()->create(['fiscal_year_id' => $this->year->id, 'code' => 'GTA']);
         $this->actingAs(User::factory()->superAdmin()->create());

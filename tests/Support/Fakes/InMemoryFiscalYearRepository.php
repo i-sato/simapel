@@ -39,7 +39,6 @@ final class InMemoryFiscalYearRepository implements FiscalYearRepository
         $this->fiscalYears[$id] = new FiscalYear(
             $id,
             $fiscalYear->year,
-            $fiscalYear->onboardingThreshold,
             $fiscalYear->status,
             $fiscalYear->createdAutomatically,
             $fiscalYear->academiesCopiedFrom,
@@ -53,8 +52,8 @@ final class InMemoryFiscalYearRepository implements FiscalYearRepository
         $this->fiscalYears[(int) $fiscalYear->id] = $fiscalYear;
     }
 
-    public function seed(int $year, bool $active = true, int $threshold = 90): int
+    public function seed(int $year, bool $active = true): int
     {
-        return $this->insert(new FiscalYear(null, $year, $threshold, $active ? FiscalYearStatus::Active : FiscalYearStatus::Preparation), null);
+        return $this->insert(new FiscalYear(null, $year, $active ? FiscalYearStatus::Active : FiscalYearStatus::Preparation), null);
     }
 }

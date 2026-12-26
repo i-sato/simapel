@@ -22,24 +22,17 @@ final readonly class FiscalYear
     private const CLOSING_REMINDER_MONTH_DAY = '12-01';
 
     /**
-     * @param  int  $onboardingThreshold  Persen modul minimal agar peserta dihitung onboarding (B6)
-     *
      * @throws InvalidFiscalYear
      */
     public function __construct(
         public ?int $id,
         public int $year,
-        public int $onboardingThreshold,
         public FiscalYearStatus $status = FiscalYearStatus::Preparation,
         public bool $createdAutomatically = false,
         public ?int $academiesCopiedFrom = null,
     ) {
         if ($year < self::MIN_YEAR || $year > self::MAX_YEAR) {
             throw new InvalidFiscalYear(sprintf('Tahun harus antara %d dan %d.', self::MIN_YEAR, self::MAX_YEAR), 'year');
-        }
-
-        if ($onboardingThreshold < 1 || $onboardingThreshold > 100) {
-            throw new InvalidFiscalYear('Batas onboarding harus antara 1 dan 100 persen.', 'onboarding_threshold');
         }
     }
 
@@ -81,23 +74,6 @@ final readonly class FiscalYear
 
     public function activate(): self
     {
-        return $this->with(status: FiscalYearStatus::Active);
-    }
-
-    public function withOnboardingThreshold(int $percent): self
-    {
-        return $this->with(onboardingThreshold: $percent);
-    }
-
-    private function with(?int $onboardingThreshold = null, ?FiscalYearStatus $status = null): self
-    {
-        return new self(
-            $this->id,
-            $this->year,
-            $onboardingThreshold ?? $this->onboardingThreshold,
-            $status ?? $this->status,
-            $this->createdAutomatically,
-            $this->academiesCopiedFrom,
-        );
+        return new self($this->id, $this->year, FiscalYearStatus::Active, $this->createdAutomatically, $this->academiesCopiedFrom);
     }
 }

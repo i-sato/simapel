@@ -27,7 +27,6 @@ final class EloquentFiscalYearRepository implements FiscalYearRepository
         try {
             $record = FiscalYearRecord::query()->create([
                 'year' => $fiscalYear->year,
-                'onboarding_threshold' => $fiscalYear->onboardingThreshold,
                 'status' => $fiscalYear->status,
                 'created_automatically' => $fiscalYear->createdAutomatically,
                 'academies_copied_from' => $fiscalYear->academiesCopiedFrom,
@@ -44,7 +43,6 @@ final class EloquentFiscalYearRepository implements FiscalYearRepository
     public function update(FiscalYear $fiscalYear, int $actorId): void
     {
         FiscalYearRecord::query()->findOrFail($fiscalYear->id)->update([
-            'onboarding_threshold' => $fiscalYear->onboardingThreshold,
             'status' => $fiscalYear->status,
             'updated_by' => $actorId,
         ]);
@@ -55,7 +53,6 @@ final class EloquentFiscalYearRepository implements FiscalYearRepository
         return $record === null ? null : new FiscalYear(
             $record->id,
             $record->year,
-            $record->onboarding_threshold,
             $record->status,
             $record->created_automatically,
             $record->academies_copied_from,

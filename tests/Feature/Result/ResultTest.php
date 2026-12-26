@@ -29,7 +29,7 @@ final class ResultTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-06-01 09:00');
-        $year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->dta = AcademyRecord::query()->create(['fiscal_year_id' => $year->id, 'code' => 'DTA']);
         $this->actingAs(User::factory()->superAdmin()->create());
     }
@@ -75,7 +75,9 @@ final class ResultTest extends TestCase
         $this->training('Tema B');
 
         $this->get('/results')->assertSeeText('Perlu diisi (2)')->assertSeeText('Sudah diisi (0)')->assertSeeText('Belum dapat dihitung');
-        $this->get("/results/{$training->id}/edit")->assertOk()->assertSeeText('Menyelesaikan minimal 90% modul')->assertSeeText('Pelatihan ini tanpa sertifikasi.');
+        $this->get("/results/{$training->id}/edit")->assertOk()->assertSeeText('Menyelesaikan seluruh modul')->assertDontSeeText('Minimal 90% modul')->assertSeeText('Pelatihan ini tanpa sertifikasi.');
+        $this->dta->update(['onboarding_criterion' => 'Minimal 90% modul']);
+        $this->get("/results/{$training->id}/edit")->assertSeeText('Minimal 90% modul');
         $this->put("/results/{$training->id}", self::COMPLETE)->assertRedirect('/results?tab=sudah');
 
         $this->get('/results?tab=sudah')->assertSeeText('Perlu diisi (1)')->assertSeeText('Sudah diisi (1)')->assertSeeText('DTA · Tema A')->assertSeeText('80%')->assertDontSeeText('DTA · Tema B');

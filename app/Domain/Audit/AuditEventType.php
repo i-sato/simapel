@@ -22,7 +22,6 @@ enum AuditEventType: string
     case PartnerUpdated = 'partner.updated';
     case FiscalYearCreated = 'fiscal_year.created';
     case FiscalYearActivated = 'fiscal_year.activated';
-    case FiscalYearUpdated = 'fiscal_year.updated';
     case AcademyCreated = 'academy.created';
     case AcademyUpdated = 'academy.updated';
     case AcademyDeleted = 'academy.deleted';
@@ -69,7 +68,6 @@ enum AuditEventType: string
             self::PartnerUpdated => 'Mitra diubah',
             self::FiscalYearCreated => 'Tahun anggaran ditambahkan',
             self::FiscalYearActivated => 'Tahun anggaran diaktifkan',
-            self::FiscalYearUpdated => 'Tahun anggaran diubah',
             self::AcademyCreated => 'Akademi ditambahkan',
             self::AcademyUpdated => 'Akademi diubah',
             self::AcademyDeleted => 'Akademi dihapus',

@@ -32,7 +32,7 @@ final class AccountabilityTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-05-05 09:00');
-        $year = FiscalYearRecord::query()->create(['year' => 2026, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $year = FiscalYearRecord::query()->create(['year' => 2026, 'status' => FiscalYearStatus::Active]);
         $this->dta = AcademyRecord::query()->create(['fiscal_year_id' => $year->id, 'code' => 'DTA']);
         $this->mainAdmin = User::factory()->create();
         $this->admin = User::factory()->superAdmin()->create();

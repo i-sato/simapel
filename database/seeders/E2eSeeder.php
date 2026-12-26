@@ -54,7 +54,7 @@ final class E2eSeeder extends Seeder
 
         $year = FiscalYearRecord::query()->firstOrCreate(
             ['year' => now()->year],
-            ['onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active],
+            ['status' => FiscalYearStatus::Active],
         );
         $year->update(['status' => FiscalYearStatus::Active]);
 
