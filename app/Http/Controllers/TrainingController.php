@@ -34,7 +34,7 @@ final class TrainingController extends Controller
                 ->when($mode !== null, fn (Builder $execution) => $execution->where('delivery_mode', $mode)))
             ->when($academy !== null, fn (Builder $query) => $query->where('academy_id', $academy?->id))
             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $match) => $match
-                ->whereLike('theme', '%'.addcslashes($search, '%_\\').'%')
+                ->whereHas('themeRecord', fn (Builder $theme) => $theme->whereLike('name', '%'.addcslashes($search, '%_\\').'%'))
                 ->orWhereHas('execution', fn (Builder $execution) => $execution->whereLike('location', '%'.addcslashes($search, '%_\\').'%'))))
             ->when($status !== null, fn ($query) => $query->havingStatus($status ?? TrainingStatus::Upcoming, CarbonImmutable::now()))
             ->orderByRaw('starts_on is null desc')

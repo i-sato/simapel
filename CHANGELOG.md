@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Ditambahkan
 
+- Menu Tema pelatihan sebagai daftar acuan, isian yang hanya menerima pilihan dari daftar, dan batch otomatis per tema dalam satu tahun anggaran ([docs/perubahan/0032-tema-pelatihan.md](docs/perubahan/0032-tema-pelatihan.md)).
 - Kalender pelaksanaan, dasbor pemantauan dengan rekap dan capaian PK, lonceng "Perlu tindakan", serta peringatan bukti menjelang tutup buku ([docs/perubahan/0029-kalender-dan-dasbor.md](docs/perubahan/0029-kalender-dan-dasbor.md)).
 - Hasil peserta berupa jumlah per tahapan dengan persentase otomatis, serta indikator PK dengan target, realisasi manual, dan capaian ([docs/perubahan/0028-hasil-dan-pk.md](docs/perubahan/0028-hasil-dan-pk.md)).
 - Bukti pertanggungjawaban dengan kelengkapan yang menyebut nama bukti yang kurang, daftar bukti standar, pencatatan pembukaan daftar peserta, dan penghapusan draf pelaksanaan ([docs/perubahan/0027-pertanggungjawaban.md](docs/perubahan/0027-pertanggungjawaban.md)).
@@ -20,6 +21,8 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Di formulir pelaksanaan, batch otomatis dihitung per tema dan level, pencarian mitra dan panitia dimulai setelah dua huruf, dan kalender dimulai dari hari Minggu ([docs/perubahan/0034-formulir-pelaksanaan.md](docs/perubahan/0034-formulir-pelaksanaan.md)).
+- Isian NIP saat menambah pegawai, mengubah pegawai, dan masuk hanya menerima angka. Setiap isian kata sandi memiliki tombol tampilkan ([docs/perubahan/0031-isian-nip-angka.md](docs/perubahan/0031-isian-nip-angka.md)).
 - Kriteria *onboarding* dicatat per akademi, menggantikan batas per tahun anggaran ([docs/perubahan/0030-kriteria-onboarding-akademi.md](docs/perubahan/0030-kriteria-onboarding-akademi.md)).
 - Panel samping dan dialog dapat ditutup dengan klik di luar. Isian yang belum disimpan ditanyakan dulu.
 - Kolom "Objek" di log audit menjadi "Keterangan".
@@ -35,6 +38,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Dokumentasi
 
+- Dokumen rencana pengembangan untuk masukan yang belum dibuat: pelatihan di luar capaian dan peringatan tema ([docs/perubahan/0033-rencana-pengembangan.md](docs/perubahan/0033-rencana-pengembangan.md)).
 - Desain antarmuka final dari Stitch (72 layar) beserta promptnya, termasuk tiga jenis tanggal, lonceng "Perlu tindakan", peringatan BA/SK/ST mulai H-3, serta pengelolaan tahun anggaran dan akademi ([docs/perubahan/0023-tinjauan-desain-stitch.md](docs/perubahan/0023-tinjauan-desain-stitch.md)).
 - Rencana pembangunan demo dalam delapan tahap ([docs/perubahan/0021-rencana-demo.md](docs/perubahan/0021-rencana-demo.md)).
 - Rancangan alur bisnis baru berbasis tanggal pelaksanaan dan prompt desain Stitch ([docs/perubahan/0019-alur-bisnis-baru.md](docs/perubahan/0019-alur-bisnis-baru.md)).

@@ -8,10 +8,12 @@ use App\Domain\FiscalYear\FiscalYearStatus;
 use App\Models\AcademyRecord;
 use App\Models\ExecutionRecord;
 use App\Models\FiscalYearRecord;
+use App\Models\ThemeRecord;
 use App\Models\TrainingRecord;
 use App\Models\User;
 use App\View\TrainingFormRow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Themes;
 use Tests\TestCase;
 
 final class ExecutionManagementTest extends TestCase
@@ -36,7 +38,7 @@ final class ExecutionManagementTest extends TestCase
      */
     private function training(array $values = []): array
     {
-        return [...TrainingFormRow::blank(), 'academy_id' => $this->gta->id, 'theme' => 'VD', 'level' => 'dasar', 'starts_on' => '2026-05-04', 'ends_on' => '2026-05-07', ...$values];
+        return [...TrainingFormRow::blank(), 'academy_id' => $this->gta->id, 'theme_id' => Themes::id('VD'), 'level' => 'dasar', 'starts_on' => '2026-05-04', 'ends_on' => '2026-05-07', ...$values];
     }
 
     /**
@@ -95,16 +97,16 @@ final class ExecutionManagementTest extends TestCase
         $this->asSuperAdmin();
         $this->saved();
 
-        $this->from('/executions/create')->followingRedirects()->post('/executions', $this->payload(['location' => 'KAB JEPARA', 'trainings' => [7 => $this->training(['theme' => 'AICC'])]]))
+        $this->from('/executions/create')->followingRedirects()->post('/executions', $this->payload(['location' => 'KAB JEPARA', 'trainings' => [7 => $this->training(['theme_id' => Themes::id('AICC')])]]))
             ->assertSee('Pilih gabung atau buat terpisah.')
             ->assertSee('Gabung ke pelaksanaan ini')
-            ->assertSee('name="trainings[7][theme]"', false)
-            ->assertSee('value="AICC"', false);
+            ->assertSee('name="trainings[7][theme_id]"', false)
+            ->assertSeeInOrder(['value="'.Themes::id('AICC').'"', 'selected', 'AICC</option>'], false);
 
         $target = ExecutionRecord::query()->sole();
-        $this->post('/executions', ['action' => 'draft', 'placement' => (string) $target->id, 'trainings' => [$this->training(['theme' => 'AICC'])]])
+        $this->post('/executions', ['action' => 'draft', 'placement' => (string) $target->id, 'trainings' => [$this->training(['theme_id' => Themes::id('AICC')])]])
             ->assertSessionHasNoErrors()->assertRedirect("/executions/{$target->id}");
-        $this->assertSame(['VD', 'AICC'], $target->trainings()->pluck('theme')->all());
+        $this->assertSame(['VD', 'AICC'], $target->trainings()->get()->pluck('theme')->all());
 
         $this->post('/executions', $this->payload(['placement' => 'terpisah']))->assertSessionHasNoErrors();
         $this->assertSame(2, ExecutionRecord::query()->count());
@@ -153,9 +155,9 @@ final class ExecutionManagementTest extends TestCase
         $existing = $execution->trainings->sole();
 
         $this->put("/executions/{$execution->id}", $this->payload(['trainings' => [
-            $this->training(['id' => $existing->id, 'theme' => 'VD Baru']), $this->training(['theme' => 'AICC']),
+            $this->training(['id' => $existing->id, 'theme_id' => Themes::id('VD Baru')]), $this->training(['theme_id' => Themes::id('AICC')]),
         ]]))->assertSessionHasNoErrors();
-        $this->assertSame(['VD Baru', 'AICC'], $execution->trainings()->pluck('theme')->all());
+        $this->assertSame(['VD Baru', 'AICC'], $execution->trainings()->get()->pluck('theme')->all());
 
         $this->put("/executions/{$execution->id}", $this->payload(['trainings' => [$this->training(['id' => $existing->id])]]))->assertSessionHasNoErrors();
         $this->assertSame([$existing->id], $execution->trainings()->pluck('id')->all());
@@ -218,13 +220,52 @@ final class ExecutionManagementTest extends TestCase
         $this->get('/executions/overlaps?period_start=2026-05-09&period_end=2026-05-08')->assertOk()->assertDontSee('pelaksanaan');
     }
 
+    public function test_theme_must_come_from_the_list_and_may_not_be_newly_picked_when_inactive(): void
+    {
+        $this->asSuperAdmin();
+        $execution = $this->saved();
+        $training = $execution->trainings()->firstOrFail();
+        $kept = $this->training(['id' => $training->id]);
+        ThemeRecord::query()->whereKey(Themes::id('VD'))->update(['is_active' => false]);
+
+        foreach (['', 'Tema ketikan', '999999', (string) Themes::id('VD')] as $theme) {
+            $this->post('/executions', $this->payload(['location' => 'Kab. Lain', 'trainings' => [$this->training(['theme_id' => $theme])]]))->assertSessionHasErrors('trainings.0.theme_id');
+        }
+
+        $this->put("/executions/{$execution->id}", $this->payload(['trainings' => [$kept]]))->assertSessionHasNoErrors();
+        $this->get("/executions/{$execution->id}/edit")->assertOk()->assertSee('VD (nonaktif)');
+        $this->assertSame(1, ExecutionRecord::query()->count());
+    }
+
+    public function test_next_batch_continues_the_same_theme_and_level_within_one_fiscal_year(): void
+    {
+        $this->asSuperAdmin();
+        $batch = fn (string $theme, int $year = 2026, ?int $except = null, string $level = 'dasar'): mixed => $this->getJson('/executions/next-batch?'.http_build_query(['tema' => Themes::id($theme), 'level' => $level, 'tahun' => $year, 'kecuali' => $except]))->assertOk()->json('batch');
+        $this->assertSame(1, $batch('VD'));
+
+        $rows = [$this->training(['batch' => '4']), $this->training(['level' => 'menengah', 'batch' => '7']), $this->training(['theme_id' => Themes::id('AICC'), 'batch' => '9'])];
+        $this->post('/executions', $this->payload(['trainings' => $rows]))->assertSessionHasNoErrors();
+        $training = TrainingRecord::query()->where('batch', 4)->sole();
+        $training->update(['cancelled_at' => now()]);
+
+        $this->assertSame(5, $batch('VD'));
+        $this->assertSame(8, $batch('VD', level: 'menengah'));
+        $this->assertSame(1, $batch('VD', level: 'mahir'));
+        $this->assertSame(10, $batch('AICC'));
+        $this->assertSame(1, $batch('VD', 2027));
+        $this->assertSame(1, $batch('VD', except: $training->id));
+
+        $this->getJson('/executions/next-batch?tema=abc&level=lain')->assertJsonValidationErrors(['tema', 'level', 'tahun']);
+        $this->actingAs(User::factory()->create())->getJson('/executions/next-batch?tema=1&level=dasar&tahun=2026')->assertForbidden();
+    }
+
     public function test_training_list_filters_match_the_displayed_status(): void
     {
         $this->asSuperAdmin();
         $dates = ['Akan datang' => ['2026-05-06', '2026-05-07'], 'Berjalan' => ['2026-05-04', '2026-05-05'], 'Selesai' => ['2026-05-01', '2026-05-04'], 'Tanpa tanggal' => ['', '']];
-        $rows = array_map(fn (string $theme): array => $this->training(['theme' => $theme, 'starts_on' => $dates[$theme][0], 'ends_on' => $dates[$theme][1]]), array_keys($dates));
+        $rows = array_map(fn (string $theme): array => $this->training(['theme_id' => Themes::id($theme), 'starts_on' => $dates[$theme][0], 'ends_on' => $dates[$theme][1]]), array_keys($dates));
         $this->post('/executions', $this->payload(['trainings' => $rows]))->assertSessionHasNoErrors();
-        TrainingRecord::query()->create([...TrainingRecord::query()->firstOrFail()->only(['execution_id', 'academy_id', 'level', 'method', 'audience', 'zoning', 'selection_flow', 'certification']), 'theme' => 'Batal', 'cancelled_at' => now()]);
+        TrainingRecord::query()->create([...TrainingRecord::query()->firstOrFail()->only(['execution_id', 'academy_id', 'level', 'method', 'audience', 'zoning', 'selection_flow', 'certification']), 'theme_id' => Themes::id('Batal'), 'cancelled_at' => now()]);
 
         $expected = ['akan_datang' => ['Akan datang', 'Tanpa tanggal'], 'berjalan' => ['Berjalan'], 'selesai' => ['Selesai'], 'dibatalkan' => ['Batal']];
 

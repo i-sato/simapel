@@ -55,7 +55,7 @@ final class TrainingTest extends TestCase
     public function test_rejects_invalid_values_on_their_field(array $values, string $field): void
     {
         try {
-            new Training(...['id' => null, 'academyId' => 1, 'theme' => 'VD', 'level' => TrainingLevel::Basic, ...$values]);
+            new Training(...['id' => null, 'academyId' => 1, 'themeId' => 1, 'theme' => 'VD', 'level' => TrainingLevel::Basic, ...$values]);
             $this->fail('Isian tidak valid seharusnya ditolak.');
         } catch (InvalidExecution $exception) {
             $this->assertSame($field, $exception->field());
@@ -68,7 +68,6 @@ final class TrainingTest extends TestCase
     public static function invalidValues(): array
     {
         return [
-            'tema kosong' => [['theme' => '  '], 'theme'],
             'batch nol' => [['batch' => 0], 'batch'],
             'target nol' => [['targetParticipants' => 0], 'target_participants'],
             'JP nol' => [['hours' => 0], 'training_hours'],

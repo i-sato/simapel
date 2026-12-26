@@ -22,9 +22,11 @@
                     @endif
                 @endforeach
             </x-select-field>
-            <x-text-field :name="$prefix.'.theme'" label="Tema" maxlength="200" required :value="$row['theme']" data-theme />
-            <x-select-field :name="$prefix.'.level'" label="Level" required placeholder="Pilih level" :value="$row['level']" :options="$options(\App\Domain\Execution\TrainingLevel::class)" />
-            <x-text-field :name="$prefix.'.batch'" label="Batch" optional type="number" min="1" max="999" :value="$row['batch']" />
+            <x-select-field :name="$prefix.'.theme_id'" label="Tema" required placeholder="Pilih tema" :value="$row['theme_id']" :options="$themes" data-theme data-pick="Ketik untuk mencari tema">
+                <x-slot:help>Belum ada di daftar? <a href="{{ route('themes.index', ['tambah' => 1]) }}" target="_blank" data-manage-themes>Tambah tema<span class="sr-only"> (terbuka di tab baru)</span></a></x-slot:help>
+            </x-select-field>
+            <x-select-field :name="$prefix.'.level'" label="Level" required placeholder="Pilih level" :value="$row['level']" :options="$options(\App\Domain\Execution\TrainingLevel::class)" data-level />
+            <x-text-field :name="$prefix.'.batch'" label="Batch" optional type="number" min="1" max="999" :value="$row['batch']" help="Terisi otomatis per tema dan level dalam satu tahun anggaran, dan dapat diubah." data-batch />
             <x-text-field :name="$prefix.'.starts_on'" label="Tanggal mulai pelaksanaan" type="date" :value="$row['starts_on']" data-start />
             <x-text-field :name="$prefix.'.ends_on'" label="Tanggal selesai pelaksanaan" type="date" :value="$row['ends_on']" data-end />
         </div>

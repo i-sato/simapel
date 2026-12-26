@@ -60,7 +60,7 @@ final class PreparationTest extends TestCase
     {
         $later = new RegistrationWave($this->range('2026-06-01', '2026-06-05'));
         $first = new RegistrationWave($this->range('2026-05-04', '2026-05-15'), ' https://contoh.test/daftar ');
-        $training = new Training(null, 1, 'VD', TrainingLevel::Basic, enrolment: new Enrolment(waves: [$later, $first]), adminIds: [7, 3, 7]);
+        $training = new Training(null, 1, 1, 'VD', TrainingLevel::Basic, enrolment: new Enrolment(waves: [$later, $first]), adminIds: [7, 3, 7]);
 
         $this->assertSame([$first, $later], $training->enrolment->waves);
         $this->assertSame('https://contoh.test/daftar', $first->url);
@@ -138,7 +138,7 @@ final class PreparationTest extends TestCase
     {
         $day = $this->range('2026-06-08', '2026-06-08');
         $draft = new Execution(
-            1, 1, 'Kab. Uji', DeliveryMode::Onsite, [new Training(1, 1, 'VD', TrainingLevel::Basic, dates: $day)],
+            1, 1, 'Kab. Uji', DeliveryMode::Onsite, [new Training(1, 1, 1, 'VD', TrainingLevel::Basic, dates: $day)],
             region: WorkRegion::Diy, period: $day, letters: [new FacilitationLetter(1)], committeeIds: [5], logistics: new Logistics('Gedung Uji'),
         );
 
@@ -160,7 +160,7 @@ final class PreparationTest extends TestCase
      */
     private function execution(DeliveryMode $mode = DeliveryMode::Onsite, Logistics $logistics = new Logistics, array $letters = []): Execution
     {
-        return new Execution(1, 1, 'Kab. Uji', $mode, [new Training(1, 1, 'VD', TrainingLevel::Basic)], letters: $letters, logistics: $logistics);
+        return new Execution(1, 1, 'Kab. Uji', $mode, [new Training(1, 1, 1, 'VD', TrainingLevel::Basic)], letters: $letters, logistics: $logistics);
     }
 
     /**

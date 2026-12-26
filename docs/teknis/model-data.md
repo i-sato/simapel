@@ -7,6 +7,7 @@ Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 7, yang tidak m
 ```mermaid
 erDiagram
     users |o--o{ partners : "membuat dan mengubah"
+    users |o--o{ themes : "membuat dan mengubah"
     users |o--o{ audit_logs : "pelaku"
     users |o--o{ fiscal_years : "membuat dan mengubah"
     users |o--o{ academies : "membuat dan mengubah"
@@ -15,6 +16,7 @@ erDiagram
     fiscal_years ||--o{ executions : "menaungi"
     executions ||--|{ trainings : "memuat"
     academies ||--o{ trainings : "dipakai"
+    themes ||--o{ trainings : "dipakai"
     executions ||--o{ facilitation_letters : "memiliki SPF"
     partners ||--o{ facilitation_letters : "menerima"
     users |o--o{ facilitation_letters : "membuat"
@@ -51,6 +53,12 @@ erDiagram
         varchar name
         varchar normalized_name UK
         varchar region "diy | jawa_tengah | bali"
+    }
+    themes {
+        bigint id PK
+        varchar name
+        varchar normalized_name UK
+        boolean is_active
     }
     fiscal_years {
         bigint id PK
@@ -120,7 +128,7 @@ erDiagram
         bigint id PK
         bigint execution_id FK
         bigint academy_id FK
-        varchar theme
+        bigint theme_id FK
         varchar level
         smallint batch
         date starts_on
@@ -220,6 +228,16 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | region | varchar(20) | `diy`, `jawa_tengah`, `bali` |
 | created_by, updated_by | FK → users (null on delete) N | |
 
+### themes: tema pelatihan
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint PK | |
+| name | varchar(200) | Nama tema; perubahan nama berlaku untuk semua pelatihan yang memakainya |
+| normalized_name | varchar(200) UK | Huruf kecil tanpa tanda baca; mencegah duplikat |
+| is_active | boolean, bawaan true | Tema nonaktif tidak dapat dipilih untuk pelatihan baru |
+| created_by, updated_by | FK → users (null on delete) N | |
+
 ### fiscal_years: tahun anggaran
 
 | Kolom | Tipe | Keterangan |
@@ -268,9 +286,9 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | id | bigint PK | |
 | execution_id | FK → executions (restrict) | |
 | academy_id | FK → academies (restrict) | Dari tahun anggaran yang sama dengan pelaksanaannya |
-| theme | varchar(200) | Tema |
+| theme_id | FK → themes (restrict) | Tema (B69) |
 | level | varchar(20) | `dasar`, `menengah`, `mahir` |
-| batch | smallint N | Batch akademi |
+| batch | smallint N | Batch per tema dan level dalam satu tahun anggaran (B74); dapat diubah manual |
 | starts_on, ends_on | date N | Tanggal pelaksanaan; wajib saat diajukan |
 | target_participants | int N | Target peserta |
 | training_hours | smallint N | JP |

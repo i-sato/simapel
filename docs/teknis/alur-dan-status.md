@@ -8,10 +8,11 @@ Alur bisnis yang akan dibangun ada di [alur bisnis baru](../proses-bisnis/alur-b
 flowchart LR
     A["Operator: buat Super Admin<br/>lewat CLI"] --> B["Super Admin: masuk"]
     B --> C["Tambah mitra"]
+    B --> H["Tambah tema pelatihan"]
     B --> D["Tambah atau impor pegawai"]
     B --> F["Tambah dan aktifkan<br/>tahun anggaran"]
     F --> G["Tambah akademi"]
-    C & D & G --> E["Siap untuk mencatat pelaksanaan"]
+    C & D & G & H --> E["Siap untuk mencatat pelaksanaan"]
 ```
 
 ## 2. Status akun

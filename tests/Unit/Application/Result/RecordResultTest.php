@@ -61,10 +61,10 @@ final class RecordResultTest extends TestCase
         $past = new DateRange(new DateTimeImmutable('2026-10-01'), new DateTimeImmutable('2026-11-03'));
         $today = new DateRange(new DateTimeImmutable('2026-11-01'), new DateTimeImmutable('2026-11-04'));
         $executions->insert(new Execution(null, 1, 'Kab. Jepara', DeliveryMode::Onsite, [
-            new Training(self::FINISHED, 1, 'Selesai', TrainingLevel::Basic, dates: $past),
-            new Training(self::CERTIFIED, 1, 'Bersertifikasi', TrainingLevel::Basic, dates: $past, terms: new TrainingTerms(certification: Certification::Skkni)),
-            new Training(self::ONGOING, 1, 'Hari terakhir', TrainingLevel::Basic, dates: $today),
-            new Training(self::CANCELLED, 1, 'Batal', TrainingLevel::Basic, dates: $past, isCancelled: true),
+            new Training(self::FINISHED, 1, 1, 'Selesai', TrainingLevel::Basic, dates: $past),
+            new Training(self::CERTIFIED, 1, 1, 'Bersertifikasi', TrainingLevel::Basic, dates: $past, terms: new TrainingTerms(certification: Certification::Skkni)),
+            new Training(self::ONGOING, 1, 1, 'Hari terakhir', TrainingLevel::Basic, dates: $today),
+            new Training(self::CANCELLED, 1, 1, 'Batal', TrainingLevel::Basic, dates: $past, isCancelled: true),
         ]), $this->superAdmin);
         $this->record = new RecordResult(new SuperAdminGuard($users), $executions, $this->results, $this->audit, new ImmediateTransaction, new FixedClock);
     }
