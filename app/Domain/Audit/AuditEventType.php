@@ -20,6 +20,19 @@ enum AuditEventType: string
     case EmployeesImported = 'employee.imported';
     case PartnerCreated = 'partner.created';
     case PartnerUpdated = 'partner.updated';
+    case FiscalYearCreated = 'fiscal_year.created';
+    case FiscalYearActivated = 'fiscal_year.activated';
+    case FiscalYearUpdated = 'fiscal_year.updated';
+    case AcademyCreated = 'academy.created';
+    case AcademyUpdated = 'academy.updated';
+    case AcademyDeleted = 'academy.deleted';
+    case ExecutionCreated = 'execution.created';
+    case ExecutionUpdated = 'execution.updated';
+    case ExecutionPlanSubmitted = 'execution.plan_submitted';
+    case ExecutionPlanApproved = 'execution.plan_approved';
+    case ExecutionPlanReturned = 'execution.plan_returned';
+    case TrainingCancelled = 'training.cancelled';
+    case TrainingRestored = 'training.restored';
 
     public function label(): string
     {
@@ -38,6 +51,19 @@ enum AuditEventType: string
             self::EmployeesImported => 'Impor pegawai',
             self::PartnerCreated => 'Mitra didaftarkan',
             self::PartnerUpdated => 'Mitra diubah',
+            self::FiscalYearCreated => 'Tahun anggaran ditambahkan',
+            self::FiscalYearActivated => 'Tahun anggaran diaktifkan',
+            self::FiscalYearUpdated => 'Tahun anggaran diubah',
+            self::AcademyCreated => 'Akademi ditambahkan',
+            self::AcademyUpdated => 'Akademi diubah',
+            self::AcademyDeleted => 'Akademi dihapus',
+            self::ExecutionCreated => 'Pelaksanaan ditambahkan',
+            self::ExecutionUpdated => 'Pelaksanaan diubah',
+            self::ExecutionPlanSubmitted => 'Rencana diajukan',
+            self::ExecutionPlanApproved => 'Rencana ditetapkan',
+            self::ExecutionPlanReturned => 'Rencana dikembalikan',
+            self::TrainingCancelled => 'Pelatihan dibatalkan',
+            self::TrainingRestored => 'Pelatihan dipulihkan',
         };
     }
 }

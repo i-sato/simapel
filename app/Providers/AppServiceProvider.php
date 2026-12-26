@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\Application\Audit\Contracts\AuditTrail;
+use App\Application\Execution\Contracts\ExecutionRepository;
+use App\Application\FiscalYear\Contracts\AcademyRepository;
+use App\Application\FiscalYear\Contracts\FiscalYearRepository;
 use App\Application\Identity\Contracts\PasswordHasher;
 use App\Application\Identity\Contracts\SessionTerminator;
 use App\Application\Identity\Contracts\UserAccountRepository;
@@ -11,7 +14,10 @@ use App\Application\Shared\Contracts\Clock;
 use App\Application\Shared\Contracts\Transaction;
 use App\Domain\Identity\PasswordPolicy;
 use App\Infrastructure\Persistence\DatabaseTransaction;
+use App\Infrastructure\Persistence\EloquentAcademyRepository;
 use App\Infrastructure\Persistence\EloquentAuditTrail;
+use App\Infrastructure\Persistence\EloquentExecutionRepository;
+use App\Infrastructure\Persistence\EloquentFiscalYearRepository;
 use App\Infrastructure\Persistence\EloquentPartnerRepository;
 use App\Infrastructure\Persistence\EloquentUserAccountRepository;
 use App\Infrastructure\Security\LaravelPasswordHasher;
@@ -41,6 +47,9 @@ class AppServiceProvider extends ServiceProvider
     public array $bindings = [
         UserAccountRepository::class => EloquentUserAccountRepository::class,
         PartnerRepository::class => EloquentPartnerRepository::class,
+        FiscalYearRepository::class => EloquentFiscalYearRepository::class,
+        AcademyRepository::class => EloquentAcademyRepository::class,
+        ExecutionRepository::class => EloquentExecutionRepository::class,
         AuditTrail::class => EloquentAuditTrail::class,
         PasswordHasher::class => LaravelPasswordHasher::class,
         SessionTerminator::class => DatabaseSessionTerminator::class,
@@ -82,7 +91,7 @@ class AppServiceProvider extends ServiceProvider
             TrustProxies::at(array_map(trim(...), explode(',', $trustedProxies)));
         }
 
-        // Pengelolaan pegawai dan mitra: hanya Super Admin aktif.
+        // Seluruh pengelolaan data selama demo (B16): hanya Super Admin aktif.
         Gate::define('manage-organization', fn (User $user): bool => $user->isActive() && $user->role->isSuperAdmin());
 
         View::composer('layouts.app', NavigationComposer::class);
