@@ -109,6 +109,8 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B77 | Masa pendaftaran tampil di linimasa dasbor dan kalender, dan menyebut akademi dan tema pelatihannya. |
 | B78 | Dasbor dan kalender memiliki tombol Pilih tanggal untuk melompat ke tanggal tertentu dalam tahun anggaran yang dibuka, dengan jumlah pelaksanaan pada setiap tanggal. |
 | B79 | Setiap pelatihan memiliki batang pendaftaran sendiri di linimasa. Batangnya dapat diklik untuk membuka pelatihan dan tautan pendaftarannya. |
+| B80 | Irisan di lokasi yang sama cukup diberitahukan dan tidak lagi wajib dipilih. Pelaksanaan baru dicatat terpisah, kecuali pengguna mencentang **Tambahkan pelatihan ke pelaksanaan ini**. |
+| B81 | Daftar pelatihan menampilkan mitra penerima SPF di bawah nama pelatihan, dan pencariannya mencakup nama mitra. |
 
 Kolom batch pada kedua berkas jadwal tidak seragam. Nomor pada *sheet* TA 2024 umumnya mengikuti tema, sedangkan nomor pada *sheet* TA 2026 tampaknya mengikuti akademi. Pemilik proyek memilih per tema dan level (B74), sehingga batch di SIMAPEL dapat berbeda dari nomor pada berkas TA 2026.
 
@@ -298,7 +300,7 @@ Alur pengisian tanggal (Usulan, berdasarkan B1, B2, dan B34):
 
 1. Pengguna mengisi lokasi dan tanggal periode.
 2. SIMAPEL menampilkan pelaksanaan lain yang tanggalnya beririsan, dengan lokasi yang sama di urutan teratas.
-3. Bila lokasinya sama, pengguna memilih **Tambahkan pelatihan ke pelaksanaan ini** bila mitra dan panitianya sama, atau **Buat pelaksanaan terpisah** bila berbeda (B76).
+3. Bila lokasinya sama serta mitra dan panitianya juga sama, pengguna dapat mencentang **Tambahkan pelatihan ke pelaksanaan ini**. Tanpa centang, pelaksanaan dicatat terpisah (B76, B80).
 4. Pengguna mengisi tanggal pendaftaran dan tanggal pelaksanaan pada setiap pelatihan.
 5. Bila tanggal pelaksanaan berada di luar periode, SIMAPEL menampilkan pemberitahuan dan tetap menyimpannya.
 

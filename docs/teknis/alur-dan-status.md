@@ -36,9 +36,9 @@ flowchart TD
     A["Isi lokasi dan tanggal periode"] --> B{"Ada pelaksanaan lain<br/>yang beririsan?"}
     B -->|"Tidak"| D["Isi pelatihan"]
     B -->|"Ya, lokasi berbeda"| I["Tampilkan sebagai informasi"] --> D
-    B -->|"Ya, lokasi sama"| C{"Gabung atau pisah?"}
-    C -->|"Gabung"| E["Pelatihan masuk ke<br/>pelaksanaan yang dipilih"]
-    C -->|"Pisah"| D
+    B -->|"Ya, lokasi sama"| C{"Tambahkan ke<br/>pelaksanaan itu?"}
+    C -->|"Dicentang"| E["Pelatihan masuk ke<br/>pelaksanaan yang dipilih"]
+    C -->|"Tidak"| D
     D --> F{"Simpan draf atau ajukan?"}
     F -->|"Draf"| G["Rencana: Draf"]
     F -->|"Ajukan"| H["Rencana: Diajukan"]
