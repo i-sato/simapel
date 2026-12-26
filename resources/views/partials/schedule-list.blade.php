@@ -15,11 +15,7 @@
                     <ul>
                         @foreach ($row->bars as $bar)
                             <li>
-                                @if ($bar->training)
-                                    <a href="{{ $barUrl($bar->training) }}" @if ($selected?->is($bar->training)) aria-current="true" @endif><span><strong>{{ $bar->training->title() }}</strong><span class="muted">{{ PeriodText::of($bar->training->dates()) }}</span></span><x-status-badge :status="$bar->training->status()" /></a>
-                                @else
-                                    <span class="muted">{{ $bar->label }}</span>
-                                @endif
+                                <a href="{{ $barUrl($bar->training) }}" @if ($selected?->is($bar->training)) aria-current="true" @endif><span><strong>{{ $bar->isRegistration ? 'Pendaftaran ' : '' }}{{ $bar->training->title() }}</strong><span class="muted">{{ PeriodText::of($bar->period) }}</span></span>@unless ($bar->isRegistration)<x-status-badge :status="$bar->training->status()" />@endunless</a>
                             </li>
                         @endforeach
                     </ul>

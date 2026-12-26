@@ -81,6 +81,7 @@
                 <div><dt>Tempat</dt><dd>{{ $selected->execution->training_venue ?? $selected->execution->location }}</dd></div>
                 <div><dt>Status</dt><dd><x-status-badge :status="$selected->status()" /></dd></div>
                 <div><dt>Kelengkapan</dt><dd>{{ $selected->cancelled_at ? 'Tidak dihitung' : $selected->completeness()->label() }}</dd></div>
+                <div class="summary-waves"><dt>Tanggal pendaftaran</dt><dd>@include('executions.partials.waves', ['training' => $selected])</dd></div>
             </dl>
         </section>
     @endif

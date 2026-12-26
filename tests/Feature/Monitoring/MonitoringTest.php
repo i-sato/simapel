@@ -48,7 +48,7 @@ final class MonitoringTest extends TestCase
     }
 
     /**
-     * @param  array<string, array{0: string, 1: string, 2?: AcademyRecord, 3?: list<array{opens_on: string, closes_on: string}>}>  $trainings  Tema => mulai, selesai, akademi, gelombang
+     * @param  array<string, array{0: string, 1: string, 2?: AcademyRecord, 3?: list<array{opens_on: string, closes_on: string, url?: string}>}>  $trainings  Tema => mulai, selesai, akademi, gelombang
      * @param  array<string, mixed>  $input
      */
     private function execution(string $location, array $trainings, array $input = [], PlanStatus $plan = PlanStatus::Approved): ExecutionRecord
@@ -58,7 +58,7 @@ final class MonitoringTest extends TestCase
             'period_start' => collect(array_column($trainings, 0))->min(), 'period_end' => collect(array_column($trainings, 1))->max(),
             'trainings' => array_map(fn (string $theme, array $row): array => [
                 ...TrainingFormRow::blank(), 'academy_id' => ($row[2] ?? $this->gta)->id, 'theme_id' => Themes::id($theme), 'level' => 'dasar',
-                'starts_on' => $row[0], 'ends_on' => $row[1], 'waves' => array_map(fn (array $wave): array => [...$wave, 'url' => ''], $row[3] ?? []),
+                'starts_on' => $row[0], 'ends_on' => $row[1], 'waves' => array_map(fn (array $wave): array => ['url' => '', ...$wave], $row[3] ?? []),
             ], array_keys($trainings), $trainings),
             ...$input,
         ])->assertSessionHasNoErrors();
@@ -271,17 +271,16 @@ final class MonitoringTest extends TestCase
         $this->get('/calendar')->assertSeeText('3 pelaksanaan beririsan')->assertSeeText('Mitra belum dipilih');
     }
 
-    public function test_registration_always_names_its_trainings(): void
+    public function test_each_registration_opens_its_own_training(): void
     {
-        $wave = [['opens_on' => '2026-04-13', 'closes_on' => '2026-05-03']];
-        $row = ['2026-05-04', '2026-05-07', $this->gta, $wave];
-        $this->execution('Kab. Jepara', ['VD' => $row]);
-        $this->execution('Kab. Demak', ['VD' => $row, 'PDAI' => $row, 'AICC' => $row]);
-        $this->execution('Kab. Kudus', ['VD' => $row, 'PDAI' => $row, 'AICC' => $row, 'FPDM' => $row]);
+        $wave = [['opens_on' => '2026-04-13', 'closes_on' => '2026-05-03', 'url' => self::LINK]];
+        $this->execution('Kab. Demak', ['VD' => ['2026-05-04', '2026-05-07', $this->gta, $wave], 'PDAI' => ['2026-05-04', '2026-05-07', $this->gta, $wave]]);
+        $training = $this->training('PDAI');
 
-        $this->get('/calendar')->assertSeeText('Pendaftaran GTA · VD (13 April–3 Mei)')
-            ->assertSeeText('Pendaftaran GTA · VD, GTA · PDAI, GTA · AICC (13 April–3 Mei)')
-            ->assertSeeText('Pendaftaran GTA · VD, GTA · PDAI, dan 2 lainnya (13 April–3 Mei)');
+        $this->get('/calendar')->assertSeeText('Pendaftaran GTA · VD (13 April–3 Mei)')->assertSeeText('Pendaftaran GTA · PDAI (13 April–3 Mei)')->assertDontSee(self::LINK);
+        $this->get('/calendar?tanggal=2026-04-15&tampilan=minggu')->assertSee('pelatihan='.$training->id.'#ringkasan', false);
+        $this->get('/calendar?tanggal=2026-04-15&pelatihan='.$training->id)->assertSeeText('Buka pendaftaran')->assertSee('href="'.self::LINK.'"', false);
+        $this->get('/dashboard?rentang=minggu_2026-04-15')->assertSee(route('executions.show', [$training->execution_id, 'pelatihan' => $training->id]), false);
     }
 
     public function test_execution_outside_its_training_dates_is_still_listed(): void

@@ -64,6 +64,29 @@ test.describe('Kalender pelaksanaan', { tag: '@kalender' }, () => {
             expect(await findAccessibilityIssues(page)).toEqual([]);
         });
 
+        test('batang pendaftaran membuka pelatihan beserta tautan pendaftarannya', async ({ page }) => {
+            const url = 'https://contoh.test/daftar';
+            const location = await createDraft(page, { theme: 'Kalender', start: today(), end: today(), registrationUrl: url });
+            const row = page.locator('.timeline').getByRole('region', { name: location });
+            const registration = row.getByRole('link', { name: /^Pendaftaran GTA · Kalender/ });
+
+            await page.goto('/calendar');
+            await registration.click();
+            const summary = page.getByRole('region', { name: 'GTA · Kalender' });
+            await expect(summary.getByRole('link', { name: /^Buka pendaftaran/ })).toHaveAttribute('href', url);
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+
+            await page.goto('/dashboard');
+            await registration.click();
+            await expect(page.getByRole('heading', { name: location, level: 1 })).toBeVisible();
+            await expect(page.getByRole('link', { name: /^Buka pendaftaran/ })).toHaveAttribute('href', url);
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto('/calendar');
+            await page.locator('.schedule-list').getByRole('region', { name: location }).getByRole('link', { name: /^Pendaftaran GTA · Kalender/ }).click();
+            await expect(summary).toBeVisible();
+        });
+
         test('klik beruntun pada tombol geser dijumlahkan tanpa memuat ulang halaman', async ({ page }) => {
             const weeksAfterToday = (weeks: number) => new Date(Date.parse(today()) + weeks * 7 * 86_400_000).toISOString().slice(0, 10);
 
