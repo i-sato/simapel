@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Execution;
 
+use App\Application\Accountability\CopyStandardEvidence;
 use App\Application\Execution\Contracts\ExecutionRepository;
 use App\Application\FiscalYear\Contracts\FiscalYearRepository;
 use App\Application\Shared\Contracts\Clock;
@@ -30,6 +31,7 @@ final readonly class SaveExecution
         private FiscalYearRepository $fiscalYears,
         private TrainingFactory $trainings,
         private AssignmentGuard $assignments,
+        private CopyStandardEvidence $standardEvidence,
         private ExecutionAudit $audit,
         private Transaction $transaction,
         private Clock $clock,
@@ -69,6 +71,7 @@ final readonly class SaveExecution
             $execution = $submit ? $this->submitTo($fiscalYear, $execution) : $execution;
 
             $id = $this->executions->insert($execution, $actorId);
+            $this->standardEvidence->handle($this->get($id), null, $actorId);
             $this->audit->record(AuditEventType::ExecutionCreated, $execution, $id, $actorId, 'ditambahkan');
 
             if ($submit) {
@@ -112,6 +115,7 @@ final readonly class SaveExecution
             $execution = $submit ? $this->submitTo($fiscalYear, $execution) : $execution;
 
             $this->executions->update($execution, $actorId);
+            $this->standardEvidence->handle($this->get($executionId), $current, $actorId);
 
             if ($changed) {
                 $this->audit->record(AuditEventType::ExecutionUpdated, $execution, $executionId, $actorId, 'diubah');
@@ -141,6 +145,7 @@ final readonly class SaveExecution
             $execution = $current->addTrainings($this->trainings->make($trainings, $fiscalYear));
 
             $this->executions->update($execution, $actorId);
+            $this->standardEvidence->handle($this->get($executionId), $current, $actorId);
             $this->audit->record(AuditEventType::ExecutionUpdated, $execution, $executionId, $actorId, 'ditambah pelatihannya');
         });
     }

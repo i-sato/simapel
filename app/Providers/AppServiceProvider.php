@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Application\Accountability\Contracts\EvidenceRepository;
+use App\Application\Accountability\Contracts\StandardEvidenceRepository;
 use App\Application\Audit\Contracts\AuditTrail;
 use App\Application\Execution\Contracts\ExecutionRepository;
 use App\Application\FiscalYear\Contracts\AcademyRepository;
@@ -16,9 +18,11 @@ use App\Domain\Identity\PasswordPolicy;
 use App\Infrastructure\Persistence\DatabaseTransaction;
 use App\Infrastructure\Persistence\EloquentAcademyRepository;
 use App\Infrastructure\Persistence\EloquentAuditTrail;
+use App\Infrastructure\Persistence\EloquentEvidenceRepository;
 use App\Infrastructure\Persistence\EloquentExecutionRepository;
 use App\Infrastructure\Persistence\EloquentFiscalYearRepository;
 use App\Infrastructure\Persistence\EloquentPartnerRepository;
+use App\Infrastructure\Persistence\EloquentStandardEvidenceRepository;
 use App\Infrastructure\Persistence\EloquentUserAccountRepository;
 use App\Infrastructure\Security\LaravelPasswordHasher;
 use App\Infrastructure\Session\DatabaseSessionTerminator;
@@ -50,6 +54,8 @@ class AppServiceProvider extends ServiceProvider
         FiscalYearRepository::class => EloquentFiscalYearRepository::class,
         AcademyRepository::class => EloquentAcademyRepository::class,
         ExecutionRepository::class => EloquentExecutionRepository::class,
+        EvidenceRepository::class => EloquentEvidenceRepository::class,
+        StandardEvidenceRepository::class => EloquentStandardEvidenceRepository::class,
         AuditTrail::class => EloquentAuditTrail::class,
         PasswordHasher::class => LaravelPasswordHasher::class,
         SessionTerminator::class => DatabaseSessionTerminator::class,

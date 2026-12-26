@@ -99,6 +99,24 @@ final readonly class Execution
         return $status !== PlanStatus::Submitted;
     }
 
+    /**
+     * Hanya draf. Rencana yang pernah diajukan disimpan sebagai riwayat.
+     */
+    public static function canDelete(PlanStatus $status): bool
+    {
+        return $status === PlanStatus::Draft;
+    }
+
+    /**
+     * @throws InvalidExecution
+     */
+    public function ensureDeletable(): void
+    {
+        if (! self::canDelete($this->planStatus)) {
+            throw new InvalidExecution('Hanya rencana berstatus Draf yang dapat dihapus.', 'plan');
+        }
+    }
+
     public static function canSubmit(PlanStatus $status): bool
     {
         return $status === PlanStatus::Draft || $status === PlanStatus::Returned;
@@ -214,6 +232,21 @@ final readonly class Execution
         );
 
         return $this->with(trainings: $trainings);
+    }
+
+    /**
+     * Mengisi tautan satu pelatihan. Boleh pada status rencana apa pun, seperti SPF.
+     *
+     * @throws InvalidExecution
+     */
+    public function withTrainingLink(int $trainingId, TrainingLink $link, ?string $url): self
+    {
+        $updated = $this->training($trainingId)->withLink($link, $url);
+
+        return $this->with(trainings: array_map(
+            fn (Training $training): Training => $training->id === $trainingId ? $updated : $training,
+            $this->trainings,
+        ));
     }
 
     /**

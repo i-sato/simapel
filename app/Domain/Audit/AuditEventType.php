@@ -28,12 +28,22 @@ enum AuditEventType: string
     case AcademyDeleted = 'academy.deleted';
     case ExecutionCreated = 'execution.created';
     case ExecutionUpdated = 'execution.updated';
+    case ExecutionDeleted = 'execution.deleted';
     case ExecutionPlanSubmitted = 'execution.plan_submitted';
     case ExecutionPlanApproved = 'execution.plan_approved';
     case ExecutionPlanReturned = 'execution.plan_returned';
     case FacilitationLetterUpdated = 'facilitation_letter.updated';
     case TrainingCancelled = 'training.cancelled';
     case TrainingRestored = 'training.restored';
+    case TrainingLinkUpdated = 'training.link_updated';
+    case ParticipantListOpened = 'training.participant_list_opened';
+    case EvidenceAdded = 'evidence.added';
+    case EvidenceUpdated = 'evidence.updated';
+    case EvidenceWaived = 'evidence.waived';
+    case EvidenceRestored = 'evidence.restored';
+    case EvidenceDeleted = 'evidence.deleted';
+    case StandardEvidenceCreated = 'standard_evidence.created';
+    case StandardEvidenceUpdated = 'standard_evidence.updated';
 
     public function label(): string
     {
@@ -60,12 +70,22 @@ enum AuditEventType: string
             self::AcademyDeleted => 'Akademi dihapus',
             self::ExecutionCreated => 'Pelaksanaan ditambahkan',
             self::ExecutionUpdated => 'Pelaksanaan diubah',
+            self::ExecutionDeleted => 'Draf pelaksanaan dihapus',
             self::ExecutionPlanSubmitted => 'Rencana diajukan',
             self::ExecutionPlanApproved => 'Rencana ditetapkan',
             self::ExecutionPlanReturned => 'Rencana dikembalikan',
             self::FacilitationLetterUpdated => 'SPF diperbarui',
             self::TrainingCancelled => 'Pelatihan dibatalkan',
             self::TrainingRestored => 'Pelatihan dipulihkan',
+            self::TrainingLinkUpdated => 'Tautan pelatihan diperbarui',
+            self::ParticipantListOpened => 'Daftar peserta dibuka',
+            self::EvidenceAdded => 'Bukti ditambahkan',
+            self::EvidenceUpdated => 'Bukti diperbarui',
+            self::EvidenceWaived => 'Bukti ditandai tidak berlaku',
+            self::EvidenceRestored => 'Bukti diberlakukan kembali',
+            self::EvidenceDeleted => 'Bukti dihapus',
+            self::StandardEvidenceCreated => 'Bukti standar ditambahkan',
+            self::StandardEvidenceUpdated => 'Bukti standar diubah',
         };
     }
 }

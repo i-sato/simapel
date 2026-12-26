@@ -72,6 +72,13 @@ final class EloquentExecutionRepository implements ExecutionRepository
         $this->savePreparation($record, $execution);
     }
 
+    public function delete(int $id): void
+    {
+        $record = ExecutionRecord::query()->findOrFail($id);
+        $record->trainings()->delete();
+        $record->delete();
+    }
+
     private function saveTraining(TrainingRecord $row, Training $training): void
     {
         $row->fill($this->trainingAttributes($training));
