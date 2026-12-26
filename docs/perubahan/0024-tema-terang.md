@@ -12,7 +12,7 @@
 - Pegawai dan mitra memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 - Halaman masuk memiliki tombol untuk menampilkan kata sandi.
 - Pengguna yang tidak berhak melihat pesan akses ditolak tanpa kehilangan navigasi.
-- Rencana dokumentasi teknis final ditambahkan ke tahap 8.
+- Rencana dokumentasi teknis final, panduan pengguna bergambar, dan versi .docx ditambahkan ke tahap 8.
 
 ## Perbedaan dari desain
 

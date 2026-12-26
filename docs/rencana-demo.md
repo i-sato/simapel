@@ -46,15 +46,19 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan dengan panel lonceng, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
-| 8. Demo dan dokumentasi | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin, dokumentasi teknis final | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan; dokumentasi teknis sesuai dengan aplikasi |
+| 8. Demo dan dokumentasi | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin, dokumentasi teknis final, panduan pengguna, versi .docx | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan; dokumentasi teknis dan panduan pengguna sesuai dengan aplikasi |
 
 Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; desainnya dinyatakan final pada 26 Desember 2026. Menu, pemilih tahun anggaran, dan lonceng ditambahkan pada tahap yang membangun halamannya, sehingga tidak ada tautan ke halaman yang belum ada.
 
-### Dokumentasi Teknis
+### Dokumentasi Teknis dan Panduan Pengguna
 
 Pemilik proyek meminta dokumentasi teknis yang mencakup seluruh aspek sistem (26 Desember 2026). Dokumen final disusun pada tahap 8 dari dokumen di [docs/teknis/](teknis/) dan dokumen pendampingnya. Setiap PR tetap memperbarui bagian yang berubah.
 
-Cakupannya: kebutuhan dan alur bisnis, use case, arsitektur, model data dan kamus data, antarmuka, rute dan aturan validasi, hak akses, keamanan, pelindungan data pribadi, pengujian, instalasi dan operasional, pencadangan dan pemulihan, CI/CD, keputusan arsitektur, glosarium, serta panduan pengguna.
+Cakupannya: kebutuhan dan alur bisnis, use case, arsitektur, model data dan kamus data, antarmuka, rute dan aturan validasi, hak akses, keamanan, pelindungan data pribadi, pengujian, instalasi dan operasional, pencadangan dan pemulihan, CI/CD, keputusan arsitektur, dan glosarium.
+
+Panduan pengguna disusun terpisah untuk pemakai aplikasi, tanpa istilah teknis. Isinya langkah kerja dari masuk sampai mengisi capaian, dengan tangkapan layar dari aplikasi yang sudah jadi. Tangkapan layar memakai data sintetis, tanpa nama atau NIP asli.
+
+Kedua dokumen juga disediakan dalam format .docx. Markdown di repositori tetap menjadi sumbernya, sehingga perbaikan cukup dilakukan di satu tempat. ADR dan catatan perubahan tetap hanya dalam Markdown.
 
 ## 3. Rancangan Tabel
 
