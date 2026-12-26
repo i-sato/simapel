@@ -21,7 +21,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
-- Linimasa dasbor menampilkan masa pendaftaran, sama seperti Kalender pelaksanaan ([docs/perubahan/0036-pilih-tanggal.md](docs/perubahan/0036-pilih-tanggal.md)).
+- Linimasa dasbor menampilkan masa pendaftaran, dan batang pendaftaran di dasbor maupun kalender dapat diklik untuk membuka pelatihannya ([docs/perubahan/0036-pilih-tanggal.md](docs/perubahan/0036-pilih-tanggal.md)).
 - Tombol Pilih tanggal di dasbor dan kalender untuk melompat ke tanggal tertentu, dengan jumlah pelaksanaan per tanggal ([docs/perubahan/0036-pilih-tanggal.md](docs/perubahan/0036-pilih-tanggal.md)).
 - Dasbor dan kalender mengelompokkan pelaksanaan di lokasi yang sama, menyebut nama pelatihan pada masa pendaftaran, dan bergeser antarperiode tanpa memuat ulang halaman ([docs/perubahan/0035-kelompok-kalender.md](docs/perubahan/0035-kelompok-kalender.md)).
 - Di formulir pelaksanaan, batch otomatis dihitung per tema dan level, pencarian mitra dan panitia dimulai setelah dua huruf, dan kalender dimulai dari hari Minggu ([docs/perubahan/0034-formulir-pelaksanaan.md](docs/perubahan/0034-formulir-pelaksanaan.md)).

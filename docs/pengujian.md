@@ -52,7 +52,7 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 | `@auth` | `auth.spec.ts` | Halaman masuk, kredensial salah, akun nonaktif, isian NIP hanya angka, tampilkan kata sandi, keluar |
 | `@account` | `account.spec.ts` | Wajib ganti kata sandi awal, kebijakan kata sandi, tampilkan kata sandi per isian, NIP sendiri tersamar |
 | `@dashboard` | `dashboard.spec.ts` | Menu, kelengkapan pelatihan berjalan, panel lonceng dan kegagalan memuatnya, rentang dan penyaring, tampilan ponsel, pemantauan oleh pegawai biasa. Langkah persiapan data dasar diuji di PHPUnit karena hanya tampil saat data kosong |
-| `@kalender` | `kalender.spec.ts` | Ringkasan pelatihan dari linimasa, pengelompokan lokasi yang sama, lipat dan geser, klik geser beruntun di kalender dan dasbor, sesi berakhir saat menggeser, lompat dengan Pilih tanggal, periode kosong, daftar di ponsel, baca saja untuk pegawai biasa |
+| `@kalender` | `kalender.spec.ts` | Ringkasan pelatihan dari linimasa, pengelompokan lokasi yang sama, lipat dan geser, klik geser beruntun di kalender dan dasbor, sesi berakhir saat menggeser, lompat dengan Pilih tanggal, klik masa pendaftaran, periode kosong, daftar di ponsel, baca saja untuk pegawai biasa |
 | `@layout` | `layout.spec.ts` | Navigasi aktif, tautan lewati konten, panel tertutup dengan klik di luar, tampilan ponsel |
 | `@security` | `security.spec.ts` | Header keamanan, nol pelanggaran CSP, no-store |
 | `@errors` | `errors.spec.ts` | Halaman galat bertema |
