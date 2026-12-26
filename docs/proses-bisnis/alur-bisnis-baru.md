@@ -84,6 +84,9 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B52 | Pelaksanaan dapat dihapus hanya selama berstatus Draf. |
 | B53 | Pegawai tidak dibagi per unit atau tim, dan mitra tidak memiliki status aktif. |
 | B54 | Pelatihan berstatus "Akan datang" menampilkan tanggal pembukaan pendaftaran berikutnya, misalnya "Gelombang 2 dibuka 15 Mei 2026". |
+| B55 | Bukti standar tidak dapat dihapus, dan jenis serta sifat wajibnya terkunci. Bukti yang tidak diperlukan ditandai tidak berlaku dengan alasan. |
+| B56 | Tautan bukti hanya tampil bagi Super Admin dan admin utama pelatihan itu. Pegawai lain melihat statusnya. |
+| B57 | SPF dihitung lengkap setelah berstatus Terkirim. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 

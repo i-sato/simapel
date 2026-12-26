@@ -18,7 +18,7 @@
 
 ## Keputusan pemilik proyek
 
-Dicatat sebagai B50 sampai B54 di alur bisnis.
+Dicatat sebagai B50 sampai B57 di alur bisnis.
 
 | Kode | Keputusan |
 |---|---|
@@ -27,15 +27,15 @@ Dicatat sebagai B50 sampai B54 di alur bisnis.
 | B52 | Pelaksanaan dapat dihapus hanya selama berstatus Draf |
 | B53 | Pegawai tidak dibagi per unit atau tim, dan mitra tidak memiliki status aktif |
 | B54 | Pelatihan berstatus "Akan datang" menampilkan tanggal pembukaan pendaftaran berikutnya |
+| B55 | Bukti standar tidak dapat dihapus, dan jenis serta sifat wajibnya terkunci. Bukti yang tidak diperlukan ditandai tidak berlaku dengan alasan |
+| B56 | Tautan bukti hanya tampil bagi Super Admin dan admin utama pelatihan itu, karena BA, SK, dan ST dapat memuat data pribadi peserta. Pegawai lain melihat statusnya |
+| B57 | SPF dihitung lengkap setelah berstatus Terkirim |
 
 ## Perlu konfirmasi
 
 | Aturan yang diterapkan | Alasan |
 |---|---|
-| Bukti standar tidak dapat dihapus, dan jenis serta sifat wajibnya terkunci | Bukti yang tidak diperlukan ditandai tidak berlaku, sehingga alasannya tercatat |
-| Tautan bukti hanya tampil bagi Super Admin dan admin utama pelatihan itu; pegawai lain melihat statusnya | BA, SK, dan ST dapat memuat data pribadi peserta |
 | Tautan SPF dan silabus tampil bagi semua pegawai | Tidak ditujukan untuk memuat data peserta |
-| SPF dihitung lengkap setelah berstatus Terkirim | Status Selesai berarti surat belum sampai ke mitra |
 | Laporan dihitung mulai sehari setelah tanggal selesai pelatihan | Sesuai "Wajib setelah selesai" pada Tabel 7 |
 | Bukti dapat diisi pada semua status rencana | Sama dengan SPF (B45) |
 | Bila mode berubah, bukti standar yang masih kosong dan tidak sesuai mode baru dihapus; yang sudah diisi dipertahankan | Data yang sudah diisi tidak hilang |

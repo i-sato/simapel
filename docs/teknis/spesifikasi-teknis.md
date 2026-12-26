@@ -127,7 +127,7 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Pendaftaran dan persiapan | Gelombang boleh melewati tanggal mulai; satu SPF per mitra; tempat dan penyedia hanya untuk luring; petugas dipilih dari pegawai aktif; semua tautan wajib https | [alur-dan-status.md](alur-dan-status.md#6-status-spf) |
 | Pertanggungjawaban | Bukti disalin dari daftar bukti standar sesuai mode; kelengkapan menyebut nama bukti yang kurang; SPF dihitung hanya bila ada mitra penerima | [alur-dan-status.md](alur-dan-status.md#8-bukti-pertanggungjawaban) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B54) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B57) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
