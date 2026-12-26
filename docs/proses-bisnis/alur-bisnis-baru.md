@@ -79,7 +79,7 @@ flowchart TD
     TIM["Panitia balai dan panitia daerah"]
     L["Pelatihan: akademi, tema, level, tanggal"]
     G["Gelombang pendaftaran"]
-    W["Kuota per wilayah"]
+    W["Target per wilayah, opsional"]
     A["Bukti pertanggungjawaban dan tautan"]
     H["Hasil peserta: jumlah L dan P"]
     P --> SPF
@@ -103,7 +103,7 @@ flowchart TD
 | 19–23 Februari 2024, Kab. Kulonprogo | DEA Dasar 2 (19–20 Februari); VSGA Operator Komputer Madya (19–23 Februari) | Tanggal beririsan di satu lokasi |
 | 19–23 Februari 2024, Kab. Semarang | DEA Dasar 2 (19–20 Februari); GTA, dua kelas (19–23 Februari) | Lebih dari satu kelas untuk tema yang sama |
 | 25 Mei–19 Juni 2026, Politeknik Negeri Cilacap | Lima tema DTA dengan kuota 123, 86, 90, 208, dan 242 (jumlah 749) | Banyak tema; pendaftaran dua sampai tiga gelombang |
-| 8–12 Juni 2026, belajar mandiri | Satu tema GTA: DIY 500, Jateng 500, dan lima kabupaten/kota masing-masing 50 | Kuota dan SPF dicatat per wilayah |
+| 8–12 Juni 2026, belajar mandiri | Satu tema GTA: DIY 500, Jateng 500, dan lima kabupaten/kota masing-masing 50 | Target peserta dan SPF dicatat per wilayah; kuota pendaftarnya satu angka, 1.500 |
 
 Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
 
@@ -177,7 +177,8 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 | Admin utama Digitalent, pengajar 1 dan 2 beserta institusinya | Pelatihan (B30, B31) |
 | Silabus, JP per materi di silabus | Pelatihan |
 | LSP, sertifikasi, *certificate of completion*, pelaksanaan, peserta, zonasi, alur seleksi, *mid test* | Ketentuan pelatihan (Tabel 14) |
-| Kuota pendaftar | Kuota per wilayah |
+| Kuota pendaftar | Pelatihan, satu angka |
+| Target peserta per wilayah (misalnya "500 (DIY)") | Target per wilayah, opsional |
 | Tanggal dan tautan pendaftaran | Gelombang pendaftaran |
 | Pendaftar, diterima, *onboarding*, lulus (L, P, total) | Hasil peserta |
 | 10% kehadiran *onboarding* | Tidak dibuat terpisah; batas *onboarding* TA 2026 adalah 90% modul (B6) |
@@ -211,7 +212,7 @@ Urutan pada Gambar 2 merangkum tahap yang sama pada ketiga SOP. Durasi dan pelak
 | 1. Rencana | Periode, lokasi, mitra, mode, daftar pelatihan, target peserta | KeDaS 1, GTA 1, TalDig 1–2 |
 | 2. Penetapan rencana | Disetujui, atau kembali ke rencana dengan catatan | KeDaS 2, GTA 2; TalDig tidak memuat titik keputusan |
 | 3. Persiapan | ST, panitia, SPF per mitra, tempat, katering, penginapan, silabus, pengajar | KeDaS 3–4, GTA 3–4, TalDig 3 |
-| 4. Pendaftaran | Tautan, gelombang, kuota per wilayah, jumlah pendaftar | KeDaS 5, GTA 5–6, TalDig 4–5 |
+| 4. Pendaftaran | Tautan, gelombang, kuota pendaftar, jumlah pendaftar | KeDaS 5, GTA 5–6, TalDig 4–5 |
 | 5. Penetapan peserta | Jumlah diterima, BAP, SK | KeDaS 6–7, GTA 7–8, TalDig 6–7 |
 | 6. Pelaksanaan | Status berjalan dari tanggal, tautan daftar peserta | KeDaS 8–9, GTA 9–10, TalDig 8 |
 | 7. Hasil | Jumlah *onboarding* dan lulus; jumlah sertifikasi dan kompeten bila ada | KeDaS 10, GTA 11–12, TalDig 9 |

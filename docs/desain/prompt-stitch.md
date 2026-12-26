@@ -1,14 +1,14 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau tiga hasil Stitch
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau empat hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R6 sampai R8 di bagian [Koreksi Hasil Ketiga](#koreksi-hasil-ketiga) secara berurutan.
+Untuk **proyek Stitch yang sudah ada**, kirim R9 dan R10 di bagian [Koreksi Hasil Keempat](#koreksi-hasil-keempat) secara berurutan.
 
 Untuk **proyek Stitch baru**:
 
@@ -27,6 +27,11 @@ Tema baru memakai latar terang, warna utama biru `#104e98`, dan font Poppins, se
 - Aturan tema di `AGENTS.md` dan token di `public/css/simapel.css` diperbarui bersama ADR saat tema mulai dibangun.
 
 Hasil Stitch menjadi acuan visual dan dibangun ulang dengan Blade dan CSS statis; kodenya tidak disalin langsung.
+
+Asal data contoh:
+
+- **Dari berkas jadwal TA 2026:** nama pelatihan, lokasi, tanggal pelaksanaan dan pendaftaran, level, batch, target, kuota, serta jumlah peserta Pakem.
+- **Simulasi untuk tampilan:** tanggal Pakem 1–20 April (di berkas 20 April–4 Juni), nama mitra Dinas Kominfo Kab. Jepara, kelengkapan bukti, status SPF SMK Negeri 3 Semarang, isi log audit, NIP tersamar, dan angka uji sertifikasi. Nilai ini tidak dibawa ke aplikasi, karena database dimulai kosong (B19).
 
 ## Prompt 0: Dasar Desain
 
@@ -75,12 +80,13 @@ Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi
 - Hari ini: Senin, 4 Mei 2026.
 - TA 2026: Aktif, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
 - Kab. Jepara, 4–8 Mei 2026, Luring, mitra Dinas Kominfo Kab. Jepara, Jawa Tengah:
-  - Ketiganya berlevel Dasar. Pendaftaran 13–24 April dan 25–30 April.
+  - VD: Dasar, batch 2, target 35, kuota pendaftar 50, pendaftaran 13 April–3 Mei. PDAI: Dasar, target 40, kuota pendaftar 80, pendaftaran 16 April–1 Mei. Affiliate marketing: target 40, isian lain belum diisi.
+  - Tempat pelatihan dan jumlah panitia daerah belum diisi.
   - GTA · VD, 4–7 Mei, Berjalan, 5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta.
   - KDD · PDAI, 4 Mei, Berjalan, 4 dari 8 lengkap. Belum ada: Bukti penginapan, BA Peserta, SK Peserta, ST Peserta.
   - KDD · Affiliate marketing, 4 Mei, Berjalan, 7 dari 8 lengkap. Belum ada: Bukti penginapan.
-- BKD DIY, 27–30 April 2026, Luring, DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Ketiganya Selesai, 8 dari 9 lengkap, belum ada Laporan, dan hasilnya belum diisi.
-- SMK Negeri 3 Semarang, 27 April–27 Mei 2026, Mandiri, Jawa Tengah: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer. Keduanya Berjalan, 2 dari 6 lengkap. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta.
+- BKD DIY, 27–30 April 2026, Luring, DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Ketiganya Selesai, 8 dari 9 lengkap, belum ada Laporan, dan hasilnya belum diisi. PAIP dan AICC Dasar, FPDM Menengah. Pendaftaran 6–25 April.
+- SMK Negeri 3 Semarang, 27 April–27 Mei 2026, Mandiri, Jawa Tengah: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer. Keduanya Dasar, Berjalan, 2 dari 6 lengkap. Pendaftaran 21–26 April. Target 428 dan 552. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta.
 - SMK Muhammadiyah Pakem, 1–20 April 2026, Mandiri, DIY: DTA · Assistant Web Developer, Dasar, Selesai, 7 dari 7 lengkap. Ini satu-satunya pelatihan yang hasilnya terisi: pendaftar 51 (L 40, P 11), diterima 50 (L 39, P 11), onboarding 50 (L 39, P 11), lulus 50 (L 39, P 11).
 - Bukti tingkat pelaksanaan (SPF, ST Panitia, Bukti katering, Bukti penginapan) berlaku untuk semua pelatihan di dalamnya, jadi statusnya sama pada setiap pelatihan.
 - Laporan baru dihitung setelah pelatihan selesai. Karena itu, penyebutnya 8 lalu 9 untuk luring, dan 6 lalu 7 untuk mandiri.
@@ -88,6 +94,8 @@ Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi
 - Semua pelatihan: Swakelola, Umum, Wilayah kerja, alur seleksi Administrasi, tanpa mid test, tanpa sertifikasi, dan certificate of completion tidak menampilkan nilai.
 - Tim pegawai ditulis "[Nama tim 1]" dan seterusnya. Jangan menampilkan NIP utuh di layar mana pun, termasuk isian masuk.
 - Target PK 2026 belum diisi.
+
+Jangan menambah isian, pilihan, aturan, tempat, atau jumlah yang tidak disebutkan di prompt.
 
 Bila data yang diperlukan tidak ada di atas, tulis "Belum diisi". Angka 0 berarti benar-benar nol, jadi jangan dipakai sebagai pengganti data kosong. Beri penanda kecil "Data contoh" pada layar yang memakai data ini, dan jangan pada layar keadaan kosong.
 ```
@@ -138,9 +146,9 @@ Tampilan bulan berbentuk linimasa untuk rentang 13 April sampai 31 Mei 2026: sum
 Panjang dan posisi batang mengikuti tanggalnya dalam hitungan hari. Pelatihan satu hari memakai seperujuh lebar kolom. Bila teks tidak muat, letakkan di sebelah kanan batang; jangan memanjangkan batang.
 
 Isi:
-- Kab. Jepara: GTA · VD (4–7 Mei), KDD · PDAI (4 Mei), KDD · Affiliate marketing (4 Mei). Pendaftaran 13–24 April dan 25–30 April.
-- BKD DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Pendaftaran 13–24 April.
-- SMK Negeri 3 Semarang: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (27 April–27 Mei). Pendaftaran 13–24 April.
+- Kab. Jepara: GTA · VD (4–7 Mei), KDD · PDAI (4 Mei), KDD · Affiliate marketing (4 Mei). Pendaftaran VD 13 April–3 Mei dan PDAI 16 April–1 Mei, pada baris terpisah.
+- BKD DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Pendaftaran 6–25 April, dengan tanda berlanjut di tepi kiri.
+- SMK Negeri 3 Semarang: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (27 April–27 Mei). Pendaftaran 21–26 April.
 
 Masa pendaftaran tampil sebagai batang tipis bergaris tepi, masa pelatihan sebagai batang penuh. Keterangan simbol cukup "Pendaftaran", "Pelatihan", dan "Hari ini, 4 Mei 2026". Akademi dibedakan dengan teks pada batang, bukan hanya warna. Teks tidak tertimpa garis hari ini.
 
@@ -169,7 +177,7 @@ Di bawah daftar ada tombol "Tambah bukti". Tampilkan formulirnya dalam keadaan t
 
 Tombol tiga titik pada tiap baris membuka menu: Ubah, Tandai tidak berlaku, Hapus. Tampilkan satu menu dalam keadaan terbuka, dan jangan menulis isi menu sebagai keterangan di halaman. Buat juga dialog "Tandai tidak berlaku" dengan isian wajib "Alasan". Bukti berupa tautan; jangan buat area unggah berkas.
 
-Di bawah Pertanggungjawaban, tampilkan panel "Informasi pelatihan" untuk pelatihan yang terpilih: level, admin utama Digitalent, pengajar, tautan pendaftaran, tautan daftar peserta, dan isi "Ketentuan pelatihan".
+Di bawah Pertanggungjawaban, tampilkan panel "Informasi pelatihan" untuk pelatihan yang terpilih: level, batch, target peserta, kuota pendaftar, masa pendaftaran, admin utama Digitalent, pengajar, tautan pendaftaran, tautan daftar peserta, dan isi "Ketentuan pelatihan".
 
 Di bagian bawah halaman, tampilkan informasi tempat pelatihan, tempat pembukaan, panitia balai (nama berupa tautan ke detail pegawai, ditulis "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, serta penyedia katering dan penginapan. Bukti katering sudah ada, jadi isi penyedia katering dengan "[Nama penyedia katering]".
 ```
@@ -185,7 +193,7 @@ Pada pemilih tanggal, hari yang sudah memiliki pelaksanaan diberi tanda kecil da
 
 Pilihan "Buat pelaksanaan terpisah" yang terpilih pada layar ini. Buat varian kecil untuk "Gabung ke pelaksanaan ini": bagian 1 dan 3 berubah menjadi ringkasan yang tidak dapat diubah karena mengikuti pelaksanaan yang sudah ada, dan tombol utamanya menjadi "Tambahkan ke pelaksanaan".
 
-Bagian 2, Pelatihan: daftar yang dapat ditambah. Tiap pelatihan memuat akademi (DTA, KDD, GTA), tema, level (Dasar, Menengah, Mahir), batch, tanggal, target peserta, JP, silabus (tautan), admin utama Digitalent, pengajar, dan tautan daftar peserta. Tampilkan dua pelatihan, satu terbuka dan satu terlipat.
+Bagian 2, Pelatihan: daftar yang dapat ditambah. Tiap pelatihan memuat akademi (DTA, KDD, GTA), tema, level (Dasar, Menengah, Mahir), batch, tanggal, target peserta, kuota pendaftar (satu angka), JP, silabus (tautan), admin utama Digitalent, pengajar, dan tautan daftar peserta. Tampilkan dua pelatihan, satu terbuka dan satu terlipat.
 - Admin utama Digitalent dipilih dari data pegawai. Awalnya satu isian, dengan tombol "Tambah admin".
 - Pengajar berisi nama dan institusi, dengan tombol "Tambah pengajar". Jangan menampilkan honor.
 - Tautan daftar peserta bersifat opsional, dengan keterangan "Tautan ke spreadsheet daftar peserta. Batasi akses berkasnya karena memuat data pribadi."
@@ -200,7 +208,7 @@ Di dalam pelatihan juga ada bagian "Ketentuan pelatihan" yang dapat dilipat, den
 - Sertifikasi: Tidak ada, SKKNI, Global, Industri. Isian "LSP" hanya tampil bila sertifikasi bukan "Tidak ada".
 - Certificate of completion menampilkan nilai: Tidak, Ya
 
-Di dalam pelatihan yang terbuka: "Gelombang pendaftaran" (tanggal buka, tanggal tutup, tautan) dan "Kuota per wilayah" (wilayah, jumlah). Keduanya dapat ditambah barisnya, dan jumlah kuota dihitung otomatis. Isian yang tidak ada di data contoh dibiarkan kosong; untuk tautan pakai contoh isian "https://". Bila gelombang ditutup setelah tanggal mulai, tampilkan pemberitahuan netral "Pendaftaran masih dibuka setelah pelatihan dimulai." tanpa menghalangi penyimpanan.
+Di dalam pelatihan yang terbuka: "Gelombang pendaftaran" (tanggal buka, tanggal tutup, tautan) dan "Target per wilayah" (wilayah, jumlah), opsional dan terlipat, untuk pelatihan yang targetnya dibagi menurut wilayah. Keduanya dapat ditambah barisnya. Isian yang tidak ada di data contoh dibiarkan kosong; untuk tautan pakai contoh isian "https://". Bila gelombang ditutup setelah tanggal mulai, tampilkan pemberitahuan netral "Pendaftaran masih dibuka setelah pelatihan dimulai." tanpa menghalangi penyimpanan.
 
 Bagian 3, Petugas dan logistik: panitia balai (dipilih dari data pegawai, tampilkan sebagai "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, tempat pelatihan, tempat pembukaan (opsional), katering, penginapan. Tempat, panitia daerah, katering, dan penginapan hanya tampil untuk mode luring.
 
@@ -340,96 +348,68 @@ Buat keadaan berikut dengan gaya yang sama:
 7. Tidak punya akses: "Anda tidak memiliki akses ke halaman ini." dengan tautan "Kembali ke Dasbor".
 ```
 
-## Koreksi Hasil Ketiga
+## Koreksi Hasil Keempat
 
-Bagian ini menambahkan kolom berkas jadwal yang belum ada di layar, serta merapikan sisa kecil dari 58 layar yang sudah ditinjau. Koreksi K0 sampai K8 dan R0 sampai R5 sudah diterapkan dan tersimpan di riwayat Git. Kirim R6, R7, lalu R8. Prompt 0 tidak perlu ditempel lagi.
+Bagian ini menghapus isian dan nilai yang tidak berasal dari berkas jadwal, alur bisnis, atau keputusan pemilik proyek. Koreksi sampai R8 sudah diterapkan dan tersimpan di riwayat Git. Kirim R9, lalu R10. Prompt 0 tidak perlu ditempel lagi.
 
-### R6: Tambah pelaksanaan dan Gabung ke pelaksanaan
+### R9: Tambah pelaksanaan dan Gabung ke pelaksanaan
 
 ```text
-Perbaiki layar Tambah pelaksanaan dan variannya, Gabung ke pelaksanaan. Ubah hanya bagian yang disebutkan.
+Perbaiki layar Tambah pelaksanaan dan variannya, Gabung ke pelaksanaan. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
 
-Di bagian 1, setelah Lokasi:
-- Tambahkan "Batch lokasi (opsional)", isian angka yang kosong, tanpa tanda wajib. Pada varian Gabung ke pelaksanaan, tampilkan "Batch lokasi: Belum diisi" di ringkasan.
+Bagian 1:
+- Setelah Lokasi, tambahkan "Batch lokasi (opsional)", isian angka yang kosong. Pada varian Gabung, tampilkan "Batch lokasi: Belum diisi" di ringkasan.
 
-Di dalam pelatihan yang terbuka, setelah isian yang sudah ada:
-- Hapus isian Zonasi dan Sertifikasi dari tempat lamanya. Keduanya pindah ke "Ketentuan pelatihan".
-- Tambahkan "Admin utama Digitalent": satu pilihan dari data pegawai, terisi "[Nama pegawai 3]", dengan tombol "Tambah admin" di bawahnya. Baris tambahan punya tombol hapus dengan nama yang jelas; baris pertama tidak.
-- Tambahkan "Pengajar": satu baris berisi "Nama pengajar" dan "Institusi", dengan tombol "Tambah pengajar". Jangan menampilkan honor.
-- Tambahkan "Tautan daftar peserta", opsional, contoh isian "https://". Keterangan di bawahnya: "Tautan ke spreadsheet daftar peserta. Batasi akses berkasnya karena memuat data pribadi."
+Pelatihan 1, GTA · VD:
+- Batch: 2. Target peserta: 35.
+- Tambahkan "Kuota pendaftar" di samping Target peserta: satu isian angka, terisi 50.
+- Hapus seluruh bagian "Kuota per wilayah", termasuk "Total kuota".
+- Gantikan dengan "Target per wilayah (opsional)", dalam keadaan terlipat dan tanpa baris. Keterangannya: "Isi bila target peserta dibagi menurut wilayah." Tombolnya "Tambah wilayah".
+- Gelombang pendaftaran hanya satu baris: buka 13 April 2026, tutup 3 Mei 2026. Hapus baris kedua. Tombol "Tambah gelombang" tetap ada.
+- Pada varian Gabung, tanggal selesai pelatihan ini 7 Mei 2026.
+- Ganti kalimat pengantar bagian 2 menjadi "Tambahkan satu atau lebih pelatihan dalam pelaksanaan ini."
 
-Tambahkan bagian yang dapat dilipat, "Ketentuan pelatihan". Saat terlipat, tampilkan ringkasannya: "Swakelola, Umum, Wilayah kerja, Administrasi, tanpa sertifikasi". Pada layar ini bagian itu terbuka, berisi:
-- Metode pelaksanaan: Swakelola (terpilih), Mitra
-- Sasaran peserta: Umum (terpilih), Disabilitas
-- Zonasi: Wilayah kerja (terpilih), Nasional
-- Alur seleksi: Administrasi (terpilih), Administrasi lalu substansi, Substansi lalu administrasi
-- Mid test: Tidak (terpilih), Ya
-- JP per materi tercantum di silabus: Ya (terpilih), Tidak
-- Sertifikasi: Tidak ada (terpilih), SKKNI, Global, Industri
-- Certificate of completion menampilkan nilai: Tidak (terpilih), Ya
+Pelatihan 2, KDD · PDAI:
+- Batch kosong. Ringkasannya cukup "4 Mei 2026 · Dasar".
 
-Buat satu varian kecil bagian "Ketentuan pelatihan" dengan Sertifikasi "SKKNI". Pada varian ini muncul isian teks "LSP" yang kosong. Selain varian ini, isian LSP tidak tampil.
-
-Di bagian 3, untuk mode luring:
-- Ganti "Tempat" menjadi "Tempat pelatihan".
-- Tambahkan "Tempat pembukaan", opsional, dengan keterangan "Isi bila berbeda dari tempat pelatihan."
-
-Hapus baris kuota "Kab. Kudus".
+Bagian 3:
+- Kosongkan "Tempat pelatihan" dan "Jumlah panitia daerah". Hapus "Aula Dinas Kominfo Kab. Jepara" dan angka 3.
+- Pada varian Gabung, keduanya dan Tempat pembukaan bertuliskan "Belum diisi".
 ```
 
-### R7: Detail pelaksanaan, Perbarui SPF, dan sisa kecil
+### R10: Kalender, Detail pelaksanaan, dan Mitra
 
 ```text
-Perbaiki layar berikut. Pertahankan tata letak dan ubah hanya bagian yang disebutkan.
+Perbaiki layar berikut. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
 
-Detail pelaksanaan, Detail pelaksanaan ponsel, dan Detail pelaksanaan mandiri. Tambahkan panel "Informasi pelatihan" di bawah Pertanggungjawaban, mengikuti pelatihan yang terpilih, dalam bentuk daftar label dan nilai:
-- Level: Dasar
-- Admin utama Digitalent: "[Nama pegawai 3]", berupa tautan ke detail pegawai
-- Pengajar: "[Nama pengajar 1], [Nama institusi 1]"
-- Tautan pendaftaran: aksi "Buka tautan"
-- Daftar peserta: "Belum diisi" dengan aksi "Isi tautan"
-- Metode pelaksanaan: Swakelola
-- Sasaran peserta: Umum
-- Zonasi: Wilayah kerja
-- Alur seleksi: Administrasi
-- Mid test: Tidak
-- Sertifikasi: Tidak ada
-- Certificate of completion menampilkan nilai: Tidak
-Untuk Detail pelaksanaan mandiri, tulis Level "Belum diisi" dan Pengajar "Belum diisi".
+Kalender pelaksanaan, tanggal pendaftaran:
+- Kab. Jepara: dua batang tipis pada baris terpisah, "Pendaftaran VD 13 April–3 Mei" dan "Pendaftaran PDAI 16 April–1 Mei".
+- BKD DIY: "Pendaftaran 6–25 April", dengan tanda berlanjut di tepi kiri karena dimulai sebelum 13 April.
+- SMK Negeri 3 Semarang: "Pendaftaran 21–26 April".
+- Level pada ringkasan: GTA · PAIP dan GTA · AICC "Dasar", GTA · FPDM "Menengah", KDD · Affiliate marketing "Belum diisi".
+
+Semua layar turunan Detail pelaksanaan Kab. Jepara, termasuk ponsel, Rencana diajukan, dan Rencana dikembalikan:
+- Ganti "Aula Dinas Kominfo Kab. Jepara" dan "3 orang" dengan "Belum diisi".
+- Tulis "Tempat pelatihan", bukan "Tempat". Tampilkan juga "Tempat pembukaan: Belum diisi" dan "Batch lokasi: Belum diisi".
 
 Detail pelaksanaan:
-- Pada formulir "Tambah bukti", tambahkan "Tanggal dokumen", opsional, di bawah Tautan bukti.
-- Baris SPF memuat "Pembuat: [Nama pegawai 1]" di samping mitra penerima.
-- Ganti "Tempat" menjadi "Tempat pelatihan". Tambahkan "Tempat pembukaan: Belum diisi" dan "Batch lokasi: Belum diisi".
+- Hapus lencana "Lainnya" di samping SPF dan Silabus.
 
-Perbarui SPF:
-- Tambahkan "Pembuat SPF", pilihan dari data pegawai, terisi "[Nama pegawai 1]".
+Detail pelaksanaan dan Detail pelaksanaan ponsel, panel "Informasi pelatihan" untuk GTA · VD, tambahkan:
+- Batch: 2
+- Target peserta: 35
+- Kuota pendaftar: 50
+- Pendaftaran: 13 April–3 Mei 2026
+- JP per materi tercantum di silabus: Ya
 
-Rencana diajukan:
-- Aksi pada baris SPF: "Perbarui SPF", bukan "Isi tautan".
+Detail pelaksanaan ponsel:
+- Baris SPF memuat "Pembuat: [Nama pegawai 1]".
 
-Konfirmasi hapus:
-- Judul di belakang dialog: "Pertanggungjawaban", bukan "Objek pelaksanaan".
+Detail pelaksanaan mandiri, panel "Informasi pelatihan" untuk DTA · Computer Operator Technician:
+- Level: Dasar. Batch: 2. Target peserta: 428. Kuota pendaftar: "Belum diisi". Pendaftaran: 21–26 April 2026. JP per materi tercantum di silabus: Ya.
 
-Dasbor:
-- Beri jarak antara tautan "Isi hasil 3 pelatihan" dan tepi tabel.
-- Tinggi panel Capaian PK mengikuti isinya, tanpa ruang kosong besar.
-- Dua batang SMK Negeri 3 Semarang diberi tanda bahwa pelatihannya berlanjut sebelum dan sesudah minggu ini.
-
-Dialog Konfirmasi hapus, Tandai tidak berlaku, dan Perubahan belum disimpan dapat ditutup dengan Escape.
-```
-
-### R8: Isi hasil peserta dengan sertifikasi
-
-```text
-Buat satu varian layar Isi hasil peserta untuk pelatihan yang memiliki sertifikasi. Pertahankan tata letak layar aslinya. Pakai judul "Pelatihan contoh dengan sertifikasi" dan penanda "Angka uji", karena data contoh tidak memuat pelatihan bersertifikasi.
-
-- Isian Pendaftar, Diterima, Onboarding, dan Lulus sama seperti layar asli: 51, 50, 50, 50.
-- Ganti teks "Pelatihan ini tanpa sertifikasi" dengan bagian "Sertifikasi", keterangan "SKKNI".
-- Isian "Sertifikasi": 40, dengan keterangan "Jumlah peserta yang mengikuti sertifikasi". Isian "Kompeten": 36. Keduanya hanya jumlah total, tanpa L dan P.
-- Dihitung otomatis dan tidak dapat diubah: "Belum kompeten" 4; "% Sertifikasi" 80%, dengan rumus "40 peserta sertifikasi dari 50 lulus"; "% Kompeten" 90%, dengan rumus "36 kompeten dari 40 peserta sertifikasi".
-
-Layar Isi hasil peserta yang lain tidak berubah.
+Tambah mitra:
+- Contoh isian Nama mitra: "Nama dinas, sekolah, atau kampus". Hapus "Dinas Kominfo Kab. Sleman".
 ```
 
 ## Prompt Perbaikan Umum

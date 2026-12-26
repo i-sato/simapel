@@ -2,7 +2,7 @@
 
 - Branch: `docs/tinjauan-desain-stitch`
 - Tanggal: 26 Desember 2026
-- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54 dan 58 layar revisi) dan memperbaiki promptnya
+- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54, 58, dan 60 layar revisi) dan memperbaiki promptnya
 
 ## Ringkasan
 
@@ -10,13 +10,14 @@
   - Prompt 0 memuat satu set data contoh untuk semua layar, isi menu akun, serta aturan ikon, teks, dan aksesibilitas.
   - Prompt 1 sampai 8 diperjelas pada bagian yang hasilnya keliru.
   - Prompt 9 sampai 12 ditambahkan untuk layar yang belum ada: daftar, penetapan rencana, SPF, pelatihan mandiri, masuk, menu akun, memuat, galat, dan konfirmasi.
-  - Koreksi K0 sampai K8 dan R0 sampai R5 sudah diterapkan di Stitch. Bagian "Koreksi Hasil Ketiga" (R6 sampai R8) menambahkan kolom berkas jadwal yang belum ada di layar.
+  - Koreksi K0 sampai K8 dan R0 sampai R8 sudah diterapkan di Stitch. Bagian "Koreksi Hasil Keempat" (R9 dan R10) menghapus isian dan nilai yang tidak punya sumber.
   - Daftar pemeriksaan diperluas.
 - Dasbor mendapat panel "Pelatihan selesai" dengan diagram donat status pelatihan dan kelulusan, atas permintaan pemilik proyek. [Alur bisnis](../proses-bisnis/alur-bisnis-baru.md) ikut diperbarui.
 - Tahun anggaran dan akademi dirancang di alur bisnis bagian 3.1, sesuai keputusan B20 sampai B23: tahun berikutnya dibuat otomatis mulai 15 Desember dengan status Persiapan, dan tahun anggaran pelaksanaan mengikuti tanggal mulai. Layarnya ada di Prompt 11.
 - Dasbor memperingatkan bukti yang belum lengkap menjelang tutup buku 15 Desember, mulai 1 Desember (B24 dan B25).
 - Detail pegawai menampilkan riwayat kepanitiaan per tahun anggaran (B26). Tanggal tugas dan peringatan jadwal panitia dicatat sebagai masukan (B27).
 - "Daftar objek bawaan" dinamai ulang menjadi "Daftar bukti standar", dan kata "objek" di antarmuka menjadi "bukti" (B28).
+- "Kuota per wilayah" diganti: kuota pendaftar di berkas jadwal hanya satu angka per pelatihan, sedangkan yang dibagi per wilayah adalah target peserta.
 - Seluruh kolom *sheet* "Jadwal DTS" dipetakan ke SIMAPEL. Yang ditambahkan: pembuat SPF, admin utama Digitalent, pengajar tanpa honor, tautan daftar peserta, ketentuan pelatihan, dan batch lokasi yang opsional (B29 sampai B33). Rumus persentase sertifikasi dan kompeten ditegaskan.
 - [Rencana demo](../rencana-demo.md) dan [serah terima](../serah-terima.md) disesuaikan, termasuk tahap 2 yang menunggu desain final.
 
@@ -55,7 +56,7 @@ Sebagian besar temuan pertama sudah diperbaiki. Sisanya:
 
 ## Cara menguji
 
-Hanya dokumentasi. Kirim R6 sampai R8 ke proyek Stitch yang ada, lalu periksa hasilnya dengan daftar di akhir dokumen prompt.
+Hanya dokumentasi. Kirim R9 dan R10 ke proyek Stitch yang ada, lalu periksa hasilnya dengan daftar di akhir dokumen prompt.
 
 ## Area UI terdampak
 
