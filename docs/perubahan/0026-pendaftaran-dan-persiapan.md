@@ -74,3 +74,4 @@ Semua area, karena rute, CSS, dan komponen bersama berubah. Area utama: `@pelaks
 - Perubahan data hanya dapat dilakukan Super Admin, diperiksa pada rute dan diperiksa ulang di use case.
 - Log audit tidak memuat nama pengajar, nama petugas, atau tautan.
 - CSP, sesi, kebijakan kata sandi, dan pembatasan login tidak berubah. Tidak ada dependensi baru.
+- `nesbot/carbon` diperbarui dari 3.16.1 ke 3.17.0 untuk menutup dua peringatan keamanan yang terbit pada 26 Desember 2026.

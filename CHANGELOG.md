@@ -21,6 +21,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Mitra hanya dikelola Super Admin, dan zona waktu wilayah kerja tidak lagi ditampilkan.
 - Dasbor menampilkan langkah persiapan data dasar dan ringkasan akun.
 
+### Keamanan
+
+- `nesbot/carbon` diperbarui ke 3.17.0 untuk menutup dua peringatan keamanan.
+
 ### Dokumentasi
 
 - Desain antarmuka final dari Stitch (72 layar) beserta promptnya, termasuk tiga jenis tanggal, lonceng "Perlu tindakan", peringatan BA/SK/ST mulai H-3, serta pengelolaan tahun anggaran dan akademi ([docs/perubahan/0023-tinjauan-desain-stitch.md](docs/perubahan/0023-tinjauan-desain-stitch.md)).
