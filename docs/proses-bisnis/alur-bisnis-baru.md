@@ -63,6 +63,9 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B31 | Pengajar dicatat beserta institusinya, tanpa honor. Fitur honor seperti *sheet* "Pengajar" belum diputuskan. |
 | B32 | Setiap pelatihan dapat memuat tautan daftar peserta. |
 | B33 | Batch lokasi menjadi isian opsional pada pelaksanaan. |
+| B34 | Tanggal periode diisi manual pada pelaksanaan dan tidak dihitung dari tanggal pelatihan. Tanggal pelaksanaan di luar periode cukup diberi pemberitahuan. |
+| B35 | Dasbor menampilkan pendaftaran yang sedang berlangsung beserta tanggal tutup dan sisa harinya. |
+| B36 | BA, SK, dan ST Peserta yang belum ada diperingatkan mulai tiga hari kerja sebelum pelatihan (H-3). Ini pengingat internal, bukan tenggat SOP. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -165,7 +168,7 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 
 | Kolom | Tempat di SIMAPEL |
 |---|---|
-| Tanggal (periode), lokasi | Pelaksanaan |
+| Tanggal (periode), lokasi | Pelaksanaan, sebagai tanggal periode (B34) |
 | Batch lokasi (kolom D) | Pelaksanaan, opsional (B33) |
 | Akademi, tema, batch akademi, level, target peserta, tanggal pelaksanaan | Pelatihan |
 | SPF, pembuat SPF | SPF per mitra: status, tautan, dan pembuat |
@@ -179,7 +182,7 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 | LSP, sertifikasi, *certificate of completion*, pelaksanaan, peserta, zonasi, alur seleksi, *mid test* | Ketentuan pelatihan (Tabel 14) |
 | Kuota pendaftar | Pelatihan, satu angka |
 | Target peserta per wilayah (misalnya "500 (DIY)") | Target per wilayah, opsional |
-| Tanggal dan tautan pendaftaran | Gelombang pendaftaran |
+| Tanggal dan tautan pendaftaran | Tanggal pendaftaran pada pelatihan, satu gelombang atau lebih |
 | Pendaftar, diterima, *onboarding*, lulus (L, P, total) | Hasil peserta |
 | 10% kehadiran *onboarding* | Tidak dibuat terpisah; batas *onboarding* TA 2026 adalah 90% modul (B6) |
 | Sertifikasi dan kompeten beserta persentasenya, belum kompeten | Hasil peserta; persentase dan belum kompeten dihitung |
@@ -223,12 +226,27 @@ Beberapa pendaftaran TA 2026 di Politeknik Negeri Cilacap masih dibuka setelah t
 
 ### 4.1 Memilih Tanggal
 
-Alur pengisian tanggal (Usulan, berdasarkan B1 dan B2):
+SIMAPEL memakai tiga tanggal, seperti pada Tabel 16. Satu periode dapat berlaku di beberapa lokasi, dan setiap lokasi dicatat sebagai pelaksanaan tersendiri.
 
-1. Pengguna mengisi lokasi, tanggal mulai, dan tanggal selesai.
+**Tabel 16** Tiga Jenis Tanggal
+
+| Label | Dicatat pada | Arti | Contoh TA 2026 |
+|---|---|---|---|
+| Tanggal periode | Pelaksanaan | Rentang kegiatan di satu lokasi, dapat memuat beberapa akademi | Kab. Jepara, 4–8 Mei |
+| Tanggal pendaftaran | Pelatihan | Masa pendaftaran, umumnya lewat tautan Digitalent, satu gelombang atau lebih | GTA VD, 13 April–3 Mei |
+| Tanggal pelaksanaan | Pelatihan | Hari pelatihan berlangsung, satu hari atau rentang | GTA VD, 4–7 Mei; KDD PDAI, 4 Mei |
+
+Sumber: *Sheet* "Jadwal DTS" TA 2026, diolah (2026)
+
+Periode tidak dihitung otomatis karena di berkas jadwal keduanya dapat berbeda. Periode SMK Negeri 3 Semarang (21 April–27 Mei) mencakup masa pendaftaran, sedangkan pelatihannya baru mulai 27 April. Di Wunung, periodenya 6–10 April dan pelatihannya 11 April.
+
+Alur pengisian tanggal (Usulan, berdasarkan B1, B2, dan B34):
+
+1. Pengguna mengisi lokasi dan tanggal periode.
 2. SIMAPEL menampilkan pelaksanaan lain yang tanggalnya beririsan, dengan lokasi yang sama di urutan teratas.
 3. Bila lokasinya sama, pengguna memilih **Gabung ke pelaksanaan ini** atau **Buat pelaksanaan terpisah**.
-4. Periode pelaksanaan mengikuti tanggal paling awal dan paling akhir dari pelatihan di dalamnya.
+4. Pengguna mengisi tanggal pendaftaran dan tanggal pelaksanaan pada setiap pelatihan.
+5. Bila tanggal pelaksanaan berada di luar periode, SIMAPEL menampilkan pemberitahuan dan tetap menyimpannya.
 
 Irisan tanggal bukan kesalahan dan tidak menghalangi penyimpanan. Dua periode dinyatakan beririsan bila sedikitnya satu hari sama, termasuk hari pertama dan hari terakhir.
 
@@ -252,7 +270,7 @@ Panitia dicatat pada pelaksanaan, bukan pada tiap pelatihan. Detail pegawai mena
 
 Masukan untuk pengembangan berikutnya, **belum dibuat** (B27):
 
-- **Tanggal tugas per panitia.** Isian awalnya sama dengan periode pelaksanaan dan diubah bila panitia hanya bertugas sebagian hari.
+- **Tanggal tugas per panitia.** Isian awalnya sama dengan tanggal periode dan diubah bila panitia hanya bertugas sebagian hari.
 - **Peringatan jadwal.** Muncul saat memilih panitia yang hari tugasnya beririsan di pelaksanaan luring dengan lokasi berbeda. Peringatan tidak menghalangi penyimpanan. Lokasi yang sama tidak diberi peringatan (B2), dan pelaksanaan yang dibatalkan tidak dihitung.
 
 ## 5. Hasil Peserta
@@ -324,7 +342,26 @@ Data berikut tidak menjadi bukti bernama bebas karena dipakai untuk status, peny
 - Bukti wajib dapat ditandai **Tidak berlaku** dengan alasan, misalnya pelatihan satu hari tanpa penginapan. Bukti itu tidak ikut dihitung.
 - Bukti seluruh pelatihan dalam satu tahun anggaran harus lengkap paling lambat 15 Desember (B24). Menjelang tanggal itu, dasbor menampilkan jumlah pelatihan yang buktinya belum lengkap, sisa hari, dan nama bukti yang kurang. Peringatan dimulai 1 Desember (B25).
 - Setelah 15 Desember, peringatan tetap tampil sampai buktinya lengkap. Tautan masih dapat diisi (Usulan).
+- BA, SK, dan ST Peserta yang belum ada diperingatkan di dasbor sebelum pelatihan dimulai, sesuai Tabel 17 (B36). Peringatan tidak menghalangi pelatihan atau pengisian data.
 - Tautan harus memakai `https`. SIMAPEL tidak memeriksa isi berkas, jadi "Ada" berarti tautannya terisi.
+
+**Tabel 17** Peringatan BA, SK, dan ST Peserta
+
+| Waktu | Label | Keterangan waktu |
+|---|---|---|
+| Tiga sampai dua hari kerja sebelum mulai | Perlu disiapkan | "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi" |
+| Satu hari kerja sebelum mulai | Prioritas | "Mulai Senin, 4 Mei 2026, 1 hari kerja lagi" |
+| Sejak hari pertama sampai buktinya ada | Perlu dilengkapi | "Dimulai hari ini" atau "Dimulai 27 April 2026" |
+
+Ketentuan Tabel 17 (Usulan, kecuali awal H-3):
+
+- acuannya tanggal pelaksanaan pelatihan, bukan tanggal periode;
+- satu pelatihan tampil dalam satu baris yang menyebut bukti yang belum ada, misalnya "SK dan ST Peserta belum ada";
+- urutannya Prioritas, Perlu dilengkapi, lalu Perlu disiapkan;
+- bila pendaftaran masih berlangsung, tanggal tutupnya ikut ditampilkan, karena BA wajar belum ada;
+- hari kerja dihitung Senin sampai Jumat; libur nasional belum diperhitungkan;
+- bukti bertanda Tidak berlaku dan pelatihan yang dibatalkan tidak diperingatkan; dan
+- peringatan dihitung saat dasbor dibuka, tanpa email atau pesan.
 
 ### 6.4 Rancangan Tabel
 
@@ -392,13 +429,14 @@ Dasbor menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekara
 
 | Bagian | Isi | Saat diklik |
 |---|---|---|
-| Perlu tindakan | SPF belum terkirim, pendaftaran segera ditutup, bukti kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
+| Perlu tindakan | BA, SK, dan ST Peserta belum ada (B36), SPF belum terkirim, bukti lain yang kurang, hasil belum diisi; peringatan bukti menjelang tutup buku (B24) | Membuka isian yang kurang |
+| Pendaftaran berlangsung (B35) | Pelatihan, lokasi, tanggal tutup, sisa hari; diurutkan dari yang paling dekat tutup | Membuka pelatihan |
 | Pelaksanaan sesuai periode | Linimasa minggu atau bulan, dikelompokkan per lokasi; pelatihan yang beririsan tampil berdampingan | Membuka pelaksanaan |
-| Sedang berjalan | Tema, akademi, tanggal, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
+| Sedang berjalan | Tema, akademi, tanggal pelaksanaan, jumlah kelengkapan | Menampilkan daftar pertanggungjawaban |
 | Capaian PK | Realisasi, target, persentase, dan tanggal data per indikator | Membuka rincian indikator |
 | Pelatihan selesai (diminta pemilik proyek, 26 Desember 2026) | Diagram donat status pelatihan dan kelulusan; jumlah pendaftar, diterima, *onboarding*, dan lulus beserta L/P; rincian per akademi dan wilayah | Menyaring menurut rincian |
 
-Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka menyebutkan cakupan datanya, misalnya "hasil terisi pada 1 dari 20 pelatihan". Pada berkas TA 2026 yang dibaca, baru satu pelatihan yang hasil pesertanya terisi.
+Penyaring: tahun anggaran, rentang waktu, akademi, wilayah, dan mode. Setiap angka menyebutkan cakupan datanya, misalnya "hasil terisi pada 1 dari 20 pelatihan". Pada berkas TA 2026 yang dibaca, baru satu pelatihan yang hasil pesertanya terisi.
 
 ## 9. Perlu Konfirmasi
 
@@ -408,7 +446,7 @@ Penyaring: tahun anggaran, periode, akademi, wilayah, dan mode. Setiap angka men
 |---|---|---|
 | T1 | Apa definisi *onboarding* TA 2024? | Data TA 2024 tidak dibandingkan dengan TA 2026 |
 | T2 | Apa saja indikator dan angka target PK 2026? | Diisi manual setelah tersedia |
-| T5 | Selain batas tutup buku (B24), berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat per akademi |
+| T5 | Selain batas tutup buku (B24), berapa tenggat BA, SK, dan ST untuk tiap akademi? | Tidak ada tenggat per akademi; pengingat H-3 (B36) bukan tenggat |
 | T7 | Peran apa saja yang dipakai setelah demo, dan siapa yang boleh mengisi tiap tahap? | Demo hanya memakai Super Admin; usulan peran ada di bagian 10 |
 | T8 | Apakah jumlah kelas dan pembagian pengajar per kelas perlu dicatat? | Pengajar dicatat per pelatihan, tanpa pembagian kelas (B31) |
 | T9 | Apakah data TA 2024 dan TA 2026 perlu dipindahkan ke SIMAPEL? | Belum dipindahkan |

@@ -1,14 +1,14 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau empat hasil Stitch
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau lima hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R9 dan R10 di bagian [Koreksi Hasil Keempat](#koreksi-hasil-keempat) secara berurutan.
+Untuk **proyek Stitch yang sudah ada**, kirim R11 dan R12 di bagian [Koreksi Hasil Kelima](#koreksi-hasil-kelima) secara berurutan.
 
 Untuk **proyek Stitch baru**:
 
@@ -30,8 +30,8 @@ Hasil Stitch menjadi acuan visual dan dibangun ulang dengan Blade dan CSS statis
 
 Asal data contoh:
 
-- **Dari berkas jadwal TA 2026:** nama pelatihan, lokasi, tanggal pelaksanaan dan pendaftaran, level, batch, target, kuota, serta jumlah peserta Pakem.
-- **Simulasi untuk tampilan:** tanggal Pakem 1–20 April (di berkas 20 April–4 Juni), nama mitra Dinas Kominfo Kab. Jepara, kelengkapan bukti, status SPF SMK Negeri 3 Semarang, isi log audit, NIP tersamar, dan angka uji sertifikasi. Nilai ini tidak dibawa ke aplikasi, karena database dimulai kosong (B19).
+- **Dari berkas jadwal TA 2026:** nama pelatihan, lokasi, tanggal periode, pendaftaran, dan pelaksanaan, level, batch, target, kuota, serta jumlah peserta Pakem.
+- **Simulasi untuk tampilan:** tanggal Pakem 1–20 April (di berkas 20 April–4 Juni), nama mitra Dinas Kominfo Kab. Jepara, kelengkapan bukti (termasuk keadaan pada 29 April dan 1 Mei), status SPF SMK Negeri 3 Semarang, isi log audit, NIP tersamar, dan angka uji sertifikasi. Nilai ini tidak dibawa ke aplikasi, karena database dimulai kosong (B19).
 
 ## Prompt 0: Dasar Desain
 
@@ -46,6 +46,7 @@ Konsep utama:
 - Pelaksanaan = satu periode di satu lokasi.
 - Satu pelaksanaan berisi satu atau lebih pelatihan. Tanggalnya boleh beririsan dan itu normal, bukan galat.
 - Akademi (DTA, KDD, GTA) hanya keterangan pada pelatihan.
+- Tiga istilah tanggal: "Tanggal periode" untuk satu pelaksanaan di satu lokasi, "Tanggal pendaftaran" untuk masa pendaftaran satu pelatihan, dan "Tanggal pelaksanaan" untuk hari satu pelatihan berlangsung. Jangan memakai label "Tanggal" saja untuk ketiganya.
 
 Gaya visual:
 - Tema terang. Latar halaman #f5f8fc, panel putih #ffffff, garis pemisah #d5deea, garis isian #7488a3.
@@ -78,7 +79,7 @@ Satu layar hanya punya satu tombol utama berwarna biru penuh, kecuali tombol sim
 
 Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi, indikator, tautan, atau angka lain:
 - Hari ini: Senin, 4 Mei 2026.
-- TA 2026: Aktif, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
+- TA 2026: Aktif, satu-satunya pilihan di pemilih tahun anggaran, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
 - Kab. Jepara, 4–8 Mei 2026, Luring, mitra Dinas Kominfo Kab. Jepara, Jawa Tengah:
   - VD: Dasar, batch 2, target 35, kuota pendaftar 50, pendaftaran 13 April–3 Mei. PDAI: Dasar, target 40, kuota pendaftar 80, pendaftaran 16 April–1 Mei. Affiliate marketing: target 40, isian lain belum diisi.
   - Tempat pelatihan dan jumlah panitia daerah belum diisi.
@@ -86,7 +87,7 @@ Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi
   - KDD · PDAI, 4 Mei, Berjalan, 4 dari 8 lengkap. Belum ada: Bukti penginapan, BA Peserta, SK Peserta, ST Peserta.
   - KDD · Affiliate marketing, 4 Mei, Berjalan, 7 dari 8 lengkap. Belum ada: Bukti penginapan.
 - BKD DIY, 27–30 April 2026, Luring, DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Ketiganya Selesai, 8 dari 9 lengkap, belum ada Laporan, dan hasilnya belum diisi. PAIP dan AICC Dasar, FPDM Menengah. Pendaftaran 6–25 April.
-- SMK Negeri 3 Semarang, 27 April–27 Mei 2026, Mandiri, Jawa Tengah: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer. Keduanya Dasar, Berjalan, 2 dari 6 lengkap. Pendaftaran 21–26 April. Target 428 dan 552. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta.
+- SMK Negeri 3 Semarang, periode 21 April–27 Mei 2026, Mandiri, Jawa Tengah: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer, keduanya dilaksanakan 27 April–27 Mei, Dasar, Berjalan, 2 dari 6 lengkap. Pendaftaran 21–26 April. Target 428 dan 552. Belum ada: SPF, BA Peserta, SK Peserta, ST Peserta.
 - SMK Muhammadiyah Pakem, 1–20 April 2026, Mandiri, DIY: DTA · Assistant Web Developer, Dasar, Selesai, 7 dari 7 lengkap. Ini satu-satunya pelatihan yang hasilnya terisi: pendaftar 51 (L 40, P 11), diterima 50 (L 39, P 11), onboarding 50 (L 39, P 11), lulus 50 (L 39, P 11).
 - Bukti tingkat pelaksanaan (SPF, ST Panitia, Bukti katering, Bukti penginapan) berlaku untuk semua pelatihan di dalamnya, jadi statusnya sama pada setiap pelatihan.
 - Laporan baru dihitung setelah pelatihan selesai. Karena itu, penyebutnya 8 lalu 9 untuk luring, dan 6 lalu 7 untuk mandiri.
@@ -105,24 +106,28 @@ Bila data yang diperlukan tidak ada di atas, tulis "Belum diisi". Angka 0 berart
 ```text
 Buat layar Dasbor SIMAPEL. Layar ini menjawab dua pertanyaan: pelatihan mana yang perlu ditindaklanjuti sekarang, dan sejauh mana target Perjanjian Kinerja (PK) tercapai.
 
-Baris penyaring: periode, akademi, wilayah (DIY, Jawa Tengah, Bali), mode (luring, daring, mandiri). Keempatnya terlihat penuh.
+Baris penyaring: rentang waktu, akademi, wilayah (DIY, Jawa Tengah, Bali), mode (luring, daring, mandiri). Keempatnya terlihat penuh.
 
-Buat dua varian. Varian A: tanpa panel samping, dan semua bagian terlihat penuh. Varian B: panel samping terbuka.
+Buat empat varian. Varian A: tanpa panel samping, dan semua bagian terlihat penuh. Varian B: panel samping terbuka.
 
 Susunan varian A dari atas:
 
-1. "Perlu tindakan", bagian yang paling menonjol, selebar halaman. Daftar berisi masalah, pelatihan atau pelaksanaan, dan satu aksi. Isinya:
+1. "Perlu tindakan", bagian yang paling menonjol, selebar halaman. Daftar berisi masalah, pelatihan atau pelaksanaan, keterangan waktu bila ada, dan satu aksi. Isinya:
+   - "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini", aksi "Lengkapi bukti"
+   - "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini", aksi "Lengkapi bukti"
+   - "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", aksi "Lengkapi bukti"
+   - "BA, SK, dan ST Peserta belum ada", DTA · Junior Graphic Designer, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", aksi "Lengkapi bukti"
    - "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF"
-   - "BA Peserta belum ada", KDD · PDAI, Kab. Jepara, aksi "Isi tautan"
    - "Hasil peserta belum diisi", GTA · PAIP, BKD DIY, aksi "Isi hasil"
-   Di bawahnya ada tautan "Lihat semua tindakan". Tidak perlu lencana status, karena seluruh isi daftar memang perlu ditindaklanjuti.
+   Baris BA, SK, dan ST memakai label kuning "Perlu dilengkapi". Baris lain tanpa label. Di bawah daftar ada tautan "Lihat semua tindakan", tanpa angka jumlah.
+   Tepat di bawahnya ada bagian ringkas "Pendaftaran berlangsung", berisi daftar pelatihan, lokasi, tanggal tutup, dan sisa hari. Pada hari ini isinya "Tidak ada pendaftaran yang sedang berlangsung."
 
 2. "Pelaksanaan minggu ini", selebar halaman. Linimasa Senin 4 Mei sampai Minggu 10 Mei, baris dikelompokkan per lokasi, dengan tombol sebelumnya, berikutnya, dan pilihan Minggu atau Bulan.
    - Kab. Jepara: "GTA · VD" tepat empat kolom (Senin sampai Kamis); "KDD · PDAI" dan "KDD · Affiliate marketing" masing-masing tepat satu kolom (Senin).
    - SMK Negeri 3 Semarang: dua batang DTA selebar tujuh kolom, dengan tanda bahwa batang berlanjut sebelum dan sesudah minggu ini.
    Panjang batang selalu sama dengan jumlah harinya. Bila teks tidak muat, letakkan teks di sebelah kanan batang; jangan memanjangkan batang.
 
-3. Dua kolom. Kiri, lebih lebar: "Sedang berjalan", tabel dengan kolom Pelatihan, Lokasi, Tanggal, Kelengkapan, berisi lima pelatihan yang berjalan. Kolom Kelengkapan memuat "5 dari 8 lengkap" dan batang kecil. Nama pelatihan berupa tombol untuk membuka panel. Kanan: "Capaian PK 2026" dalam keadaan kosong, hanya berisi "Target PK 2026 belum diisi" dan tombol "Isi target PK". Jangan menampilkan nama indikator atau batang kosong.
+3. Dua kolom. Kiri, lebih lebar: "Sedang berjalan", tabel dengan kolom Pelatihan, Lokasi, Tanggal pelaksanaan, Kelengkapan, berisi lima pelatihan yang berjalan. Kolom Kelengkapan memuat "5 dari 8 lengkap" dan batang kecil. Nama pelatihan berupa tombol untuk membuka panel. Kanan: "Capaian PK 2026" dalam keadaan kosong, hanya berisi "Target PK 2026 belum diisi" dan tombol "Isi target PK". Jangan menampilkan nama indikator atau batang kosong.
 
 4. "Pelatihan selesai", selebar halaman, dalam satu panel dan bukan kartu-kartu terpisah. Cakupan di bawah judul: "TA 2026. Hasil terisi pada 1 dari 4 pelatihan selesai". Isinya:
    - Diagram donat "Status pelatihan": Selesai 4, Berjalan 5. Di tengahnya tertulis "9 pelatihan".
@@ -134,6 +139,10 @@ Susunan varian A dari atas:
    Buat satu varian kecil donat Kelulusan dengan angka uji 40 lulus dan 10 belum lulus (80%), khusus untuk memeriksa tampilan dua bagian.
 
 Varian B: baris GTA · VD terpilih. Panel samping selebar 400px muncul di atas halaman yang diredupkan, dengan judul "GTA · VD", "Kab. Jepara, 4–7 Mei 2026", dan "5 dari 8 lengkap". Isi daftarnya sama persis dengan layar Detail pelaksanaan: SPF Terkirim, ST Panitia Ada, Bukti katering Ada, Bukti penginapan Belum ada, Silabus Ada, BA Peserta Ada, SK Peserta Belum ada, ST Peserta Belum ada, lalu Laporan "Diisi setelah pelatihan selesai". Bukti yang belum ada punya aksi "Isi tautan". Di bawah panel ada tombol "Buka detail pelaksanaan".
+
+Varian C dan D hanya menampilkan bagian atas sampai "Pendaftaran berlangsung". "Perlu tindakan" berisi dua baris "BA, SK, dan ST Peserta belum ada" untuk GTA · VD dan KDD · PDAI di Kab. Jepara, dengan aksi "Lengkapi bukti".
+- Varian C, Rabu 29 April 2026: label "Perlu disiapkan". GTA · VD: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 3 Mei 2026." KDD · PDAI: "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 1 Mei 2026." Pendaftaran berlangsung: KDD · PDAI "Tutup 1 Mei 2026, 2 hari lagi", GTA · VD "Tutup 3 Mei 2026, 4 hari lagi".
+- Varian D, Jumat 1 Mei 2026: label "Prioritas", keterangan "1 hari kerja lagi", dan pendaftaran KDD · PDAI "tutup hari ini". Pendaftaran berlangsung: KDD · PDAI "Tutup hari ini", GTA · VD "Tutup 3 Mei 2026, 2 hari lagi".
 ```
 
 ## Prompt 2: Kalender Pelaksanaan
@@ -148,13 +157,13 @@ Panjang dan posisi batang mengikuti tanggalnya dalam hitungan hari. Pelatihan sa
 Isi:
 - Kab. Jepara: GTA · VD (4–7 Mei), KDD · PDAI (4 Mei), KDD · Affiliate marketing (4 Mei). Pendaftaran VD 13 April–3 Mei dan PDAI 16 April–1 Mei, pada baris terpisah.
 - BKD DIY: GTA · PAIP (27–30 April), GTA · AICC (28–30 April), GTA · FPDM (28–30 April). Pendaftaran 6–25 April, dengan tanda berlanjut di tepi kiri.
-- SMK Negeri 3 Semarang: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (27 April–27 Mei). Pendaftaran 21–26 April.
+- SMK Negeri 3 Semarang: DTA · Computer Operator Technician dan DTA · Junior Graphic Designer (27 April–27 Mei). Pendaftaran 21–26 April. Tanggal periode di bawah nama lokasi: 21 April–27 Mei 2026.
 
 Masa pendaftaran tampil sebagai batang tipis bergaris tepi, masa pelatihan sebagai batang penuh. Keterangan simbol cukup "Pendaftaran", "Pelatihan", dan "Hari ini, 4 Mei 2026". Akademi dibedakan dengan teks pada batang, bukan hanya warna. Teks tidak tertimpa garis hari ini.
 
 Sediakan tombol sebelumnya, "Hari ini", dan berikutnya di samping judul rentang; pilihan Minggu, Bulan, dan Daftar; penyaring akademi, wilayah, dan mode; serta tombol utama "Tambah pelaksanaan".
 
-Klik batang menampilkan ringkasan di dekat batang itu: GTA · VD, tanggal 4–7 Mei 2026, tempat Kab. Jepara, level "Dasar", status "Berjalan", kelengkapan "5 dari 8 lengkap", dan tautan "Buka detail". Status memakai salah satu dari: Akan datang, Pendaftaran, Berjalan, Selesai, Dibatalkan. Jangan memakai "Perlu perhatian" sebagai status pelatihan.
+Klik batang menampilkan ringkasan di dekat batang itu: GTA · VD, tanggal pelaksanaan 4–7 Mei 2026, tempat Kab. Jepara, level "Dasar", status "Berjalan", kelengkapan "5 dari 8 lengkap", dan tautan "Buka detail". Status memakai salah satu dari: Akan datang, Pendaftaran, Berjalan, Selesai, Dibatalkan. Jangan memakai "Perlu perhatian" sebagai status pelatihan.
 ```
 
 ## Prompt 3: Detail Pelaksanaan dan Pertanggungjawaban
@@ -162,7 +171,7 @@ Klik batang menampilkan ringkasan di dekat batang itu: GTA · VD, tanggal 4–7 
 ```text
 Buat layar Detail pelaksanaan SIMAPEL dengan gaya yang sama.
 
-Kepala halaman: "Kab. Jepara, 4–8 Mei 2026", mitra, mode Luring, status Berjalan, tombol "Ubah" dan "Tambah pelatihan".
+Kepala halaman: "Kab. Jepara", di bawahnya "Periode 4–8 Mei 2026", mitra, mode Luring, status Berjalan, tombol "Ubah" dan "Tambah pelatihan".
 
 Kolom kiri: daftar tiga pelatihan di pelaksanaan ini (GTA VD, KDD PDAI, KDD Affiliate marketing) dengan tanggal dan kelengkapan sesuai data contoh. GTA · VD terpilih.
 
@@ -177,7 +186,7 @@ Di bawah daftar ada tombol "Tambah bukti". Tampilkan formulirnya dalam keadaan t
 
 Tombol tiga titik pada tiap baris membuka menu: Ubah, Tandai tidak berlaku, Hapus. Tampilkan satu menu dalam keadaan terbuka, dan jangan menulis isi menu sebagai keterangan di halaman. Buat juga dialog "Tandai tidak berlaku" dengan isian wajib "Alasan". Bukti berupa tautan; jangan buat area unggah berkas.
 
-Di bawah Pertanggungjawaban, tampilkan panel "Informasi pelatihan" untuk pelatihan yang terpilih: level, batch, target peserta, kuota pendaftar, masa pendaftaran, admin utama Digitalent, pengajar, tautan pendaftaran, tautan daftar peserta, dan isi "Ketentuan pelatihan".
+Di bawah Pertanggungjawaban, tampilkan panel "Informasi pelatihan" untuk pelatihan yang terpilih: level, batch, target peserta, kuota pendaftar, tanggal pendaftaran, tanggal pelaksanaan, admin utama Digitalent, pengajar, tautan pendaftaran, tautan daftar peserta, dan isi "Ketentuan pelatihan".
 
 Di bagian bawah halaman, tampilkan informasi tempat pelatihan, tempat pembukaan, panitia balai (nama berupa tautan ke detail pegawai, ditulis "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, serta penyedia katering dan penginapan. Bukti katering sudah ada, jadi isi penyedia katering dengan "[Nama penyedia katering]".
 ```
@@ -187,13 +196,13 @@ Di bagian bawah halaman, tampilkan informasi tempat pelatihan, tempat pembukaan,
 ```text
 Buat layar Tambah pelaksanaan SIMAPEL dengan gaya yang sama, berbentuk satu halaman dengan bagian yang jelas.
 
-Bagian 1, Waktu dan lokasi: tahun anggaran (terisi otomatis dari tanggal mulai dan tidak diketik, tampil sebagai "TA 2026, mengikuti tanggal mulai"), mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, batch lokasi (angka, opsional, dibiarkan kosong), wilayah, dan pemilih rentang tanggal dua bulan.
+Bagian 1, Waktu dan lokasi: tahun anggaran (terisi otomatis dari tanggal mulai dan tidak diketik, tampil sebagai "TA 2026, mengikuti tanggal mulai"), mode (luring, daring, mandiri), mitra penerima SPF (dapat lebih dari satu), lokasi, batch lokasi (angka, opsional, dibiarkan kosong), wilayah, dan "Tanggal periode" berupa pemilih rentang tanggal dua bulan.
 
-Pada pemilih tanggal, hari yang sudah memiliki pelaksanaan diberi tanda kecil dan jumlahnya: 27–30 April berisi 2, 1–3 Mei berisi 1, 4–8 Mei berisi 2, 9–27 Mei berisi 1. Setelah rentang 4–8 Mei dipilih, tampilkan panel informasi bernada netral: "Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan", berisi nama pelaksanaan serta dua pilihan: "Gabung ke pelaksanaan ini" dan "Buat pelaksanaan terpisah". Ini informasi, bukan galat, jadi jangan memakai merah.
+Pada pemilih tanggal, hari yang sudah memiliki pelaksanaan diberi tanda kecil dan jumlahnya: 1–26 April berisi 1, 27–30 April berisi 2, 1–3 Mei berisi 1, 4–8 Mei berisi 2, 9–27 Mei berisi 1. Setelah rentang 4–8 Mei dipilih, tampilkan panel informasi bernada netral: "Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan", berisi nama pelaksanaan serta dua pilihan: "Gabung ke pelaksanaan ini" dan "Buat pelaksanaan terpisah". Ini informasi, bukan galat, jadi jangan memakai merah.
 
 Pilihan "Buat pelaksanaan terpisah" yang terpilih pada layar ini. Buat varian kecil untuk "Gabung ke pelaksanaan ini": bagian 1 dan 3 berubah menjadi ringkasan yang tidak dapat diubah karena mengikuti pelaksanaan yang sudah ada, dan tombol utamanya menjadi "Tambahkan ke pelaksanaan".
 
-Bagian 2, Pelatihan: daftar yang dapat ditambah. Tiap pelatihan memuat akademi (DTA, KDD, GTA), tema, level (Dasar, Menengah, Mahir), batch, tanggal, target peserta, kuota pendaftar (satu angka), JP, silabus (tautan), admin utama Digitalent, pengajar, dan tautan daftar peserta. Tampilkan dua pelatihan, satu terbuka dan satu terlipat.
+Bagian 2, Pelatihan: daftar yang dapat ditambah. Tiap pelatihan memuat akademi (DTA, KDD, GTA), tema, level (Dasar, Menengah, Mahir), batch, tanggal pelaksanaan (mulai dan selesai), target peserta, kuota pendaftar (satu angka), JP, silabus (tautan), admin utama Digitalent, pengajar, dan tautan daftar peserta. Tampilkan dua pelatihan, satu terbuka dan satu terlipat.
 - Admin utama Digitalent dipilih dari data pegawai. Awalnya satu isian, dengan tombol "Tambah admin".
 - Pengajar berisi nama dan institusi, dengan tombol "Tambah pengajar". Jangan menampilkan honor.
 - Tautan daftar peserta bersifat opsional, dengan keterangan "Tautan ke spreadsheet daftar peserta. Batasi akses berkasnya karena memuat data pribadi."
@@ -208,7 +217,7 @@ Di dalam pelatihan juga ada bagian "Ketentuan pelatihan" yang dapat dilipat, den
 - Sertifikasi: Tidak ada, SKKNI, Global, Industri. Isian "LSP" hanya tampil bila sertifikasi bukan "Tidak ada".
 - Certificate of completion menampilkan nilai: Tidak, Ya
 
-Di dalam pelatihan yang terbuka: "Gelombang pendaftaran" (tanggal buka, tanggal tutup, tautan) dan "Target per wilayah" (wilayah, jumlah), opsional dan terlipat, untuk pelatihan yang targetnya dibagi menurut wilayah. Keduanya dapat ditambah barisnya. Isian yang tidak ada di data contoh dibiarkan kosong; untuk tautan pakai contoh isian "https://". Bila gelombang ditutup setelah tanggal mulai, tampilkan pemberitahuan netral "Pendaftaran masih dibuka setelah pelatihan dimulai." tanpa menghalangi penyimpanan.
+Di dalam pelatihan yang terbuka: "Tanggal pendaftaran" (tanggal buka, tanggal tutup, tautan; dapat lebih dari satu gelombang) dan "Target per wilayah" (wilayah, jumlah), opsional dan terlipat, untuk pelatihan yang targetnya dibagi menurut wilayah. Keduanya dapat ditambah barisnya. Isian yang tidak ada di data contoh dibiarkan kosong; untuk tautan pakai contoh isian "https://". Bila gelombang ditutup setelah tanggal mulai, tampilkan pemberitahuan netral "Pendaftaran masih dibuka setelah pelatihan dimulai." tanpa menghalangi penyimpanan. Bila tanggal pelaksanaan berada di luar periode, tampilkan pemberitahuan netral "Tanggal pelaksanaan berada di luar tanggal periode, 4–8 Mei 2026."; buat satu varian kecil dengan tanggal pelaksanaan 9 Mei 2026.
 
 Bagian 3, Petugas dan logistik: panitia balai (dipilih dari data pegawai, tampilkan sebagai "[Nama pegawai 1]" dan "[Nama pegawai 2]"), jumlah panitia daerah, tempat pelatihan, tempat pembukaan (opsional), katering, penginapan. Tempat, panitia daerah, katering, dan penginapan hanya tampil untuk mode luring.
 
@@ -259,7 +268,7 @@ Buat juga keadaan kosong, rata kiri di dalam panel dan tanpa ikon besar: "Target
 Buat versi ponsel lebar 390px untuk Dasbor, Detail pelaksanaan, dan Isi hasil peserta dengan gaya dan data contoh yang sama dengan versi desktop.
 
 - Navigasi dibuka dengan tombol "Menu". Buat satu layar tambahan saat menu terbuka: berisi semua kelompok navigasi, menu akun, dan tombol "Tutup".
-- Urutan dasbor: Perlu tindakan, Sedang berjalan, Pelaksanaan minggu ini, Capaian PK, Pelatihan selesai. Kedua donat tersusun ke bawah, dan tabel per akademi menjadi baris bertumpuk.
+- Urutan dasbor: Perlu tindakan, Pendaftaran berlangsung, Sedang berjalan, Pelaksanaan minggu ini, Capaian PK, Pelatihan selesai. Kedua donat tersusun ke bawah, dan tabel per akademi menjadi baris bertumpuk.
 - Linimasa berubah menjadi daftar per hari yang dikelompokkan per lokasi.
 - Tabel berubah menjadi baris bertumpuk dengan label, tanpa geser mendatar.
 - Setiap pelatihan di "Sedang berjalan" dapat dibuka, bukan hanya yang pertama.
@@ -288,12 +297,12 @@ Pesan singkat, rata kiri di dalam panel, tanpa ilustrasi, tanpa data contoh, dan
 ```text
 Buat empat layar daftar SIMAPEL dengan gaya dan data contoh yang sama. Setiap layar punya pencarian berlabel, penyaring, jumlah hasil, dan penomoran halaman. Kolom yang menentukan tindakan diletakkan di depan. Nama pada tiap baris berupa tautan.
 
-1. Pelatihan: kolom Pelatihan (akademi dan tema), Status, Kelengkapan, Lokasi, Tanggal, Mode. Penyaring akademi, wilayah, mode, dan status. Urut dari tanggal terbaru.
-2. Hasil peserta: tab "Perlu diisi" dan "Sudah diisi". Kolom Pelatihan, Lokasi, Tanggal, Pendaftar, Diterima, Onboarding, Lulus, Persentase lulus, dan aksi "Isi hasil" atau "Ubah hasil". Pelatihan yang belum diisi bertuliskan "Belum diisi", bukan 0.
+1. Pelatihan: kolom Pelatihan (akademi dan tema), Status, Kelengkapan, Lokasi, Tanggal pelaksanaan, Mode. Penyaring akademi, wilayah, mode, dan status. Urut dari tanggal terbaru.
+2. Hasil peserta: tab "Perlu diisi" dan "Sudah diisi". Kolom Pelatihan, Lokasi, Tanggal pelaksanaan, Pendaftar, Diterima, Onboarding, Lulus, Persentase lulus, dan aksi "Isi hasil" atau "Ubah hasil". Pelatihan yang belum diisi bertuliskan "Belum diisi", bukan 0.
 3. Mitra dan lokasi: kolom Mitra, Wilayah, Jumlah pelaksanaan, Status aktif. Buat juga panel samping "Tambah mitra": nama mitra dan wilayah, dengan tombol "Simpan mitra" dan "Batal". Jangan meminta nama atau nomor ponsel narahubung.
 4. Pegawai: kolom Nama, NIP, Unit atau tim, Status akun. Isi nama dengan "[Nama pegawai 1]" dan seterusnya, dan NIP selalu tersamar, misalnya "1234**********5678". Tombol "Tambah pegawai" dan "Impor CSV". Nama pegawai membuka detail pegawai.
 
-Buat juga layar Detail pegawai untuk "[Nama pegawai 1]": NIP tersamar, unit atau tim, status akun, lalu bagian "Kepanitiaan TA 2026" yang mengikuti pemilih tahun anggaran di topbar. Isinya tabel dengan kolom Tanggal, Lokasi, Mode, Pelatihan, Status, dikelompokkan menjadi Akan datang, Berjalan, dan Selesai:
+Buat juga layar Detail pegawai untuk "[Nama pegawai 1]": NIP tersamar, unit atau tim, status akun, lalu bagian "Kepanitiaan TA 2026" yang mengikuti pemilih tahun anggaran di topbar. Isinya tabel dengan kolom Tanggal periode, Lokasi, Mode, Pelatihan, Status, dikelompokkan menjadi Akan datang, Berjalan, dan Selesai:
 - Berjalan: Kab. Jepara, 4–8 Mei 2026, Luring, GTA · VD, KDD · PDAI, KDD · Affiliate marketing.
 - Selesai: BKD DIY, 27–30 April 2026, Luring, GTA · PAIP, GTA · AICC, GTA · FPDM.
 - Akan datang: "Belum ada penugasan".
@@ -309,7 +318,7 @@ Buat tiga layar SIMAPEL berdasarkan layar Detail pelaksanaan, dengan gaya yang s
 
 2. Panel samping "Perbarui SPF" di atas pelaksanaan SMK Negeri 3 Semarang, dengan status Draft terpilih. SPF adalah Surat Permohonan Fasilitasi kepada mitra. Isian: mitra penerima, pembuat SPF (dipilih dari data pegawai), status (Belum dibuat, Draft, Selesai, Terkirim), dan tautan surat. Tombol "Simpan SPF" dan "Batal". Pelaksanaan dengan beberapa mitra menampilkan satu baris SPF per mitra.
 
-3. Detail pelaksanaan mandiri: "SMK Negeri 3 Semarang, 27 April–27 Mei 2026", mode Mandiri, status Berjalan, dua pelatihan DTA, masing-masing "2 dari 6 lengkap". Bukti: SPF, ST Panitia, Silabus, BA Peserta, SK Peserta, ST Peserta, lalu Laporan yang belum dihitung. Bukti katering, bukti penginapan, tempat, dan penyedia tidak tampil sama sekali. SPF berstatus Draft, ST Panitia dan Silabus Ada, lainnya Belum ada. Panitia daerah juga tidak tampil. Buat varian terpisah ketika SK Peserta diisi lebih dahulu: "3 dari 6 lengkap", dengan pemberitahuan netral "SK Peserta sudah ada, BA Peserta belum ada."
+3. Detail pelaksanaan mandiri: "SMK Negeri 3 Semarang", "Periode 21 April–27 Mei 2026", mode Mandiri, status Berjalan, dua pelatihan DTA, masing-masing "2 dari 6 lengkap". Bukti: SPF, ST Panitia, Silabus, BA Peserta, SK Peserta, ST Peserta, lalu Laporan yang belum dihitung. Bukti katering, bukti penginapan, tempat, dan penyedia tidak tampil sama sekali. SPF berstatus Draft, ST Panitia dan Silabus Ada, lainnya Belum ada. Panitia daerah juga tidak tampil. Buat varian terpisah ketika SK Peserta diisi lebih dahulu: "3 dari 6 lengkap", dengan pemberitahuan netral "SK Peserta sudah ada, BA Peserta belum ada."
 ```
 
 ## Prompt 11: Masuk dan Menu Akun
@@ -348,68 +357,73 @@ Buat keadaan berikut dengan gaya yang sama:
 7. Tidak punya akses: "Anda tidak memiliki akses ke halaman ini." dengan tautan "Kembali ke Dasbor".
 ```
 
-## Koreksi Hasil Keempat
+## Koreksi Hasil Kelima
 
-Bagian ini menghapus isian dan nilai yang tidak berasal dari berkas jadwal, alur bisnis, atau keputusan pemilik proyek. Koreksi sampai R8 sudah diterapkan dan tersimpan di riwayat Git. Kirim R9, lalu R10. Prompt 0 tidak perlu ditempel lagi.
+Koreksi sampai R10 sudah diterapkan dan tersimpan di riwayat Git. Kirim R11, lalu R12. Prompt 0 tidak perlu ditempel lagi.
 
-### R9: Tambah pelaksanaan dan Gabung ke pelaksanaan
+### R11: Istilah Tanggal dan Data Contoh
 
 ```text
-Perbaiki layar Tambah pelaksanaan dan variannya, Gabung ke pelaksanaan. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
+Samakan istilah tanggal di semua layar. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
 
-Bagian 1:
-- Setelah Lokasi, tambahkan "Batch lokasi (opsional)", isian angka yang kosong. Pada varian Gabung, tampilkan "Batch lokasi: Belum diisi" di ringkasan.
+Tiga istilah yang dipakai:
+- "Tanggal periode": rentang satu pelaksanaan di satu lokasi.
+- "Tanggal pendaftaran": masa pendaftaran satu pelatihan.
+- "Tanggal pelaksanaan": hari satu pelatihan berlangsung, satu hari atau rentang.
 
-Pelatihan 1, GTA · VD:
-- Batch: 2. Target peserta: 35.
-- Tambahkan "Kuota pendaftar" di samping Target peserta: satu isian angka, terisi 50.
-- Hapus seluruh bagian "Kuota per wilayah", termasuk "Total kuota".
-- Gantikan dengan "Target per wilayah (opsional)", dalam keadaan terlipat dan tanpa baris. Keterangannya: "Isi bila target peserta dibagi menurut wilayah." Tombolnya "Tambah wilayah".
-- Gelombang pendaftaran hanya satu baris: buka 13 April 2026, tutup 3 Mei 2026. Hapus baris kedua. Tombol "Tambah gelombang" tetap ada.
-- Pada varian Gabung, tanggal selesai pelatihan ini 7 Mei 2026.
-- Ganti kalimat pengantar bagian 2 menjadi "Tambahkan satu atau lebih pelatihan dalam pelaksanaan ini."
+Tambah pelaksanaan dan semua variannya:
+- "Rentang tanggal pelaksanaan" menjadi "Tanggal periode". Pada varian Gabung, label "Tanggal pelaksanaan" untuk 4–8 Mei 2026 juga menjadi "Tanggal periode".
+- Kalimat pengantar bagian 1: "Tentukan mode, mitra, lokasi, wilayah, dan tanggal periode."
+- Pada setiap pelatihan, isian Tanggal mulai dan Tanggal selesai berada di bawah judul kecil "Tanggal pelaksanaan". Judul "Gelombang pendaftaran" menjadi "Tanggal pendaftaran". Tombol "Tambah gelombang" tetap.
+- Pada pemilih tanggal, 1–26 April diberi tanda 1. Tanda pada tanggal lain tetap.
+- Isian JP kosong, tanpa contoh angka 0.
+- Buat satu varian kecil bagian pelatihan: tanggal periode 4–8 Mei 2026, tanggal pelaksanaan 9 Mei 2026, dengan pemberitahuan netral "Tanggal pelaksanaan berada di luar tanggal periode, 4–8 Mei 2026." Penyimpanan tetap diizinkan, jadi jangan memakai merah.
 
-Pelatihan 2, KDD · PDAI:
-- Batch kosong. Ringkasannya cukup "4 Mei 2026 · Dasar".
+Judul kolom atau label "Tanggal" menjadi "Tanggal pelaksanaan" di: Dasbor bagian "Sedang berjalan" (desktop dan ponsel), Pelatihan, Pelatihan keadaan memuat, Hasil peserta, dan ringkasan pada Kalender pelaksanaan.
 
-Bagian 3:
-- Kosongkan "Tempat pelatihan" dan "Jumlah panitia daerah". Hapus "Aula Dinas Kominfo Kab. Jepara" dan angka 3.
-- Pada varian Gabung, keduanya dan Tempat pembukaan bertuliskan "Belum diisi".
+Detail pegawai: judul kolom "Tanggal" menjadi "Tanggal periode".
+
+Detail pelaksanaan, semua varian termasuk ponsel dan mandiri:
+- Tulis tanggal pada judul halaman sebagai "Periode 4–8 Mei 2026", di bawah nama lokasi.
+- Di panel "Informasi pelatihan", "Pendaftaran" menjadi "Tanggal pendaftaran". Tambahkan "Tanggal pelaksanaan" tepat di bawahnya: GTA · VD 4–7 Mei 2026, DTA · Computer Operator Technician 27 April–27 Mei 2026.
+
+SMK Negeri 3 Semarang: tanggal periodenya 21 April–27 Mei 2026. Ganti di linimasa Dasbor (desktop dan ponsel), nama lokasi pada Kalender pelaksanaan, dan judul Detail pelaksanaan mandiri beserta variannya. Tanggal pelaksanaan kedua pelatihannya tetap 27 April–27 Mei 2026, jadi panjang batangnya tidak berubah.
+
+Topbar di semua layar: hapus pilihan "TA 2025". Pilihannya hanya "TA 2026".
+
+Mitra dan lokasi: hapus "Dinas Kominfo Kab. Sleman" dari panel Tambah mitra yang tersembunyi. Contoh isiannya "Nama dinas, sekolah, atau kampus".
 ```
 
-### R10: Kalender, Detail pelaksanaan, dan Mitra
+### R12: Dasbor, Peringatan dan Pendaftaran
 
 ```text
-Perbaiki layar berikut. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
+Perbaiki Dasbor, versi desktop dan ponsel. Ubah hanya bagian yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
 
-Kalender pelaksanaan, tanggal pendaftaran:
-- Kab. Jepara: dua batang tipis pada baris terpisah, "Pendaftaran VD 13 April–3 Mei" dan "Pendaftaran PDAI 16 April–1 Mei".
-- BKD DIY: "Pendaftaran 6–25 April", dengan tanda berlanjut di tepi kiri karena dimulai sebelum 13 April.
-- SMK Negeri 3 Semarang: "Pendaftaran 21–26 April".
-- Level pada ringkasan: GTA · PAIP dan GTA · AICC "Dasar", GTA · FPDM "Menengah", KDD · Affiliate marketing "Belum diisi".
+Penyaring "Periode" menjadi "Rentang waktu", supaya tidak tertukar dengan tanggal periode.
 
-Semua layar turunan Detail pelaksanaan Kab. Jepara, termasuk ponsel, Rencana diajukan, dan Rencana dikembalikan:
-- Ganti "Aula Dinas Kominfo Kab. Jepara" dan "3 orang" dengan "Belum diisi".
-- Tulis "Tempat pelatihan", bukan "Tempat". Tampilkan juga "Tempat pembukaan: Belum diisi" dan "Batch lokasi: Belum diisi".
+"Perlu tindakan", hari ini Senin, 4 Mei 2026. Hapus angka 3 di samping judul. Ganti isinya dengan enam baris berikut. Setiap baris memuat masalah, pelatihan dan lokasi, keterangan waktu bila ada, dan satu aksi:
+1. "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini", label "Perlu dilengkapi", aksi "Lengkapi bukti".
+2. "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini", label "Perlu dilengkapi", aksi "Lengkapi bukti".
+3. "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti".
+4. "BA, SK, dan ST Peserta belum ada", DTA · Junior Graphic Designer, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti".
+5. "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF".
+6. "Hasil peserta belum diisi", GTA · PAIP, BKD DIY, aksi "Isi hasil".
+Tautan "Lihat semua tindakan" tetap ada di bawahnya. Label hanya dipakai pada baris BA, SK, dan ST, berwarna kuning (#854d0e di atas #fef3c7). Jangan memakai merah atau kata "Terlambat".
 
-Detail pelaksanaan:
-- Hapus lencana "Lainnya" di samping SPF dan Silabus.
+Tepat di bawah "Perlu tindakan", tambahkan bagian ringkas "Pendaftaran berlangsung". Pada 4 Mei 2026 isinya satu kalimat: "Tidak ada pendaftaran yang sedang berlangsung."
 
-Detail pelaksanaan dan Detail pelaksanaan ponsel, panel "Informasi pelatihan" untuk GTA · VD, tambahkan:
-- Batch: 2
-- Target peserta: 35
-- Kuota pendaftar: 50
-- Pendaftaran: 13 April–3 Mei 2026
-- JP per materi tercantum di silabus: Ya
+Buat dua varian yang hanya menampilkan bagian atas Dasbor sampai "Pendaftaran berlangsung". Pada kedua varian, "Perlu tindakan" hanya menampilkan dua baris BA, SK, dan ST milik Kab. Jepara, lalu tautan "Lihat semua tindakan".
 
-Detail pelaksanaan ponsel:
-- Baris SPF memuat "Pembuat: [Nama pegawai 1]".
+Varian Rabu, 29 April 2026:
+- "BA, SK, dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 3 Mei 2026.", label "Perlu disiapkan", aksi "Lengkapi bukti".
+- "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 1 Mei 2026.", label "Perlu disiapkan", aksi "Lengkapi bukti".
+- Pendaftaran berlangsung: KDD · PDAI, Kab. Jepara, "Tutup 1 Mei 2026, 2 hari lagi"; GTA · VD, Kab. Jepara, "Tutup 3 Mei 2026, 4 hari lagi".
 
-Detail pelaksanaan mandiri, panel "Informasi pelatihan" untuk DTA · Computer Operator Technician:
-- Level: Dasar. Batch: 2. Target peserta: 428. Kuota pendaftar: "Belum diisi". Pendaftaran: 21–26 April 2026. JP per materi tercantum di silabus: Ya.
+Varian Jumat, 1 Mei 2026:
+- Dua baris yang sama, dengan "1 hari kerja lagi" dan label "Prioritas". Untuk KDD · PDAI, keterangan pendaftarannya "Pendaftaran tutup hari ini."
+- Pendaftaran berlangsung: KDD · PDAI, Kab. Jepara, "Tutup hari ini"; GTA · VD, Kab. Jepara, "Tutup 3 Mei 2026, 2 hari lagi".
 
-Tambah mitra:
-- Contoh isian Nama mitra: "Nama dinas, sekolah, atau kampus". Hapus "Dinas Kominfo Kab. Sleman".
+Pada "Pendaftaran berlangsung", nama pelatihan berupa tautan. Susunannya daftar baris biasa, bukan kartu, dan tidak perlu label status.
 ```
 
 ## Prompt Perbaikan Umum
@@ -439,6 +453,9 @@ Stitch tidak menjalankan aturan antislop secara otomatis, jadi setiap layar dipe
 Alur bisnis:
 
 - [ ] Pelatihan yang beririsan terbaca jelas dan tidak tampil sebagai galat.
+- [ ] Tanggal periode, tanggal pendaftaran, dan tanggal pelaksanaan memakai label masing-masing.
+- [ ] Peringatan BA, SK, dan ST Peserta tampil sejak H-3 hari kerja dan menyebut bukti yang belum ada.
+- [ ] Pendaftaran berlangsung menampilkan tanggal tutup dan sisa hari, dan punya keadaan kosong.
 - [ ] Panjang batang linimasa sesuai dengan jumlah hari pelatihan.
 - [ ] Kelengkapan menyebutkan bukti yang kurang, bukan hanya persentase.
 - [ ] Bukti tingkat pelaksanaan berstatus sama pada semua pelatihan di dalamnya, dan jumlah kelengkapannya cocok.

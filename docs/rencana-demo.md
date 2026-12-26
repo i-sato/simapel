@@ -45,7 +45,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 4. Pendaftaran dan persiapan | Gelombang, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
 | 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
-| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, peringatan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
+| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
 Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; pembangunannya menunggu desain dinyatakan final oleh pemilik proyek (26 Desember 2026).
@@ -58,8 +58,8 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 |---|---|
 | `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
 | `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
-| `executions` | Tahun anggaran, periode, lokasi, batch lokasi (opsional), wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
-| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, kuota pendaftar, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
+| `executions` | Tahun anggaran, tanggal periode (diisi manual), lokasi, batch lokasi (opsional), wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
+| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal pelaksanaan, target, kuota pendaftar, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
 | `training_admins` | Pegawai yang menjadi admin utama Digitalent |
 | `training_instructors` | Nama dan institusi pengajar |
 | `registration_waves` | Tanggal buka, tanggal tutup, tautan |
@@ -88,4 +88,4 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 ## 5. Di Luar Demo
 
-Tanggal tugas dan peringatan jadwal panitia (B27), peran selain Super Admin, tenggat otomatis per dokumen (selain peringatan tutup buku), honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.
+Tanggal tugas dan peringatan jadwal panitia (B27), peran selain Super Admin, tenggat otomatis per dokumen (selain peringatan tutup buku dan pengingat BA/SK/ST), honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.
