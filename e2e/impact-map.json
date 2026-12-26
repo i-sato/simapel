@@ -17,6 +17,24 @@
             ]
         },
         {
+            "pattern": "public/icons/**",
+            "tags": [
+                "*"
+            ]
+        },
+        {
+            "pattern": "public/fonts/**",
+            "tags": [
+                "*"
+            ]
+        },
+        {
+            "pattern": "resources/views/components/**",
+            "tags": [
+                "*"
+            ]
+        },
+        {
             "pattern": "public/css/**",
             "tags": [
                 "*"

@@ -64,11 +64,47 @@ final class PartnerManagementTest extends TestCase
     {
         $admin = User::factory()->superAdmin()->create();
 
-        $this->actingAs($admin)->get('/partners')->assertSee('Isi formulir Tambah mitra');
+        $this->actingAs($admin)->get('/partners')->assertSee('Mitra diperlukan sebagai penerima SPF');
         $this->actingAs(User::factory()->create())->get('/partners')->assertSee('Mitra didaftarkan oleh Super Admin');
 
         $this->partner();
         $this->get('/partners?q=tidakada')->assertSee('Tidak ada mitra yang cocok')->assertDontSee('PT Maju Jaya');
+    }
+
+    public function test_region_filter_limits_the_list_and_survives_paging_links(): void
+    {
+        $this->partner('Mitra Bali');
+        PartnerRecord::query()->create(['name' => 'Mitra Jogja', 'normalized_name' => 'mitra jogja', 'region' => WorkRegion::Diy]);
+        $this->actingAs(User::factory()->superAdmin()->create());
+
+        $this->get('/partners?wilayah=diy')->assertSee('Mitra Jogja')->assertDontSee('Mitra Bali')->assertSee('wilayah=diy&amp;tambah=1', false);
+        $this->get('/partners?wilayah=papua')->assertOk()->assertSee('Mitra Jogja')->assertSee('Mitra Bali');
+    }
+
+    public function test_side_panel_opens_only_for_super_admin(): void
+    {
+        $partner = $this->partner();
+
+        $this->actingAs(User::factory()->superAdmin()->create());
+        $this->get('/partners')->assertDontSee('<dialog', false);
+        $this->get('/partners?tambah=1')->assertSee('<dialog', false)->assertSee('Simpan mitra');
+        $this->get("/partners?ubah={$partner->id}")->assertSee('Ubah mitra')->assertSee('value="PT Maju Jaya"', false);
+        $this->get('/partners?ubah=999999')->assertOk()->assertDontSee('<dialog', false);
+
+        $this->actingAs(User::factory()->create());
+        $this->get('/partners?tambah=1')->assertDontSee('<dialog', false);
+        $this->get("/partners?ubah={$partner->id}")->assertDontSee('<dialog', false);
+    }
+
+    public function test_validation_errors_reopen_the_panel_with_the_typed_value(): void
+    {
+        $this->partner();
+        $this->actingAs(User::factory()->superAdmin()->create())->from('/partners?tambah=1');
+
+        $this->followingRedirects()->post('/partners', ['partner_name' => 'PT MAJU JAYA', 'work_region' => 'bali'])
+            ->assertSee('<dialog', false)
+            ->assertSee('value="PT MAJU JAYA"', false)
+            ->assertSee('sudah terdaftar');
     }
 
     public function test_repository_maps_unique_name_race_to_business_error(): void

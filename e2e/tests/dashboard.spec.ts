@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { accounts, adminStorageState, login, maskNip } from '../support/accounts';
 
-test.describe('Dashboard', { tag: '@dashboard' }, () => {
+test.describe('Dasbor', { tag: '@dashboard' }, () => {
     test.describe('dengan sesi Super Admin', () => {
         test.use({ storageState: adminStorageState });
 
@@ -10,7 +10,7 @@ test.describe('Dashboard', { tag: '@dashboard' }, () => {
 
             await expect(page.getByRole('heading', { name: 'Akun Anda' })).toBeVisible();
             await expect(page.getByText(maskNip(accounts.admin))).toBeVisible();
-            await expect(page.getByText('Super Admin', { exact: true }).first()).toBeVisible();
+            await expect(page.getByRole('definition').filter({ hasText: 'Super Admin' })).toBeVisible();
             expect(await page.content()).not.toContain(accounts.admin);
         });
 
@@ -20,7 +20,7 @@ test.describe('Dashboard', { tag: '@dashboard' }, () => {
             const steps = page.getByRole('region', { name: 'Siapkan data dasar' });
             await expect(steps.getByRole('link', { name: 'Tambah pegawai' })).toBeVisible();
             await steps.getByRole('link', { name: 'Tambah mitra' }).click();
-            await expect(page.getByRole('heading', { name: 'Mitra', level: 1 })).toBeVisible();
+            await expect(page.getByRole('heading', { name: 'Mitra dan lokasi', level: 1 })).toBeVisible();
         });
     });
 

@@ -16,18 +16,22 @@ final class PartnerController extends Controller
     public function index(Request $request): View
     {
         $search = trim($request->string('q')->toString());
+        $region = WorkRegion::tryFrom($request->string('wilayah')->toString());
 
         $partners = PartnerRecord::query()
             ->when($search !== '', fn ($query) => $query->where('normalized_name', 'like', '%'.Partner::normalize($search).'%'))
+            ->when($region !== null, fn ($query) => $query->where('region', $region))
             ->orderBy('name')
             ->paginate(25)
-            ->withQueryString();
+            ->appends(array_filter(['q' => $search, 'wilayah' => $region?->value]));
 
         return view('partners.index', [
             'partners' => $partners,
             'regions' => WorkRegion::cases(),
             'search' => $search,
-            'editing' => $request->integer('ubah') ?: null,
+            'region' => $region,
+            'editing' => PartnerRecord::query()->find($request->integer('ubah')),
+            'adding' => $request->boolean('tambah'),
         ]);
     }
 
@@ -56,7 +60,7 @@ final class PartnerController extends Controller
         $data = $request->validate([
             'partner_name' => ['required', 'string', 'max:'.Partner::MAX_NAME],
             'work_region' => ['required', Rule::enum(WorkRegion::class)],
-        ], [], ['partner_name' => 'nama mitra', 'work_region' => 'wilayah kerja']);
+        ], [], ['partner_name' => 'nama mitra', 'work_region' => 'wilayah']);
 
         return $data;
     }

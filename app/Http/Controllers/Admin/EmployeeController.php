@@ -41,7 +41,12 @@ final class EmployeeController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        return view('employees.index', compact('employees', 'search', 'status'));
+        return view('employees.index', [
+            'employees' => $employees,
+            'search' => $search,
+            'status' => $status,
+            'hasOthers' => User::query()->whereKeyNot($request->user()?->getAuthIdentifier())->exists(),
+        ]);
     }
 
     public function create(PasswordPolicy $policy): View

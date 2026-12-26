@@ -1,46 +1,44 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', 'Dasbor')
 
 @section('content')
 <div class="page-head">
     <div>
-        <h1>Dashboard</h1>
+        <h1>Dasbor</h1>
         <p>Pencatatan pelaksanaan dan pelatihan belum tersedia pada versi ini.</p>
     </div>
 </div>
 
-<div class="grid align-start">
-    @can('manage-organization')
-        <section class="card" aria-labelledby="mulai-heading">
-            <h2 id="mulai-heading">Siapkan data dasar</h2>
-            <ol class="list-clean">
+@can('manage-organization')
+    <section class="card card-narrow" aria-labelledby="mulai-heading">
+        <h2 id="mulai-heading">Siapkan data dasar</h2>
+        <ol class="steps">
+            @foreach ([
+                ['url' => route('partners.index'), 'label' => 'Tambah mitra', 'note' => 'Diperlukan sebagai penerima SPF.', 'done' => $hasPartners],
+                ['url' => route('employees.index'), 'label' => 'Tambah pegawai untuk panitia', 'note' => 'Pegawai dipilih saat menyusun panitia.', 'done' => $hasEmployees],
+            ] as $step)
                 <li>
-                    <a href="{{ route('partners.index') }}">Tambah mitra</a>
-                    @if ($hasPartners)<span class="badge success">Selesai</span>@endif
-                    <div class="muted">Mitra diperlukan sebagai penerima SPF.</div>
+                    <a class="step" href="{{ $step['url'] }}">
+                        <span @class(['step-mark', 'done' => $step['done']]) aria-hidden="true">@if ($step['done'])<x-icon name="check-circle" />@else{{ $loop->iteration }}@endif</span>
+                        <span class="step-body">{{ $step['label'] }}<span class="muted">{{ $step['note'] }}</span></span>
+                        @if ($step['done'])<span class="badge success">Selesai</span>@endif
+                        <x-icon name="chevron-right" />
+                    </a>
                 </li>
-                <li>
-                    <a href="{{ route('employees.create') }}">Tambah pegawai</a>
-                    @if ($hasEmployees)<span class="badge success">Selesai</span>@endif
-                    <div class="muted">Pegawai diperlukan untuk memilih panitia.</div>
-                </li>
-            </ol>
-        </section>
-    @endcan
-
-    <section class="card" aria-labelledby="akun-heading">
-        <h2 id="akun-heading">Akun Anda</h2>
-        <ul class="list-clean">
-            <li><div class="muted">Nama</div>{{ $user->name }}</li>
-            <li><div class="muted">NIP</div>{{ $user->maskedNip() }}</li>
-            <li><div class="muted">Peran</div><span class="badge blue">{{ $user->role->label() }}</span></li>
-            <li>
-                <div class="muted">Kata sandi terakhir diganti</div>
-                {{ $user->password_changed_at?->translatedFormat('d F Y, H:i') ?? 'Belum pernah diganti' }}
-            </li>
-        </ul>
-        <a class="btn btn-outline mt-12" href="{{ route('account.password.edit') }}">Kelola keamanan akun</a>
+            @endforeach
+        </ol>
     </section>
-</div>
+@endcan
+
+<section class="card card-narrow" aria-labelledby="akun-heading">
+    <h2 id="akun-heading">Akun Anda</h2>
+    <dl class="facts">
+        <dt>Nama</dt><dd>{{ $user->name }}</dd>
+        <dt>NIP</dt><dd>{{ $user->maskedNip() }}</dd>
+        <dt>Peran</dt><dd>{{ $user->role->label() }}</dd>
+        <dt>Kata sandi terakhir diganti</dt><dd>{{ $user->password_changed_at?->translatedFormat('j F Y, H:i') ?? 'Belum pernah diganti' }}</dd>
+    </dl>
+    <a class="btn btn-outline" href="{{ route('account.password.edit') }}">Ganti kata sandi</a>
+</section>
 @endsection
