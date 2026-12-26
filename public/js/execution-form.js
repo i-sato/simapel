@@ -22,19 +22,11 @@
     var saveLabel = saveButton.textContent;
     var nextKey = Date.now();
 
-    // --- Tanggal. Seluruhnya memakai UTC agar tidak bergeser oleh zona waktu. ---
+    // --- Tanggal ---
 
-    function parse(value) {
-        return value ? new Date(value + 'T00:00:00Z') : null;
-    }
-
-    function iso(date) {
-        return date.toISOString().slice(0, 10);
-    }
-
-    function show(date, options) {
-        return new Intl.DateTimeFormat('id-ID', Object.assign({ timeZone: 'UTC' }, options)).format(date);
-    }
+    var parse = window.simapelCalendar.parse;
+    var iso = window.simapelCalendar.iso;
+    var show = window.simapelCalendar.show;
 
     function rangeText(from, until) {
         var full = { day: 'numeric', month: 'long', year: 'numeric' };
@@ -264,171 +256,61 @@
 
     // --- Kalender dua bulan ---
 
-    var calendar = document.getElementById('period-calendar');
-    var shownMonth = (start.value || new Date().toISOString()).slice(0, 7);
-    var focusDay = start.value || iso(new Date());
     var counts = {};
     var countsMonth = '';
+    var calendar = window.simapelCalendar.create(document.getElementById('period-calendar'), {
+        day: start.value || iso(new Date()),
+        months: 2,
+        help: 'Angka pada tanggal menunjukkan jumlah pelaksanaan yang sudah terjadwal.',
+        countOf: function (value) {
+            return counts[value] || 0;
+        },
+        isSelected: function (value) {
+            return value === start.value || value === end.value;
+        },
+        isInRange: function (value) {
+            return validRange(start.value, end.value) && value > start.value && value < end.value;
+        },
+        summary: function () {
+            if (validRange(start.value, end.value)) {
+                return 'Terpilih: ' + rangeText(start.value, end.value) + ' (' + ((parse(end.value) - parse(start.value)) / 86400000 + 1) + ' hari)';
+            }
+            return start.value && !end.value
+                ? 'Mulai ' + rangeText(start.value, start.value) + '. Pilih tanggal selesai.'
+                : 'Pilih tanggal mulai, lalu tanggal selesai.';
+        },
+        onDraw: loadCounts,
+        onPick: function (value) {
+            if (start.value && !end.value && value >= start.value) {
+                end.value = value;
+            } else {
+                start.value = value;
+                end.value = '';
+            }
+            periodChanged();
+            calendar.focusOn(value);
+        },
+    });
 
-    function shiftMonth(month, step) {
-        var date = parse(month + '-01');
-        date.setUTCMonth(date.getUTCMonth() + step);
-        return iso(date).slice(0, 7);
-    }
-
-    function element(tag, className, text) {
-        var node = document.createElement(tag);
-        node.className = className;
-        if (text !== undefined) {
-            node.textContent = text;
-        }
-        return node;
-    }
-
-    function arrow(step, label, icon) {
-        var button = element('button', 'btn btn-outline btn-icon');
-        button.type = 'button';
-        button.setAttribute('aria-label', label);
-        button.dataset.step = step;
-        var source = document.querySelector('.topbar .icon use').getAttribute('href').split('#')[0];
-        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-        svg.setAttribute('class', 'icon');
-        svg.setAttribute('aria-hidden', 'true');
-        use.setAttribute('href', source + '#' + icon);
-        svg.append(use);
-        button.append(svg);
-        return button;
-    }
-
-    function dayButton(value) {
-        var count = counts[value] || 0;
-        var selected = value === start.value || value === end.value;
-        var button = element('button', 'calendar-day', String(Number(value.slice(8))));
-        button.type = 'button';
-        button.dataset.day = value;
-        button.tabIndex = value === focusDay ? 0 : -1;
-        button.setAttribute('aria-pressed', String(selected));
-        button.setAttribute('aria-label', show(parse(value), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (count ? ', ' + count + ' pelaksanaan terjadwal' : ''));
-        button.classList.toggle('in-range', !selected && validRange(start.value, end.value) && value > start.value && value < end.value);
-        button.append(element('span', 'calendar-count', count ? String(count) : '\u00a0'));
-        return button;
-    }
-
-    function monthGrid(month, position) {
-        var box = element('div', 'calendar-month');
-        var head = element('div', 'calendar-head');
-        var first = parse(month + '-01');
-        if (position === 0) {
-            head.append(arrow(-1, 'Bulan sebelumnya', 'chevron-left'));
-        }
-        head.append(element('div', 'calendar-title', show(first, { month: 'long', year: 'numeric' })));
-        if (position === 1) {
-            head.append(arrow(1, 'Bulan berikutnya', 'chevron-right'));
-        }
-        var grid = element('div', 'calendar-grid');
-        ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach(function (name) {
-            var cell = element('span', 'calendar-weekday', name);
-            cell.setAttribute('aria-hidden', 'true');
-            grid.append(cell);
-        });
-        for (var blank = 0; blank < first.getUTCDay(); blank++) {
-            grid.append(element('span', ''));
-        }
-        for (var day = first; iso(day).slice(0, 7) === month; day = new Date(day.getTime() + 86400000)) {
-            grid.append(dayButton(iso(day)));
-        }
-        box.append(head, grid);
-        return box;
-    }
-
-    function drawCalendar() {
-        var months = element('div', 'calendar-months');
-        var second = shiftMonth(shownMonth, 1);
-        if (focusDay.slice(0, 7) !== shownMonth && focusDay.slice(0, 7) !== second) {
-            focusDay = shownMonth + '-01';
-        }
-        months.append(monthGrid(shownMonth, 0), monthGrid(second, 1));
-
-        var summary = 'Pilih tanggal mulai, lalu tanggal selesai.';
-        if (validRange(start.value, end.value)) {
-            summary = 'Terpilih: ' + rangeText(start.value, end.value) + ' (' + ((parse(end.value) - parse(start.value)) / 86400000 + 1) + ' hari)';
-        } else if (start.value && !end.value) {
-            summary = 'Mulai ' + rangeText(start.value, start.value) + '. Pilih tanggal selesai.';
-        }
-        var status = element('p', 'calendar-summary', summary);
-        status.setAttribute('role', 'status');
-        calendar.replaceChildren(status, months, element('p', 'help', 'Angka pada tanggal menunjukkan jumlah pelaksanaan yang sudah terjadwal.'));
-        calendar.hidden = false;
-        loadCounts();
-    }
-
-    function loadCounts() {
-        if (countsMonth === shownMonth) {
+    function loadCounts(month) {
+        if (countsMonth === month) {
             return;
         }
-        var month = shownMonth;
         countsMonth = month;
         fetch(form.dataset.countsUrl + '?' + new URLSearchParams({ bulan: month, kecuali: form.dataset.execution }), { headers: { Accept: 'application/json' } })
             .then(function (response) {
                 return response.ok ? response.json() : {};
             })
             .then(function (result) {
-                if (month !== shownMonth) {
-                    return;
-                }
-                var hadFocus = calendar.contains(document.activeElement) && document.activeElement.dataset.day;
-                counts = result;
-                drawCalendar();
-                if (hadFocus) {
-                    focusOn(focusDay);
+                if (month === calendar.shownMonth()) {
+                    counts = result;
+                    calendar.refresh();
                 }
             })
             .catch(function () {
                 counts = {};
             });
     }
-
-    function focusOn(value) {
-        focusDay = value;
-        if (value.slice(0, 7) < shownMonth) {
-            shownMonth = value.slice(0, 7);
-        } else if (value.slice(0, 7) > shiftMonth(shownMonth, 1)) {
-            shownMonth = shiftMonth(value.slice(0, 7), -1);
-        }
-        drawCalendar();
-        calendar.querySelector('[data-day="' + value + '"]').focus();
-    }
-
-    calendar.addEventListener('click', function (event) {
-        var button = event.target.closest('button');
-        if (!button) {
-            return;
-        }
-        if (button.dataset.step) {
-            shownMonth = shiftMonth(shownMonth, Number(button.dataset.step));
-            drawCalendar();
-            calendar.querySelector('[data-step="' + button.dataset.step + '"]').focus();
-            return;
-        }
-        var value = button.dataset.day;
-        if (start.value && !end.value && value >= start.value) {
-            end.value = value;
-        } else {
-            start.value = value;
-            end.value = '';
-        }
-        periodChanged();
-        focusOn(value);
-    });
-
-    calendar.addEventListener('keydown', function (event) {
-        var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
-        if (step && event.target.dataset.day) {
-            event.preventDefault();
-            focusOn(iso(new Date(parse(event.target.dataset.day).getTime() + step * 86400000)));
-        }
-    });
 
     function periodChanged() {
         checkOrder(start, end);
@@ -574,12 +456,12 @@
 
     [start, end].forEach(function (input) {
         input.addEventListener('change', function () {
-            if (start.value) {
-                shownMonth = start.value.slice(0, 7);
-                focusDay = start.value;
-            }
             periodChanged();
-            drawCalendar();
+            if (start.value) {
+                calendar.moveTo(start.value);
+            } else {
+                calendar.draw();
+            }
         });
     });
     place.addEventListener('input', loadOverlaps);
@@ -589,5 +471,5 @@
     updateYear();
     updatePlacement();
     updateMode();
-    drawCalendar();
+    calendar.draw();
 })();

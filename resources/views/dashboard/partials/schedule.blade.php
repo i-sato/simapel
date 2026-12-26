@@ -26,6 +26,7 @@
         <div class="row">
             <nav class="segmented" aria-label="Rentang tanggal">
                 <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->previous())]) }}" data-shift-weeks="-{{ $window->step() }}" aria-label="Rentang sebelumnya"><x-icon name="chevron-left" /></a>
+                <x-date-jump :window="$window" :year="$year" :counts="$counts" :url="$dashboardUrl()" />
                 <a href="{{ $dashboardUrl(['rentang' => TimelineChoice::key($window->next())]) }}" data-shift-weeks="{{ $window->step() }}" aria-label="Rentang berikutnya"><x-icon name="chevron-right" /></a>
             </nav>
             <nav class="segmented" aria-label="Lebar linimasa">

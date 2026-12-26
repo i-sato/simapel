@@ -84,6 +84,51 @@ test.describe('Kalender pelaksanaan', { tag: '@kalender' }, () => {
             }
         });
 
+        test('tombol Pilih tanggal melompat ke tanggal pilihan dan menampilkan jumlah pelaksanaan', async ({ page }) => {
+            const location = await createDraft(page, { theme: 'Lipat', start: today(), end: today() });
+            const year = today().slice(0, 4);
+
+            for (const address of [`/calendar?tampilan=minggu&tanggal=${year}-03-04`, `/dashboard?rentang=minggu_${year}-03-04`]) {
+                await page.goto(address);
+                const open = page.locator('.date-jump > summary');
+                const picker = page.getByRole('group', { name: 'Pilih tanggal' });
+
+                await open.click();
+                await expect(picker.locator('[data-day][aria-pressed=true]')).toBeFocused();
+                expect(await findAccessibilityIssues(page)).toEqual([]);
+
+                await page.keyboard.press('Escape');
+                await expect(picker).toBeHidden();
+                await expect(open).toBeFocused();
+
+                await open.click();
+                for (let month = 3; month < Number(today().slice(5, 7)); month++) {
+                    await picker.getByRole('button', { name: 'Bulan berikutnya' }).click();
+                }
+                for (let month = 3; month > Number(today().slice(5, 7)); month--) {
+                    await picker.getByRole('button', { name: 'Bulan sebelumnya' }).click();
+                }
+                const day = picker.locator(`[data-day="${today()}"]`);
+                await expect(day).toHaveAttribute('aria-label', /\d+ pelaksanaan terjadwal$/);
+                await day.click();
+
+                await expect(page).toHaveURL(new RegExp(today()));
+                await expect(page.locator('.timeline').getByRole('region', { name: location })).toBeVisible();
+                await expect(open).toBeFocused();
+            }
+        });
+
+        test('di ponsel kalender Pilih tanggal muat di layar', async ({ page }) => {
+            await page.setViewportSize({ width: 360, height: 800 });
+            for (const address of ['/calendar', '/dashboard']) {
+                await page.goto(address);
+                await page.locator('.date-jump > summary').click();
+                await expect(page.getByRole('group', { name: 'Pilih tanggal' })).toBeInViewport();
+                expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+                expect(await findAccessibilityIssues(page)).toEqual([]);
+            }
+        });
+
         test('sesi yang berakhir saat menggeser rentang membuka halaman masuk', async ({ page }) => {
             await page.goto('/calendar?tampilan=minggu');
             await page.context().clearCookies();

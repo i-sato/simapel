@@ -215,6 +215,20 @@ final class MonitoringTest extends TestCase
         $this->get('/dashboard?rentang=rusak&akademi=abc&mode=lain')->assertOk()->assertSeeText('Pelaksanaan minggu ini');
     }
 
+    public function test_date_picker_counts_shown_executions_per_day(): void
+    {
+        $this->execution('Kab. Jepara', ['VD' => ['2026-05-04', '2026-05-05'], 'AICC' => ['2026-05-04', '2026-05-05']]);
+        $this->execution('SMK Uji', ['Operator' => ['2026-05-05', '2026-05-05', $this->dta]]);
+        $cancelled = $this->execution('Kab. Batal', ['Batal' => ['2026-05-05', '2026-05-05']]);
+        $cancelled->trainings()->update(['cancelled_at' => now()]);
+        $this->actingAs(User::factory()->create());
+
+        foreach (['/calendar?tanggal=2026-05-04', '/dashboard?rentang=minggu_2026-05-04'] as $url) {
+            $this->get($url)->assertOk()->assertSee('data-counts="'.e('{"2026-05-04":1,"2026-05-05":2}').'"', false)->assertSee('data-last="2026-12-31"', false);
+            $this->get($url.'&akademi='.$this->dta->id)->assertSee('data-counts="'.e('{"2026-05-05":1}').'"', false);
+        }
+    }
+
     public function test_calendar_shows_registration_and_the_selected_training(): void
     {
         $wave = [['opens_on' => '2026-04-13', 'closes_on' => '2026-05-03']];

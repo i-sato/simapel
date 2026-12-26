@@ -4,6 +4,7 @@
 
 @if ($window)
     @push('scripts')
+    <script src="{{ \App\View\Asset::url('js/day-calendar.js') }}" defer></script>
     <script src="{{ \App\View\Asset::url('js/timeline.js') }}" defer></script>
     @endpush
 @endif

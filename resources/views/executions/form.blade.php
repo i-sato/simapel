@@ -15,6 +15,7 @@
 
 @push('scripts')
 <script src="{{ \App\View\Asset::url('js/combobox.js') }}" defer></script>
+<script src="{{ \App\View\Asset::url('js/day-calendar.js') }}" defer></script>
 <script src="{{ \App\View\Asset::url('js/execution-form.js') }}" defer></script>
 @endpush
 

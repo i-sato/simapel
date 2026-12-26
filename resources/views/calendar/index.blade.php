@@ -6,6 +6,7 @@
 @use(Carbon\CarbonImmutable)
 
 @push('scripts')
+<script src="{{ \App\View\Asset::url('js/day-calendar.js') }}" defer></script>
 <script src="{{ \App\View\Asset::url('js/timeline.js') }}" defer></script>
 @endpush
 
@@ -45,9 +46,10 @@
             </nav>
             <h2 data-range-title>{{ PeriodText::of($window->range) }}</h2>
             <nav class="segmented" aria-label="Rentang tanggal">
-                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}" data-shift-weeks="-{{ $window->step() }}">Sebelumnya</a>
+                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}" data-shift-weeks="-{{ $window->step() }}"><x-icon name="chevron-left" class="shift-icon" /><span class="shift-label">Sebelumnya</span></a>
                 <a href="{{ $calendarUrl(['tanggal' => null]) }}">Hari ini</a>
-                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}" data-shift-weeks="{{ $window->step() }}">Berikutnya</a>
+                <x-date-jump :window="$window" :year="$year" :counts="$counts" :url="$calendarUrl()" />
+                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}" data-shift-weeks="{{ $window->step() }}"><x-icon name="chevron-right" class="shift-icon" /><span class="shift-label">Berikutnya</span></a>
             </nav>
         </div>
     </div>
