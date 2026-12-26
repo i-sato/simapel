@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { findAccessibilityIssues } from '../support/accessibility';
 import { accounts, adminStorageState, e2ePassword, login, maskNip } from '../support/accounts';
 
 test.describe('Keamanan akun', { tag: '@account' }, () => {
@@ -30,6 +31,21 @@ test.describe('Keamanan akun', { tag: '@account' }, () => {
             await expect(page.getByRole('heading', { name: 'Akun Anda' })).toBeVisible();
             await expect(page.getByText(maskNip(accounts.admin))).toBeVisible();
             expect(await page.content()).not.toContain(accounts.admin);
+        });
+
+        test('setiap isian kata sandi dapat ditampilkan sendiri-sendiri', async ({ page }) => {
+            await page.goto('/account/password');
+            const fields = ['current_password', 'password', 'password_confirmation'];
+
+            for (const field of fields) {
+                await page.locator(`#${field}`).fill('Contoh-Sandi');
+                await page.locator(`.password-toggle[aria-controls="${field}"]`).click();
+                await expect(page.locator(`#${field}`)).toHaveAttribute('type', 'text');
+                await expect(page.locator('input[type="text"][autocomplete$="password"]')).toHaveCount(1);
+                expect(await findAccessibilityIssues(page)).toEqual([]);
+                await page.locator(`.password-toggle[aria-controls="${field}"]`).click();
+                await expect(page.locator(`#${field}`)).toHaveAttribute('type', 'password');
+            }
         });
 
         test('kata sandi lemah ditolak dengan pesan berbahasa Indonesia', async ({ page }) => {

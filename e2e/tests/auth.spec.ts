@@ -13,9 +13,18 @@ test.describe('Autentikasi', { tag: '@auth' }, () => {
     test('NIP harus 18 digit sebelum formulir dikirim', async ({ page }) => {
         await page.goto('/login');
         const nip = page.getByLabel('NIP', { exact: true });
-        await nip.fill('admin@simapel');
+        await nip.fill('12345');
 
         expect(await nip.evaluate((input: HTMLInputElement) => input.checkValidity())).toBe(false);
+    });
+
+    test('isian NIP hanya menerima angka', async ({ page }) => {
+        await page.goto('/login');
+        const nip = page.getByLabel('NIP', { exact: true });
+        await nip.pressSequentially('99ab99');
+
+        await expect(nip).toHaveValue('9999');
+        await expect(page.getByRole('status')).toBeHidden();
     });
 
     test('kredensial salah ditolak dengan pesan umum', async ({ page }) => {

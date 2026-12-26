@@ -27,7 +27,10 @@
             </div>
             <div class="field">
                 <label for="nip">NIP</label>
-                <input id="nip" name="nip" value="{{ old('nip', $employee->nip) }}" required pattern="[0-9]{18}" maxlength="18" inputmode="numeric" autocomplete="off">
+                <input id="nip" name="nip" value="{{ old('nip', $employee->nip) }}" required pattern="[0-9]{18}" maxlength="18" title="NIP terdiri dari tepat 18 digit angka."
+                       inputmode="numeric" autocomplete="off" aria-describedby="nip-help nip-note" data-digits="nip-note">
+                <p class="help" id="nip-help">18 digit angka</p>
+                <p class="field-error" id="nip-note" role="status"></p>
             </div>
             <div class="field">
                 <label for="email">Email (opsional)</label>
@@ -50,14 +53,8 @@
                 </select>
             </div>
             @unless ($editing)
-                <div class="field">
-                    <label for="password">Kata sandi awal</label>
-                    <input id="password" type="password" name="password" required autocomplete="new-password" aria-describedby="password-policy">
-                </div>
-                <div class="field">
-                    <label for="password_confirmation">Ulangi kata sandi awal</label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
-                </div>
+                <x-password-field name="password" label="Kata sandi awal" autocomplete="new-password" aria-describedby="password-policy" />
+                <x-password-field name="password_confirmation" label="Ulangi kata sandi awal" autocomplete="new-password" />
                 <div class="field full">
                     <ul class="help bullets" id="password-policy">
                         @foreach ($policy as $rule)
@@ -103,14 +100,8 @@
                 <p>Tetapkan kata sandi sementara dan sampaikan secara langsung kepada pegawai. Pegawai wajib menggantinya saat login, dan sesi lamanya diakhiri.</p>
                 <form method="POST" action="{{ route('employees.password', $employee) }}" class="stack">
                     @csrf
-                    <div class="field">
-                        <label for="reset_password">Kata sandi sementara</label>
-                        <input id="reset_password" type="password" name="password" required autocomplete="new-password">
-                    </div>
-                    <div class="field">
-                        <label for="reset_password_confirmation">Ulangi kata sandi sementara</label>
-                        <input id="reset_password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
-                    </div>
+                    <x-password-field name="password" id="reset_password" label="Kata sandi sementara" autocomplete="new-password" />
+                    <x-password-field name="password_confirmation" id="reset_password_confirmation" label="Ulangi kata sandi sementara" autocomplete="new-password" />
                     <div><button type="submit" class="btn btn-outline">Tetapkan kata sandi sementara</button></div>
                 </form>
             </section>

@@ -49,14 +49,14 @@ Setiap eksekusi `make e2e*` menjalankan langkah berikut:
 
 | Tag | Spec | Cakupan |
 |---|---|---|
-| `@auth` | `auth.spec.ts` | Halaman masuk, kredensial salah, akun nonaktif, keluar |
-| `@account` | `account.spec.ts` | Wajib ganti kata sandi awal, kebijakan kata sandi, NIP sendiri tersamar |
+| `@auth` | `auth.spec.ts` | Halaman masuk, kredensial salah, akun nonaktif, isian NIP hanya angka, tampilkan kata sandi, keluar |
+| `@account` | `account.spec.ts` | Wajib ganti kata sandi awal, kebijakan kata sandi, tampilkan kata sandi per isian, NIP sendiri tersamar |
 | `@dashboard` | `dashboard.spec.ts` | Menu, kelengkapan pelatihan berjalan, panel lonceng dan kegagalan memuatnya, rentang dan penyaring, tampilan ponsel, pemantauan oleh pegawai biasa. Langkah persiapan data dasar diuji di PHPUnit karena hanya tampil saat data kosong |
 | `@kalender` | `kalender.spec.ts` | Ringkasan pelatihan dari linimasa, lipat dan geser, periode kosong, daftar di ponsel, baca saja untuk pegawai biasa |
 | `@layout` | `layout.spec.ts` | Navigasi aktif, tautan lewati konten, panel tertutup dengan klik di luar, tampilan ponsel |
 | `@security` | `security.spec.ts` | Header keamanan, nol pelanggaran CSP, no-store |
 | `@errors` | `errors.spec.ts` | Halaman galat bertema |
-| `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, impor CSV, akses ditolak untuk pegawai biasa |
+| `@pegawai` | `pegawai.spec.ts` | Daftar pegawai (NIP tersamar), tambah pegawai, isian NIP hanya angka, impor CSV, akses ditolak untuk pegawai biasa |
 | `@mitra` | `mitra.spec.ts` | Daftarkan mitra, tolak duplikat, ubah wilayah, daftar mitra baca saja untuk pegawai biasa |
 | `@tahun-anggaran` | `tahun-anggaran.spec.ts` | Kelola akademi, tolak tahun ganda, pemilih tahun anggaran dengan keyboard, akses pegawai biasa |
 | `@pelaksanaan` | `pelaksanaan.spec.ts` | Pengajuan sampai penetapan rencana, irisan digabung atau dipisah, kalender dengan klik dan keyboard, pemberitahuan tanggal, gelombang, pengajar, panitia, SPF, bukti dan kelengkapannya, hapus draf, detail kepanitiaan pegawai, tampilan ponsel, baca saja untuk pegawai biasa |

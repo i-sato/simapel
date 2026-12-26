@@ -99,6 +99,19 @@ final class EmployeeManagementTest extends TestCase
             ->assertSessionHasErrors(['nip' => 'NIP sudah terdaftar pada akun lain.']);
     }
 
+    public function test_nip_with_other_characters_is_rejected_by_the_server(): void
+    {
+        $this->actingAs($this->admin());
+        $input = ['name' => 'Budi Uji', 'role' => 'pegawai', 'password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD];
+
+        foreach (['99990000000000030a', '9999 0000 0000 0003', '99990000000000030', '9999000000000003011'] as $nip) {
+            $this->post('/employees', [...$input, 'nip' => $nip])
+                ->assertSessionHasErrors(['nip' => 'NIP harus terdiri dari tepat 18 digit angka.']);
+        }
+
+        $this->assertDatabaseMissing('users', ['name' => 'Budi Uji']);
+    }
+
     public function test_super_admin_updates_employee(): void
     {
         $employee = User::factory()->create();
