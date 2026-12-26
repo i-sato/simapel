@@ -30,7 +30,7 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 | Laravel | 13.49 | Blade untuk tampilan; tanpa framework/build frontend |
 | MySQL | 8.4 LTS | `utf8mb4_unicode_ci` (ADR 0002) |
 | nginx | 1.31 (alpine) | Reverse proxy ke PHP-FPM, menyajikan aset statis |
-| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema terang), `public/js/simapel.js`, `public/js/combobox.js` (pilihan yang dapat dicari), `public/js/timeline.js` (geser dan lipat linimasa), `public/js/execution-form.js` (kalender, batch, dan formulir pelaksanaan), `public/js/result-form.js` dan `public/js/indicator-form.js` (pratinjau hitungan), font Poppins di `public/fonts/`, ikon di `public/icons/` (ADR 0004, ADR 0013) |
+| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema terang), `public/js/simapel.js`, `public/js/combobox.js` (pilihan yang dapat dicari), `public/js/day-calendar.js` (kalender dengan jumlah pelaksanaan), `public/js/timeline.js` (geser, lompat tanggal, dan lipat linimasa), `public/js/execution-form.js` (periode, batch, dan formulir pelaksanaan), `public/js/result-form.js` dan `public/js/indicator-form.js` (pratinjau hitungan), font Poppins di `public/fonts/`, ikon di `public/icons/` (ADR 0004, ADR 0013) |
 | PHPUnit | 13.4 | Unit, feature, dan uji arsitektur |
 | Larastan / PHPStan | 3.14 / 2.3 (level 8) | Analisis statis |
 | Laravel Pint | 1.32 | Gaya kode |
@@ -133,7 +133,7 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Target PK | Satuan orang atau persentase; realisasi diisi manual dengan tanggal data; hasil peserta hanya pembanding | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
 | Pemantauan | Tindakan dihitung dari data saat dibuka, tidak disimpan; pengingat BA/SK/ST, ST Panitia, dan silabus mulai H-3 hari kerja; rekap memakai hasil yang seluruh jumlahnya terisi | [alur-dan-status.md](alur-dan-status.md#10-perlu-tindakan) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B77) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B78) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
