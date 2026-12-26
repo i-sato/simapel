@@ -126,7 +126,7 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Pelatihan | Akademi aktif dari tahun anggaran yang sama; tanggal di luar periode hanya diberi pemberitahuan; silabus berupa tautan https | [alur-dan-status.md](alur-dan-status.md) |
 | Pendaftaran dan persiapan | Gelombang boleh melewati tanggal mulai; satu SPF per mitra; tempat dan penyedia hanya untuk luring; petugas dipilih dari pegawai aktif; semua tautan wajib https | [alur-dan-status.md](alur-dan-status.md#6-status-spf) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B42) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B49) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 

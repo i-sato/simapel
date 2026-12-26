@@ -56,7 +56,7 @@ stateDiagram-v2
     Dikembalikan --> Diajukan: diajukan lagi
 ```
 
-Syarat pengajuan: wilayah, tanggal periode, dan tanggal setiap pelatihan sudah diisi. Rencana yang sedang diajukan tidak dapat diubah (Usulan).
+Syarat pengajuan: wilayah, tanggal periode, dan tanggal setiap pelatihan sudah diisi. Rencana yang sedang diajukan tidak dapat diubah (B43).
 
 ## 5. Status pelatihan
 
@@ -82,7 +82,7 @@ stateDiagram-v2
     Selesai --> Terkirim
 ```
 
-Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (Usulan).
+Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (B44).
 
 ## 7. Tahun anggaran
 

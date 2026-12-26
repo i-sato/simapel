@@ -72,6 +72,13 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B40 | Tautan laporan pelatihan diminta setelah hasil peserta diisi. Peringatan tutup buku (B24) tetap berlaku. |
 | B41 | ST Panitia dan silabus yang belum ada diperingatkan mulai H-3 hari kerja, sama seperti BA, SK, dan ST Peserta. |
 | B42 | Rencana yang diajukan atau dikembalikan tampil sebagai tindakan. SPF tampil sejak rencana ditetapkan sampai terkirim. |
+| B43 | Rencana yang sedang diajukan tidak dapat diubah. Pelatihan pada rencana yang sudah ditetapkan hanya dapat dibatalkan. |
+| B44 | Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas dari pelaksanaan. |
+| B45 | SPF dapat diperbarui pada semua status rencana. Status Terkirim tidak mewajibkan tautan surat. |
+| B46 | Tautan daftar peserta hanya tampil bagi Super Admin. |
+| B47 | Di antara dua gelombang pendaftaran, status pelatihan kembali "Akan datang". |
+| B48 | Mengganti mode dari luring menghapus isian tempat, panitia daerah, katering, dan penginapan. |
+| B49 | Pegawai nonaktif tidak dapat dipilih untuk tugas baru, tetapi penugasan lamanya dipertahankan. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 

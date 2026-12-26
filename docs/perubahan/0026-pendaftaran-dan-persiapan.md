@@ -13,9 +13,9 @@
 - Detail pegawai menampilkan kepanitiaan pada tahun anggaran yang dipilih, dikelompokkan menjadi akan datang, berjalan, dan selesai.
 - Daftar mitra menampilkan jumlah pelaksanaan pada tahun anggaran yang dipilih.
 
-## Perlu konfirmasi
+## Aturan yang disetujui
 
-Aturan berikut belum tertulis di alur bisnis dan merupakan usulan:
+Pemilik proyek menyetujui aturan berikut pada 26 Desember 2026. Aturan ini dicatat sebagai B44 sampai B49 di alur bisnis. Kuncian rencana dan pembatalan pelatihan dari perubahan 0025 juga disetujui (B43).
 
 | Aturan yang diterapkan | Alasan |
 |---|---|
@@ -26,6 +26,10 @@ Aturan berikut belum tertulis di alur bisnis dan merupakan usulan:
 | Di antara dua gelombang, status pelatihan kembali "Akan datang" | Pada hari itu tidak ada pendaftaran yang dibuka |
 | Mengganti mode dari luring menghapus isian tempat, panitia daerah, katering, dan penginapan | Isian itu hanya berlaku untuk luring |
 | Pegawai nonaktif tidak dapat dipilih, tetapi penugasan lamanya dipertahankan | Riwayat tetap benar |
+
+## Perlu konfirmasi
+
+Tombol hapus untuk draf pelaksanaan belum dibuat dan menunggu keputusan.
 
 Kolom "Unit" pada detail pegawai dan "Status aktif" pada mitra ada di desain, tetapi belum dibuat karena datanya belum diputuskan.
 

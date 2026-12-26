@@ -21,7 +21,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B42 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B49 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 
@@ -67,7 +67,7 @@ Tanggal keputusan awal: 4 November 2026.
 
 ## Langkah berikutnya
 
-1. Tinjau dan merge PR tahap 4, termasuk bagian "Perlu konfirmasi" di [perubahan 0025](perubahan/0025-pelaksanaan-dan-pelatihan.md) dan [perubahan 0026](perubahan/0026-pendaftaran-dan-persiapan.md), lalu kerjakan tahap 5 di [rencana-demo.md](rencana-demo.md).
+1. Tinjau dan merge PR tahap 4, termasuk bagian "Perlu konfirmasi" di [perubahan 0026](perubahan/0026-pendaftaran-dan-persiapan.md), lalu kerjakan tahap 5 di [rencana-demo.md](rencana-demo.md).
 2. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama indikator PK sebelum tahap 6.
 3. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
 
