@@ -3,6 +3,7 @@
 namespace Tests\Feature\Account;
 
 use App\Domain\Audit\AuditEventType;
+use App\Domain\Identity\Role;
 use App\Models\User;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,6 +15,14 @@ final class ChangePasswordTest extends TestCase
     use RefreshDatabase;
 
     private const NEW_PASSWORD = 'Sandi-Baru-2026!';
+
+    public function test_page_shows_the_account_with_masked_nip_only(): void
+    {
+        $user = User::factory()->role(Role::Pegawai)->create(['nip' => '999900000000004321', 'name' => 'Ratna Uji']);
+
+        $this->actingAs($user)->get('/account/password')->assertOk()
+            ->assertSee('Ratna Uji')->assertSee('9999**********4321')->assertDontSee('999900000000004321')->assertSee('Pegawai');
+    }
 
     public function test_user_with_initial_password_is_forced_to_password_page(): void
     {

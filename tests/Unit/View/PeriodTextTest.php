@@ -33,4 +33,12 @@ final class PeriodTextTest extends TestCase
     {
         $this->assertSame('Belum diisi', PeriodText::of(null));
     }
+
+    public function test_short_form_drops_the_year_unless_it_is_needed(): void
+    {
+        $short = fn (string $start, string $end): string => PeriodText::short(new DateRange(new DateTimeImmutable($start), new DateTimeImmutable($end)));
+
+        $this->assertSame(['4 Mei', '4–7 Mei', '27 April–27 Mei'], [$short('2026-05-04', '2026-05-04'), $short('2026-05-04', '2026-05-07'), $short('2026-04-27', '2026-05-27')]);
+        $this->assertSame('29 Desember 2026–2 Januari 2027', $short('2026-12-29', '2027-01-02'));
+    }
 }

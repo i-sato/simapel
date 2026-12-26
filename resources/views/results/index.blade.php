@@ -19,7 +19,7 @@
 @elseif (! $filters && $pendingCount + $filledCount === 0)
     <section class="card card-narrow empty">
         <p>Belum ada pelatihan yang dapat diisi hasilnya. Hasil peserta diisi setelah pelatihan selesai.</p>
-        <a class="btn btn-outline" href="{{ route('trainings.index') }}">Buka daftar pelatihan</a>
+        <a class="btn btn-outline" href="{{ route('calendar.index') }}">Buka kalender pelaksanaan</a>
     </section>
 @else
     <nav class="tabs" aria-label="Status pengisian">

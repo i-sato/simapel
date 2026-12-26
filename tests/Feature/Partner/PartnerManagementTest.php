@@ -86,14 +86,14 @@ final class PartnerManagementTest extends TestCase
         $partner = $this->partner();
 
         $this->actingAs(User::factory()->superAdmin()->create());
-        $this->get('/partners')->assertDontSee('<dialog', false);
-        $this->get('/partners?tambah=1')->assertSee('<dialog', false)->assertSee('Simpan mitra');
+        $this->get('/partners')->assertDontSee('data-close-url', false);
+        $this->get('/partners?tambah=1')->assertSee('data-close-url', false)->assertSee('Simpan mitra');
         $this->get("/partners?ubah={$partner->id}")->assertSee('Ubah mitra')->assertSee('value="PT Maju Jaya"', false);
-        $this->get('/partners?ubah=999999')->assertOk()->assertDontSee('<dialog', false);
+        $this->get('/partners?ubah=999999')->assertOk()->assertDontSee('data-close-url', false);
 
         $this->actingAs(User::factory()->create());
-        $this->get('/partners?tambah=1')->assertDontSee('<dialog', false);
-        $this->get("/partners?ubah={$partner->id}")->assertDontSee('<dialog', false);
+        $this->get('/partners?tambah=1')->assertDontSee('data-close-url', false);
+        $this->get("/partners?ubah={$partner->id}")->assertDontSee('data-close-url', false);
     }
 
     public function test_validation_errors_reopen_the_panel_with_the_typed_value(): void
@@ -102,7 +102,7 @@ final class PartnerManagementTest extends TestCase
         $this->actingAs(User::factory()->superAdmin()->create())->from('/partners?tambah=1');
 
         $this->followingRedirects()->post('/partners', ['partner_name' => 'PT MAJU JAYA', 'work_region' => 'bali'])
-            ->assertSee('<dialog', false)
+            ->assertSee('data-close-url', false)
             ->assertSee('value="PT MAJU JAYA"', false)
             ->assertSee('sudah terdaftar');
     }

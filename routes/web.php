@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\PasswordController;
+use App\Http\Controllers\ActionController;
 use App\Http\Controllers\Admin\AcademyController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\EmployeeController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\FiscalYearController;
 use App\Http\Controllers\Admin\StandardEvidenceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\ExecutionController;
@@ -33,6 +35,7 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware(['auth', 'password.change-required'])->group(function (): void {
     Route::post('/logout', LogoutController::class)->name('logout');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/calendar', CalendarController::class)->name('calendar.index');
 
     Route::get('/account/password', [PasswordController::class, 'edit'])->name('account.password.edit');
     Route::put('/account/password', [PasswordController::class, 'update'])->name('account.password.update');
@@ -54,6 +57,8 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
 
     // Khusus Super Admin.
     Route::middleware('can:manage-organization')->group(function (): void {
+        Route::get('/actions', ActionController::class)->name('actions.index');
+
         Route::get('/executions/create', [ExecutionController::class, 'create'])->name('executions.create');
         Route::post('/executions', [ExecutionController::class, 'store'])->name('executions.store');
         Route::get('/executions/day-counts', [ExecutionScheduleController::class, 'dayCounts'])->name('executions.day-counts');

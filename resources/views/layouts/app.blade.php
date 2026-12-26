@@ -34,6 +34,12 @@
             @endcan
         </div>
     </details>
+    @if ($actionCount !== null)
+        <button type="button" class="topbar-button bell" data-open-dialog="panel-tindakan" aria-haspopup="dialog" aria-label="Perlu tindakan, {{ $actionCount }} tindakan">
+            <x-icon name="notifications" />
+            @if ($actionCount > 0)<span class="bell-count" aria-hidden="true">{{ $actionCount > 99 ? '99+' : $actionCount }}</span>@endif
+        </button>
+    @endif
     <details class="menu account">
         <summary class="topbar-button">
             <x-icon name="account-circle" />
@@ -78,6 +84,7 @@
         @yield('content')
     </main>
 </div>
+@includeWhen($actionCount !== null, 'partials.action-panel')
 @yield('panel')
 </body>
 </html>

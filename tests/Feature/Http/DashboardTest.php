@@ -5,7 +5,6 @@ namespace Tests\Feature\Http;
 use App\Domain\Execution\DeliveryMode;
 use App\Domain\Execution\PlanStatus;
 use App\Domain\FiscalYear\FiscalYearStatus;
-use App\Domain\Identity\Role;
 use App\Domain\Shared\WorkRegion;
 use App\Models\ExecutionRecord;
 use App\Models\FiscalYearRecord;
@@ -17,19 +16,6 @@ use Tests\TestCase;
 final class DashboardTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_dashboard_shows_account_summary_with_masked_nip_only(): void
-    {
-        $user = User::factory()->role(Role::Pegawai)->create(['nip' => '999900000000004321', 'name' => 'Ratna Uji']);
-
-        $this->actingAs($user)
-            ->get('/dashboard')
-            ->assertOk()
-            ->assertSee('Ratna Uji')
-            ->assertSee('9999**********4321')
-            ->assertDontSee('999900000000004321')
-            ->assertSee('Pegawai');
-    }
 
     public function test_super_admin_sees_setup_steps_that_follow_the_data(): void
     {

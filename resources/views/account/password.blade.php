@@ -20,6 +20,16 @@
     </div>
 @endif
 
+<section class="card card-narrow" aria-labelledby="akun-heading">
+    <h2 id="akun-heading">Akun Anda</h2>
+    <dl class="facts">
+        <dt>Nama</dt><dd>{{ $user->name }}</dd>
+        <dt>NIP</dt><dd>{{ $user->maskedNip() }}</dd>
+        <dt>Peran</dt><dd>{{ $user->role->label() }}</dd>
+        <dt>Kata sandi terakhir diganti</dt><dd>{{ $user->password_changed_at?->translatedFormat('j F Y, H:i') ?? 'Belum pernah diganti' }}</dd>
+    </dl>
+</section>
+
 <section class="card card-narrow" aria-labelledby="password-heading">
     <h2 id="password-heading">Ganti kata sandi</h2>
     <form method="POST" action="{{ route('account.password.update') }}" class="form-grid">
