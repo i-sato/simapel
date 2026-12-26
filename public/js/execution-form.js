@@ -95,6 +95,7 @@
 
         trainings.querySelectorAll('optgroup').forEach(function (group) {
             group.disabled = group.dataset.year !== year;
+            group.hidden = group.disabled;
         });
         trainings.querySelectorAll('[data-academy]').forEach(function (select) {
             var option = select.selectedOptions[0];

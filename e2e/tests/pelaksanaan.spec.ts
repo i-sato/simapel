@@ -6,7 +6,10 @@ const year = new Date().getFullYear();
 
 async function fillTraining(page: Page, index: number, academy: string, theme: string, from: string, until: string): Promise<void> {
     const training = page.locator('[data-training]').nth(index);
-    await training.getByLabel('Akademi').selectOption({ label: academy });
+    // Singkatan yang sama dapat ada di beberapa tahun anggaran; hanya milik tahun pelaksanaan yang dapat dipilih.
+    const choice = training.getByLabel('Akademi').locator('optgroup:not([disabled]) option').filter({ hasText: academy });
+    await expect(choice).toHaveCount(1);
+    await training.getByLabel('Akademi').selectOption(await choice.getAttribute('value'));
     await training.getByLabel('Tema').fill(theme);
     await training.getByLabel('Level').selectOption('dasar');
     await training.getByLabel('Tanggal mulai pelaksanaan').fill(from);
