@@ -38,21 +38,17 @@ final readonly class SaveExecution
     ) {}
 
     /**
-     * @param  bool  $separate  Pengguna memilih pelaksanaan terpisah walau ada irisan di lokasi yang sama
+     * Irisan dengan pelaksanaan lain di lokasi yang sama tidak menghalangi (B80).
      *
      * @throws AccessDenied|InvalidExecution
      */
-    public function create(int $actorId, ExecutionInput $input, bool $submit, bool $separate = false): int
+    public function create(int $actorId, ExecutionInput $input, bool $submit): int
     {
         $this->guard->ensure($actorId);
 
-        return $this->transaction->run(function () use ($actorId, $input, $submit, $separate): int {
+        return $this->transaction->run(function () use ($actorId, $input, $submit): int {
             $period = $this->periodOf($input);
             $fiscalYear = $this->fiscalYearFor($period);
-
-            if (! $separate && $period !== null && $this->hasOverlapAt($input->location, $period)) {
-                throw new InvalidExecution('Ada pelaksanaan di lokasi dan tanggal yang beririsan. Pilih tambahkan pelatihan atau buat terpisah.', 'placement');
-            }
 
             $this->ensureAssignable($input);
             $execution = new Execution(
@@ -200,11 +196,6 @@ final readonly class SaveExecution
 
         return $this->fiscalYears->findByYear($year)
             ?? throw new InvalidExecution(FiscalYear::labelFor($year).' belum ada. Tambahkan dulu di Tahun anggaran dan akademi.', 'period_start');
-    }
-
-    private function hasOverlapAt(string $location, DateRange $period): bool
-    {
-        return array_any($this->executions->overlapping($period), fn (Execution $other): bool => $other->isAt($location));
     }
 
     private function submitTo(FiscalYear $fiscalYear, Execution $execution): Execution

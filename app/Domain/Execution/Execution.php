@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\Execution;
 
 use App\Domain\Shared\DateRange;
-use App\Domain\Shared\NameKey;
 use App\Domain\Shared\WorkRegion;
 
 /**
@@ -74,11 +73,6 @@ final readonly class Execution
         if (in_array($planStatus, [PlanStatus::Submitted, PlanStatus::Approved], true)) {
             $this->ensureComplete();
         }
-    }
-
-    public function isAt(string $location): bool
-    {
-        return NameKey::of($this->location) === NameKey::of($location);
     }
 
     /**

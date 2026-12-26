@@ -38,7 +38,7 @@ final class ResultTest extends TestCase
     private function training(string $theme, string $endsOn = '2026-05-15', string $certification = 'tidak_ada'): TrainingRecord
     {
         $this->post('/executions', [
-            'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '', 'placement' => 'terpisah',
+            'action' => 'draft', 'delivery_mode' => 'luring', 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '',
             'period_start' => '2026-05-11', 'period_end' => $endsOn,
             'trainings' => [[
                 ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme_id' => Themes::id($theme), 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => $endsOn,

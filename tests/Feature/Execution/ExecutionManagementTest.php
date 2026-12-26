@@ -97,8 +97,7 @@ final class ExecutionManagementTest extends TestCase
         $this->asSuperAdmin();
         $this->saved();
 
-        $this->from('/executions/create')->followingRedirects()->post('/executions', $this->payload(['location' => 'KAB JEPARA', 'trainings' => [7 => $this->training(['theme_id' => Themes::id('AICC')])]]))
-            ->assertSee('Pilih tambahkan pelatihan atau buat terpisah.')
+        $this->from('/executions/create')->followingRedirects()->post('/executions', $this->payload(['location' => 'KAB JEPARA', 'trainings' => [7 => $this->training(['theme_id' => Themes::id('AICC'), 'level' => ''])]]))
             ->assertSee('Tambahkan pelatihan ke pelaksanaan ini')
             ->assertSee('name="trainings[7][theme_id]"', false)
             ->assertSeeInOrder(['value="'.Themes::id('AICC').'"', 'selected', 'AICC</option>'], false);
@@ -108,7 +107,7 @@ final class ExecutionManagementTest extends TestCase
             ->assertSessionHasNoErrors()->assertRedirect("/executions/{$target->id}");
         $this->assertSame(['VD', 'AICC'], $target->trainings()->get()->pluck('theme')->all());
 
-        $this->post('/executions', $this->payload(['placement' => 'terpisah']))->assertSessionHasNoErrors();
+        $this->post('/executions', $this->payload(['location' => 'KAB JEPARA']))->assertSessionHasNoErrors();
         $this->assertSame(2, ExecutionRecord::query()->count());
     }
 
@@ -214,7 +213,7 @@ final class ExecutionManagementTest extends TestCase
         $this->getJson('/executions/day-counts?bulan=x')->assertUnprocessable();
 
         $query = http_build_query(['location' => 'kab jepara', 'period_start' => '2026-05-08', 'period_end' => '2026-05-09']);
-        $this->get("/executions/overlaps?{$query}")->assertSee('Ada 1 pelaksanaan di lokasi')->assertSee('Tambahkan pelatihan ke')->assertSee('1 pelaksanaan lain');
+        $this->get("/executions/overlaps?{$query}")->assertSee('Ada 1 pelaksanaan lain di lokasi dan tanggal ini')->assertSee('Mitra belum dipilih')->assertSee('Tambahkan pelatihan ke')->assertSee('1 pelaksanaan lain di tanggal yang beririsan');
         $this->get("/executions/overlaps?{$query}&kecuali={$execution->id}")->assertDontSee('Tambahkan pelatihan ke');
         $this->get('/executions/overlaps?period_start=rusak&period_end=2026-05-09')->assertOk()->assertDontSee('pelaksanaan');
         $this->get('/executions/overlaps?period_start=2026-05-09&period_end=2026-05-08')->assertOk()->assertDontSee('pelaksanaan');

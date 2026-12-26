@@ -27,8 +27,6 @@ use Illuminate\Validation\Rule;
  */
 final class ExecutionRequest extends FormRequest
 {
-    private const SEPARATE = 'terpisah';
-
     private const MAX_TRAININGS = 30;
 
     /**
@@ -169,11 +167,6 @@ final class ExecutionRequest extends FormRequest
         $placement = $this->input('placement');
 
         return $this->isMethod('POST') && is_string($placement) && ctype_digit($placement) ? (int) $placement : null;
-    }
-
-    public function wantsSeparate(): bool
-    {
-        return $this->input('placement') === self::SEPARATE;
     }
 
     public function wantsSubmission(): bool

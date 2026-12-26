@@ -46,7 +46,7 @@ final class AccountabilityTest extends TestCase
     private function saved(string $mode = 'luring', array $training = []): ExecutionRecord
     {
         $this->post('/executions', [
-            'action' => 'draft', 'delivery_mode' => $mode, 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '', 'placement' => 'terpisah',
+            'action' => 'draft', 'delivery_mode' => $mode, 'region' => 'jawa_tengah', 'location' => 'Kab. Jepara', 'location_batch' => '',
             'period_start' => '2026-05-11', 'period_end' => '2026-05-15',
             'trainings' => [[
                 ...TrainingFormRow::blank(), 'academy_id' => $this->dta->id, 'theme_id' => Themes::id('Tema A'), 'level' => 'dasar', 'starts_on' => '2026-05-11', 'ends_on' => '2026-05-15',

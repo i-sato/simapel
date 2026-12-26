@@ -72,7 +72,7 @@ final class ExecutionController extends Controller
             return redirect()->route('executions.show', $target)->with('success', 'Pelatihan ditambahkan ke pelaksanaan ini.');
         }
 
-        $id = $save->create($actorId, $request->toInput(), $request->wantsSubmission(), $request->wantsSeparate());
+        $id = $save->create($actorId, $request->toInput(), $request->wantsSubmission());
 
         return redirect()->route('executions.show', $id)->with('success', $this->message($request));
     }

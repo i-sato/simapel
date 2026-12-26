@@ -5,7 +5,6 @@ namespace Tests\Support\Fakes;
 use App\Application\Execution\Contracts\ExecutionRepository;
 use App\Domain\Execution\Execution;
 use App\Domain\Execution\Training;
-use App\Domain\Shared\DateRange;
 
 final class InMemoryExecutionRepository implements ExecutionRepository
 {
@@ -19,15 +18,6 @@ final class InMemoryExecutionRepository implements ExecutionRepository
     public function find(int $id): ?Execution
     {
         return $this->executions[$id] ?? null;
-    }
-
-    public function overlapping(DateRange $period): array
-    {
-        return array_values(array_filter(
-            $this->executions,
-            fn (Execution $execution): bool => $execution->period?->overlaps($period) === true
-                && array_any($execution->trainings, fn (Training $training): bool => ! $training->isCancelled),
-        ));
     }
 
     public function insert(Execution $execution, int $actorId): int
