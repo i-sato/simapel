@@ -327,12 +327,12 @@
             head.append(arrow(1, 'Bulan berikutnya', 'chevron-right'));
         }
         var grid = element('div', 'calendar-grid');
-        ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].forEach(function (name) {
+        ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach(function (name) {
             var cell = element('span', 'calendar-weekday', name);
             cell.setAttribute('aria-hidden', 'true');
             grid.append(cell);
         });
-        for (var blank = 0; blank < (first.getUTCDay() + 6) % 7; blank++) {
+        for (var blank = 0; blank < first.getUTCDay(); blank++) {
             grid.append(element('span', ''));
         }
         for (var day = first; iso(day).slice(0, 7) === month; day = new Date(day.getTime() + 86400000)) {

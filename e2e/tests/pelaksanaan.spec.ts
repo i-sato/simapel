@@ -277,6 +277,10 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await page.getByLabel('Tanggal mulai periode').fill(`${year}-05-01`);
             const day = (date: string) => page.locator(`[data-day="${date}"]`);
 
+            await expect(page.locator('.calendar-weekday').first()).toHaveText('Min');
+            const column = await day(`${year}-05-01`).evaluate((cell) => Array.from(cell.parentElement!.children).indexOf(cell) % 7);
+            expect(column).toBe(new Date(`${year}-05-01T00:00:00Z`).getUTCDay());
+
             await day(`${year}-06-10`).click();
             await expect(day(`${year}-06-10`)).toBeFocused();
             await expect(page.getByLabel('Tanggal selesai periode')).toHaveValue(`${year}-06-10`);
