@@ -1,12 +1,20 @@
 <?php
 
 use App\Http\Controllers\Account\PasswordController;
+use App\Http\Controllers\Admin\AcademyController;
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\EmployeeImportController;
+use App\Http\Controllers\Admin\FiscalYearController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExecutionController;
+use App\Http\Controllers\ExecutionPlanController;
+use App\Http\Controllers\ExecutionScheduleController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\SelectedFiscalYearController;
+use App\Http\Controllers\TrainingController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -28,8 +36,36 @@ Route::middleware(['auth', 'password.change-required'])->group(function (): void
     Route::post('/partners', [PartnerController::class, 'store'])->middleware('can:manage-organization')->name('partners.store');
     Route::put('/partners/{partner}', [PartnerController::class, 'update'])->middleware('can:manage-organization')->name('partners.update');
 
+    Route::post('/fiscal-year/selected', SelectedFiscalYearController::class)->name('fiscal-years.select');
+    Route::get('/trainings', [TrainingController::class, 'index'])->name('trainings.index');
+    Route::get('/executions/{execution}', [ExecutionController::class, 'show'])->whereNumber('execution')->name('executions.show');
+
     // Khusus Super Admin.
     Route::middleware('can:manage-organization')->group(function (): void {
+        Route::get('/executions/create', [ExecutionController::class, 'create'])->name('executions.create');
+        Route::post('/executions', [ExecutionController::class, 'store'])->name('executions.store');
+        Route::get('/executions/day-counts', [ExecutionScheduleController::class, 'dayCounts'])->name('executions.day-counts');
+        Route::get('/executions/overlaps', [ExecutionScheduleController::class, 'overlaps'])->name('executions.overlaps');
+        Route::get('/executions/{execution}/edit', [ExecutionController::class, 'edit'])->name('executions.edit');
+        Route::put('/executions/{execution}', [ExecutionController::class, 'update'])->name('executions.update');
+        Route::post('/executions/{execution}/submit', [ExecutionPlanController::class, 'submit'])->name('executions.submit');
+        Route::post('/executions/{execution}/approve', [ExecutionPlanController::class, 'approve'])->name('executions.approve');
+        Route::post('/executions/{execution}/return', [ExecutionPlanController::class, 'returnForRevision'])->name('executions.return');
+        Route::post('/executions/{execution}/trainings/{training}/cancel', [ExecutionPlanController::class, 'cancelTraining'])->name('executions.trainings.cancel');
+        Route::post('/executions/{execution}/trainings/{training}/restore', [ExecutionPlanController::class, 'restoreTraining'])->name('executions.trainings.restore');
+
+        Route::get('/fiscal-years', [FiscalYearController::class, 'index'])->name('fiscal-years.index');
+        Route::post('/fiscal-years', [FiscalYearController::class, 'store'])->name('fiscal-years.store');
+        Route::put('/fiscal-years/{fiscalYear}', [FiscalYearController::class, 'update'])->name('fiscal-years.update');
+        Route::post('/fiscal-years/{fiscalYear}/activate', [FiscalYearController::class, 'activate'])->name('fiscal-years.activate');
+        Route::post('/fiscal-years/{fiscalYear}/academies', [AcademyController::class, 'store'])->name('academies.store');
+        Route::put('/academies/{academy}', [AcademyController::class, 'update'])->name('academies.update');
+        Route::post('/academies/{academy}/activate', [AcademyController::class, 'activate'])->name('academies.activate');
+        Route::post('/academies/{academy}/deactivate', [AcademyController::class, 'deactivate'])->name('academies.deactivate');
+        Route::delete('/academies/{academy}', [AcademyController::class, 'destroy'])->name('academies.destroy');
+
+        Route::get('/audit-logs', AuditLogController::class)->name('audit-logs.index');
+
         Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');
         Route::get('/employees/create', [EmployeeController::class, 'create'])->name('employees.create');
         Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Partner;
 
+use App\Domain\Shared\NameKey;
 use App\Domain\Shared\WorkRegion;
 
 /**
@@ -31,15 +32,11 @@ final readonly class Partner
     }
 
     /**
-     * Kunci pembanding untuk mencegah duplikat: huruf kecil, tanpa tanda baca,
-     * spasi tunggal. "PT. Maju  Jaya" = "pt maju jaya".
+     * Kunci pembanding untuk mencegah duplikat.
      */
     public static function normalize(string $name): string
     {
-        $lower = mb_strtolower($name);
-        $plain = (string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $lower);
-
-        return trim($plain);
+        return NameKey::of($name);
     }
 
     public function normalizedName(): string

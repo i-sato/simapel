@@ -29,6 +29,25 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # Tugas terjadwal (routes/console.php), mis. pembuatan tahun anggaran berikutnya.
+  scheduler:
+    image: simapel-app:dev
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "grep -q schedule:work /proc/1/cmdline"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
   web:
     image: nginx:1.31-alpine
     ports:

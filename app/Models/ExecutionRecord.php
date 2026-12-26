@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Models;
+
+use App\Domain\Execution\DeliveryMode;
+use App\Domain\Execution\PlanStatus;
+use App\Domain\Shared\DateRange;
+use App\Domain\Shared\WorkRegion;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * Persistensi pelaksanaan. Aturan ada di App\Domain\Execution.
+ *
+ * @property int $id
+ * @property int $fiscal_year_id
+ * @property string $location
+ * @property int|null $location_batch
+ * @property WorkRegion|null $region
+ * @property DeliveryMode $delivery_mode
+ * @property CarbonImmutable|null $starts_on
+ * @property CarbonImmutable|null $ends_on
+ * @property PlanStatus $plan_status
+ * @property string|null $return_note
+ * @property-read Collection<int, TrainingRecord> $trainings
+ * @property-read FiscalYearRecord $fiscalYear
+ */
+#[Fillable([
+    'fiscal_year_id', 'location', 'location_batch', 'region', 'delivery_mode', 'starts_on', 'ends_on',
+    'plan_status', 'return_note', 'created_by', 'updated_by',
+])]
+class ExecutionRecord extends Model
+{
+    protected $table = 'executions';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'region' => WorkRegion::class,
+            'delivery_mode' => DeliveryMode::class,
+            'plan_status' => PlanStatus::class,
+            'starts_on' => 'immutable_date:Y-m-d',
+            'ends_on' => 'immutable_date:Y-m-d',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<FiscalYearRecord, $this>
+     */
+    public function fiscalYear(): BelongsTo
+    {
+        return $this->belongsTo(FiscalYearRecord::class, 'fiscal_year_id');
+    }
+
+    /**
+     * @return HasMany<TrainingRecord, $this>
+     */
+    public function trainings(): HasMany
+    {
+        return $this->hasMany(TrainingRecord::class, 'execution_id')->orderBy('id');
+    }
+
+    /**
+     * Periodenya beririsan dan masih memiliki pelatihan yang tidak dibatalkan.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function scheduledWithin(Builder $query, DateRange $period): void
+    {
+        $query->where('starts_on', '<=', $period->end->format('Y-m-d'))
+            ->where('ends_on', '>=', $period->start->format('Y-m-d'))
+            ->whereHas('trainings', fn (Builder $trainings) => $trainings->whereNull('cancelled_at'));
+    }
+
+    public function period(): ?DateRange
+    {
+        return $this->starts_on === null || $this->ends_on === null ? null : new DateRange($this->starts_on, $this->ends_on);
+    }
+}

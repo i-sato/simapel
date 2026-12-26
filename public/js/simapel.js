@@ -66,7 +66,7 @@ document.querySelectorAll('.password-toggle').forEach(function (button) {
     });
 });
 
-var account = document.querySelector('.account');
+var menus = document.querySelectorAll('.topbar .menu');
 var sidebar = document.getElementById('menu-navigasi');
 var menuToggle = document.querySelector('.menu-toggle');
 
@@ -80,14 +80,16 @@ function setMenu(open) {
     (open ? sidebar.querySelector('.menu-close') : menuToggle).focus();
 }
 
-if (account && sidebar && menuToggle) {
+if (sidebar && menuToggle) {
     menuToggle.addEventListener('click', function () { setMenu(true); });
     sidebar.querySelector('.menu-close').addEventListener('click', function () { setMenu(false); });
 
     document.addEventListener('click', function (event) {
-        if (!account.contains(event.target)) {
-            account.open = false;
-        }
+        menus.forEach(function (menu) {
+            if (!menu.contains(event.target)) {
+                menu.open = false;
+            }
+        });
         if (sidebar.classList.contains('open') && !sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
             setMenu(false);
         }
@@ -97,10 +99,12 @@ if (account && sidebar && menuToggle) {
         if (event.key !== 'Escape') {
             return;
         }
-        if (account.open) {
-            account.open = false;
-            account.querySelector('summary').focus();
-        }
+        menus.forEach(function (menu) {
+            if (menu.open) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+            }
+        });
         if (sidebar.classList.contains('open')) {
             setMenu(false);
         }

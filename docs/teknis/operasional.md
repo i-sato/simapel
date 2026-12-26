@@ -59,8 +59,9 @@ make migrate
    ```
 
 5. Opsional, untuk kinerja: `php artisan optimize`, yang meng-cache konfigurasi, route, dan view. Jalankan ulang setiap kali `.env` berubah.
-6. Pastikan pemeriksaan kesehatan `GET /up` merespons 200 dan login berjalan.
-7. Bila gagal, pulihkan backup dan jalankan image versi sebelumnya.
+6. Pastikan penjadwal berjalan (bagian 7), karena tahun anggaran berikutnya dibuat olehnya.
+7. Pastikan pemeriksaan kesehatan `GET /up` merespons 200 dan login berjalan.
+8. Bila gagal, pulihkan backup dan jalankan image versi sebelumnya.
 
 `DB::prohibitDestructiveCommands()` aktif di production, sehingga perintah seperti `migrate:fresh` ditolak.
 
@@ -91,9 +92,9 @@ Ketentuan:
 |---|---|---|
 | Log aplikasi | `storage/logs/laravel-YYYY-MM-DD.log` (harian, 30 hari) | Galat aplikasi; level `warning` atau lebih tinggi di production |
 | Log container | `docker compose logs <layanan>` | nginx, PHP-FPM, MySQL |
-| Audit log | Tabel `audit_logs` (append-only) | Login, perubahan akun, pegawai, dan mitra ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
+| Audit log | Tabel `audit_logs` (append-only) | Login serta perubahan akun, pegawai, mitra, tahun anggaran, akademi, pelaksanaan, dan pelatihan ([katalog](spesifikasi-teknis.md#9-katalog-peristiwa-audit)) |
 
-Halaman audit untuk Super Admin belum tersedia. Contoh query investigasi (jalankan dengan akses baca saja):
+Super Admin membaca audit lewat menu akun, Log audit. Halaman itu tidak menampilkan alamat IP dan perangkat. Untuk investigasi yang memerlukannya, gunakan query berikut dengan akses baca saja:
 
 ```sql
 -- Login gagal/dibatasi 24 jam terakhir
@@ -110,7 +111,21 @@ WHERE a.subject_type = 'partner' AND a.subject_id = 123
 ORDER BY a.occurred_at;
 ```
 
-## 7. Pemeriksaan kesehatan
+## 7. Penjadwal dan pemeriksaan kesehatan
+
+Tugas terjadwal didefinisikan di `routes/console.php`:
+
+| Perintah | Waktu | Fungsi |
+|---|---|---|
+| `simapel:fiscal-year:prepare` | Setiap hari 00.10 WIB | Mulai 15 Desember, membuat tahun anggaran berikutnya bila belum ada |
+
+- Lokal: berjalan sebagai layanan `scheduler` di Docker Compose. Periksa dengan `docker compose ps scheduler`.
+- Production: jalankan **satu** container tambahan dari image yang sama dengan perintah `php artisan schedule:work`, atau cron `* * * * * php artisan schedule:run` di container aplikasi.
+- Menjalankan manual: `php artisan simapel:fiscal-year:prepare`. Aman diulang.
+- Bila tahun anggaran belum terbentuk sampai pergantian tahun, Super Admin membuatnya di layar Tahun anggaran dan akademi.
+
+Pemeriksaan kesehatan:
+
 
 - `GET /up`: endpoint kesehatan Laravel (tanpa login).
 - `docker compose ps`: status layanan. `db` memiliki healthcheck `mysqladmin ping`; image production memiliki `HEALTHCHECK php-fpm -t`.

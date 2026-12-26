@@ -48,13 +48,13 @@ Aturan ini **ditegakkan otomatis** oleh `tests/Architecture/LayerDependencyTest.
 
 ## Menambah fitur (contoh: modul Pelaksanaan)
 
-Modul Mitra adalah contoh lengkap pola di bawah ini: hak akses diperiksa gate pada rute dan ditegakkan ulang oleh use case `SavePartner`.
+Modul Pelaksanaan sudah mengikuti pola di bawah ini. Untuk contoh yang lebih kecil, lihat modul Mitra: hak akses diperiksa gate pada rute dan ditegakkan ulang oleh use case `SavePartner`.
 
 1. **Domain**: `app/Domain/Execution/` berisi value object, enum status, dan aturan tanpa framework, beserta unit test di `tests/Unit/Domain/Execution`.
-2. **Application**: use case `CreateExecution` dengan input DTO, port `ExecutionRepository` di `Contracts`, serta unit test memakai fake di `tests/Support/Fakes`.
+2. **Application**: use case `SaveExecution` dan `ReviewPlan` dengan input DTO, port `ExecutionRepository` di `Contracts`, serta unit test memakai fake di `tests/Support/Fakes`.
 3. **Infrastructure**: model Eloquent dan migrasi, `EloquentExecutionRepository`, binding di `AppServiceProvider::$bindings`, dan feature test persistensi.
-4. **Presentation**: Form Request, controller tipis, policy, route, dan view Blade yang memakai komponen CSS yang ada. Sertakan feature test HTTP.
-5. **UI test**: spec Playwright dengan tag area baru (mis. `@pelaksanaan`), lalu daftarkan path baru di `e2e/impact-map.json`.
+4. **Presentation**: Form Request, controller tipis, gate atau policy, route, dan view Blade yang memakai komponen CSS yang ada. Sertakan feature test HTTP.
+5. **UI test**: spec Playwright dengan tag area baru (`@pelaksanaan`), lalu daftarkan path baru di `e2e/impact-map.json`.
 6. **Dokumentasi**: `CHANGELOG.md`, `docs/perubahan/NNNN-*.md`, dan pembaruan dokumen terkait.
 
 ## Keputusan terkait

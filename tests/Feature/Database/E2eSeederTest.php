@@ -3,6 +3,7 @@
 namespace Tests\Feature\Database;
 
 use App\Domain\Identity\Role;
+use App\Models\FiscalYearRecord;
 use App\Models\User;
 use Database\Seeders\E2eSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,6 +35,10 @@ final class E2eSeederTest extends TestCase
         $this->assertFalse(User::query()->where('nip', '999900000000000002')->sole()->is_active);
         $this->assertTrue(User::query()->where('nip', '999900000000000003')->sole()->password_change_required);
         $this->assertSame(Role::Pegawai, User::query()->where('nip', '999900000000000004')->sole()->role);
+
+        $year = FiscalYearRecord::query()->sole();
+        $this->assertTrue($year->isActive());
+        $this->assertSame(['DTA', 'GTA', 'KDD'], $year->academies()->pluck('code')->all());
     }
 
     public function test_refuses_to_run_in_production(): void

@@ -38,8 +38,9 @@ Rujukan pasal di bawah perlu diverifikasi tim hukum.
 | NIP, nama, email (opsional), peran | `users` | Autentikasi & otorisasi | Selama akun dibutuhkan + masa arsip (**JRA**) | NIP tersamar di tampilan & audit; tidak bisa dipakai lewat email |
 | Pangkat/golongan ruang, jabatan | `users` | Identifikasi pegawai saat memilih panitia | Selama akun dibutuhkan + masa arsip (**JRA**) | Hanya Super Admin yang melihat dan mengubah |
 | Hash kata sandi | `users.password` | Autentikasi | Selama akun ada | bcrypt; tidak pernah ditampilkan, di-log, atau di-flash |
-| Alamat IP, user agent, waktu akses | `sessions`, `audit_logs` | Keamanan & jejak audit | Sesi: maks. lama sesi. Audit: **JRA** (usulan 2 tahun) | Audit append-only; akses dibatasi Super Admin (modul audit direncanakan) |
+| Alamat IP, user agent, waktu akses | `sessions`, `audit_logs` | Keamanan & jejak audit | Sesi: maks. lama sesi. Audit: **JRA** (usulan 2 tahun) | Audit append-only; halaman log audit hanya untuk Super Admin dan tidak menampilkan IP maupun perangkat |
 | Data mitra (nama organisasi, wilayah kerja) | `partners` | Penerima SPF | Selama dibutuhkan | Bukan data pribadi; kontak pribadi mitra sengaja tidak disimpan; id akun pembuat dan pengubah disimpan; dikelola Super Admin; perubahan tercatat di audit log |
+| Data pelaksanaan dan pelatihan | `fiscal_years`, `academies`, `executions`, `trainings` | Perencanaan pelatihan | Selama dibutuhkan | Tidak memuat data pribadi peserta; id akun pembuat dan pengubah disimpan. Catatan perbaikan berupa teks bebas, sehingga jangan diisi data pribadi; isinya tidak masuk log audit |
 | Data peserta pelatihan | Belum ada | Administrasi pelatihan | — | Menunggu data dukung & penilaian dampak |
 
 ## Aturan teknis yang wajib dipatuhi

@@ -4,6 +4,12 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ## [Belum dirilis]
 
+### Ditambahkan
+
+- Tahun anggaran dan akademi, pelaksanaan dengan satu atau lebih pelatihan, pemilih tanggal, deteksi irisan dengan pilihan gabung atau pisah, penetapan rencana, pembatalan pelatihan, dan daftar pelatihan ([docs/perubahan/0025-pelaksanaan-dan-pelatihan.md](docs/perubahan/0025-pelaksanaan-dan-pelatihan.md), ADR 0014).
+- Pembuatan tahun anggaran berikutnya secara otomatis mulai 15 Desember, lewat layanan Docker `scheduler`.
+- Halaman log audit untuk Super Admin.
+
 ### Dihapus
 
 - Modul bisnis versi 0.1.0: pelatihan, penugasan, tim kerja, administrasi BAP/SK/ST, ketentuan SOP, pengaturan, template WA, beban kerja, dan learning path. `make demo` ikut dihapus. Database lama harus dibuat ulang dengan `make fresh` ([docs/perubahan/0022-pembersihan-modul-lama.md](docs/perubahan/0022-pembersihan-modul-lama.md), ADR 0012).

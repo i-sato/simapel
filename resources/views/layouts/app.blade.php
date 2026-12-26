@@ -13,13 +13,34 @@
     <button type="button" class="topbar-button menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-navigasi"><x-icon name="menu" /></button>
     <a class="brand" href="{{ route('dashboard') }}">SIMAPEL</a>
     <span class="brand-unit">BLSDM Komdigi Yogyakarta</span>
-    <details class="account">
+    <details class="menu year-picker">
+        <summary class="topbar-button"><span class="sr-only">Tahun anggaran: </span>{{ $selectedFiscalYear?->label() ?? 'Belum ada TA' }}<x-icon name="expand-more" class="menu-chevron" /></summary>
+        <div class="menu-panel">
+            @if ($fiscalYears->isEmpty())
+                <p class="menu-note muted">Belum ada tahun anggaran.</p>
+            @else
+                <form method="POST" action="{{ route('fiscal-years.select') }}">
+                    @csrf
+                    @foreach ($fiscalYears as $year)
+                        <button type="submit" class="account-link" name="fiscal_year_id" value="{{ $year->id }}" @if ($year->is($selectedFiscalYear)) aria-current="true" @endif>
+                            <span>{{ $year->label() }}</span><span class="muted">{{ $year->status->label() }}</span>
+                            @if ($year->is($selectedFiscalYear))<x-icon name="check" />@endif
+                        </button>
+                    @endforeach
+                </form>
+            @endif
+            @can('manage-organization')
+                <a class="account-link menu-foot" href="{{ route('fiscal-years.index') }}">Kelola tahun anggaran</a>
+            @endcan
+        </div>
+    </details>
+    <details class="menu account">
         <summary class="topbar-button">
             <x-icon name="account-circle" />
             <span class="account-name">{{ $user->name }}</span>
-            <x-icon name="expand-more" class="account-chevron" />
+            <x-icon name="expand-more" class="menu-chevron" />
         </summary>
-        <div class="account-menu">
+        <div class="menu-panel">
             <p class="account-role muted">{{ $user->role->label() }}</p>
             @include('partials.account-links')
         </div>
