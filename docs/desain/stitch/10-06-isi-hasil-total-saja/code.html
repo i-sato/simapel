@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi hasil peserta (Isi total saja), SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-lg min-h-[60px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+        </a>
+        <span class="hidden sm:inline-block h-5 w-px bg-on-primary/30" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-on-primary/90" data-design-text-token="body-sm">BLSDM Komdigi Yogyakarta</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="ta-selector" class="font-label text-label-lg text-on-primary whitespace-nowrap" data-design-text-token="label-lg">
+            Tahun anggaran
+          </label>
+          <div class="relative inline-flex items-center">
+            <select id="ta-selector" class="appearance-none bg-none min-h-[44px] pl-3 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+              <option value="2026" selected>TA 2026</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="account-menu-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-3 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary transition-colors duration-state-change" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-dropdown">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Super Admin</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="account-menu-dropdown" role="menu" hidden class="absolute right-0 mt-1.5 w-64 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-40">
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+            <div class="my-1 border-t border-outline-variant"></div>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App shell: Left Navigation + Main Content -->
+  <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi utama" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="flex flex-col gap-gutter-lg">
+        <!-- Kelompok: Kerja harian -->
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Dasbor</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">calendar_month</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Kalender pelaksanaan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">school</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pelatihan</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Capaian -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Capaian</p>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="text-body-md" data-design-text-token="body-md">Hasil peserta</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">track_changes</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Target PK</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Data -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Data</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">location_city</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Mitra dan lokasi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">badge</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pegawai</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-section">
+      <!-- Back link & Page Title -->
+      <div class="flex flex-col gap-2">
+        <div>
+          <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] px-2 -ml-2 rounded font-label text-label-lg text-primary hover:text-primary-hover hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke hasil peserta</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Isi hasil peserta</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Data contoh</span>
+          </span>
+        </div>
+
+        <!-- Identitas pelatihan -->
+        <div class="flex flex-wrap items-center gap-2 font-body text-body-md text-on-surface-variant">
+          <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Assistant Web Developer</span>
+          <span aria-hidden="true">·</span>
+          <span data-design-text-token="body-md">Dasar</span>
+          <span aria-hidden="true">·</span>
+          <span data-design-text-token="body-md">SMK Muhammadiyah Pakem</span>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Tabel isian (left) + Persentase lulus (right) -->
+      <form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start max-w-[1040px]" novalidate>
+        <!-- Left column: Tabel isian & Sertifikasi -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <section aria-labelledby="sec-rekap-peserta" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <h2 id="sec-rekap-peserta" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Rekap jumlah peserta
+              </h2>
+
+              <label class="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer">
+                <input id="toggle-total-only" type="checkbox" checked onchange="toggleTotalOnly(this.checked)" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Rincian L dan P tidak tersedia, isi total saja
+                </span>
+              </label>
+            </div>
+
+            <!-- Tabel isian -->
+            <div class="overflow-x-auto border border-outline-variant rounded">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-background border-b border-outline-variant">
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tahapan</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface text-right w-28" data-design-text-token="label-lg">L</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface text-right w-28" data-design-text-token="label-lg">P</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-lg text-on-surface text-right w-32" data-design-text-token="label-lg">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <!-- Pendaftar -->
+                  <tr>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pendaftar</span>
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="pendaftar-l" class="sr-only">Pendaftar laki-laki</label>
+                      <input id="pendaftar-l" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;pendaftar&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="pendaftar-p" class="sr-only">Pendaftar perempuan</label>
+                      <input id="pendaftar-p" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;pendaftar&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="pendaftar-total" class="sr-only">Total pendaftar</label>
+                      <input id="pendaftar-total" type="number" min="0" value="51" class="total-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                  </tr>
+
+                  <!-- Diterima -->
+                  <tr>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Diterima</span>
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="diterima-l" class="sr-only">Diterima laki-laki</label>
+                      <input id="diterima-l" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;diterima&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="diterima-p" class="sr-only">Diterima perempuan</label>
+                      <input id="diterima-p" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;diterima&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="diterima-total" class="sr-only">Total diterima</label>
+                      <input id="diterima-total" type="number" min="0" value="50" class="total-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                  </tr>
+
+                  <!-- Onboarding -->
+                  <tr>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Onboarding</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Menyelesaikan minimal 90% modul</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="onboarding-l" class="sr-only">Onboarding laki-laki</label>
+                      <input id="onboarding-l" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;onboarding&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="onboarding-p" class="sr-only">Onboarding perempuan</label>
+                      <input id="onboarding-p" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;onboarding&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="onboarding-total" class="sr-only">Total onboarding</label>
+                      <input id="onboarding-total" type="number" min="0" value="50" oninput="recalcSummary()" class="total-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                  </tr>
+
+                  <!-- Lulus -->
+                  <tr>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Lulus</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Menyelesaikan seluruh modul</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="lulus-l" class="sr-only">Lulus laki-laki</label>
+                      <input id="lulus-l" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;lulus&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="lulus-p" class="sr-only">Lulus perempuan</label>
+                      <input id="lulus-p" type="number" min="0" value disabled placeholder="-" oninput="recalcRow(&#39;lulus&#39;)" class="lp-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-background font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="px-gutter-md py-3 align-middle">
+                      <label for="lulus-total" class="sr-only">Total lulus</label>
+                      <input id="lulus-total" type="number" min="0" value="50" oninput="recalcSummary()" class="total-input w-full min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Kolom Total dihitung otomatis dari jumlah L dan P serta tidak dapat diubah secara langsung kecuali pilihan isi total saja diaktifkan.
+            </p>
+          </section>
+
+          <!-- Bagian Sertifikasi -->
+          <section aria-labelledby="sec-sertifikasi" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 id="sec-sertifikasi" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Sertifikasi
+            </h2>
+            <div class="flex items-center gap-3 p-gutter-md rounded bg-background border border-outline-variant">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">info</span>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Pelatihan ini tanpa sertifikasi.
+              </p>
+            </div>
+          </section>
+
+          <!-- Tombol Aksi -->
+          <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded border border-outline bg-surface text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Batal</span>
+            </button>
+            <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan hasil</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right column: Persentase lulus -->
+        <aside class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-labelledby="sec-persentase">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <h2 id="sec-persentase" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Persentase lulus
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Dihitung dari peserta lulus dibandingkan peserta onboarding.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="persen-angka" class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">100%</span>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full bg-background border border-outline-variant overflow-hidden">
+              <div id="persen-bar" class="h-full bg-success rounded-full" style="width: 100%;"></div>
+            </div>
+
+            <p id="persen-rumus" class="font-body text-body-md text-on-surface tabular-nums pt-1" data-design-text-token="body-md">
+              50 lulus dari 50 onboarding
+            </p>
+          </div>
+        </aside>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function toggleTotalOnly(checked) {
+      var lpInputs = document.querySelectorAll('.lp-input');
+      var totalInputs = document.querySelectorAll('.total-input');
+      lpInputs.forEach(function (inp) {
+        inp.disabled = checked;
+        if (checked) {
+          inp.classList.add('bg-background', 'text-on-surface-variant');
+          inp.classList.remove('bg-surface');
+        } else {
+          inp.classList.remove('bg-background', 'text-on-surface-variant');
+          inp.classList.add('bg-surface');
+        }
+      });
+      totalInputs.forEach(function (inp) {
+        inp.readOnly = !checked;
+        if (checked) {
+          inp.classList.remove('bg-background', 'border-outline-variant');
+          inp.classList.add('bg-surface', 'border-outline');
+        } else {
+          inp.classList.add('bg-background', 'border-outline-variant');
+          inp.classList.remove('bg-surface', 'border-outline');
+        }
+      });
+    }
+
+    function recalcRow(prefix) {
+      var l = parseInt(document.getElementById(prefix + '-l').value, 10) || 0;
+      var p = parseInt(document.getElementById(prefix + '-p').value, 10) || 0;
+      document.getElementById(prefix + '-total').value = l + p;
+      recalcSummary();
+    }
+
+    function recalcSummary() {
+      var onboarding = parseInt(document.getElementById('onboarding-total').value, 10) || 0;
+      var lulus = parseInt(document.getElementById('lulus-total').value, 10) || 0;
+      var pct = onboarding > 0 ? Math.round((lulus / onboarding) * 100) : 0;
+      document.getElementById('persen-angka').textContent = pct + '%';
+      document.getElementById('persen-rumus').textContent = lulus + ' lulus dari ' + onboarding + ' onboarding';
+      document.getElementById('persen-bar').style.width = Math.min(pct, 100) + '%';
+    }
+
+    (function () {
+      var btn = document.getElementById('account-menu-btn');
+      var menu = document.getElementById('account-menu-dropdown');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
+          closeMenu();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+          closeMenu();
+          btn.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

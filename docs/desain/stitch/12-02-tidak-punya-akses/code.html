@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tidak punya akses, SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-lg min-h-[60px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+        </a>
+        <span class="hidden sm:inline-block h-5 w-px bg-on-primary/30" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-on-primary/90" data-design-text-token="body-sm">BLSDM Komdigi Yogyakarta</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="ta-selector" class="font-label text-label-lg text-on-primary whitespace-nowrap" data-design-text-token="label-lg">Tahun anggaran</label>
+          <div class="relative inline-flex items-center">
+            <select id="ta-selector" class="appearance-none bg-none min-h-[44px] pl-3 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+              <option value="2026" selected>TA 2026</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="account-menu-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-3 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-dropdown">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Super Admin</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="account-menu-dropdown" role="menu" hidden class="absolute right-0 mt-1.5 w-64 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-40">
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+            <div class="my-1 border-t border-outline-variant"></div>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi utama" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Dasbor</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">calendar_month</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Kalender pelaksanaan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">school</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Pelatihan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Capaian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Hasil peserta</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">track_changes</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Target PK</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Data</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">location_city</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Mitra dan lokasi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">badge</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Pegawai</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-section">
+      <section aria-label="Akses ditolak" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col items-start gap-gutter-md max-w-[600px]">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Anda tidak memiliki akses ke halaman ini.
+        </h1>
+        <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+          Kembali ke Dasbor
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('account-menu-btn');
+      var menu = document.getElementById('account-menu-dropdown');
+      if (btn && menu) {
+        function closeMenu() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !menu.hidden;
+          menu.hidden = isOpen;
+          btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+        document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); } });
+      }
+    })();
+  </script>
+
+
+</body></html>

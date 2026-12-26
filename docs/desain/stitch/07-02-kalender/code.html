@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalender pelaksanaan, SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Topbar solid #104e98 (identical shell) -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-lg min-h-[60px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+        </a>
+        <span class="hidden sm:inline-block h-5 w-px bg-on-primary/30" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-on-primary/90" data-design-text-token="body-sm">BLSDM Komdigi Yogyakarta</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="ta-selector" class="font-label text-label-lg text-on-primary whitespace-nowrap" data-design-text-token="label-lg">
+            Tahun anggaran
+          </label>
+          <div class="relative inline-flex items-center">
+            <select id="ta-selector" class="appearance-none bg-none min-h-[44px] pl-3 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+              <option value="2026" selected>TA 2026</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="account-menu-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-3 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary transition-colors duration-state-change" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-dropdown">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Super Admin</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="account-menu-dropdown" role="menu" hidden class="absolute right-0 mt-1.5 w-64 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-40">
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+            <div class="my-1 border-t border-outline-variant"></div>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App shell: Left Navigation + Main Content -->
+  <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi utama" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="flex flex-col gap-gutter-lg">
+        <!-- Kelompok: Kerja harian -->
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Dasbor</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span class="text-body-md whitespace-nowrap" data-design-text-token="body-md">Kalender pelaksanaan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">school</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pelatihan</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Capaian -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Capaian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Hasil peserta</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">track_changes</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Target PK</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Data -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Data</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">location_city</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Mitra dan lokasi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">badge</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pegawai</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-section">
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Kalender pelaksanaan</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Data contoh</span>
+          </span>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah pelaksanaan</span>
+        </button>
+      </div>
+
+      <!-- Controls: View Switcher (Minggu, Bulan, Daftar) + Filters (Akademi, Wilayah, Mode) -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" aria-label="Pengaturan tampilan dan penyaring kalender">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <!-- Pilihan Minggu, Bulan, Daftar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tampilan</span>
+            <div class="inline-flex items-center border border-outline-variant rounded p-0.5 bg-background" role="group" aria-label="Mode tampilan kalender">
+              <button type="button" aria-pressed="false" class="min-h-[40px] px-3 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-lg">
+                Minggu
+              </button>
+              <button type="button" aria-pressed="true" class="min-h-[40px] px-3 rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-lg">
+                Bulan
+              </button>
+              <button type="button" aria-pressed="false" class="min-h-[40px] px-3 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-lg">
+                Daftar
+              </button>
+            </div>
+          </div>
+
+          <!-- Penyaring: Akademi, Wilayah, Mode -->
+          <div class="flex flex-wrap items-end gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Akademi</span>
+              <select class="min-h-[44px] pl-3 pr-8 py-2 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="semua" selected>Semua akademi</option>
+                <option value="dta">DTA</option>
+                <option value="kdd">KDD</option>
+                <option value="gta">GTA</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Wilayah</span>
+              <select class="min-h-[44px] pl-3 pr-8 py-2 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="semua" selected>Semua wilayah</option>
+                <option value="diy">DIY</option>
+                <option value="jateng">Jawa Tengah</option>
+                <option value="bali">Bali</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mode</span>
+              <select class="min-h-[44px] pl-3 pr-8 py-2 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="semua" selected>Semua mode</option>
+                <option value="luring">Luring</option>
+                <option value="daring">Daring</option>
+                <option value="mandiri">Mandiri</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Keterangan Simbol & Navigasi Periode -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-3 border-t border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-lg" aria-label="Keterangan simbol linimasa">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-8 h-2.5 rounded-sm border border-primary bg-surface" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pendaftaran</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-8 h-4 rounded bg-primary-container border border-primary/40" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pelatihan</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-0.5 h-4 bg-primary" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hari ini, 4 Mei 2026</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-lg text-on-surface mr-1" data-design-text-token="label-lg">April–Mei 2026</span>
+            <div class="inline-flex items-center rounded border border-outline bg-surface overflow-hidden" role="group" aria-label="Navigasi periode">
+              <button type="button" class="min-h-[36px] px-3 py-1.5 font-label text-label-sm text-on-surface hover:bg-background border-r border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary" data-design-text-token="label-sm">
+                Sebelumnya
+              </button>
+              <button type="button" class="min-h-[36px] px-3 py-1.5 font-label text-label-sm text-primary bg-primary-container/50 hover:bg-primary-container border-r border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary" data-design-text-token="label-sm">
+                Hari ini
+              </button>
+              <button type="button" class="min-h-[36px] px-3 py-1.5 font-label text-label-sm text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary" data-design-text-token="label-sm">
+                Berikutnya
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Linimasa April–Mei 2026 -->
+      <section class="bg-surface border border-outline-variant rounded-md overflow-hidden" aria-label="Linimasa pelaksanaan April sampai Mei 2026">
+        <div class="relative w-full">
+          <!-- Header Sumbu Tanggal (7 pekan: 13 Apr – 31 Mei 2026) -->
+          <div class="grid grid-cols-[230px_repeat(7,minmax(0,1fr))] border-b border-outline-variant bg-background">
+            <div class="px-gutter-md py-3 font-label text-label-lg text-on-surface border-r border-outline-variant" data-design-text-token="label-lg">
+              Lokasi pelaksanaan
+            </div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface-variant border-r border-outline-variant" data-design-text-token="label-sm">13–19 Apr</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface-variant border-r border-outline-variant" data-design-text-token="label-sm">20–26 Apr</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface border-r border-outline-variant" data-design-text-token="label-sm">27 Apr–3 Mei</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-primary border-r border-outline-variant bg-primary-container/40" data-design-text-token="label-sm">4–10 Mei · Hari ini</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface-variant border-r border-outline-variant" data-design-text-token="label-sm">11–17 Mei</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface-variant border-r border-outline-variant" data-design-text-token="label-sm">18–24 Mei</div>
+            <div class="px-1.5 py-3 text-center font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">25–31 Mei</div>
+          </div>
+
+          <!-- Garis "Hari ini" pada awal kolom 4–10 Mei (4 Mei = hari ke-22 dari 49 = 3/7) -->
+          <div class="relative">
+            <div aria-hidden="true" class="pointer-events-none absolute top-0 bottom-0 z-0 border-l-2 border-primary/50" style="left: calc(230px + (100% - 230px) * 3 / 7);"></div>
+
+            <!-- Lokasi 1: Kab. Jepara, 4–8 Mei (Dibuka) -->
+            <div class="border-b border-outline-variant">
+              <div class="grid grid-cols-[230px_1fr]">
+                <div class="p-gutter-md border-r border-outline-variant flex items-start justify-between gap-2 bg-surface">
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Kab. Jepara</p>
+                    <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">4–8 Mei 2026 · 3 pelatihan</p>
+                  </div>
+                  <button type="button" aria-expanded="true" aria-controls="loc-jepara-rows" aria-label="Tutup atau buka pelatihan di Kab. Jepara" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-toggle-loc="loc-jepara-rows">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                  </button>
+                </div>
+
+                <div id="loc-jepara-rows" class="py-3 px-0 flex flex-col gap-2 bg-surface">
+                  <!-- Masa pendaftaran VD: 13 Apr–3 Mei (hari 1–21) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <div class="h-2.5 rounded-sm border border-primary bg-surface" style="grid-column: 1 / span 21;" title="Pendaftaran VD: 13 April–3 Mei 2026"></div>
+                    <span class="font-body text-label-sm text-on-surface-variant bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap" style="grid-column: 22 / span 20;" data-design-text-token="label-sm">Pendaftaran VD 13 April–3 Mei</span>
+                  </div>
+
+                  <!-- Masa pendaftaran PDAI: 16 Apr–1 Mei (hari 4–19) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <div class="h-2.5 rounded-sm border border-primary bg-surface" style="grid-column: 4 / span 16;" title="Pendaftaran PDAI: 16 April–1 Mei 2026"></div>
+                    <span class="font-body text-label-sm text-on-surface-variant bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap" style="grid-column: 20 / span 22;" data-design-text-token="label-sm">Pendaftaran PDAI 16 April–1 Mei</span>
+                  </div>
+
+                  <!-- Batang 1 (terpilih): GTA · VD (4–7 Mei = hari 22–25, 4 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="gta-vd" aria-pressed="true" style="grid-column: 22 / span 4;" class="min-h-[36px] px-1.5 py-1 rounded bg-primary text-on-primary text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      GTA · VD
+                    </button>
+                    <span class="font-body text-label-sm text-on-surface-variant bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap" style="grid-column: 26 / span 8;" data-design-text-token="label-sm">4–7 Mei</span>
+                  </div>
+
+                  <!-- Batang 2: KDD · PDAI (4 Mei = hari 22, 1 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="kdd-pdai" aria-pressed="false" aria-label="KDD · PDAI (4 Mei)" style="grid-column: 22 / span 1;" class="min-h-[36px] rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm" title="KDD · PDAI (4 Mei)"></button>
+                    <span class="font-label text-label-sm text-on-surface bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap cursor-pointer" style="grid-column: 23 / span 15;" data-bar-label="kdd-pdai" data-design-text-token="label-sm">KDD · PDAI (4 Mei)</span>
+                  </div>
+
+                  <!-- Batang 3: KDD · Affiliate marketing (4 Mei = hari 22, 1 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="kdd-affiliate" aria-pressed="false" aria-label="KDD · Affiliate marketing (4 Mei)" style="grid-column: 22 / span 1;" class="min-h-[36px] rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm" title="KDD · Affiliate marketing (4 Mei)"></button>
+                    <span class="font-label text-label-sm text-on-surface bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap cursor-pointer" style="grid-column: 23 / span 20;" data-bar-label="kdd-affiliate" data-design-text-token="label-sm">KDD · Affiliate marketing (4 Mei)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lokasi 2: BKD DIY, 27–30 April (Dibuka) -->
+            <div class="border-b border-outline-variant">
+              <div class="grid grid-cols-[230px_1fr]">
+                <div class="p-gutter-md border-r border-outline-variant flex items-start justify-between gap-2 bg-surface">
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">BKD DIY</p>
+                    <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">27–30 April 2026 · 3 pelatihan</p>
+                  </div>
+                  <button type="button" aria-expanded="true" aria-controls="loc-bkd-rows" aria-label="Tutup atau buka pelatihan di BKD DIY" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-toggle-loc="loc-bkd-rows">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                  </button>
+                </div>
+
+                <div id="loc-bkd-rows" class="py-3 px-0 flex flex-col gap-2 bg-surface">
+                  <!-- Masa pendaftaran: 6–25 Apr (dimulai sebelum 13 Apr; tampil 13–25 Apr = hari 1–13) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <div class="h-2.5 rounded-r-sm border-y border-r border-l-2 border-primary border-l-primary/35 bg-gradient-to-r from-primary/15 to-surface flex items-center" style="grid-column: 1 / span 13;" title="Masa pendaftaran: 6–25 April 2026 (dimulai sebelum 13 April)"></div>
+                    <span class="font-body text-label-sm text-on-surface-variant bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap" style="grid-column: 14 / span 16;" data-design-text-token="label-sm">Pendaftaran 6–25 April</span>
+                  </div>
+
+                  <!-- GTA · PAIP (27–30 Apr = hari 15–18, 4 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="gta-paip" aria-pressed="false" style="grid-column: 15 / span 4;" class="min-h-[36px] px-1.5 py-1 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      GTA
+                    </button>
+                    <span class="font-label text-label-sm text-on-surface bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap cursor-pointer" style="grid-column: 19 / span 12;" data-bar-label="gta-paip" data-design-text-token="label-sm">PAIP (27–30 Apr)</span>
+                  </div>
+
+                  <!-- GTA · AICC (28–30 Apr = hari 16–18, 3 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="gta-aicc" aria-pressed="false" style="grid-column: 16 / span 3;" class="min-h-[36px] px-1.5 py-1 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      GTA
+                    </button>
+                    <span class="font-label text-label-sm text-on-surface bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap cursor-pointer" style="grid-column: 19 / span 12;" data-bar-label="gta-aicc" data-design-text-token="label-sm">AICC (28–30 Apr)</span>
+                  </div>
+
+                  <!-- GTA · FPDM (28–30 Apr = hari 16–18, 3 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="gta-fpdm" aria-pressed="false" style="grid-column: 16 / span 3;" class="min-h-[36px] px-1.5 py-1 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      GTA
+                    </button>
+                    <span class="font-label text-label-sm text-on-surface bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap cursor-pointer" style="grid-column: 19 / span 12;" data-bar-label="gta-fpdm" data-design-text-token="label-sm">FPDM (28–30 Apr)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lokasi 3: SMK Negeri 3 Semarang, 21 April–27 Mei (Mandiri, Dibuka) -->
+            <div>
+              <div class="grid grid-cols-[230px_1fr]">
+                <div class="p-gutter-md border-r border-outline-variant flex items-start justify-between gap-2 bg-surface">
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SMK Negeri 3 Semarang</p>
+                    <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">21 Apr–27 Mei 2026 · Mandiri</p>
+                  </div>
+                  <button type="button" aria-expanded="true" aria-controls="loc-smkn3-rows" aria-label="Tutup atau buka pelatihan di SMK Negeri 3 Semarang" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-toggle-loc="loc-smkn3-rows">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                  </button>
+                </div>
+
+                <div id="loc-smkn3-rows" class="py-3 px-0 flex flex-col gap-2 bg-surface">
+                  <!-- Masa pendaftaran: 21–26 Apr (hari 9–14 = 6 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <div class="h-2.5 rounded-sm border border-primary bg-surface" style="grid-column: 9 / span 6;" title="Masa pendaftaran: 21–26 April 2026"></div>
+                    <span class="font-body text-label-sm text-on-surface-variant bg-surface px-1.5 py-0.5 ml-1 rounded-sm w-fit whitespace-nowrap" style="grid-column: 15 / span 16;" data-design-text-token="label-sm">Pendaftaran 21–26 April</span>
+                  </div>
+
+                  <!-- DTA · Computer Operator Technician (27 Apr–27 Mei = hari 15–45, 31 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="dta-cot" aria-pressed="false" style="grid-column: 15 / span 31;" class="min-h-[36px] px-2.5 py-1 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      DTA · Computer Operator Technician (27 Apr–27 Mei · Mandiri)
+                    </button>
+                  </div>
+
+                  <!-- DTA · Junior Graphic Designer (27 Apr–27 Mei = hari 15–45, 31 hari) -->
+                  <div class="grid items-center relative z-10" style="grid-template-columns: repeat(49, minmax(0, 1fr));">
+                    <button type="button" data-bar-id="dta-jgd" aria-pressed="false" style="grid-column: 15 / span 31;" class="min-h-[36px] px-2.5 py-1 rounded bg-primary-container border border-primary/40 text-on-primary-container hover:bg-primary/15 text-left font-label text-label-sm whitespace-nowrap overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-sm">
+                      DTA · Junior Graphic Designer (27 Apr–27 Mei · Mandiri)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Batang Terpilih -->
+      <section id="ringkasan-batang" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-label="Ringkasan pelatihan terpilih">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ringkasan pelatihan terpilih</p>
+            <h2 id="sum-tema" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">GTA · VD</h2>
+          </div>
+
+          <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface text-primary border border-outline hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary font-label text-label-lg" data-design-text-token="label-lg">
+            Buka detail
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Akademi</span>
+            <span id="sum-akademi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">GTA</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Level</span>
+            <span id="sum-level" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Dasar</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal pelaksanaan</span>
+            <span id="sum-tanggal" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">4–7 Mei 2026</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tempat</span>
+            <span id="sum-tempat" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Kab. Jepara</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</span>
+            <div>
+              <span id="sum-status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" role="status" data-design-text-token="label-sm">
+                Berjalan
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kelengkapan</span>
+            <span id="sum-kelengkapan" class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">5 dari 8 lengkap</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var accountBtn = document.getElementById('account-menu-btn');
+      var accountMenu = document.getElementById('account-menu-dropdown');
+      if (accountBtn && accountMenu) {
+        accountBtn.addEventListener('click', function () {
+          var isOpen = !accountMenu.hasAttribute('hidden');
+          if (isOpen) {
+            accountMenu.setAttribute('hidden', '');
+            accountBtn.setAttribute('aria-expanded', 'false');
+          } else {
+            accountMenu.removeAttribute('hidden');
+            accountBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !accountMenu.hasAttribute('hidden')) {
+            accountMenu.setAttribute('hidden', '');
+            accountBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var data = {
+        'gta-vd': { tema: 'GTA · VD', akademi: 'GTA', level: 'Dasar', tanggal: '4–7 Mei 2026', tempat: 'Kab. Jepara', status: 'Berjalan', kelengkapan: '5 dari 8 lengkap' },
+        'kdd-pdai': { tema: 'KDD · PDAI', akademi: 'KDD', level: 'Dasar', tanggal: '4 Mei 2026', tempat: 'Kab. Jepara', status: 'Berjalan', kelengkapan: '4 dari 8 lengkap' },
+        'kdd-affiliate': { tema: 'KDD · Affiliate marketing', akademi: 'KDD', level: 'Belum diisi', tanggal: '4 Mei 2026', tempat: 'Kab. Jepara', status: 'Berjalan', kelengkapan: '7 dari 8 lengkap' },
+        'gta-paip': { tema: 'GTA · PAIP', akademi: 'GTA', level: 'Dasar', tanggal: '27–30 April 2026', tempat: 'BKD DIY', status: 'Selesai', kelengkapan: '8 dari 8 lengkap' },
+        'gta-aicc': { tema: 'GTA · AICC', akademi: 'GTA', level: 'Dasar', tanggal: '28–30 April 2026', tempat: 'BKD DIY', status: 'Selesai', kelengkapan: '8 dari 8 lengkap' },
+        'gta-fpdm': { tema: 'GTA · FPDM', akademi: 'GTA', level: 'Menengah', tanggal: '28–30 April 2026', tempat: 'BKD DIY', status: 'Selesai', kelengkapan: '7 dari 8 lengkap' },
+        'dta-cot': { tema: 'DTA · Computer Operator Technician', akademi: 'DTA', level: 'Dasar', tanggal: '27 April–27 Mei 2026 (Mandiri)', tempat: 'SMK Negeri 3 Semarang', status: 'Berjalan', kelengkapan: '2 dari 6 lengkap' },
+        'dta-jgd': { tema: 'DTA · Junior Graphic Designer', akademi: 'DTA', level: 'Dasar', tanggal: '27 April–27 Mei 2026 (Mandiri)', tempat: 'SMK Negeri 3 Semarang', status: 'Berjalan', kelengkapan: '2 dari 6 lengkap' }
+      };
+
+      var bars = document.querySelectorAll('button[data-bar-id]');
+      function selectBar(bar) {
+        bars.forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-primary-container', 'border', 'border-primary/40', 'text-on-primary-container');
+        });
+        bar.setAttribute('aria-pressed', 'true');
+        bar.classList.remove('bg-primary-container', 'border', 'border-primary/40', 'text-on-primary-container');
+        bar.classList.add('bg-primary', 'text-on-primary');
+
+        var d = data[bar.getAttribute('data-bar-id')];
+        if (d) {
+          document.getElementById('sum-tema').textContent = d.tema;
+          document.getElementById('sum-akademi').textContent = d.akademi;
+          document.getElementById('sum-level').textContent = d.level;
+          document.getElementById('sum-tanggal').textContent = d.tanggal;
+          document.getElementById('sum-tempat').textContent = d.tempat;
+          var statusEl = document.getElementById('sum-status');
+          statusEl.textContent = d.status;
+          statusEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ' + (
+            d.status === 'Selesai'
+              ? 'bg-success-container text-on-success-container'
+              : 'bg-primary-container text-on-primary-container'
+          );
+          document.getElementById('sum-kelengkapan').textContent = d.kelengkapan;
+        }
+      }
+
+      bars.forEach(function (bar) {
+        bar.addEventListener('click', function () {
+          selectBar(bar);
+        });
+      });
+
+      document.querySelectorAll('[data-bar-label]').forEach(function (lbl) {
+        lbl.addEventListener('click', function () {
+          var id = lbl.getAttribute('data-bar-label');
+          var bar = document.querySelector('button[data-bar-id="' + id + '"]');
+          if (bar) selectBar(bar);
+        });
+      });
+
+      document.querySelectorAll('button[data-toggle-loc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-toggle-loc'));
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (expanded) {
+            target.setAttribute('hidden', '');
+            btn.querySelector('.material-symbols-outlined').textContent = 'expand_more';
+          } else {
+            target.removeAttribute('hidden');
+            btn.querySelector('.material-symbols-outlined').textContent = 'expand_less';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

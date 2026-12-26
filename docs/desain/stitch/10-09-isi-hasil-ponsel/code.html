@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi hasil peserta (Ponsel), SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-md min-h-[60px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleMobileNav(true)" aria-controls="mobile-nav-drawer" aria-expanded="false" class="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Menu</span>
+        </button>
+        <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="ta-selector-mobile" class="sr-only">Tahun anggaran</label>
+        <div class="relative inline-flex items-center">
+          <select id="ta-selector-mobile" class="appearance-none bg-none min-h-[44px] pl-2.5 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+            <option value="2026" selected>TA 2026</option>
+          </select>
+          <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-40 flex">
+    <div class="fixed inset-0 bg-on-surface/40" onclick="toggleMobileNav(false)" aria-hidden="true"></div>
+    <aside class="relative w-72 max-w-[85vw] bg-surface border-r border-outline-variant min-h-[884px] p-gutter-md flex flex-col gap-gutter-lg shadow-lg overflow-y-auto" aria-label="Navigasi utama" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">SIMAPEL</span>
+        <button type="button" aria-label="Tutup menu" onclick="toggleMobileNav(false)" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-gutter-lg flex-1">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Capaian</p>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="text-body-md" data-design-text-token="body-md">Hasil peserta</span>
+          </a>
+        </div>
+      </nav>
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-1">
+        <div class="flex items-center gap-2 px-2 pb-1">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">account_circle</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Super Admin</span>
+        </div>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content (with pb-28 so fixed bottom bar never covers inputs) -->
+  <main class="flex-1 min-w-0 p-gutter-md pb-28 flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-1.5">
+      <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] -ml-2 px-2 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke hasil peserta</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Isi hasil peserta</h1>
+        <span role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Data contoh</span>
+        </span>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Assistant Web Developer · Dasar · SMK Muhammadiyah Pakem
+      </p>
+    </div>
+
+    <!-- Persentase lulus -->
+    <section aria-labelledby="sec-persen-mobile" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="sec-persen-mobile" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Persentase lulus</h2>
+        <span class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">100%</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-background border border-outline-variant overflow-hidden">
+        <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">50 lulus dari 50 onboarding</p>
+    </section>
+
+    <!-- Pilihan isi total saja -->
+    <label class="bg-surface border border-outline-variant rounded-md p-3 flex items-center gap-3 min-h-[44px] cursor-pointer">
+      <input type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+        Rincian L dan P tidak tersedia, isi total saja
+      </span>
+    </label>
+
+    <!-- Tabel berubah menjadi baris bertumpuk dengan label, tanpa geser mendatar -->
+    <section aria-label="Rekap jumlah peserta" class="flex flex-col gap-gutter-sm">
+      <!-- Pendaftar -->
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+        <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Pendaftar</span>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="flex flex-col gap-1">
+            <label for="m-pendaftar-l" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">L</label>
+            <input id="m-pendaftar-l" type="number" min="0" value="40" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-pendaftar-p" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">P</label>
+            <input id="m-pendaftar-p" type="number" min="0" value="11" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-pendaftar-t" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</label>
+            <input id="m-pendaftar-t" type="number" value="51" readonly class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline-variant bg-background font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+        </div>
+      </div>
+
+      <!-- Diterima -->
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+        <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Diterima</span>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="flex flex-col gap-1">
+            <label for="m-diterima-l" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">L</label>
+            <input id="m-diterima-l" type="number" min="0" value="39" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-diterima-p" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">P</label>
+            <input id="m-diterima-p" type="number" min="0" value="11" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-diterima-t" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</label>
+            <input id="m-diterima-t" type="number" value="50" readonly class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline-variant bg-background font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+        </div>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Onboarding</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Menyelesaikan minimal 90% modul</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="flex flex-col gap-1">
+            <label for="m-onboarding-l" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">L</label>
+            <input id="m-onboarding-l" type="number" min="0" value="39" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-onboarding-p" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">P</label>
+            <input id="m-onboarding-p" type="number" min="0" value="11" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-onboarding-t" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</label>
+            <input id="m-onboarding-t" type="number" value="50" readonly class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline-variant bg-background font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+        </div>
+      </div>
+
+      <!-- Lulus -->
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Lulus</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Menyelesaikan seluruh modul</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="flex flex-col gap-1">
+            <label for="m-lulus-l" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">L</label>
+            <input id="m-lulus-l" type="number" min="0" value="39" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-lulus-p" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">P</label>
+            <input id="m-lulus-p" type="number" min="0" value="11" class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="m-lulus-t" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</label>
+            <input id="m-lulus-t" type="number" value="50" readonly class="w-full min-h-[44px] px-2.5 py-1.5 rounded border border-outline-variant bg-background font-body text-body-sm text-on-surface text-right tabular-nums">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sertifikasi -->
+    <section aria-labelledby="sec-sertif-mobile" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+      <h2 id="sec-sertif-mobile" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sertifikasi</h2>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pelatihan ini tanpa sertifikasi.</p>
+    </section>
+  </main>
+
+  <!-- Fixed bottom action bar (tetap terlihat di bawah layar dan tidak menutupi isian) -->
+  <div class="fixed bottom-0 left-0 right-0 z-20 bg-surface border-t border-outline-variant shadow-lg px-gutter-md py-3 grid grid-cols-2 gap-gutter-sm">
+    <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-lg" data-design-text-token="label-lg">
+      Batal
+    </button>
+    <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+      Simpan hasil
+    </button>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer) return;
+      if (open) drawer.removeAttribute('hidden');
+      else drawer.setAttribute('hidden', '');
+    }
+  </script>
+
+
+</body></html>

@@ -21,17 +21,17 @@ Seluruh modul bisnis, tabel bisnis, dan tampilan dibuat ulang. Fondasi teknis di
 | Beban kerja dan peringatan bentrok | Dihapus | B17 |
 | *Learning path* | Dihapus | B17; level tetap menjadi isian pelatihan |
 | Pelatihan dan penugasan lama | Dihapus, diganti | Struktur baru berbasis pelaksanaan |
-| Administrasi BAP/SK/ST lama | Dihapus, diganti | Menjadi objek pertanggungjawaban |
+| Administrasi BAP/SK/ST lama | Dihapus, diganti | Menjadi bukti pertanggungjawaban |
 | Ketentuan SOP berversi dan tenggatnya | Dihapus | Tenggat belum ditetapkan (T5) |
 | Tim kerja dan perannya | Dihapus | Demo hanya memakai Super Admin (B16) |
-| Halaman pengaturan lama | Dihapus, diganti | Menjadi daftar objek bawaan dan akademi |
+| Halaman pengaturan lama | Dihapus, diganti | Menjadi daftar bukti standar dan akademi |
 | Tema gelap | Dihapus, diganti | Tema terang, biru `#104e98`, Poppins |
 
 Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dilemahkan, dan ambang cakupan 80% tetap berlaku.
 
 ## 2. Tahap Pembangunan
 
-Status: tahap 1 selesai dan menunggu tinjauan ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)).
+Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)).
 
 Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 
@@ -41,14 +41,14 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 |---|---|---|
 | 1. Pembersihan | Hapus modul lama, tabel, rute, tampilan, dan tesnya; catat ADR; tandai ADR lama yang digantikan | Login, pegawai, mitra, dan log audit berjalan; tidak ada kode mati |
 | 2. Tema baru | Token warna, Poppins, topbar, navigasi, formulir, tabel | Semua halaman yang tersisa memakai tema baru dan lolos uji aksesibilitas dasar |
-| 3. Pelaksanaan dan pelatihan | Formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
-| 4. Pendaftaran dan persiapan | Gelombang, kuota per wilayah, SPF per mitra, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
-| 5. Pertanggungjawaban | Objek bebas, daftar bawaan, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
+| 3. Pelaksanaan dan pelatihan | Tahun anggaran dan akademi, pembuatan tahun anggaran otomatis, formulir, pemilih tanggal, deteksi irisan, gabung atau pisah, status | Dua pelatihan berbeda dapat beririsan di satu lokasi |
+| 4. Pendaftaran dan persiapan | Gelombang, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, panda, tempat, katering, penginapan | Contoh lima tema di Politeknik Negeri Cilacap dapat dicatat |
+| 5. Pertanggungjawaban | Bukti bernama bebas, daftar bukti standar, urutan BA → SK → ST, kelengkapan | Bukti yang kurang disebutkan dengan namanya |
 | 6. Hasil dan PK | Jumlah L/P per tahap, persentase lulus, indikator PK berupa jumlah atau persentase | Persentase dihitung otomatis; realisasi PK tetap manual |
-| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan, sedang berjalan, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
+| 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan dengan panel lonceng, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
-Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; bila belum ada, dasarnya adalah Prompt 0.
+Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; desainnya dinyatakan final pada 26 Desember 2026, dan pembangunannya menunggu PR desain di-merge serta aba-aba pemilik proyek.
 
 ## 3. Rancangan Tabel
 
@@ -56,19 +56,23 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 | Tabel | Isi utama |
 |---|---|
-| `academies` | Nama akademi dan tahun anggarannya |
-| `executions` | Periode, lokasi, wilayah, mode, status rencana, tempat, jumlah panda, penyedia katering dan penginapan |
-| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal, target, JP, silabus, sertifikasi |
+| `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
+| `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
+| `executions` | Tahun anggaran, tanggal periode (diisi manual), lokasi, batch lokasi (opsional), wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
+| `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal pelaksanaan, target, kuota pendaftar, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
+| `training_admins` | Pegawai yang menjadi admin utama Digitalent |
+| `training_instructors` | Nama dan institusi pengajar |
 | `registration_waves` | Tanggal buka, tanggal tutup, tautan |
-| `region_quotas` | Wilayah atau kabupaten/kota dan kuotanya |
-| `facilitation_letters` | SPF: mitra, status, tautan |
+| `region_targets` | Wilayah atau kabupaten/kota dan target pesertanya (opsional) |
+| `facilitation_letters` | SPF: mitra, pembuat, status, tautan |
 | `execution_committees` | Pegawai yang menjadi panitia |
-| `accountability_items` | Objek pertanggungjawaban dan tautan bukti |
-| `accountability_templates` | Daftar objek bawaan |
+| `accountability_items` | Bukti pertanggungjawaban dan tautan bukti |
+| `accountability_templates` | Daftar bukti standar |
 | `training_results` | Jumlah pendaftar, diterima, *onboarding*, lulus, sertifikasi, kompeten |
 | `performance_indicators` | Indikator PK, satuan, target, realisasi, tanggal data |
 
 - Akademi disimpan sebagai data karena susunannya berbeda antara TA 2024 dan TA 2026.
+- Pembuatan tahun anggaran otomatis memerlukan penjadwal Laravel, yang belum dijalankan di lingkungan Docker saat ini.
 - Status pelatihan, kelengkapan, dan persentase dihitung, tidak disimpan.
 - Migrasi modul lama diganti dengan migrasi baru. Cara ini aman karena pemilik proyek memastikan belum ada data asli (25 Desember 2026).
 
@@ -84,4 +88,4 @@ Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang di
 
 ## 5. Di Luar Demo
 
-Peran selain Super Admin, tenggat otomatis, honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.
+Tanggal tugas dan peringatan jadwal panitia (B27), peran selain Super Admin, tenggat otomatis per dokumen (selain peringatan tutup buku dan pengingat BA/SK/ST), honor pengajar, unggah berkas, impor data TA 2024 dan TA 2026, serta fitur lama yang dihapus. Fitur tersebut dapat diusulkan kembali setelah demo.

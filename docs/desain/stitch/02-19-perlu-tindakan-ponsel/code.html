@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perlu tindakan (Ponsel), SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header halaman penuh ponsel -->
+  <header class="w-full bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="w-full px-gutter-md py-3 flex items-center justify-between gap-2">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Perlu tindakan</h1>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">9 tindakan, TA 2026</p>
+      </div>
+      <a href="../dasbor-mobile/DasborMobile.html" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-on-surface border border-outline-variant hover:bg-background font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0" data-design-text-token="label-lg">Tutup</a>
+    </div>
+  </header>
+
+  <main class="flex-1 min-w-0 px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+    <!-- Kelompok 1: BA, SK, dan ST Peserta (4) -->
+    <section class="flex flex-col gap-2" aria-label="BA, SK, dan ST Peserta">
+      <h2 class="font-headline text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">BA, SK, dan ST Peserta (4)</h2>
+      <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SK dan ST Peserta belum ada</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container" role="status">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Perlu dilengkapi</span>
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GTA · VD, Kab. Jepara · Dimulai hari ini</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Lengkapi bukti</a>
+          </div>
+        </li>
+
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">BA, SK, dan ST Peserta belum ada</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container" role="status">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Perlu dilengkapi</span>
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">KDD · PDAI, Kab. Jepara · Dimulai hari ini</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Lengkapi bukti</a>
+          </div>
+        </li>
+
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">BA, SK, dan ST Peserta belum ada</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container" role="status">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Perlu dilengkapi</span>
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">DTA · Computer Operator Technician, SMK Negeri 3 Semarang · Dimulai 27 April 2026</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Lengkapi bukti</a>
+          </div>
+        </li>
+
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">BA, SK, dan ST Peserta belum ada</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container" role="status">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Perlu dilengkapi</span>
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">DTA · Junior Graphic Designer, SMK Negeri 3 Semarang · Dimulai 27 April 2026</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Lengkapi bukti</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Kelompok 2: SPF (1) -->
+    <section class="flex flex-col gap-2" aria-label="SPF">
+      <h2 class="font-headline text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">SPF (1)</h2>
+      <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SPF belum terkirim</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SMK Negeri 3 Semarang</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Perbarui SPF</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Kelompok 3: Bukti lain (1) -->
+    <section class="flex flex-col gap-2" aria-label="Bukti lain">
+      <h2 class="font-headline text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">Bukti lain (1)</h2>
+      <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bukti penginapan belum ada</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kab. Jepara, seluruh pelaksanaan</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Lengkapi bukti</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Kelompok 4: Hasil peserta (3) -->
+    <section class="flex flex-col gap-2" aria-label="Hasil peserta">
+      <h2 class="font-headline text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">Hasil peserta (3)</h2>
+      <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hasil peserta belum diisi</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GTA · PAIP, BKD DIY</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Isi hasil</a>
+          </div>
+        </li>
+
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hasil peserta belum diisi</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GTA · AICC, BKD DIY</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Isi hasil</a>
+          </div>
+        </li>
+
+        <li class="py-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hasil peserta belum diisi</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GTA · FPDM, BKD DIY</span>
+          </div>
+          <div>
+            <a href="#" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded bg-surface text-primary border border-outline hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Isi hasil</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+
+</body></html>

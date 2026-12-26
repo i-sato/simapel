@@ -1,0 +1,1302 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah pelaksanaan, SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-lg min-h-[60px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+        </a>
+        <span class="hidden sm:inline-block h-5 w-px bg-on-primary/30" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-on-primary/90" data-design-text-token="body-sm">BLSDM Komdigi Yogyakarta</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="ta-selector" class="font-label text-label-lg text-on-primary whitespace-nowrap" data-design-text-token="label-lg">
+            Tahun anggaran
+          </label>
+          <div class="relative inline-flex items-center">
+            <select id="ta-selector" class="appearance-none bg-none min-h-[44px] pl-3 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+              <option value="2026" selected>TA 2026</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="account-menu-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-3 py-1.5 rounded bg-primary hover:bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary transition-colors duration-state-change" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-dropdown">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Super Admin</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="account-menu-dropdown" role="menu" hidden class="absolute right-0 mt-1.5 w-64 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-40">
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+            <div class="my-1 border-t border-outline-variant"></div>
+            <a href="#" role="menuitem" class="flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App shell: Left Navigation + Main Content -->
+  <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi utama" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="flex flex-col gap-gutter-lg">
+        <!-- Kelompok: Kerja harian -->
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md whitespace-nowrap" data-design-text-token="body-md">Dasbor</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span class="text-body-md whitespace-nowrap" data-design-text-token="body-md">Kalender pelaksanaan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">school</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pelatihan</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Capaian -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Capaian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Hasil peserta</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">track_changes</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Target PK</span>
+          </a>
+        </div>
+
+        <!-- Kelompok: Data -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Data</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">location_city</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Mitra dan lokasi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">badge</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pegawai</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-section">
+      <!-- Back link & Page Title -->
+      <div class="flex flex-col gap-2">
+        <div>
+          <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] px-2 -ml-2 rounded font-label text-label-lg text-primary hover:text-primary-hover hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke kalender pelaksanaan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tambah pelaksanaan</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Data contoh</span>
+          </span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          Satu pelaksanaan mencakup satu periode di satu lokasi dan dapat berisi satu atau lebih pelatihan.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form id="tambah-pelaksanaan-form" class="flex flex-col gap-section max-w-[980px]" novalidate>
+
+        <!-- BAGIAN 1: Waktu dan lokasi -->
+        <section aria-labelledby="sec-waktu-lokasi" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <h2 id="sec-waktu-lokasi" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              1. Waktu dan lokasi
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Tentukan mode, mitra, lokasi, wilayah, dan tanggal periode.
+            </p>
+          </div>
+
+          <!-- Mode penyelenggaraan -->
+          <fieldset class="flex flex-col gap-2">
+            <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">
+              Mode penyelenggaraan
+            </legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded border border-primary bg-primary-container cursor-pointer">
+                <input type="radio" name="mode-pelaksanaan" value="luring" checked class="w-4 h-4 text-primary border-outline focus:ring-primary" onchange="handleModeChange(this.value)">
+                <span class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">Luring</span>
+              </label>
+              <label class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                <input type="radio" name="mode-pelaksanaan" value="daring" class="w-4 h-4 text-primary border-outline focus:ring-primary" onchange="handleModeChange(this.value)">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Daring</span>
+              </label>
+              <label class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                <input type="radio" name="mode-pelaksanaan" value="mandiri" class="w-4 h-4 text-primary border-outline focus:ring-primary" onchange="handleModeChange(this.value)">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mandiri</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Mitra penerima SPF (dapat lebih dari satu), Lokasi, Wilayah, TA otomatis -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="input-mitra-select" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Mitra penerima SPF
+              </label>
+              <div class="min-h-[44px] p-2 rounded border border-outline bg-surface flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">
+                  <span>Dinas Kominfo Kab. Jepara</span>
+                  <button type="button" aria-label="Hapus Dinas Kominfo Kab. Jepara" class="inline-flex items-center justify-center w-4 h-4 rounded hover:bg-primary/15">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+                  </button>
+                </span>
+                <select id="input-mitra-select" aria-label="Tambah mitra penerima SPF" class="min-h-[32px] px-2 py-0.5 border-0 bg-transparent font-body text-body-sm text-primary focus:ring-0 cursor-pointer">
+                  <option value selected>+ Tambah mitra</option>
+                  <option value="bkd-diy">BKD DIY</option>
+                  <option value="smkn3-smg">SMK Negeri 3 Semarang</option>
+                </select>
+              </div>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dapat memilih lebih dari satu mitra penerima SPF.</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="input-lokasi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Lokasi
+                </label>
+                <input id="input-lokasi" type="text" value="Kab. Jepara" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="input-batch-lokasi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Batch lokasi <span class="font-body text-body-sm text-on-surface-variant">(opsional)</span>
+                </label>
+                <input id="input-batch-lokasi" type="number" min="1" value class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="input-wilayah" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Wilayah
+              </label>
+              <select id="input-wilayah" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="jawa-tengah" selected>Jawa Tengah</option>
+                <option value="diy">DIY</option>
+                <option value="bali">Bali</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tahun anggaran</span>
+              <div class="min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-background flex items-center font-body text-body-md text-on-surface-variant">
+                TA 2026, mengikuti tanggal mulai
+              </div>
+            </div>
+          </div>
+
+          <!-- Pemilih rentang tanggal dua bulan -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Tanggal periode
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                Terpilih: 4–8 Mei 2026 (5 hari)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md p-gutter-md rounded border border-outline-variant bg-background">
+              <!-- Bulan 1: April 2026 -->
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <button type="button" aria-label="Bulan sebelumnya" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded border border-outline-variant text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">April 2026</span>
+                  <span class="w-[44px]" aria-hidden="true"></span>
+                </div>
+
+                <div class="grid grid-cols-7 text-center gap-1">
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sen</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sel</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rab</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kam</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jum</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sab</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Min</span>
+
+                  <!-- April 1 starts Wednesday (2 empty slots); 1-26 April: 1 pelaksanaan -->
+                  <span></span><span></span>
+                  <button type="button" aria-label="1 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">1</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="2 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">2</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="3 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">3</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="4 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">4</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="5 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">5</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+
+                  <button type="button" aria-label="6 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">6</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="7 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">7</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="8 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">8</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="9 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">9</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="10 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">10</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="11 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">11</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="12 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">12</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+
+                  <button type="button" aria-label="13 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">13</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="14 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">14</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="15 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">15</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="16 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">16</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="17 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">17</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="18 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">18</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="19 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">19</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+
+                  <button type="button" aria-label="20 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">20</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="21 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">21</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="22 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">22</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="23 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">23</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="24 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">24</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="25 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">25</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+                  <button type="button" aria-label="26 April 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">26</span><span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span></button>
+
+                  <!-- 27-30 April: 2 pelaksanaan -->
+                  <button type="button" aria-label="27 April 2026, ada 2 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">27</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-label="28 April 2026, ada 2 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">28</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-label="29 April 2026, ada 2 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">29</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-label="30 April 2026, ada 2 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">30</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Bulan 2: Mei 2026 -->
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="w-[44px]" aria-hidden="true"></span>
+                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Mei 2026</span>
+                  <button type="button" aria-label="Bulan berikutnya" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded border border-outline-variant text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-7 text-center gap-1">
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sen</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sel</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rab</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kam</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Jum</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sab</span>
+                  <span class="py-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Min</span>
+
+                  <!-- May 1 starts Friday (4 empty slots); 1-3 Mei: 1 pelaksanaan -->
+                  <span></span><span></span><span></span><span></span>
+                  <button type="button" aria-label="1 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">1</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="2 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">2</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="3 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">3</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+
+                  <!-- 4-8 Mei SELECTED RANGE: 2 pelaksanaan -->
+                  <button type="button" aria-pressed="true" aria-label="4 Mei 2026, tanggal mulai terpilih, ada 2 pelaksanaan" class="min-h-[44px] rounded bg-primary text-on-primary flex flex-col items-center justify-center gap-0.5 font-body text-body-sm tabular-nums">
+                    <span data-design-text-token="body-sm">4</span>
+                    <span class="px-1 rounded-full bg-surface text-primary font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-pressed="true" aria-label="5 Mei 2026, dalam rentang terpilih, ada 2 pelaksanaan" class="min-h-[44px] rounded bg-primary-container text-on-primary-container flex flex-col items-center justify-center gap-0.5 font-body text-body-sm tabular-nums">
+                    <span data-design-text-token="body-sm">5</span>
+                    <span class="px-1 rounded-full bg-surface text-primary font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-pressed="true" aria-label="6 Mei 2026, dalam rentang terpilih, ada 2 pelaksanaan" class="min-h-[44px] rounded bg-primary-container text-on-primary-container flex flex-col items-center justify-center gap-0.5 font-body text-body-sm tabular-nums">
+                    <span data-design-text-token="body-sm">6</span>
+                    <span class="px-1 rounded-full bg-surface text-primary font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-pressed="true" aria-label="7 Mei 2026, dalam rentang terpilih, ada 2 pelaksanaan" class="min-h-[44px] rounded bg-primary-container text-on-primary-container flex flex-col items-center justify-center gap-0.5 font-body text-body-sm tabular-nums">
+                    <span data-design-text-token="body-sm">7</span>
+                    <span class="px-1 rounded-full bg-surface text-primary font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+                  <button type="button" aria-pressed="true" aria-label="8 Mei 2026, tanggal selesai terpilih, ada 2 pelaksanaan" class="min-h-[44px] rounded bg-primary text-on-primary flex flex-col items-center justify-center gap-0.5 font-body text-body-sm tabular-nums">
+                    <span data-design-text-token="body-sm">8</span>
+                    <span class="px-1 rounded-full bg-surface text-primary font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                  </button>
+
+                  <!-- 9-27 Mei: 1 pelaksanaan -->
+                  <button type="button" aria-label="9 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">9</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="10 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">10</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+
+                  <button type="button" aria-label="11 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">11</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="12 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">12</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="13 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">13</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="14 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">14</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="15 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">15</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="16 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">16</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="17 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">17</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+
+                  <button type="button" aria-label="18 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">18</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="19 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">19</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="20 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">20</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="21 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">21</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="22 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">22</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="23 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">23</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="24 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-sm">24</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+
+                  <button type="button" aria-label="25 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">25</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="26 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">26</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" aria-label="27 Mei 2026, ada 1 pelaksanaan" class="min-h-[44px] rounded flex flex-col items-center justify-center gap-0.5 hover:bg-background font-body text-body-sm text-on-surface tabular-nums">
+                    <span data-design-text-token="body-sm">27</span>
+                    <span class="px-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">1</span>
+                  </button>
+                  <button type="button" class="min-h-[44px] rounded flex flex-col items-center justify-center hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">28</span></button>
+                  <button type="button" class="min-h-[44px] rounded flex flex-col items-center justify-center hover:bg-background font-body text-body-sm text-on-surface tabular-nums"><span data-design-text-token="body-sm">29</span></button>
+                  <button type="button" class="min-h-[44px] rounded flex flex-col items-center justify-center hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">30</span></button>
+                  <button type="button" class="min-h-[44px] rounded flex flex-col items-center justify-center hover:bg-background font-body text-body-sm text-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">31</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm leading-none" data-design-text-token="label-sm">2</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Angka pada tanggal menunjukkan jumlah pelaksanaan yang sudah terjadwal.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel informasi bernada netral (bukan galat) -->
+          <div role="status" class="rounded-md border border-outline-variant bg-background p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-1 flex-1">
+                <p class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">
+                  Ada 1 pelaksanaan di lokasi dan tanggal yang beririsan
+                </p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Kab. Jepara, 4–8 Mei 2026 (GTA · VD, KDD · PDAI, KDD · Affiliate marketing). Anda dapat menggabungkan atau memisahkannya.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pl-8">
+              <label class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                <input type="radio" name="tindakan-irisan" value="gabung" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gabung ke pelaksanaan ini</span>
+              </label>
+              <label class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded border border-primary bg-primary-container cursor-pointer">
+                <input type="radio" name="tindakan-irisan" value="pisah" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">Buat pelaksanaan terpisah</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 2: Pelatihan -->
+        <section aria-labelledby="sec-pelatihan" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 id="sec-pelatihan" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                2. Pelatihan
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Tambahkan satu atau lebih pelatihan dalam pelaksanaan ini.
+              </p>
+            </div>
+            <button type="button" onclick="addPelatihanItem()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded border border-primary text-primary bg-surface hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah pelatihan</span>
+            </button>
+          </div>
+
+          <div id="pelatihan-list" class="flex flex-col gap-gutter-md">
+            <!-- Pelatihan 1: Terbuka -->
+            <div class="border border-outline-variant rounded-md bg-surface overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 bg-background border-b border-outline-variant">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Pelatihan 1</span>
+                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">GTA · VD</span>
+                </div>
+                <button type="button" aria-expanded="true" aria-controls="pelatihan-1-body" onclick="togglePelatihan(&#39;pelatihan-1-body&#39;, this)" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded text-primary hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup rincian</span>
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                </button>
+              </div>
+
+              <div id="pelatihan-1-body" class="p-gutter-md flex flex-col gap-gutter-lg">
+                <!-- Baris 1: Akademi, Tema, Level, Batch -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+                  <div class="md:col-span-3 flex flex-col gap-1.5">
+                    <label for="p1-akademi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Akademi</label>
+                    <select id="p1-akademi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="DTA">DTA</option>
+                      <option value="KDD">KDD</option>
+                      <option value="GTA" selected>GTA</option>
+                    </select>
+                  </div>
+
+                  <div class="md:col-span-5 flex flex-col gap-1.5">
+                    <label for="p1-tema" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tema</label>
+                    <input id="p1-tema" type="text" value="VD" placeholder="Contoh: VD" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p1-level" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Level</label>
+                    <select id="p1-level" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="Dasar" selected>Dasar</option>
+                      <option value="Menengah">Menengah</option>
+                      <option value="Mahir">Mahir</option>
+                    </select>
+                  </div>
+
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p1-batch" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Batch</label>
+                    <input id="p1-batch" type="number" min="1" value="2" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+
+                <!-- Baris 2: Tanggal pelaksanaan, Target peserta, Kuota pendaftar, JP -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+                  <div class="md:col-span-6 flex flex-col gap-2">
+                    <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Tanggal pelaksanaan</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+                      <div class="sm:col-span-5 flex flex-col gap-1.5">
+                        <label for="p1-tgl-mulai" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tanggal mulai</label>
+                        <input id="p1-tgl-mulai" type="text" value="4 Mei 2026" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                      </div>
+
+                      <div class="sm:col-span-7 flex flex-col gap-1.5">
+                        <label for="p1-tgl-selesai" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tanggal selesai</label>
+                        <input id="p1-tgl-selesai" type="text" value="3 Mei 2026" aria-invalid="true" aria-describedby="p1-tgl-error" class="min-h-[44px] px-3 py-2 rounded border-2 border-error bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-error focus:ring-1 focus:ring-error">
+                        <p id="p1-tgl-error" role="alert" class="font-body text-body-sm text-error flex items-center gap-1.5" data-design-text-token="body-sm">
+                          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+                          <span>Tanggal selesai tidak boleh sebelum tanggal mulai.</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p1-target" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Target peserta</label>
+                    <input id="p1-target" type="number" min="0" value="35" placeholder="0" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p1-kuota-pendaftar" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Kuota pendaftar</label>
+                    <input id="p1-kuota-pendaftar" type="number" min="0" value="50" placeholder="0" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p1-jp" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">JP</label>
+                    <input id="p1-jp" type="number" min="0" value class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+                </div>
+
+                <!-- Baris 3: Silabus -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="p1-silabus" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Silabus</label>
+                    <input id="p1-silabus" type="url" value placeholder="https://" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="p1-tautan-peserta" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tautan daftar peserta <span class="font-body text-body-sm text-on-surface-variant">(opsional)</span></label>
+                    <input id="p1-tautan-peserta" type="url" value placeholder="https://" aria-describedby="p1-tautan-peserta-help" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                    <p id="p1-tautan-peserta-help" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Tautan ke spreadsheet daftar peserta. Batasi akses berkasnya karena memuat data pribadi.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Baris 4: Admin utama Digitalent & Pengajar -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start">
+                  <!-- Admin utama Digitalent -->
+                  <div class="flex flex-col gap-2">
+                    <label for="p1-admin-1" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Admin utama Digitalent</label>
+                    <div id="admin-rows" class="flex flex-col gap-2">
+                      <select id="p1-admin-1" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="[Nama pegawai 1]">[Nama pegawai 1]</option>
+                        <option value="[Nama pegawai 2]">[Nama pegawai 2]</option>
+                        <option value="[Nama pegawai 3]" selected>[Nama pegawai 3]</option>
+                      </select>
+                    </div>
+                    <div>
+                      <button type="button" onclick="addAdminRow()" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded border border-outline text-primary bg-surface hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah admin</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Pengajar -->
+                  <div class="flex flex-col gap-2">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pengajar</span>
+                    <div id="pengajar-rows" class="flex flex-col gap-2">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-gutter-sm rounded bg-background border border-outline-variant">
+                        <div class="flex flex-col gap-1">
+                          <label for="p1-pengajar-nama-1" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Nama pengajar</label>
+                          <input id="p1-pengajar-nama-1" type="text" placeholder="Nama lengkap pengajar" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="p1-pengajar-institusi-1" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Institusi</label>
+                          <input id="p1-pengajar-institusi-1" type="text" placeholder="Nama instansi atau kampus" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <button type="button" onclick="addPengajarRow()" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded border border-outline text-primary bg-surface hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah pengajar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-bagian dapat dilipat: Ketentuan pelatihan -->
+                <div class="border border-outline-variant rounded-md bg-background overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 px-gutter-md py-3 bg-background">
+                    <div class="flex flex-col gap-0.5">
+                      <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Ketentuan pelatihan</h3>
+                      <p id="p1-ketentuan-summary" hidden class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                        Swakelola, Umum, Wilayah kerja, Administrasi, tanpa sertifikasi
+                      </p>
+                    </div>
+                    <button type="button" aria-expanded="true" aria-controls="p1-ketentuan-body" onclick="toggleKetentuan(&#39;p1-ketentuan-body&#39;, &#39;p1-ketentuan-summary&#39;, this)" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded text-primary hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup ketentuan</span>
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+                    </button>
+                  </div>
+
+                  <div id="p1-ketentuan-body" class="p-gutter-md border-t border-outline-variant bg-surface grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <!-- Metode pelaksanaan -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Metode pelaksanaan</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-metode" value="Swakelola" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Swakelola</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-metode" value="Mitra" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Mitra</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- Sasaran peserta -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Sasaran peserta</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-sasaran" value="Umum" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Umum</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-sasaran" value="Disabilitas" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Disabilitas</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- Zonasi -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Zonasi</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-zonasi" value="Wilayah kerja" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Wilayah kerja</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-zonasi" value="Nasional" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Nasional</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- Alur seleksi -->
+                    <div class="flex flex-col gap-1.5">
+                      <label for="p1-alur-seleksi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Alur seleksi</label>
+                      <select id="p1-alur-seleksi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="Administrasi" selected>Administrasi</option>
+                        <option value="Administrasi lalu substansi">Administrasi lalu substansi</option>
+                        <option value="Substansi lalu administrasi">Substansi lalu administrasi</option>
+                      </select>
+                    </div>
+
+                    <!-- Mid test -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Mid test</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-midtest" value="Tidak" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-midtest" value="Ya" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Ya</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- JP per materi tercantum di silabus -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">JP per materi tercantum di silabus</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-jp-silabus" value="Ya" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Ya</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-jp-silabus" value="Tidak" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Tidak</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- Sertifikasi -->
+                    <div class="flex flex-col gap-1.5">
+                      <label for="p1-sertifikasi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sertifikasi</label>
+                      <select id="p1-sertifikasi" onchange="handleSertifikasiChange(this.value)" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="Tidak ada" selected>Tidak ada</option>
+                        <option value="SKKNI">SKKNI</option>
+                        <option value="Global">Global</option>
+                        <option value="Industri">Industri</option>
+                      </select>
+                    </div>
+
+                    <!-- Certificate of completion menampilkan nilai -->
+                    <fieldset class="flex flex-col gap-1.5">
+                      <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Certificate of completion menampilkan nilai</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                          <input type="radio" name="p1-coc-nilai" value="Tidak" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+                          <input type="radio" name="p1-coc-nilai" value="Ya" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                          <span class="font-body text-body-md" data-design-text-token="body-md">Ya</span>
+                        </label>
+                      </div>
+                    </fieldset>
+
+                    <!-- LSP (hanya muncul bila Sertifikasi = SKKNI) -->
+                    <div id="p1-lsp-wrap" hidden class="md:col-span-2 flex flex-col gap-1.5">
+                      <label for="p1-lsp" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">LSP</label>
+                      <input id="p1-lsp" type="text" value placeholder="Nama LSP penyelenggara" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-bagian: Tanggal pendaftaran -->
+                <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Tanggal pendaftaran</h3>
+                    <button type="button" onclick="addGelombangRow()" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded border border-outline text-primary bg-surface hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah gelombang</span>
+                    </button>
+                  </div>
+
+                  <div id="gelombang-rows" class="flex flex-col gap-gutter-sm">
+                    <!-- Gelombang 1 -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end p-gutter-sm rounded bg-background border border-outline-variant">
+                      <div class="md:col-span-3 flex flex-col gap-1">
+                        <label for="g1-buka" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal buka</label>
+                        <input id="g1-buka" type="text" value="13 April 2026" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface tabular-nums">
+                      </div>
+                      <div class="md:col-span-3 flex flex-col gap-1">
+                        <label for="g1-tutup" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal tutup</label>
+                        <input id="g1-tutup" type="text" value="3 Mei 2026" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface tabular-nums">
+                      </div>
+                      <div class="md:col-span-5 flex flex-col gap-1">
+                        <label for="g1-tautan" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tautan pendaftaran</label>
+                        <input id="g1-tautan" type="url" value placeholder="https://" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">
+                      </div>
+                      <div class="md:col-span-1 flex justify-end">
+                        <button type="button" aria-label="Hapus gelombang 1" onclick="this.closest(&#39;.grid&#39;).remove()" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:text-error hover:bg-error-container/40">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-bagian dapat dilipat: Target per wilayah (opsional) -->
+                <div class="border border-outline-variant rounded-md bg-background overflow-hidden">
+                  <div class="flex flex-wrap items-center justify-between gap-2 px-gutter-md py-3 bg-background">
+                    <div class="flex flex-col gap-0.5">
+                      <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">
+                        Target per wilayah <span class="font-body text-body-sm text-on-surface-variant">(opsional)</span>
+                      </h3>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                        Isi bila target peserta dibagi menurut wilayah.
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="addTargetWilayahRow()" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded border border-outline text-primary bg-surface hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah wilayah</span>
+                      </button>
+                      <button id="p1-target-wilayah-toggle" type="button" aria-expanded="false" aria-controls="p1-target-wilayah-body" onclick="toggleTargetWilayah(&#39;p1-target-wilayah-body&#39;, this)" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-primary hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Buka target per wilayah">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="p1-target-wilayah-body" hidden class="p-gutter-md border-t border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+                    <div id="target-wilayah-rows" class="flex flex-col gap-gutter-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pelatihan 2: Terlipat -->
+            <div class="border border-outline-variant rounded-md bg-surface overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 bg-background">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="px-2 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pelatihan 2</span>
+                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">KDD · PDAI</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 Mei 2026 · Dasar</span>
+                </div>
+                <button type="button" aria-expanded="false" aria-controls="pelatihan-2-body" onclick="togglePelatihan(&#39;pelatihan-2-body&#39;, this)" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded text-primary hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Buka rincian</span>
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+
+              <div id="pelatihan-2-body" hidden class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+                  <div class="md:col-span-3 flex flex-col gap-1.5">
+                    <label for="p2-akademi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Akademi</label>
+                    <select id="p2-akademi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+                      <option value="DTA">DTA</option>
+                      <option value="KDD" selected>KDD</option>
+                      <option value="GTA">GTA</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-5 flex flex-col gap-1.5">
+                    <label for="p2-tema" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tema</label>
+                    <input id="p2-tema" type="text" value="PDAI" placeholder="Contoh: VD" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+                  </div>
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p2-level" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Level</label>
+                    <select id="p2-level" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+                      <option value="Dasar" selected>Dasar</option>
+                      <option value="Menengah">Menengah</option>
+                      <option value="Mahir">Mahir</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="p2-batch" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Batch</label>
+                    <input id="p2-batch" type="number" min="1" value class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 3: Petugas dan logistik -->
+        <section aria-labelledby="sec-petugas-logistik" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <h2 id="sec-petugas-logistik" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              3. Petugas dan logistik
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Panitia daerah, tempat, katering, dan penginapan hanya berlaku untuk mode luring.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Panitia balai (pilih dari data pegawai)
+              </span>
+              <div class="rounded border border-outline bg-surface p-2.5 flex flex-col gap-1">
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] px-1.5 rounded hover:bg-background cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">[Nama pegawai 1]</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] px-1.5 rounded hover:bg-background cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">[Nama pegawai 2]</span>
+                </label>
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] px-1.5 rounded hover:bg-background cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">[Nama pegawai 3]</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="luring-panitia-daerah" class="luring-only flex flex-col gap-1.5">
+              <label for="input-panitia-daerah" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Jumlah panitia daerah
+              </label>
+              <input id="input-panitia-daerah" type="number" min="0" value placeholder="Belum diisi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div id="luring-tempat" class="luring-only flex flex-col gap-1.5">
+              <label for="input-tempat" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Tempat pelatihan
+              </label>
+              <input id="input-tempat" type="text" value placeholder="Belum diisi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div id="luring-tempat-pembukaan" class="luring-only flex flex-col gap-1.5">
+              <label for="input-tempat-pembukaan" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Tempat pembukaan <span class="font-body text-body-sm text-on-surface-variant">(opsional)</span>
+              </label>
+              <input id="input-tempat-pembukaan" type="text" value placeholder="Belum diisi" aria-describedby="input-tempat-pembukaan-help" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              <p id="input-tempat-pembukaan-help" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Isi bila berbeda dari tempat pelatihan.
+              </p>
+            </div>
+
+            <div id="luring-katering" class="luring-only flex flex-col gap-1.5">
+              <label for="input-katering" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Penyedia katering
+              </label>
+              <input id="input-katering" type="text" placeholder="Belum diisi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div id="luring-penginapan" class="luring-only flex flex-col gap-1.5">
+              <label for="input-penginapan" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Penyedia penginapan
+              </label>
+              <input id="input-penginapan" type="text" placeholder="Belum diisi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+        </section>
+
+        <!-- Aksi bawah -->
+        <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm pb-gutter-lg">
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded border border-outline bg-surface text-on-surface hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan draf</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajukan rencana</span>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function handleModeChange(mode) {
+      var luringFields = document.querySelectorAll('.luring-only');
+      var isLuring = mode === 'luring';
+      luringFields.forEach(function (el) {
+        if (isLuring) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function togglePelatihan(bodyId, btn) {
+      var body = document.getElementById(bodyId);
+      if (!body) return;
+      var isHidden = body.hasAttribute('hidden');
+      if (isHidden) {
+        body.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Tutup rincian';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_less';
+      } else {
+        body.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Buka rincian';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_more';
+      }
+    }
+
+    function toggleKetentuan(bodyId, summaryId, btn) {
+      var body = document.getElementById(bodyId);
+      var summary = document.getElementById(summaryId);
+      if (!body) return;
+      var isHidden = body.hasAttribute('hidden');
+      if (isHidden) {
+        body.removeAttribute('hidden');
+        if (summary) summary.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Tutup ketentuan';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_less';
+      } else {
+        body.setAttribute('hidden', '');
+        if (summary) summary.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Buka ketentuan';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_more';
+      }
+    }
+
+    function handleSertifikasiChange(val) {
+      var lspWrap = document.getElementById('p1-lsp-wrap');
+      if (!lspWrap) return;
+      if (val === 'SKKNI') {
+        lspWrap.removeAttribute('hidden');
+      } else {
+        lspWrap.setAttribute('hidden', '');
+      }
+    }
+
+    var adminCount = 1;
+    function addAdminRow() {
+      adminCount++;
+      var container = document.getElementById('admin-rows');
+      var row = document.createElement('div');
+      row.className = 'flex items-center gap-2';
+      row.innerHTML =
+        '<select id="p1-admin-' + adminCount + '" aria-label="Admin tambahan ' + adminCount + '" class="flex-1 min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">' +
+          '<option value="[Nama pegawai 1]">[Nama pegawai 1]</option>' +
+          '<option value="[Nama pegawai 2]">[Nama pegawai 2]</option>' +
+          '<option value="[Nama pegawai 3]">[Nama pegawai 3]</option>' +
+        '</select>' +
+        '<button type="button" aria-label="Hapus admin tambahan ' + adminCount + '" onclick="this.parentElement.remove()" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:text-error hover:bg-error-container/40">' +
+          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>' +
+        '</button>';
+      container.appendChild(row);
+    }
+
+    var pengajarCount = 1;
+    function addPengajarRow() {
+      pengajarCount++;
+      var container = document.getElementById('pengajar-rows');
+      var row = document.createElement('div');
+      row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-end p-gutter-sm rounded bg-background border border-outline-variant';
+      row.innerHTML =
+        '<div class="sm:col-span-5 flex flex-col gap-1">' +
+          '<label for="p1-pengajar-nama-' + pengajarCount + '" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Nama pengajar</label>' +
+          '<input id="p1-pengajar-nama-' + pengajarCount + '" type="text" placeholder="Nama lengkap pengajar" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">' +
+        '</div>' +
+        '<div class="sm:col-span-5 flex flex-col gap-1">' +
+          '<label for="p1-pengajar-institusi-' + pengajarCount + '" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Institusi</label>' +
+          '<input id="p1-pengajar-institusi-' + pengajarCount + '" type="text" placeholder="Nama instansi atau kampus" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-variant">' +
+        '</div>' +
+        '<div class="sm:col-span-2 flex justify-end">' +
+          '<button type="button" aria-label="Hapus pengajar ' + pengajarCount + '" onclick="this.closest(\'.grid\').remove()" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:text-error hover:bg-error-container/40">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>' +
+          '</button>' +
+        '</div>';
+      container.appendChild(row);
+    }
+
+    var gelombangCount = 1;
+    function addGelombangRow() {
+      gelombangCount++;
+      var container = document.getElementById('gelombang-rows');
+      var row = document.createElement('div');
+      row.className = 'grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end p-gutter-sm rounded bg-background border border-outline-variant';
+      row.innerHTML =
+        '<div class="md:col-span-3 flex flex-col gap-1">' +
+          '<label for="g' + gelombangCount + '-buka" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal buka</label>' +
+          '<input id="g' + gelombangCount + '-buka" type="text" placeholder="4 Mei 2026" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface tabular-nums">' +
+        '</div>' +
+        '<div class="md:col-span-3 flex flex-col gap-1">' +
+          '<label for="g' + gelombangCount + '-tutup" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal tutup</label>' +
+          '<input id="g' + gelombangCount + '-tutup" type="text" placeholder="4 Mei 2026" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface tabular-nums">' +
+        '</div>' +
+        '<div class="md:col-span-5 flex flex-col gap-1">' +
+          '<label for="g' + gelombangCount + '-tautan" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tautan pendaftaran</label>' +
+          '<input id="g' + gelombangCount + '-tautan" type="url" placeholder="https://" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface">' +
+        '</div>' +
+        '<div class="md:col-span-1 flex justify-end">' +
+          '<button type="button" aria-label="Hapus gelombang" onclick="this.closest(\'.grid\').remove()" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:text-error hover:bg-error-container/40">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>' +
+          '</button>' +
+        '</div>';
+      container.appendChild(row);
+    }
+
+    function toggleTargetWilayah(bodyId, btn) {
+      var body = document.getElementById(bodyId);
+      if (!body) return;
+      var isHidden = body.hasAttribute('hidden');
+      if (isHidden) {
+        body.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = 'expand_less';
+      } else {
+        body.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = 'expand_more';
+      }
+    }
+
+    var targetWilayahCount = 0;
+    function addTargetWilayahRow() {
+      var body = document.getElementById('p1-target-wilayah-body');
+      if (body && body.hasAttribute('hidden')) {
+        var toggleBtn = document.querySelector('[aria-controls="p1-target-wilayah-body"]');
+        if (toggleBtn) toggleTargetWilayah('p1-target-wilayah-body', toggleBtn);
+        else body.removeAttribute('hidden');
+      }
+      targetWilayahCount++;
+      var container = document.getElementById('target-wilayah-rows');
+      if (!container) return;
+      var row = document.createElement('div');
+      row.className = 'grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end p-gutter-sm rounded bg-background border border-outline-variant';
+      row.innerHTML =
+        '<div class="md:col-span-7 flex flex-col gap-1">' +
+          '<label for="tw' + targetWilayahCount + '-wilayah" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Wilayah</label>' +
+          '<input id="tw' + targetWilayahCount + '-wilayah" type="text" placeholder="Nama kabupaten/kota" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface">' +
+        '</div>' +
+        '<div class="md:col-span-4 flex flex-col gap-1">' +
+          '<label for="tw' + targetWilayahCount + '-jumlah" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target peserta</label>' +
+          '<input id="tw' + targetWilayahCount + '-jumlah" type="number" min="0" value="0" class="min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface font-body text-body-sm text-on-surface text-right tabular-nums">' +
+        '</div>' +
+        '<div class="md:col-span-1 flex justify-end">' +
+          '<button type="button" aria-label="Hapus baris wilayah" onclick="this.closest(\'.grid\').remove()" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant hover:text-error hover:bg-error-container/40">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>' +
+          '</button>' +
+        '</div>';
+      container.appendChild(row);
+    }
+
+    var pelatihanCount = 2;
+    function addPelatihanItem() {
+      pelatihanCount++;
+      var list = document.getElementById('pelatihan-list');
+      var card = document.createElement('div');
+      card.className = 'border border-outline-variant rounded-md bg-surface overflow-hidden';
+      var bodyId = 'pelatihan-' + pelatihanCount + '-body';
+      card.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 bg-background border-b border-outline-variant">' +
+          '<div class="flex items-center gap-3">' +
+            '<span class="px-2 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pelatihan ' + pelatihanCount + '</span>' +
+            '<span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Pelatihan baru</span>' +
+          '</div>' +
+          '<button type="button" aria-expanded="true" aria-controls="' + bodyId + '" onclick="togglePelatihan(\'' + bodyId + '\', this)" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded text-primary hover:bg-primary-container/50">' +
+            '<span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup rincian</span>' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>' +
+          '</button>' +
+        '</div>' +
+        '<div id="' + bodyId + '" class="p-gutter-md flex flex-col gap-gutter-md">' +
+          '<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">' +
+            '<div class="md:col-span-3 flex flex-col gap-1.5">' +
+              '<label for="p' + pelatihanCount + '-akademi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Akademi</label>' +
+              '<select id="p' + pelatihanCount + '-akademi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface"><option value="DTA">DTA</option><option value="KDD">KDD</option><option value="GTA">GTA</option></select>' +
+            '</div>' +
+            '<div class="md:col-span-9 flex flex-col gap-1.5">' +
+              '<label for="p' + pelatihanCount + '-tema" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tema</label>' +
+              '<input id="p' + pelatihanCount + '-tema" type="text" placeholder="Nama tema pelatihan" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      list.appendChild(card);
+    }
+
+    (function () {
+      var btn = document.getElementById('account-menu-btn');
+      var menu = document.getElementById('account-menu-dropdown');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
+          closeMenu();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+          closeMenu();
+          btn.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
