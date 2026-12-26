@@ -20,6 +20,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Isian NIP saat menambah pegawai, mengubah pegawai, dan masuk hanya menerima angka. Setiap isian kata sandi memiliki tombol tampilkan ([docs/perubahan/0031-isian-nip-angka.md](docs/perubahan/0031-isian-nip-angka.md)).
 - Kriteria *onboarding* dicatat per akademi, menggantikan batas per tahun anggaran ([docs/perubahan/0030-kriteria-onboarding-akademi.md](docs/perubahan/0030-kriteria-onboarding-akademi.md)).
 - Panel samping dan dialog dapat ditutup dengan klik di luar. Isian yang belum disimpan ditanyakan dulu.
 - Kolom "Objek" di log audit menjadi "Keterangan".
