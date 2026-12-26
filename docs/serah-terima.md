@@ -12,7 +12,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Login NIP, keamanan akun, log audit | Dipertahankan |
 | Pegawai dan mitra | Dipertahankan, disederhanakan |
 | Tahap 1: pembersihan modul lama | Selesai dan sudah di-merge |
-| Tahap 2: tema terang | Desain final pada 26 Desember 2026 ([72 layar](desain/stitch/README.md)); pembangunan menunggu PR desain di-merge dan aba-aba pemilik proyek |
+| Tahap 2: tema terang | Selesai, menunggu review ([perubahan 0024](perubahan/0024-tema-terang.md)); acuan [72 layar](desain/stitch/README.md) |
 | Tahap 3 sampai 8 | Belum dimulai |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
@@ -65,7 +65,7 @@ Tanggal keputusan awal: 4 November 2026.
 
 ## Langkah berikutnya
 
-1. Tinjau dan merge PR desain, lalu kerjakan tahap 2 di [rencana-demo.md](rencana-demo.md).
+1. Tinjau dan merge PR tema terang, lalu kerjakan tahap 3 di [rencana-demo.md](rencana-demo.md).
 2. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama indikator PK sebelum tahap 6.
 3. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
 

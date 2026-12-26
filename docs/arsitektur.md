@@ -36,7 +36,7 @@ Aturan ini **ditegakkan otomatis** oleh `tests/Architecture/LayerDependencyTest.
 | Cek hak akses ditulis ulang di Blade | Policy/middleware di backend; view hanya menerima flag |
 | Filter "pelatihan terlihat" disalin di 4 controller | Satu query scope/repository per modul (direncanakan) |
 | Query langsung di controller untuk mutasi | Mutasi selalu lewat use case; controller boleh membaca untuk tampilan |
-| CSS inline di layout, `style=""` di view | `public/css/simapel.css` (token sama) dan kelas utilitas |
+| CSS inline di layout, `style=""` di view | `public/css/simapel.css` dan kelas utilitas |
 
 ## Aturan praktis
 

@@ -1,16 +1,20 @@
 @if (session('success'))
-    <div class="notice success" role="status">{{ session('success') }}</div>
+    <div class="notice success" role="status"><x-icon name="check-circle" />{{ session('success') }}</div>
 @endif
 @if (session('warning'))
-    <div class="notice warning" role="status">{{ session('warning') }}</div>
+    <div class="notice warning" role="status"><x-icon name="warning" />{{ session('warning') }}</div>
 @endif
-@if ($errors->any())
+{{-- Panel samping menampilkan galat di isiannya sendiri; daftar ini akan tertutup panel. --}}
+@if ($errors->any() && ! View::hasSection('panel'))
     <div class="notice error" role="alert">
-        <strong>Perlu diperiksa</strong>
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        <x-icon name="error" />
+        <div>
+            <strong>Perlu diperiksa</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     </div>
 @endif

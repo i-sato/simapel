@@ -10,6 +10,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Tampilan memakai tema terang biru dengan font Poppins, topbar, menu akun, menu ponsel, dan panel samping untuk mitra. Mitra dapat disaring menurut wilayah ([docs/perubahan/0024-tema-terang.md](docs/perubahan/0024-tema-terang.md), ADR 0013).
 - Mitra hanya dikelola Super Admin, dan zona waktu wilayah kerja tidak lagi ditampilkan.
 - Dasbor menampilkan langkah persiapan data dasar dan ringkasan akun.
 

@@ -30,12 +30,12 @@ final class DashboardTest extends TestCase
     {
         $admin = User::factory()->superAdmin()->create();
 
-        $this->actingAs($admin)->get('/dashboard')->assertSee('Tambah mitra')->assertSee('Tambah pegawai')->assertDontSee('Selesai');
+        $this->actingAs($admin)->get('/dashboard')->assertSee('Tambah mitra')->assertSee('Tambah pegawai')->assertDontSee('>Selesai<', false);
 
         PartnerRecord::query()->create(['name' => 'PT Maju Jaya', 'normalized_name' => 'pt maju jaya', 'region' => WorkRegion::Diy]);
         User::factory()->create();
 
-        $this->assertSame(2, substr_count((string) $this->get('/dashboard')->getContent(), 'Selesai'));
+        $this->assertSame(2, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
     }
 
     public function test_employee_does_not_see_setup_steps(): void
@@ -47,9 +47,9 @@ final class DashboardTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->get('/dashboard')
-            ->assertSee('MENU UTAMA')
+            ->assertSee('Kerja harian')
             ->assertSee('aria-current="page"', false)
-            ->assertSee('Keamanan Akun')
+            ->assertSee('Keamanan akun')
             ->assertSee('Lewati ke konten utama');
     }
 

@@ -41,8 +41,8 @@ final class EmployeeManagementTest extends TestCase
 
     public function test_navigation_shows_employee_menu_only_to_super_admin(): void
     {
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertDontSee('ADMINISTRASI')->assertSee('Mitra');
-        $this->actingAs($this->admin())->get('/dashboard')->assertSee('ADMINISTRASI')->assertSee('Pegawai');
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertDontSee(route('employees.index'))->assertSee('Mitra dan lokasi');
+        $this->actingAs($this->admin())->get('/dashboard')->assertSee(route('employees.index'));
     }
 
     public function test_list_masks_nip_and_supports_search(): void
@@ -169,5 +169,25 @@ final class EmployeeManagementTest extends TestCase
         $this->assertTrue($fresh->password_change_required);
         $this->assertTrue(Hash::check('Sementara-2026!', (string) $fresh->password));
         $this->assertFalse(Hash::check(UserFactory::PASSWORD, (string) $fresh->password));
+    }
+
+    public function test_empty_state_shows_until_another_employee_exists(): void
+    {
+        $this->actingAs(User::factory()->superAdmin()->create());
+
+        $this->get('/employees')->assertSee('Belum ada pegawai selain akun Anda')->assertSee('Impor CSV')->assertDontSee('<table', false);
+
+        User::factory()->create(['name' => 'Ratna Uji']);
+        $this->get('/employees')->assertSee('Ratna Uji')->assertDontSee('Belum ada pegawai selain akun Anda');
+        $this->get('/employees?q=tidakada')->assertSee('Tidak ada pegawai yang cocok');
+    }
+
+    public function test_forbidden_page_keeps_navigation_for_signed_in_users(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/employees')
+            ->assertForbidden()
+            ->assertSee('Anda tidak memiliki akses ke halaman ini.')
+            ->assertSee('Kembali ke Dasbor')
+            ->assertSee('Mitra dan lokasi');
     }
 }

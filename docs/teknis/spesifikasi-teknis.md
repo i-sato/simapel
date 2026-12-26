@@ -32,7 +32,7 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 | Laravel | 13.49 | Blade untuk tampilan; tanpa framework/build frontend |
 | MySQL | 8.4 LTS | `utf8mb4_unicode_ci` (ADR 0002) |
 | nginx | 1.31 (alpine) | Reverse proxy ke PHP-FPM, menyajikan aset statis |
-| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema gelap), `public/js/simapel.js` (ADR 0004) |
+| CSS/JS | Statis di `public/` | `public/css/simapel.css` (tema terang), `public/js/simapel.js`, font Poppins di `public/fonts/`, ikon di `public/icons/` (ADR 0004, ADR 0013) |
 | PHPUnit | 13.4 | Unit, feature, dan uji arsitektur |
 | Larastan / PHPStan | 3.14 / 2.3 (level 8) | Analisis statis |
 | Laravel Pint | 1.32 | Gaya kode |

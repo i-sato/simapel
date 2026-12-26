@@ -1,23 +1,26 @@
 @extends('layouts.app')
 
-@section('title', 'Keamanan Akun')
+@section('title', 'Keamanan akun')
 
 @section('content')
 <div class="page-head">
     <div>
-        <h1>Keamanan Akun</h1>
+        <h1>Keamanan akun</h1>
         <p>Ganti kata sandi secara berkala dan jangan membagikannya kepada siapa pun.</p>
     </div>
 </div>
 
 @if ($forced)
     <div class="notice warning" role="alert">
-        <strong>Ganti kata sandi awal</strong>
-        <p class="muted mb-0">Akun Anda dibuat dengan kata sandi awal dari administrator. Ganti sekarang untuk melanjutkan.</p>
+        <x-icon name="warning" />
+        <div>
+            <strong>Ganti kata sandi awal</strong>
+            <p>Akun Anda dibuat dengan kata sandi awal dari administrator. Ganti sekarang untuk melanjutkan.</p>
+        </div>
     </div>
 @endif
 
-<section class="card" aria-labelledby="password-heading">
+<section class="card card-narrow" aria-labelledby="password-heading">
     <h2 id="password-heading">Ganti kata sandi</h2>
     <form method="POST" action="{{ route('account.password.update') }}" class="form-grid">
         @csrf
@@ -35,7 +38,7 @@
             <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
         </div>
         <div class="field full">
-            <ul class="help policy-list" id="password-policy">
+            <ul class="help bullets" id="password-policy">
                 @foreach ($policy as $rule)
                     <li>{{ $rule }}</li>
                 @endforeach
@@ -44,7 +47,7 @@
         <div class="field full">
             <button type="submit" class="btn">Simpan kata sandi baru</button>
         </div>
+        <p class="field full help">Setelah kata sandi diganti, sesi SIMAPEL pada perangkat lain akan diakhiri.</p>
     </form>
-    <p class="footnote mt-12">Setelah kata sandi diganti, sesi SIMAPEL pada perangkat lain akan diakhiri.</p>
 </section>
 @endsection

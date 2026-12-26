@@ -9,7 +9,7 @@ SIMAPEL adalah sistem pendukung administrasi dan pemantauan pelatihan regional b
 | Laravel | 13.x | Rilis terbaru; perbaikan keamanan hingga 17 Maret 2028 |
 | PHP | 8.5 (minimal 8.4) | Dukungan keamanan hingga 31 Desember 2029 |
 | MySQL | 8.4 LTS | Teknologi sama dengan referensi; seri 8.0 sudah EOL |
-| Frontend | Blade + CSS/JS statis | Tema gelap referensi dipertahankan; tanpa langkah build |
+| Frontend | Blade + CSS/JS statis | Tema terang dengan font dan ikon lokal (ADR 0013); tanpa langkah build |
 | Uji UI | Playwright 1.65 di Docker | Lihat [docs/pengujian.md](docs/pengujian.md) |
 
 ## Mulai cepat (Docker)

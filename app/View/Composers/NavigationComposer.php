@@ -62,15 +62,12 @@ final readonly class NavigationComposer
     private function definition(): array
     {
         return [
-            'MENU UTAMA' => [
-                ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => '▦', 'pattern' => 'dashboard', 'roles' => null],
-                ['label' => 'Mitra', 'route' => 'partners.index', 'icon' => '◇', 'pattern' => 'partners.*', 'roles' => null],
+            'Kerja harian' => [
+                ['label' => 'Dasbor', 'route' => 'dashboard', 'icon' => 'dashboard', 'pattern' => 'dashboard', 'roles' => null],
             ],
-            'ADMINISTRASI' => [
-                ['label' => 'Pegawai', 'route' => 'employees.index', 'icon' => '♙', 'pattern' => 'employees.*', 'roles' => [Role::SuperAdmin]],
-            ],
-            'AKUN' => [
-                ['label' => 'Keamanan Akun', 'route' => 'account.password.edit', 'icon' => '◇', 'pattern' => 'account.*', 'roles' => null],
+            'Data' => [
+                ['label' => 'Mitra dan lokasi', 'route' => 'partners.index', 'icon' => 'location-city', 'pattern' => 'partners.*', 'roles' => null],
+                ['label' => 'Pegawai', 'route' => 'employees.index', 'icon' => 'badge', 'pattern' => 'employees.*', 'roles' => [Role::SuperAdmin]],
             ],
         ];
     }

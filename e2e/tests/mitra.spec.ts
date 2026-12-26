@@ -10,26 +10,29 @@ test.describe('Mitra dan wilayah kerja', { tag: '@mitra' }, () => {
             const partner = `E2E Mitra Bali ${suffix}`;
 
             await page.goto('/dashboard');
-            await expect(page.getByText('Wilayah kerja: DIY, Jawa Tengah, dan Bali')).toBeVisible();
-            await page.getByRole('link', { name: 'Mitra', exact: true }).click();
-            await page.getByLabel('Nama mitra').fill(partner);
-            await page.getByLabel('Wilayah kerja').selectOption('bali');
-            await page.getByRole('button', { name: 'Tambah mitra' }).click();
+            await page.getByRole('link', { name: 'Mitra dan lokasi' }).click();
+            await page.getByRole('link', { name: 'Tambah mitra' }).click();
+            const panel = page.getByRole('dialog');
+            await expect(panel.getByLabel('Nama mitra')).toBeFocused();
+            await panel.getByLabel('Nama mitra').fill(partner);
+            await panel.getByLabel('Wilayah').selectOption('bali');
+            await panel.getByRole('button', { name: 'Simpan mitra' }).click();
             await expect(page.getByRole('status').filter({ hasText: 'Mitra didaftarkan' })).toBeVisible();
 
             // Duplikat (beda huruf besar/kecil dan spasi) ditolak.
-            await page.getByLabel('Nama mitra').fill(partner.toUpperCase().replace(' ', '  '));
-            await page.getByLabel('Wilayah kerja').selectOption('diy');
-            await page.getByRole('button', { name: 'Tambah mitra' }).click();
-            await expect(page.getByText(/sudah terdaftar/).first()).toBeVisible();
+            await page.getByRole('link', { name: 'Tambah mitra' }).click();
+            await panel.getByLabel('Nama mitra').fill(partner.toUpperCase().replace(' ', '  '));
+            await panel.getByLabel('Wilayah').selectOption('diy');
+            await panel.getByRole('button', { name: 'Simpan mitra' }).click();
+            await expect(panel.getByRole('alert')).toContainText('sudah terdaftar');
+            await page.keyboard.press('Escape');
+            await expect(panel).toHaveCount(0);
 
-            await page.goto('/partners');
             await page.getByLabel('Cari mitra').fill(partner);
-            await page.getByRole('button', { name: 'Cari' }).click();
+            await page.getByRole('button', { name: 'Terapkan' }).click();
             await page.getByRole('link', { name: `Ubah ${partner}` }).click();
-            const row = page.getByRole('row').filter({ has: page.getByRole('button', { name: 'Simpan' }) });
-            await row.getByLabel('Wilayah kerja').selectOption('jawa_tengah');
-            await row.getByRole('button', { name: 'Simpan' }).click();
+            await panel.getByLabel('Wilayah').selectOption('jawa_tengah');
+            await panel.getByRole('button', { name: 'Simpan mitra' }).click();
             await expect(page.getByRole('status').filter({ hasText: 'Mitra diperbarui' })).toBeVisible();
             await expect(page.getByRole('row', { name: new RegExp(partner) })).toContainText('Jawa Tengah');
         });
@@ -37,9 +40,9 @@ test.describe('Mitra dan wilayah kerja', { tag: '@mitra' }, () => {
 
     test('pegawai biasa melihat daftar mitra tanpa formulir tambah', async ({ page }) => {
         await login(page, accounts.employee);
-        await page.getByRole('link', { name: 'Mitra' }).click();
+        await page.getByRole('link', { name: 'Mitra dan lokasi' }).click();
 
-        await expect(page.getByRole('heading', { name: 'Mitra', level: 1 })).toBeVisible();
-        await expect(page.getByRole('heading', { name: 'Tambah mitra' })).toHaveCount(0);
+        await expect(page.getByRole('heading', { name: 'Mitra dan lokasi', level: 1 })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Tambah mitra' })).toHaveCount(0);
     });
 });

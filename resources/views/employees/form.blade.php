@@ -2,18 +2,18 @@
 
 @php($editing = $employee->exists)
 
-@section('title', $editing ? 'Ubah Pegawai' : 'Tambah Pegawai')
+@section('title', $editing ? 'Ubah pegawai' : 'Tambah pegawai')
 
 @section('content')
+<a class="back-link" href="{{ route('employees.index') }}"><x-icon name="arrow-back" />Kembali ke Pegawai</a>
 <div class="page-head">
     <div>
-        <h1>{{ $editing ? 'Ubah Pegawai' : 'Tambah Pegawai' }}</h1>
+        <h1>{{ $editing ? 'Ubah pegawai' : 'Tambah pegawai' }}</h1>
         <p>Kolom mengikuti template daftar pegawai: Nama, NIP, Pangkat/Gol. Ruang, Jabatan, dan email.</p>
     </div>
-    <a class="btn btn-outline" href="{{ route('employees.index') }}">← Kembali</a>
 </div>
 
-<div class="grid align-start">
+<div class="grid">
     <section class="card" aria-labelledby="data-heading">
         <h2 id="data-heading">Data pegawai</h2>
         <form method="POST" action="{{ $editing ? route('employees.update', $employee) : route('employees.store') }}" class="form-grid">
@@ -42,7 +42,7 @@
                 <input id="jabatan" name="jabatan" value="{{ old('jabatan', $employee->jabatan) }}" maxlength="150">
             </div>
             <div class="field">
-                <label for="role">Peran global</label>
+                <label for="role">Peran</label>
                 <select id="role" name="role" required>
                     @foreach ($roles as $value => $label)
                         <option value="{{ $value }}" @selected(old('role', $employee->role?->value ?? 'pegawai') === $value)>{{ $label }}</option>
@@ -59,7 +59,7 @@
                     <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
                 </div>
                 <div class="field full">
-                    <ul class="help policy-list" id="password-policy">
+                    <ul class="help bullets" id="password-policy">
                         @foreach ($policy as $rule)
                             <li>{{ $rule }}</li>
                         @endforeach
@@ -77,28 +77,30 @@
         <div>
             <section class="card" aria-labelledby="status-heading">
                 <h2 id="status-heading">Status akun</h2>
-                <p>
-                    <span @class(['badge', 'success' => $employee->is_active, 'danger' => ! $employee->is_active])>{{ $employee->is_active ? 'Aktif' : 'Nonaktif' }}</span>
-                    @if ($employee->password_change_required)
-                        <span class="badge warning">Wajib ganti sandi</span>
+                <div class="stack">
+                    <p>
+                        <span @class(['badge', 'success' => $employee->is_active])>{{ $employee->is_active ? 'Aktif' : 'Tidak aktif' }}</span>
+                        @if ($employee->password_change_required)
+                            <span class="badge warning">Wajib ganti sandi</span>
+                        @endif
+                    </p>
+                    @if ($employee->is_active)
+                        <form method="POST" action="{{ route('employees.deactivate', $employee) }}">
+                            @csrf
+                            <button type="submit" class="btn btn-danger" data-confirm="Nonaktifkan akun ini? Semua sesinya akan langsung diakhiri.">Nonaktifkan akun</button>
+                        </form>
+                    @else
+                        <form method="POST" action="{{ route('employees.activate', $employee) }}">
+                            @csrf
+                            <button type="submit" class="btn">Aktifkan akun</button>
+                        </form>
                     @endif
-                </p>
-                @if ($employee->is_active)
-                    <form method="POST" action="{{ route('employees.deactivate', $employee) }}">
-                        @csrf
-                        <button type="submit" class="btn btn-danger" data-confirm="Nonaktifkan akun ini? Semua sesinya akan langsung diakhiri.">Nonaktifkan akun</button>
-                    </form>
-                @else
-                    <form method="POST" action="{{ route('employees.activate', $employee) }}">
-                        @csrf
-                        <button type="submit" class="btn">Aktifkan akun</button>
-                    </form>
-                @endif
+                </div>
             </section>
 
             <section class="card" aria-labelledby="reset-heading">
                 <h2 id="reset-heading">Reset kata sandi</h2>
-                <p class="muted">Tetapkan kata sandi sementara dan sampaikan secara langsung kepada pegawai. Pegawai wajib menggantinya saat login, dan sesi lamanya diakhiri.</p>
+                <p>Tetapkan kata sandi sementara dan sampaikan secara langsung kepada pegawai. Pegawai wajib menggantinya saat login, dan sesi lamanya diakhiri.</p>
                 <form method="POST" action="{{ route('employees.password', $employee) }}" class="stack">
                     @csrf
                     <div class="field">
@@ -109,7 +111,7 @@
                         <label for="reset_password_confirmation">Ulangi kata sandi sementara</label>
                         <input id="reset_password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
                     </div>
-                    <div><button type="submit" class="btn btn-warning">Tetapkan kata sandi sementara</button></div>
+                    <div><button type="submit" class="btn btn-outline">Tetapkan kata sandi sementara</button></div>
                 </form>
             </section>
         </div>

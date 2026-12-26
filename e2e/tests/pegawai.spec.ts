@@ -9,7 +9,7 @@ test.describe('Pegawai (Super Admin)', { tag: '@pegawai' }, () => {
             await page.goto('/employees');
 
             await expect(page.getByRole('heading', { name: 'Pegawai', level: 1 })).toBeVisible();
-            await page.getByLabel('Cari nama, jabatan, email, atau NIP lengkap').fill('Pengguna E2E');
+            await page.getByLabel('Cari pegawai').fill('Pengguna E2E');
             await page.getByRole('button', { name: 'Terapkan' }).click();
 
             await expect(page.getByRole('cell', { name: maskNip(accounts.admin) })).toBeVisible();
@@ -32,7 +32,7 @@ test.describe('Pegawai (Super Admin)', { tag: '@pegawai' }, () => {
             await expect(page).toHaveURL(/\/employees$/);
             await expect(page.getByRole('status')).toContainText('Pegawai ditambahkan');
 
-            await page.getByLabel('Cari nama, jabatan, email, atau NIP lengkap').fill(name);
+            await page.getByLabel('Cari pegawai').fill(name);
             await page.getByRole('button', { name: 'Terapkan' }).click();
             const row = page.getByRole('row', { name: new RegExp(name) });
             await expect(row.getByText('Wajib ganti sandi')).toBeVisible();
@@ -75,6 +75,6 @@ test.describe('Pegawai (Super Admin)', { tag: '@pegawai' }, () => {
 
         const response = await page.goto('/employees');
         expect(response?.status()).toBe(403);
-        await expect(page.getByRole('heading', { name: 'Akses ditolak' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Anda tidak memiliki akses ke halaman ini.' })).toBeVisible();
     });
 });
