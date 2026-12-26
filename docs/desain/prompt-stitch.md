@@ -223,7 +223,7 @@ Keterangan di bawah nama baris: Onboarding "Menyelesaikan minimal 90% modul"; Lu
 Sediakan kotak centang "Rincian L dan P tidak tersedia, isi total saja". Bagian sertifikasi hanya tampil bila pelatihan memiliki sertifikasi; pada contoh ini tertulis "Pelatihan ini tanpa sertifikasi".
 
 Buat empat varian lain:
-- Dengan sertifikasi, memakai angka uji: isian Peserta sertifikasi 40 dan Kompeten 36. Dihitung otomatis: Belum kompeten 4, Persentase sertifikasi 80% (40 dari 50 lulus), dan Persentase kompeten 90% (36 dari 40 peserta sertifikasi).
+- Dengan sertifikasi, memakai angka uji: isian Sertifikasi 40 dan Kompeten 36. Dihitung otomatis: Belum kompeten 4, % Sertifikasi 80% (40 dari 50 lulus), dan % Kompeten 90% (36 dari 40 peserta sertifikasi).
 - Galat: lulus melebihi onboarding (L 41, P 11, total 52), dengan pesan "Jumlah lulus tidak boleh melebihi onboarding (50)." tepat di bawah baris Lulus. Persentase tidak ditampilkan; tulis "Persentase muncul setelah jumlah diperbaiki". Jangan menampilkan 104%.
 - Total saja: kotak centang aktif, kolom L dan P hilang, kolom Total dapat diisi.
 - Belum diisi: semua isian kosong, bukan 0, dan persentase bertuliskan "Belum dapat dihitung".
@@ -426,8 +426,8 @@ Buat satu varian layar Isi hasil peserta untuk pelatihan yang memiliki sertifika
 
 - Isian Pendaftar, Diterima, Onboarding, dan Lulus sama seperti layar asli: 51, 50, 50, 50.
 - Ganti teks "Pelatihan ini tanpa sertifikasi" dengan bagian "Sertifikasi", keterangan "SKKNI".
-- Isian "Peserta sertifikasi": 40. Isian "Kompeten": 36. Keduanya hanya jumlah total, tanpa L dan P.
-- Dihitung otomatis dan tidak dapat diubah: "Belum kompeten" 4; "Persentase sertifikasi" 80%, dengan rumus "40 peserta sertifikasi dari 50 lulus"; "Persentase kompeten" 90%, dengan rumus "36 kompeten dari 40 peserta sertifikasi".
+- Isian "Sertifikasi": 40, dengan keterangan "Jumlah peserta yang mengikuti sertifikasi". Isian "Kompeten": 36. Keduanya hanya jumlah total, tanpa L dan P.
+- Dihitung otomatis dan tidak dapat diubah: "Belum kompeten" 4; "% Sertifikasi" 80%, dengan rumus "40 peserta sertifikasi dari 50 lulus"; "% Kompeten" 90%, dengan rumus "36 kompeten dari 40 peserta sertifikasi".
 
 Layar Isi hasil peserta yang lain tidak berubah.
 ```

@@ -377,7 +377,7 @@ Target diisi manual per tahun anggaran (B10). Satu tahun dapat memiliki beberapa
 | Persentase sertifikasi | Peserta sertifikasi ÷ lulus × 100% |
 | Persentase kompeten | Kompeten ÷ peserta sertifikasi × 100% |
 
-Rumus persentase sertifikasi mengikuti berkas TA 2024. Untuk persentase kompeten, enam baris berkas itu memakai pembagi jumlah lulus, sedangkan 25 baris lain memakai peserta sertifikasi. SIMAPEL memakai cara kedua secara seragam (Usulan).
+Label di layar mengikuti judul kolom berkas jadwal: Sertifikasi, % Sertifikasi, Kompeten, % Kompeten, dan Belum kompeten. Rumus persentase sertifikasi mengikuti berkas TA 2024. Untuk persentase kompeten, enam baris berkas itu memakai pembagi jumlah lulus, sedangkan 25 baris lain memakai peserta sertifikasi. SIMAPEL memakai cara kedua secara seragam (Usulan).
 
 Jumlah lulus dari hasil peserta ditampilkan sebagai pembanding di layar pengisian, tetapi tidak mengubah realisasi PK.
 
