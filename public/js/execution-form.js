@@ -113,35 +113,40 @@
         }
     }
 
-    // --- Batch: melanjutkan nomor tema yang sama pada tahun anggaran yang sama ---
+    // --- Batch: melanjutkan nomor tema dan level yang sama pada tahun anggaran yang sama ---
 
     var batchYear = currentYear();
 
-    function sameTheme(row, theme) {
+    function hasSeries(row, theme, level) {
+        return row.querySelector('[data-theme]').value === theme && row.querySelector('[data-level]').value === level;
+    }
+
+    function sameSeries(row, theme, level) {
         return Array.from(trainings.querySelectorAll('[data-training]')).filter(function (other) {
-            return other !== row && other.querySelector('[data-theme]').value === theme;
+            return other !== row && hasSeries(other, theme, level);
         });
     }
 
     function fillBatch(row) {
         var theme = row.querySelector('[data-theme]').value;
+        var level = row.querySelector('[data-level]').value;
         var batch = row.querySelector('[data-batch]');
         var year = currentYear();
         batch.value = '';
 
-        if (theme === '') {
+        if (theme === '' || level === '') {
             return Promise.resolve();
         }
-        return fetch(form.dataset.batchUrl + '?' + new URLSearchParams({ tema: theme, tahun: year, kecuali: row.querySelector('[name$="[id]"]').value }), { headers: { Accept: 'application/json' } })
+        return fetch(form.dataset.batchUrl + '?' + new URLSearchParams({ tema: theme, level: level, tahun: year, kecuali: row.querySelector('[name$="[id]"]').value }), { headers: { Accept: 'application/json' } })
             .then(function (response) {
                 return response.ok ? response.json() : null;
             })
             .then(function (result) {
-                // Tema, tahun, atau batch dapat berubah selagi jawaban ditunggu.
-                if (!result || batch.value !== '' || year !== currentYear() || row.querySelector('[data-theme]').value !== theme) {
+                // Tema, level, tahun, atau batch dapat berubah selagi jawaban ditunggu.
+                if (!result || batch.value !== '' || year !== currentYear() || !hasSeries(row, theme, level)) {
                     return;
                 }
-                batch.value = Math.max.apply(null, [result.batch].concat(sameTheme(row, theme).map(function (other) {
+                batch.value = Math.max.apply(null, [result.batch].concat(sameSeries(row, theme, level).map(function (other) {
                     return Number(other.querySelector('[data-batch]').value) + 1;
                 })));
                 row.dataset.autoBatch = batch.value;
@@ -466,7 +471,7 @@
     trainings.addEventListener('input', updateTrainings);
     trainings.addEventListener('change', function (event) {
         updateTrainings();
-        if (event.target.matches('[data-theme]')) {
+        if (event.target.matches('[data-theme], [data-level]')) {
             fillBatch(event.target.closest('[data-training]'));
         }
     });

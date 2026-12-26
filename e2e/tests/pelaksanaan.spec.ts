@@ -187,7 +187,7 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await expect(theme).toHaveValue('AICC');
         });
 
-        test('batch melanjutkan tema yang sama dan dihitung ulang saat tema berganti', async ({ page, context }) => {
+        test('batch melanjutkan tema dan level yang sama, lalu dihitung ulang saat salah satunya berganti', async ({ page, context }) => {
             const theme = `Batch ${uniqueSuffix()}`;
             await fillPlace(page, `Kab. ${theme}`);
 
@@ -213,6 +213,13 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await fillPlace(page, `Kab. Lanjutan ${theme}`);
             const training = page.locator('[data-training]').first();
             await pick(training, 'Tema', theme);
+            await expect(batch).toHaveValue('');
+            await training.getByLabel('Level').selectOption('dasar');
+            await expect(batch).toHaveValue('8');
+            await training.getByLabel('Level').selectOption('menengah');
+            await expect(batch).toHaveValue('1');
+            await batch.fill('5');
+            await training.getByLabel('Level').selectOption('dasar');
             await expect(batch).toHaveValue('8');
             await batch.fill('3');
             await page.getByLabel('Tanggal selesai periode').fill(`${year}-05-09`);
