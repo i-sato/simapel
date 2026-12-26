@@ -3,24 +3,29 @@
 namespace App\View\Composers;
 
 use App\Domain\Identity\Role;
+use App\Http\Support\SelectedFiscalYear;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Menu sidebar. Item hanya tampil untuk peran yang diizinkan; otorisasi
+ * Menu sidebar dan pemilih tahun anggaran. Item hanya tampil untuk peran yang diizinkan; otorisasi
  * sesungguhnya tetap ditegakkan di route/policy, bukan oleh menu.
  */
 final readonly class NavigationComposer
 {
-    public function __construct(private Request $request) {}
+    public function __construct(private Request $request, private SelectedFiscalYear $selected) {}
 
     public function compose(View $view): void
     {
         $user = $this->request->user();
         $role = $user instanceof User ? $user->role : null;
 
-        $view->with('navigation', $this->sectionsFor($role));
+        $view->with([
+            'navigation' => $this->sectionsFor($role),
+            'fiscalYears' => $this->selected->all(),
+            'selectedFiscalYear' => $this->selected->current(),
+        ]);
     }
 
     /**
@@ -64,6 +69,7 @@ final readonly class NavigationComposer
         return [
             'Kerja harian' => [
                 ['label' => 'Dasbor', 'route' => 'dashboard', 'icon' => 'dashboard', 'pattern' => 'dashboard', 'roles' => null],
+                ['label' => 'Pelatihan', 'route' => 'trainings.index', 'icon' => 'school', 'pattern' => ['trainings.*', 'executions.*'], 'roles' => null],
             ],
             'Data' => [
                 ['label' => 'Mitra dan lokasi', 'route' => 'partners.index', 'icon' => 'location-city', 'pattern' => 'partners.*', 'roles' => null],

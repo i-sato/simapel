@@ -5,3 +5,4 @@
 <link rel="icon" href="{{ asset('favicon.ico') }}">
 <link rel="stylesheet" href="{{ \App\View\Asset::url('css/simapel.css') }}">
 <script src="{{ \App\View\Asset::url('js/simapel.js') }}" defer></script>
+@stack('scripts')

@@ -14,13 +14,12 @@ test.describe('Dasbor', { tag: '@dashboard' }, () => {
             expect(await page.content()).not.toContain(accounts.admin);
         });
 
-        test('langkah persiapan membuka halaman mitra', async ({ page }) => {
+        // Langkah persiapan hilang setelah semuanya terisi, jadi isinya diuji di DashboardTest (PHPUnit).
+        test('menu membuka daftar pelatihan tahun anggaran terpilih', async ({ page }) => {
             await page.goto('/dashboard');
 
-            const steps = page.getByRole('region', { name: 'Siapkan data dasar' });
-            await expect(steps.getByRole('link', { name: 'Tambah pegawai' })).toBeVisible();
-            await steps.getByRole('link', { name: 'Tambah mitra' }).click();
-            await expect(page.getByRole('heading', { name: 'Mitra dan lokasi', level: 1 })).toBeVisible();
+            await page.getByRole('navigation', { name: 'Kerja harian' }).getByRole('link', { name: 'Pelatihan' }).click();
+            await expect(page.getByRole('heading', { name: 'Pelatihan', level: 1 })).toBeVisible();
         });
     });
 
@@ -29,6 +28,6 @@ test.describe('Dasbor', { tag: '@dashboard' }, () => {
         await expect(page).toHaveURL(/\/dashboard$/);
 
         await expect(page.getByRole('heading', { name: 'Akun Anda' })).toBeVisible();
-        await expect(page.getByRole('heading', { name: 'Siapkan data dasar' })).toHaveCount(0);
+        await expect(page.getByRole('heading', { name: 'Mulai dari pelaksanaan pertama' })).toHaveCount(0);
     });
 });

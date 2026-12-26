@@ -2,8 +2,13 @@
 
 namespace Tests\Feature\Http;
 
+use App\Domain\Execution\DeliveryMode;
+use App\Domain\Execution\PlanStatus;
+use App\Domain\FiscalYear\FiscalYearStatus;
 use App\Domain\Identity\Role;
 use App\Domain\Shared\WorkRegion;
+use App\Models\ExecutionRecord;
+use App\Models\FiscalYearRecord;
 use App\Models\PartnerRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,11 +41,28 @@ final class DashboardTest extends TestCase
         User::factory()->create();
 
         $this->assertSame(2, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
+
+        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Active]);
+        $year->academies()->create(['code' => 'GTA']);
+        $this->assertSame(3, substr_count((string) $this->get('/dashboard')->getContent(), '>Selesai<'));
+
+        ExecutionRecord::query()->create(['fiscal_year_id' => $year->id, 'location' => 'Kab. Uji', 'delivery_mode' => DeliveryMode::Onsite, 'plan_status' => PlanStatus::Draft]);
+        $this->get('/dashboard')->assertDontSee('Mulai dari pelaksanaan pertama');
+    }
+
+    public function test_inactive_current_year_is_flagged_until_activated(): void
+    {
+        $this->actingAs(User::factory()->superAdmin()->create());
+        $year = FiscalYearRecord::query()->create(['year' => now()->year, 'onboarding_threshold' => 90, 'status' => FiscalYearStatus::Preparation]);
+
+        $this->get('/dashboard')->assertSee($year->label().' belum aktif.');
+        $year->update(['status' => FiscalYearStatus::Active]);
+        $this->get('/dashboard')->assertDontSee('belum aktif.');
     }
 
     public function test_employee_does_not_see_setup_steps(): void
     {
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk()->assertDontSee('Siapkan data dasar');
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk()->assertDontSee('Mulai dari pelaksanaan pertama');
     }
 
     public function test_layout_renders_navigation_with_active_item(): void

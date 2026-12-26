@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -27,14 +26,6 @@ class AcademyRecord extends Model
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];
-    }
-
-    /**
-     * @return BelongsTo<FiscalYearRecord, $this>
-     */
-    public function fiscalYear(): BelongsTo
-    {
-        return $this->belongsTo(FiscalYearRecord::class, 'fiscal_year_id');
     }
 
     /**

@@ -13,6 +13,8 @@ use App\Domain\Execution\TrainingZoning;
 use App\Domain\Shared\DateRange;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -87,6 +89,25 @@ class TrainingRecord extends Model
     public function academy(): BelongsTo
     {
         return $this->belongsTo(AcademyRecord::class, 'academy_id');
+    }
+
+    /**
+     * Padanan SQL untuk Training::statusOn.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function havingStatus(Builder $query, TrainingStatus $status, CarbonImmutable $today): void
+    {
+        $day = $today->format('Y-m-d');
+
+        match ($status) {
+            TrainingStatus::Cancelled => $query->whereNotNull('cancelled_at'),
+            TrainingStatus::Upcoming => $query->whereNull('cancelled_at')
+                ->where(fn (Builder $dates) => $dates->whereNull('starts_on')->orWhere('starts_on', '>', $day)),
+            TrainingStatus::Ongoing => $query->whereNull('cancelled_at')->where('starts_on', '<=', $day)->where('ends_on', '>=', $day),
+            TrainingStatus::Finished => $query->whereNull('cancelled_at')->where('ends_on', '<', $day),
+        };
     }
 
     public function dates(): ?DateRange

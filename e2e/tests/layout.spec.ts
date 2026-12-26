@@ -65,7 +65,7 @@ test.describe('Tata letak', { tag: '@layout' }, () => {
     });
 
     for (const width of [1280, 390]) {
-        for (const path of ['/dashboard', '/partners', '/partners?tambah=1', '/employees', '/employees/create', '/employees/import', '/account/password']) {
+        for (const path of ['/dashboard', '/partners', '/partners?tambah=1', '/employees', '/employees/create', '/employees/import', '/account/password', '/trainings', '/executions/create', '/fiscal-years', '/fiscal-years?tambah=1', '/fiscal-years?tambah-akademi=1', '/audit-logs']) {
             test(`aksesibilitas dasar ${path} pada lebar ${width}px`, async ({ page }) => {
                 await page.setViewportSize({ width, height: 900 });
                 await page.goto(path);

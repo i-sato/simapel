@@ -221,7 +221,10 @@
                 "@account",
                 "@auth",
                 "@pegawai",
-                "@mitra"
+                "@mitra",
+                "@pelaksanaan",
+                "@tahun-anggaran",
+                "@audit"
             ]
         },
         {
@@ -231,7 +234,10 @@
                 "@auth",
                 "@pegawai",
                 "@dashboard",
-                "@mitra"
+                "@mitra",
+                "@pelaksanaan",
+                "@tahun-anggaran",
+                "@audit"
             ]
         },
         {
@@ -241,14 +247,16 @@
                 "@auth",
                 "@dashboard",
                 "@pegawai",
-                "@mitra"
+                "@mitra",
+                "@audit"
             ]
         },
         {
             "pattern": "app/Models/AuditLog.php",
             "tags": [
                 "@auth",
-                "@account"
+                "@account",
+                "@audit"
             ]
         },
         {
@@ -324,6 +332,145 @@
         {
             "pattern": "database/factories/**",
             "tags": []
+        },
+        {
+            "pattern": "app/Domain/FiscalYear/**",
+            "tags": [
+                "@tahun-anggaran",
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Application/FiscalYear/**",
+            "tags": [
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "app/Models/FiscalYearRecord.php",
+            "tags": [
+                "*"
+            ]
+        },
+        {
+            "pattern": "app/Models/AcademyRecord.php",
+            "tags": [
+                "@tahun-anggaran",
+                "@pelaksanaan",
+                "@dashboard"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Admin/FiscalYearController.php",
+            "tags": [
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Admin/AcademyController.php",
+            "tags": [
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/SelectedFiscalYearController.php",
+            "tags": [
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "resources/views/fiscal-years/**",
+            "tags": [
+                "@tahun-anggaran"
+            ]
+        },
+        {
+            "pattern": "app/Domain/Execution/**",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Application/Execution/**",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Application/Shared/**",
+            "tags": [
+                "@pelaksanaan",
+                "@tahun-anggaran",
+                "@mitra",
+                "@pegawai"
+            ]
+        },
+        {
+            "pattern": "app/Models/ExecutionRecord.php",
+            "tags": [
+                "@pelaksanaan",
+                "@dashboard"
+            ]
+        },
+        {
+            "pattern": "app/Models/TrainingRecord.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Execution*",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/TrainingController.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Requests/ExecutionRequest.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/OverlappingExecutions.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/SelectedFiscalYear.php",
+            "tags": [
+                "*"
+            ]
+        },
+        {
+            "pattern": "resources/views/executions/**",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "resources/views/trainings/**",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/Admin/AuditLogController.php",
+            "tags": [
+                "@audit"
+            ]
+        },
+        {
+            "pattern": "resources/views/audit-logs/**",
+            "tags": [
+                "@audit"
+            ]
         }
     ],
     "fallbackAllPatterns": [
