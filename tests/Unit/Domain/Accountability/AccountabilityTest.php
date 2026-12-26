@@ -60,6 +60,8 @@ final class AccountabilityTest extends TestCase
         $this->assertTrue(Completeness::of([], self::LINK, [], false)->isComplete());
         $this->assertSame(['SPF'], Completeness::of(['Mitra A' => LetterStatus::Completed], self::LINK, [], false)->missing);
         $this->assertSame(['SPF Mitra B'], Completeness::of(['Mitra A' => LetterStatus::Sent, 'Mitra B' => LetterStatus::Draft], self::LINK, [], false)->missing);
+        $this->assertSame('1 dari 1 lengkap', Completeness::of(['Mitra A' => LetterStatus::NotRequired], self::LINK, [], false)->label());
+        $this->assertSame('2 dari 2 lengkap', Completeness::of(['Mitra A' => LetterStatus::NotRequired, 'Mitra B' => LetterStatus::Sent], self::LINK, [], false)->label());
     }
 
     public function test_waived_and_optional_evidence_is_not_counted(): void

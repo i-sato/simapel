@@ -135,7 +135,7 @@ final class ExecutionRequest extends FormRequest
             'trainings.*.ends_on' => 'tanggal selesai', 'trainings.*.target_participants' => 'target peserta',
             'trainings.*.training_hours' => 'JP', 'trainings.*.syllabus_url' => 'silabus',
             'trainings.*.certification_body' => 'LSP',
-            'partner_ids' => 'mitra penerima SPF', 'committee_ids' => 'panitia balai', 'training_venue' => 'tempat pelatihan',
+            'partner_ids' => 'mitra', 'committee_ids' => 'panitia balai', 'training_venue' => 'tempat pelatihan',
             'opening_venue' => 'tempat pembukaan', 'local_committee_count' => 'jumlah panitia daerah',
             'catering_provider' => 'penyedia katering', 'lodging_provider' => 'penyedia penginapan',
             'trainings.*.registration_quota' => 'kuota pendaftar', 'trainings.*.participant_list_url' => 'tautan daftar peserta',

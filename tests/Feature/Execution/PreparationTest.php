@@ -136,10 +136,14 @@ final class PreparationTest extends TestCase
         $letter = $execution->letters->sole();
         $url = "/executions/{$execution->id}/letters/{$letter->id}";
 
-        $this->get("/executions/{$execution->id}?spf={$letter->id}")->assertOk()->assertSee('Simpan SPF');
+        $this->get("/executions/{$execution->id}?spf={$letter->id}")->assertOk()->assertSee('Simpan SPF')->assertSeeText('Tidak diperlukan');
+        $page = "/executions/{$execution->id}";
+        $total = $execution->trainings->sole()->completeness()->total;
+        $this->put($url, ['letter_status' => 'tidak_diperlukan'])->assertSessionHasNoErrors();
+        $this->get($page)->assertSeeText('Tidak diperlukan')->assertSeeText(sprintf('dari %d lengkap', $total - 1));
         $this->put($url, ['letter_status' => 'terkirim', 'creator_id' => $this->employee->id, 'letter_url' => 'https://contoh.test/spf'])->assertSessionHasNoErrors();
         $this->assertSame(LetterStatus::Sent, $letter->refresh()->status);
-        $this->assertSame(1, AuditLog::query()->where('event_type', AuditEventType::FacilitationLetterUpdated->value)->count());
+        $this->assertSame(2, AuditLog::query()->where('event_type', AuditEventType::FacilitationLetterUpdated->value)->count());
 
         $this->put($url, ['letter_status' => 'hilang'])->assertSessionHasErrors('letter_status');
         $this->put($url, ['letter_status' => 'draft', 'letter_url' => 'http://contoh.test'])->assertSessionHasErrors('letter_url');

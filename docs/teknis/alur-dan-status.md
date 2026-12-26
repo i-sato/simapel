@@ -82,9 +82,10 @@ stateDiagram-v2
     BelumDibuat --> Draft
     Draft --> Selesai
     Selesai --> Terkirim
+    BelumDibuat --> TidakDiperlukan
 ```
 
-Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. SPF tidak wajib; tanpa mitra penerima, tidak ada SPF yang dihitung (B50). Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (B44).
+Setiap mitra memiliki satu SPF. Diagram menunjukkan urutan umum; statusnya dipilih pengguna dan dapat dikoreksi ke status mana pun. SPF tidak wajib; tanpa mitra penerima, tidak ada SPF yang dihitung (B50). SPF berstatus Tidak diperlukan juga tidak dihitung dan tidak menjadi tindakan (B82). Mitra yang SPF-nya sudah dikerjakan tidak dapat dilepas (B44).
 
 ## 7. Tahun anggaran
 
@@ -111,7 +112,7 @@ stateDiagram-v2
 
 Status bukti dihitung dari tautan dan alasannya, tidak disimpan. Kelengkapan satu pelatihan menghitung:
 
-- SPF setiap mitra penerima, lengkap bila berstatus Terkirim;
+- SPF setiap mitra penerima, kecuali yang tidak diperlukan, lengkap bila berstatus Terkirim;
 - silabus;
 - bukti wajib tingkat pelaksanaan dan bukti wajib pelatihan itu; dan
 - bukti "wajib setelah selesai", mulai sehari setelah tanggal selesai.

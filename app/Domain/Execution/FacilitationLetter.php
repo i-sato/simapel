@@ -30,6 +30,6 @@ final readonly class FacilitationLetter
      */
     public function isStarted(): bool
     {
-        return $this->status !== LetterStatus::NotCreated || $this->url !== null;
+        return ! in_array($this->status, [LetterStatus::NotCreated, LetterStatus::NotRequired], true) || $this->url !== null;
     }
 }

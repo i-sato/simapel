@@ -5,6 +5,7 @@
     $own = $selected->evidences->map(fn ($evidence) => $evidence->toDomain())->all();
     $steps = array_map(fn ($evidence) => $evidence->id, ParticipantLetters::steps($own));
     $sequenceNotice = ParticipantLetters::notice($own);
+    $isShared = $execution->trainings->count() > 1;
 @endphp
 <section class="card" aria-labelledby="bukti-heading">
     <div class="section-head"><h2 id="bukti-heading">Pertanggungjawaban</h2><span class="badge primary">{{ $selected->title() }}</span></div>
@@ -15,7 +16,12 @@
         <progress class="progress" value="{{ $completeness->done() }}" max="{{ $completeness->total }}" aria-label="Kelengkapan bukti">{{ $completeness->label() }}</progress>
     @endif
 
-    <h3>Berlaku untuk seluruh pelaksanaan</h3>
+    {{-- Pembagian menurut cakupan hanya berarti bila pelatihannya lebih dari satu (B83). --}}
+    @if ($isShared)
+        <h3>Berlaku untuk semua pelatihan di pelaksanaan ini</h3>
+    @elseif ($sequenceNotice)
+        <div class="notice info"><x-icon name="info" />{{ $sequenceNotice }}</div>
+    @endif
     <ul class="evidence-list">
         @forelse ($execution->letters as $letter)
             <li>
@@ -27,14 +33,15 @@
                 </div>
             </li>
         @empty
-            <li><div class="evidence-name"><span>SPF <span class="muted">Tidak dihitung karena tidak ada mitra penerima. Pilih mitranya di formulir bila surat diperlukan.</span></span></div></li>
+            <li><div class="evidence-name"><span>SPF <span class="muted">Tidak dihitung karena mitra belum dipilih. Pilih mitranya di formulir bila surat diperlukan.</span></span></div></li>
         @endforelse
         @each('executions.partials.evidence-row', $execution->evidences->map(fn ($evidence) => ['evidence' => $evidence, 'step' => null, 'canManage' => $canManage, 'canOpen' => $canOpenDocuments, 'detailUrl' => $detailUrl, 'trainingId' => $selected->id]), 'row')
-    </ul>
-
-    <h3>Khusus pelatihan ini</h3>
-    @if ($sequenceNotice)<div class="notice info"><x-icon name="info" />{{ $sequenceNotice }}</div>@endif
-    <ul class="evidence-list">
+    @if ($isShared)
+        </ul>
+        <h3>Khusus pelatihan ini</h3>
+        @if ($sequenceNotice)<div class="notice info"><x-icon name="info" />{{ $sequenceNotice }}</div>@endif
+        <ul class="evidence-list">
+    @endif
         <li>
             <div class="evidence-name">Silabus</div>
             <span @class(['badge', 'success' => $selected->syllabus_url, 'warning' => ! $selected->syllabus_url])>{{ $selected->syllabus_url ? 'Ada' : 'Belum ada' }}</span>

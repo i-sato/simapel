@@ -59,7 +59,7 @@
             </div>
             <p class="help">Tahun anggaran: <span id="fiscal-year-text">mengikuti tanggal mulai periode</span></p>
             <div class="calendar" id="period-calendar" hidden></div>
-            <x-check-list name="partner_ids" label="Mitra penerima SPF" help="Dapat memilih lebih dari satu mitra penerima SPF." search="Cari mitra" empty="Belum ada mitra terdaftar." :options="$partners" :selected="$partnerIds" />
+            <x-check-list name="partner_ids" label="Mitra" help="Dapat memilih lebih dari satu. Bila SPF untuk suatu mitra tidak diperlukan, tandai di detail pelaksanaan." search="Cari mitra" empty="Belum ada mitra terdaftar." :options="$partners" :selected="$partnerIds" />
         </fieldset>
         <div class="notice info" id="preparation-notice" role="status" hidden><x-icon name="info" /><span></span></div>
         <div class="notice info" id="closing-notice" role="status" hidden><x-icon name="info" /><span></span></div>
