@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { accounts, adminStorageState, e2ePassword, login } from '../support/accounts';
+import { accounts, adminStorageState, e2ePassword, login, maskNip } from '../support/accounts';
 
 test.describe('Keamanan akun', { tag: '@account' }, () => {
     test('kata sandi awal wajib diganti sebelum memakai aplikasi', async ({ page }) => {
@@ -23,6 +23,14 @@ test.describe('Keamanan akun', { tag: '@account' }, () => {
 
     test.describe('dengan sesi admin', () => {
         test.use({ storageState: adminStorageState });
+
+        test('NIP pada akun sendiri tampil tersamar', async ({ page }) => {
+            await page.goto('/account/password');
+
+            await expect(page.getByRole('heading', { name: 'Akun Anda' })).toBeVisible();
+            await expect(page.getByText(maskNip(accounts.admin))).toBeVisible();
+            expect(await page.content()).not.toContain(accounts.admin);
+        });
 
         test('kata sandi lemah ditolak dengan pesan berbahasa Indonesia', async ({ page }) => {
             await page.goto('/account/password');
