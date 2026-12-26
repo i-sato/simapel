@@ -8,6 +8,11 @@
     $todaySpan = $window->spanOf(new DateRange($today, $today));
     $isWeek = $window->scale === TimelineScale::Week;
 @endphp
+<ul class="legend legend-inline timeline-legend">
+    <li><span class="key-registration"></span>Pendaftaran</li>
+    <li><span class="key-training"></span>Pelatihan</li>
+    <li><span class="key-today"></span>Hari ini, {{ $today->translatedFormat('j F Y') }}</li>
+</ul>
 <div @class(['timeline', 'timeline-'.$window->scale->value])>
     <div class="timeline-head" aria-hidden="true">
         <div>Lokasi dan periode</div>
@@ -50,7 +55,7 @@
                             </li>
                         @endforeach
                     </ul>
-                    @if ($row->bars === [])<p class="muted">Tanggal pelatihan di luar rentang ini atau belum diisi.</p>@endif
+                    @if ($row->bars === [])<p class="muted">Tidak ada pendaftaran atau pelatihan pada rentang ini.</p>@endif
                 </div>
             </section>
         @endforeach

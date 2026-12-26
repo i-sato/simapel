@@ -3,7 +3,6 @@
 @section('title', 'Kalender pelaksanaan')
 
 @use(App\View\PeriodText)
-@use(Carbon\CarbonImmutable)
 
 @push('scripts')
 <script src="{{ \App\View\Asset::url('js/day-calendar.js') }}" defer></script>
@@ -58,11 +57,6 @@
         @if ($view === 'daftar')
             @include('partials.schedule-list', ['mobileOnly' => false])
         @else
-            <ul class="legend legend-inline timeline-legend">
-                <li><span class="key-registration"></span>Pendaftaran</li>
-                <li><span class="key-training"></span>Pelatihan</li>
-                <li><span class="key-today"></span>Hari ini, {{ CarbonImmutable::today()->translatedFormat('j F Y') }}</li>
-            </ul>
             @include('partials.timeline', ['collapsible' => true])
             @include('partials.schedule-list', ['mobileOnly' => true])
         @endif

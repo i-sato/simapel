@@ -31,7 +31,7 @@ final readonly class TimelineRow
      * @param  Collection<int, TrainingRecord>  $trainings  Memerlukan relasi execution, academy, dan waves
      * @return list<self>
      */
-    public static function build(Collection $trainings, TimelineWindow $window, bool $withRegistration): array
+    public static function build(Collection $trainings, TimelineWindow $window): array
     {
         $rows = [];
         $groups = $trainings->whereNull('cancelled_at')
@@ -50,7 +50,7 @@ final readonly class TimelineRow
                 }
             }
 
-            $bars = [...($withRegistration ? self::registrations($group, $window) : []), ...$bars];
+            $bars = [...self::registrations($group, $window), ...$bars];
             $execution = $group->firstOrFail()->execution;
             $period = $execution->period();
 

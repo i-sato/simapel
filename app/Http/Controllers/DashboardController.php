@@ -66,7 +66,7 @@ final class DashboardController extends Controller
             'filter' => $filter,
             'incomplete' => $canManage && FiscalYear::isClosingReminderDue($year->year, $today) ? $this->incomplete($monitored) : collect(),
             'closingDate' => CarbonImmutable::instance(FiscalYear::closingDateOf($year->year)),
-            'groups' => TimelineGroup::build(TimelineRow::build($trainings, $window, withRegistration: false)),
+            'groups' => TimelineGroup::build(TimelineRow::build($trainings, $window)),
             'counts' => ScheduleCounts::perDay($trainings, $year),
             'registrations' => $this->registrations($active, $today),
             'ongoing' => $summary->having(TrainingStatus::Ongoing)->sortBy([['starts_on', 'desc'], ['id', 'asc']]),

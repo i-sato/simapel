@@ -215,6 +215,15 @@ final class MonitoringTest extends TestCase
         $this->get('/dashboard?rentang=rusak&akademi=abc&mode=lain')->assertOk()->assertSeeText('Pelaksanaan minggu ini');
     }
 
+    public function test_dashboard_timeline_shows_registration_before_the_training_starts(): void
+    {
+        $wave = [['opens_on' => '2026-05-01', 'closes_on' => '2026-05-08']];
+        $this->execution('Kab. Jepara', ['VD' => ['2026-05-18', '2026-05-20', $this->gta, $wave]], ['period_start' => '2026-05-04']);
+
+        $this->get('/dashboard')->assertSeeText('Kab. Jepara')->assertSeeText('Pendaftaran GTA · VD (1–8 Mei)')
+            ->assertDontSeeText('Tidak ada pendaftaran atau pelatihan pada rentang ini.');
+    }
+
     public function test_date_picker_counts_shown_executions_per_day(): void
     {
         $this->execution('Kab. Jepara', ['VD' => ['2026-05-04', '2026-05-05'], 'AICC' => ['2026-05-04', '2026-05-05']]);
@@ -280,7 +289,7 @@ final class MonitoringTest extends TestCase
         $this->execution('Kab. Jepara', ['VD' => ['2026-05-04', '2026-05-07']]);
         TrainingRecord::query()->update(['starts_on' => null, 'ends_on' => null]);
 
-        $this->get('/calendar')->assertSeeText('Kab. Jepara')->assertSeeText('Tanggal pelatihan di luar rentang ini atau belum diisi.');
+        $this->get('/calendar')->assertSeeText('Kab. Jepara')->assertSeeText('Tidak ada pendaftaran atau pelatihan pada rentang ini.');
     }
 
     public function test_other_fiscal_year_starts_at_its_nearest_day(): void
