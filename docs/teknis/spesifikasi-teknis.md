@@ -54,7 +54,7 @@ flowchart LR
 |---|---|---|
 | Identity | `Nip`, `Role`, `EmployeeProfile`, `PasswordPolicy` | buat akun, ubah pegawai, aktif/nonaktif, reset dan ganti kata sandi, impor CSV |
 | Partner | `Partner` | simpan mitra |
-| FiscalYear | `FiscalYear`, `Academy` | buat dan ubah tahun anggaran, kelola akademi, siapkan tahun berikutnya |
+| FiscalYear | `FiscalYear`, `Academy` | buat dan aktifkan tahun anggaran, kelola akademi, siapkan tahun berikutnya |
 | Execution | `Execution`, `Training`, `TrainingTerms`, `Enrolment`, `FacilitationLetter`, `Logistics`, status rencana, pelatihan, dan SPF | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan, perbarui SPF |
 | Monitoring | `ActionList`, `Urgency`, `WorkingDays`, `TimelineWindow`, `TimelineSpan` | hanya baca, tanpa use case; data disusun `app/Http/Support/MonitoredYear` |
 | Result | `ParticipantResult`, `HeadCount`, `ResultStage`, `ResultTotals` | isi hasil peserta |
@@ -131,7 +131,7 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Target PK | Satuan orang atau persentase; realisasi diisi manual dengan tanggal data; hasil peserta hanya pembanding | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
 | Pemantauan | Tindakan dihitung dari data saat dibuka, tidak disimpan; pengingat BA/SK/ST, ST Panitia, dan silabus mulai H-3 hari kerja; rekap memakai hasil yang seluruh jumlahnya terisi | [alur-dan-status.md](alur-dan-status.md#10-perlu-tindakan) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B67) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B68) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
@@ -165,7 +165,7 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | GET/PUT | `/results/{training}/edit`, `/results/{training}` | `results.edit`, `results.update` | gate `manage-organization` |
 | GET | `/performance-indicators` | `performance-indicators.index` | Semua |
 | POST/PUT/DELETE | `/performance-indicators`, `/performance-indicators/{indicator}` | `performance-indicators.store`, `.update`, `.destroy` | gate `manage-organization` |
-| GET/POST/PUT | `/fiscal-years…` (daftar, tambah, ubah, aktifkan, tambah akademi) | `fiscal-years.*`, `academies.store` | gate `manage-organization` |
+| GET/POST | `/fiscal-years…` (daftar, tambah, aktifkan, tambah akademi) | `fiscal-years.*`, `academies.store` | gate `manage-organization` |
 | PUT/POST/DELETE | `/academies/{academy}…` (ubah, aktif/nonaktif, hapus) | `academies.*` | gate `manage-organization` |
 | GET | `/audit-logs` | `audit-logs.index` | gate `manage-organization` |
 | GET/POST/PUT | `/employees…` (daftar, detail, tambah, ubah, impor, aktif/nonaktif, reset kata sandi) | `employees.*` | gate `manage-organization` |
@@ -199,7 +199,7 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 | `user.created` | Akun dibuat (web atau CLI) |
 | `employee.updated`, `employee.activated`, `employee.deactivated`, `employee.password_reset`, `employee.imported` | Pengelolaan pegawai |
 | `partner.created`, `partner.updated` | Mitra |
-| `fiscal_year.created`, `fiscal_year.updated`, `fiscal_year.activated` | Tahun anggaran |
+| `fiscal_year.created`, `fiscal_year.activated` | Tahun anggaran |
 | `academy.created`, `academy.updated`, `academy.deleted` | Akademi |
 | `execution.created`, `execution.updated` | Pelaksanaan ditambahkan, diubah, atau ditambah pelatihannya |
 | `execution.plan_submitted`, `execution.plan_approved`, `execution.plan_returned` | Rencana diajukan, ditetapkan, dikembalikan |

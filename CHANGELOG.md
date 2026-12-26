@@ -20,6 +20,9 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Kriteria *onboarding* dicatat per akademi, menggantikan batas per tahun anggaran ([docs/perubahan/0030-kriteria-onboarding-akademi.md](docs/perubahan/0030-kriteria-onboarding-akademi.md)).
+- Panel samping dan dialog dapat ditutup dengan klik di luar. Isian yang belum disimpan ditanyakan dulu.
+- Kolom "Objek" di log audit menjadi "Keterangan".
 - Tautan daftar peserta juga dapat dibuka admin utama pelatihan itu, dan setiap pembukaan dicatat di log audit.
 - Tampilan memakai tema terang biru dengan font Poppins, topbar, menu akun, menu ponsel, dan panel samping untuk mitra. Mitra dapat disaring menurut wilayah ([docs/perubahan/0024-tema-terang.md](docs/perubahan/0024-tema-terang.md), ADR 0013).
 - Mitra hanya dikelola Super Admin, dan zona waktu wilayah kerja tidak lagi ditampilkan.

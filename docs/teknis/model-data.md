@@ -55,7 +55,6 @@ erDiagram
     fiscal_years {
         bigint id PK
         smallint year UK
-        tinyint onboarding_threshold "persen modul"
         varchar status "persiapan | aktif"
         boolean created_automatically
         smallint academies_copied_from
@@ -65,6 +64,7 @@ erDiagram
         bigint fiscal_year_id FK
         varchar code "unik per tahun"
         varchar name
+        varchar onboarding_criterion
         boolean is_active
     }
     executions {
@@ -226,7 +226,6 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 |---|---|---|
 | id | bigint PK | |
 | year | smallint UK | 2020 sampai 2100 |
-| onboarding_threshold | tinyint | Batas *onboarding*, 1 sampai 100 persen modul (B6) |
 | status | varchar(20) | `persiapan`, `aktif` |
 | created_automatically | boolean, bawaan false | Dibuat penjadwal (B20) |
 | academies_copied_from | smallint N | Tahun sumber salinan akademi |
@@ -240,6 +239,7 @@ Konvensi: **PK** kunci utama, **FK** kunci asing, **UK** unik, **N** boleh koson
 | fiscal_year_id | FK → fiscal_years (restrict) | |
 | code | varchar(20) | Singkatan; unik bersama `fiscal_year_id` |
 | name | varchar(150) N | Nama lengkap |
+| onboarding_criterion | varchar(100) N | Kriteria *onboarding*, hanya keterangan pengisian (B68) |
 | is_active | boolean, bawaan true | Akademi nonaktif tidak dapat dipilih untuk pelatihan baru |
 | created_by, updated_by | FK → users (null on delete) N | |
 

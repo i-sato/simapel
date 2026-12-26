@@ -97,6 +97,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B65 | Indikator PK boleh dihapus kapan saja. |
 | B66 | Akademi yang dipakai indikator PK hanya dapat dinonaktifkan, tidak dihapus. |
 | B67 | Pelatihan yang dibatalkan tidak dihitung dalam pembanding realisasi PK. |
+| B68 | Kriteria *onboarding* dicatat per akademi sebagai teks opsional, karena dapat berbeda antarakademi. Menggantikan batas per tahun anggaran. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -145,8 +146,8 @@ Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
 
 Akademi dicatat per tahun anggaran karena susunannya dapat berganti (B9). Super Admin mengelolanya di layar **Tahun anggaran dan akademi**. Isinya (Usulan):
 
-- **Tahun anggaran**: tahun, status, dan batas *onboarding*, misalnya 90% modul untuk TA 2026 (B6).
-- **Akademi**: singkatan, nama lengkap, dan status aktif. Pilihan akademi di formulir, penyaring, dan target PK mengikuti tahun anggarannya.
+- **Tahun anggaran**: tahun dan status.
+- **Akademi**: singkatan, nama lengkap, kriteria *onboarding* (misalnya "Minimal 90% modul"), dan status aktif. Kriteria hanya menjadi keterangan saat hasil peserta diisi (B68). Pilihan akademi di formulir, penyaring, dan target PK mengikuti tahun anggarannya.
 
 Akademi yang sudah dipakai pelatihan atau indikator PK hanya dapat dinonaktifkan, tidak dihapus (B66).
 
@@ -154,7 +155,7 @@ Tahun anggaran berikutnya disiapkan sebagai berikut (B20; rinciannya Usulan):
 
 1. Satu tugas terjadwal berjalan sekali sehari. Sebelum 15 Desember, tugas berhenti tanpa membaca database.
 2. Mulai 15 Desember, tugas memeriksa apakah tahun anggaran berikutnya sudah ada. Bila belum, tahun itu dibuat dengan status **Persiapan**.
-3. Akademi aktif dan batas *onboarding* disalin dari tahun berjalan. Target PK, pelaksanaan, dan hasil peserta tidak disalin.
+3. Akademi aktif beserta kriteria *onboarding*-nya disalin dari tahun berjalan. Target PK, pelaksanaan, dan hasil peserta tidak disalin.
 4. Super Admin memeriksa akademi, lalu memilih **Aktifkan**.
 5. Mulai 1 Januari, tahun baru menjadi pilihan awal di topbar bila sudah aktif. Bila belum, dasbor menampilkan pengingat.
 
@@ -167,7 +168,6 @@ Karena database dimulai kosong (B19), tahun anggaran pertama beserta akademinya 
 | Isian | Aturan |
 |---|---|
 | Tahun | Wajib. Tahun yang sudah ada ditolak dengan pesan "TA 2027 sudah ada." |
-| Batas *onboarding* | Wajib, dalam persen modul. Terisi dari tahun anggaran sebelumnya bila ada, dan dapat diubah |
 | Salin akademi dari | Tahun anggaran sebelumnya atau "Tanpa menyalin". Hanya akademi aktif yang disalin. Tidak tampil untuk tahun pertama |
 
 Tahun yang dibuat manual juga berstatus Persiapan sampai diaktifkan. Pembuatan otomatis pada 15 Desember melewati tahun yang sudah dibuat manual.
@@ -225,7 +225,7 @@ SIMAPEL hanya mencatat jenis sertifikasi dan LSP. Penerbitan sertifikat tetap di
 | Target peserta per wilayah (misalnya "500 (DIY)") | Target per wilayah, opsional |
 | Tanggal dan tautan pendaftaran | Tanggal pendaftaran pada pelatihan, satu gelombang atau lebih |
 | Pendaftar, diterima, *onboarding*, lulus (L, P, total) | Hasil peserta |
-| 10% kehadiran *onboarding* | Tidak dibuat terpisah; batas *onboarding* TA 2026 adalah 90% modul (B6) |
+| 10% kehadiran *onboarding* | Tidak dibuat terpisah; dicatat sebagai kriteria *onboarding* akademi (B68) |
 | Sertifikasi dan kompeten beserta persentasenya, belum kompeten | Hasil peserta; persentase dan belum kompeten dihitung |
 
 Sumber: *Sheet* "Jadwal DTS" TA 2024 dan TA 2026, diolah (2026)
@@ -322,7 +322,7 @@ Masukan untuk pengembangan berikutnya, **belum dibuat** (B27):
 |---|---|---|
 | Pendaftar | L, P | Total dihitung otomatis |
 | Diterima | L, P | Tidak melebihi pendaftar |
-| *Onboarding* | L, P | Tidak melebihi diterima; definisi TA 2026: minimal 90% modul |
+| *Onboarding* | L, P | Tidak melebihi diterima; kriteria mengikuti akademi (B68); TA 2026: minimal 90% modul |
 | Lulus | L, P | Tidak melebihi *onboarding*; seluruh modul selesai |
 | Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi; bila melebihi lulus, tampil pemberitahuan tanpa menolak penyimpanan (Usulan) |
 | Kompeten | Jumlah | Tidak melebihi peserta sertifikasi |

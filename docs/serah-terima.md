@@ -24,7 +24,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 
 ## Keputusan pemilik proyek
 
-Keputusan yang berlaku untuk alur baru adalah B1 sampai B67 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
+Keputusan yang berlaku untuk alur baru adalah B1 sampai B68 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md). Butir 7 sampai 14 di bawah hanya riwayat versi 0.1.0.
 
 Tanggal keputusan awal: 4 November 2026.
 
@@ -70,7 +70,7 @@ Tanggal keputusan awal: 4 November 2026.
 
 ## Langkah berikutnya
 
-1. Tinjau dan merge PR tahap 7, termasuk bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md).
+1. Tinjau dan merge PR tahap 7 dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md), termasuk bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md).
 2. Uji manual seluruh fitur oleh pemilik proyek dari database kosong (`make fresh`, lalu `make user`), kemudian kerjakan tahap 8 di [rencana-demo.md](rencana-demo.md).
 3. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
 4. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.

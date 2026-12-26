@@ -66,8 +66,8 @@ Kedua dokumen juga disediakan dalam format .docx. Markdown di repositori tetap m
 
 | Tabel | Isi utama |
 |---|---|
-| `fiscal_years` | Tahun (unik), status, batas *onboarding*, cara pembuatan |
-| `academies` | Tahun anggaran, singkatan, nama lengkap, status aktif |
+| `fiscal_years` | Tahun (unik), status, cara pembuatan |
+| `academies` | Tahun anggaran, singkatan, nama lengkap, kriteria *onboarding*, status aktif |
 | `executions` | Tahun anggaran, tanggal periode (diisi manual), lokasi, batch lokasi (opsional), wilayah, mode, status rencana, tempat pelatihan dan pembukaan, jumlah panda, penyedia katering dan penginapan |
 | `trainings` | Pelaksanaan, akademi, tema, level, batch, tanggal pelaksanaan, target, kuota pendaftar, JP, silabus, tautan daftar peserta, dan ketentuan pelatihan (Tabel 14 alur bisnis) |
 | `training_admins` | Pegawai yang menjadi admin utama Digitalent |

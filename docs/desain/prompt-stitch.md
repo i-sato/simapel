@@ -80,7 +80,7 @@ Satu layar hanya punya satu tombol utama berwarna biru penuh, kecuali tombol sim
 
 Data contoh. Pakai data ini di semua layar dan jangan menambah pelatihan, lokasi, indikator, tautan, atau angka lain:
 - Hari ini: Senin, 4 Mei 2026.
-- TA 2026: Aktif, satu-satunya pilihan di pemilih tahun anggaran, akademi DTA, KDD, GTA, batas onboarding 90% modul. TA 2027 belum dibuat, kecuali pada layar yang memintanya.
+- TA 2026: Aktif, satu-satunya pilihan di pemilih tahun anggaran, akademi DTA, KDD, GTA, masing-masing dengan kriteria onboarding "Minimal 90% modul". TA 2027 belum dibuat, kecuali pada layar yang memintanya.
 - Kab. Jepara, 4–8 Mei 2026, Luring, mitra Dinas Kominfo Kab. Jepara, Jawa Tengah:
   - VD: Dasar, batch 2, target 35, kuota pendaftar 50, pendaftaran 13 April–3 Mei. PDAI: Dasar, target 40, kuota pendaftar 80, pendaftaran 16 April–1 Mei. Affiliate marketing: target 40, isian lain belum diisi.
   - Tempat pelatihan dan jumlah panitia daerah belum diisi.
@@ -233,7 +233,7 @@ Buat layar Isi hasil peserta SIMAPEL dengan gaya yang sama untuk satu pelatihan:
 
 Isian berbentuk tabel. Baris: Pendaftar, Diterima, Onboarding, Lulus. Kolom: L, P, Total. Total dihitung otomatis dan tidak dapat diubah. Contoh: Pendaftar 40, 11, 51. Diterima 39, 11, 50. Onboarding 39, 11, 50. Lulus 39, 11, 50.
 
-Keterangan di bawah nama baris: Onboarding "Menyelesaikan minimal 90% modul"; Lulus "Menyelesaikan seluruh modul". Di samping tabel tampilkan "Persentase lulus 100%" dengan rumus "50 lulus dari 50 onboarding", tanpa lencana penilaian seperti "Sesuai".
+Keterangan di bawah nama baris: Onboarding "Minimal 90% modul", sesuai kriteria akademinya; Lulus "Menyelesaikan seluruh modul". Di samping tabel tampilkan "Persentase lulus 100%" dengan rumus "50 lulus dari 50 onboarding", tanpa lencana penilaian seperti "Sesuai".
 
 Sediakan kotak centang "Rincian L dan P tidak tersedia, isi total saja". Bagian sertifikasi hanya tampil bila pelatihan memiliki sertifikasi; pada contoh ini tertulis "Pelatihan ini tanpa sertifikasi".
 
@@ -326,19 +326,19 @@ Buat layar berikut dengan gaya yang sama:
 
 1. Masuk: nama SIMAPEL sebagai teks, "BLSDM Komdigi Yogyakarta", isian "NIP" dengan contoh isian "Masukkan 18 digit NIP", isian "Kata sandi" dengan contoh isian "Masukkan kata sandi" dan tombol ikon "Tampilkan kata sandi", tombol "Masuk". Label tetap terlihat di atas isian. Satu panel putih di atas latar #f5f8fc, tanpa gambar, tanpa slogan, dan tanpa tautan pendaftaran. Varian galat: "NIP atau kata sandi tidak sesuai.", dengan isian NIP "000000000000000000".
 2. Menu akun dalam keadaan terbuka di topbar: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
-3. Log audit: tabel Waktu, Pengguna, Aksi, Objek, dengan penyaring tanggal dan aksi. Pengguna ditulis "Super Admin". Data tidak dapat diubah atau dihapus.
+3. Log audit: tabel Waktu, Pengguna, Aksi, Keterangan, dengan penyaring tanggal dan aksi. Pengguna ditulis "Super Admin". Data tidak dapat diubah atau dihapus.
 4. Daftar bukti standar: tabel Nama bukti, Jenis, Berlaku untuk (pelaksanaan atau pelatihan), Luring, Daring atau mandiri, Urutan, dan aksi "Ubah". Jenis memakai pilihan tetap: ST, SK, BA, Katering, Penginapan, Laporan, Lainnya. Di samping judul ada tombol "Tambah bukti standar". Keterangan singkat: "Perubahan hanya berlaku untuk pelaksanaan dan pelatihan baru." Isi: ST Panitia, Bukti katering, Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan. Bukti katering dan Bukti penginapan "Tidak dibuat" untuk daring atau mandiri. Laporan "Wajib setelah selesai". Bukti lainnya "Wajib".
-5. Tahun anggaran dan akademi. Kiri: daftar tahun anggaran dengan statusnya, yaitu TA 2027 "Persiapan" dan TA 2026 "Aktif", serta tombol "Tambah tahun anggaran". Kanan: rincian tahun yang terpilih, berisi batas onboarding dan tabel akademi dengan kolom Singkatan, Nama lengkap, Dipakai pelatihan, Status, dan tombol "Tambah akademi". Nama lengkap bertuliskan "Belum diisi".
+5. Tahun anggaran dan akademi. Kiri: daftar tahun anggaran dengan statusnya, yaitu TA 2027 "Persiapan" dan TA 2026 "Aktif", serta tombol "Tambah tahun anggaran". Kanan: rincian tahun yang terpilih, berisi batas tutup buku dan tabel akademi dengan kolom Singkatan, Nama dan kriteria onboarding, Dipakai pelatihan, Status, dan tombol "Tambah akademi". Nama yang kosong bertuliskan "Nama belum diisi".
    Buat tiga keadaan:
    - TA 2027 terpilih, dengan hari ini 15 Desember 2026: keterangan "Dibuat otomatis pada 15 Desember 2026. Akademi disalin dari TA 2026. Periksa sebelum mengaktifkan." dan tombol utama "Aktifkan TA 2027". Akademi DTA, KDD, GTA, masing-masing dipakai 0 pelatihan.
    - TA 2026 terpilih: DTA dipakai 3 pelatihan, KDD 2, GTA 4. Akademi yang sudah dipakai hanya punya aksi "Ubah" dan "Nonaktifkan", tanpa "Hapus".
    - Kosong: "Belum ada tahun anggaran. Tambahkan TA dan akademinya untuk mulai menyusun jadwal." dengan satu tombol "Tambah tahun anggaran".
-   Buat juga panel samping "Tambah akademi": singkatan, nama lengkap, tombol "Simpan akademi" dan "Batal".
+   Buat juga panel samping "Tambah akademi": singkatan, nama lengkap (opsional), kriteria onboarding (opsional), tombol "Simpan akademi" dan "Batal".
    Buat juga panel samping "Tambah tahun anggaran", dengan tombol "Simpan tahun anggaran" dan "Batal", serta kalimat "Tahun anggaran baru berstatus Persiapan sampai Anda mengaktifkannya." Tiga keadaan:
-   - Daftar hanya berisi TA 2026. Isian Tahun 2027, Batas onboarding (% modul) 90 dengan keterangan "Terisi dari TA 2026 dan dapat diubah.", dan Salin akademi dari "TA 2026" atau "Tanpa menyalin", dengan keterangan "Akademi aktif yang disalin: DTA, KDD, GTA."
+   - Daftar hanya berisi TA 2026. Isian Tahun 2027 dan Salin akademi dari "TA 2026" atau "Tanpa menyalin", dengan keterangan "Akademi aktif yang disalin: DTA, KDD, GTA."
    - Galat: Tahun 2026, dengan pesan "TA 2026 sudah ada." di bawah isian.
-   - Tahun pertama: Tahun dan Batas onboarding kosong, tanpa pilihan salin, dengan kalimat "Tambahkan akademinya setelah tahun anggaran disimpan."
-   Buat satu varian bagian atas Dasbor pada 4 Mei 2026 dengan pemilih tahun anggaran terbuka: "TA 2026" terpilih, lalu tautan "Kelola tahun anggaran".
+   - Tahun pertama: Tahun kosong, tanpa pilihan salin, dengan kalimat "Tambahkan akademinya setelah tahun anggaran disimpan."
+   Buat satu varian bagian atas Dasbor pada 4 Mei 2026 dengan pemilih tahun anggaran terbuka: "TA 2026" terpilih, lalu tautan "Kelola tahun anggaran dan akademi".
 6. Pengingat di bagian atas Dasbor, dengan hari ini 4 Januari 2027: "TA 2027 belum aktif. Periksa akademinya, lalu aktifkan." dengan tautan "Periksa TA 2027". Tampilkan bagian atas Dasbor saja.
 7. Peringatan tutup buku di Dasbor, di atas "Perlu tindakan". Tampilkan bagian atas Dasbor saja, dengan latar kuning #fef3c7 dan teks #854d0e. Khusus varian ini, pelatihan Kab. Jepara sudah Selesai sehingga Laporan ikut dihitung.
    - Hari ini 5 Desember 2026: judul "Bukti 3 pelatihan belum lengkap", keterangan "Lengkapi paling lambat 15 Desember 2026, 10 hari lagi." Di bawahnya tiga baris: GTA · VD "5 dari 9 lengkap", kurang Bukti penginapan, SK Peserta, ST Peserta, Laporan; KDD · PDAI "4 dari 9 lengkap", kurang Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan; KDD · Affiliate marketing "7 dari 9 lengkap", kurang Bukti penginapan dan Laporan. Setiap baris punya aksi "Lengkapi bukti".
