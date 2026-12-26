@@ -1,14 +1,14 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
 - Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau lima hasil Stitch
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau enam hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R11 dan R12 di bagian [Koreksi Hasil Kelima](#koreksi-hasil-kelima) secara berurutan.
+Untuk **proyek Stitch yang sudah ada**, kirim R13 di bagian [Koreksi Hasil Keenam](#koreksi-hasil-keenam).
 
 Untuk **proyek Stitch baru**:
 
@@ -61,7 +61,7 @@ Navigasi kiri, dikelompokkan:
 - Kerja harian: Dasbor, Kalender pelaksanaan, Pelatihan
 - Capaian: Hasil peserta, Target PK
 - Data: Mitra dan lokasi, Pegawai
-Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Judul halaman berada di area isi, di bawah topbar.
+Setiap label navigasi muat dalam satu baris. Latar navigasi putih dengan garis pemisah di kanan. Item aktif ditandai dengan latar biru muda, teks biru, dan huruf lebih tebal. Topbar biru memuat nama SIMAPEL di kiri, lalu pemilih tahun anggaran (TA 2026) dan menu akun di kanan. Saat dibuka, pemilih tahun anggaran memuat daftar tahun dan tautan "Kelola tahun anggaran" di bagian bawahnya. Judul halaman berada di area isi, di bawah topbar.
 
 Menu akun berisi: Keamanan akun, Tahun anggaran dan akademi, Daftar bukti standar, Log audit, Keluar.
 
@@ -336,6 +336,11 @@ Buat layar berikut dengan gaya yang sama:
    - TA 2026 terpilih: DTA dipakai 3 pelatihan, KDD 2, GTA 4. Akademi yang sudah dipakai hanya punya aksi "Ubah" dan "Nonaktifkan", tanpa "Hapus".
    - Kosong: "Belum ada tahun anggaran. Tambahkan TA dan akademinya untuk mulai menyusun jadwal." dengan satu tombol "Tambah tahun anggaran".
    Buat juga panel samping "Tambah akademi": singkatan, nama lengkap, tombol "Simpan akademi" dan "Batal".
+   Buat juga panel samping "Tambah tahun anggaran", dengan tombol "Simpan tahun anggaran" dan "Batal", serta kalimat "Tahun anggaran baru berstatus Persiapan sampai Anda mengaktifkannya." Tiga keadaan:
+   - Daftar hanya berisi TA 2026. Isian Tahun 2027, Batas onboarding (% modul) 90 dengan keterangan "Terisi dari TA 2026 dan dapat diubah.", dan Salin akademi dari "TA 2026" atau "Tanpa menyalin", dengan keterangan "Akademi aktif yang disalin: DTA, KDD, GTA."
+   - Galat: Tahun 2026, dengan pesan "TA 2026 sudah ada." di bawah isian.
+   - Tahun pertama: Tahun dan Batas onboarding kosong, tanpa pilihan salin, dengan kalimat "Tambahkan akademinya setelah tahun anggaran disimpan."
+   Buat satu varian bagian atas Dasbor pada 4 Mei 2026 dengan pemilih tahun anggaran terbuka: "TA 2026" terpilih, lalu tautan "Kelola tahun anggaran".
 6. Pengingat di bagian atas Dasbor, dengan hari ini 4 Januari 2027: "TA 2027 belum aktif. Periksa akademinya, lalu aktifkan." dengan tautan "Periksa TA 2027". Tampilkan bagian atas Dasbor saja.
 7. Peringatan tutup buku di Dasbor, di atas "Perlu tindakan". Tampilkan bagian atas Dasbor saja, dengan latar kuning #fef3c7 dan teks #854d0e. Khusus varian ini, pelatihan Kab. Jepara sudah Selesai sehingga Laporan ikut dihitung.
    - Hari ini 5 Desember 2026: judul "Bukti 3 pelatihan belum lengkap", keterangan "Lengkapi paling lambat 15 Desember 2026, 10 hari lagi." Di bawahnya tiga baris: GTA · VD "5 dari 9 lengkap", kurang Bukti penginapan, SK Peserta, ST Peserta, Laporan; KDD · PDAI "4 dari 9 lengkap", kurang Bukti penginapan, BA Peserta, SK Peserta, ST Peserta, Laporan; KDD · Affiliate marketing "7 dari 9 lengkap", kurang Bukti penginapan dan Laporan. Setiap baris punya aksi "Lengkapi bukti".
@@ -357,73 +362,29 @@ Buat keadaan berikut dengan gaya yang sama:
 7. Tidak punya akses: "Anda tidak memiliki akses ke halaman ini." dengan tautan "Kembali ke Dasbor".
 ```
 
-## Koreksi Hasil Kelima
+## Koreksi Hasil Keenam
 
-Koreksi sampai R10 sudah diterapkan dan tersimpan di riwayat Git. Kirim R11, lalu R12. Prompt 0 tidak perlu ditempel lagi.
+Koreksi sampai R12 sudah diterapkan dan tersimpan di riwayat Git. Kirim R13 saja. Prompt 0 tidak perlu ditempel lagi.
 
-### R11: Istilah Tanggal dan Data Contoh
-
-```text
-Samakan istilah tanggal di semua layar. Ubah hanya bagian yang disebutkan. Jangan menambah isian atau nilai lain.
-
-Tiga istilah yang dipakai:
-- "Tanggal periode": rentang satu pelaksanaan di satu lokasi.
-- "Tanggal pendaftaran": masa pendaftaran satu pelatihan.
-- "Tanggal pelaksanaan": hari satu pelatihan berlangsung, satu hari atau rentang.
-
-Tambah pelaksanaan dan semua variannya:
-- "Rentang tanggal pelaksanaan" menjadi "Tanggal periode". Pada varian Gabung, label "Tanggal pelaksanaan" untuk 4–8 Mei 2026 juga menjadi "Tanggal periode".
-- Kalimat pengantar bagian 1: "Tentukan mode, mitra, lokasi, wilayah, dan tanggal periode."
-- Pada setiap pelatihan, isian Tanggal mulai dan Tanggal selesai berada di bawah judul kecil "Tanggal pelaksanaan". Judul "Gelombang pendaftaran" menjadi "Tanggal pendaftaran". Tombol "Tambah gelombang" tetap.
-- Pada pemilih tanggal, 1–26 April diberi tanda 1. Tanda pada tanggal lain tetap.
-- Isian JP kosong, tanpa contoh angka 0.
-- Buat satu varian kecil bagian pelatihan: tanggal periode 4–8 Mei 2026, tanggal pelaksanaan 9 Mei 2026, dengan pemberitahuan netral "Tanggal pelaksanaan berada di luar tanggal periode, 4–8 Mei 2026." Penyimpanan tetap diizinkan, jadi jangan memakai merah.
-
-Judul kolom atau label "Tanggal" menjadi "Tanggal pelaksanaan" di: Dasbor bagian "Sedang berjalan" (desktop dan ponsel), Pelatihan, Pelatihan keadaan memuat, Hasil peserta, dan ringkasan pada Kalender pelaksanaan.
-
-Detail pegawai: judul kolom "Tanggal" menjadi "Tanggal periode".
-
-Detail pelaksanaan, semua varian termasuk ponsel dan mandiri:
-- Tulis tanggal pada judul halaman sebagai "Periode 4–8 Mei 2026", di bawah nama lokasi.
-- Di panel "Informasi pelatihan", "Pendaftaran" menjadi "Tanggal pendaftaran". Tambahkan "Tanggal pelaksanaan" tepat di bawahnya: GTA · VD 4–7 Mei 2026, DTA · Computer Operator Technician 27 April–27 Mei 2026.
-
-SMK Negeri 3 Semarang: tanggal periodenya 21 April–27 Mei 2026. Ganti di linimasa Dasbor (desktop dan ponsel), nama lokasi pada Kalender pelaksanaan, dan judul Detail pelaksanaan mandiri beserta variannya. Tanggal pelaksanaan kedua pelatihannya tetap 27 April–27 Mei 2026, jadi panjang batangnya tidak berubah.
-
-Topbar di semua layar: hapus pilihan "TA 2025". Pilihannya hanya "TA 2026".
-
-Mitra dan lokasi: hapus "Dinas Kominfo Kab. Sleman" dari panel Tambah mitra yang tersembunyi. Contoh isiannya "Nama dinas, sekolah, atau kampus".
-```
-
-### R12: Dasbor, Peringatan dan Pendaftaran
+### R13: Tambah Tahun Anggaran
 
 ```text
-Perbaiki Dasbor, versi desktop dan ponsel. Ubah hanya bagian yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
+Lengkapi alur menambah tahun anggaran secara manual. Buat empat layar baru dan jangan mengubah layar lain. Jangan menambah isian, tahun, atau angka lain.
 
-Penyaring "Periode" menjadi "Rentang waktu", supaya tidak tertukar dengan tanggal periode.
+1. "Tahun anggaran (Tambah tahun anggaran)". Dasarnya layar Tahun anggaran dan akademi saat TA 2026 terpilih, tetapi daftarnya hanya berisi TA 2026 "Aktif", karena TA 2027 belum dibuat. Tampilkan panel samping "Tambah tahun anggaran" dengan gaya yang sama seperti panel "Tambah akademi". Isian:
+   - "Tahun": 2027.
+   - "Batas onboarding (% modul)": 90, dengan keterangan "Terisi dari TA 2026 dan dapat diubah."
+   - "Salin akademi dari": pilihan "TA 2026" (terpilih) dan "Tanpa menyalin". Keterangan di bawahnya: "Akademi aktif yang disalin: DTA, KDD, GTA."
+   - Kalimat di atas tombol: "Tahun anggaran baru berstatus Persiapan sampai Anda mengaktifkannya."
+   - Tombol "Simpan tahun anggaran" dan "Batal".
 
-"Perlu tindakan", hari ini Senin, 4 Mei 2026. Hapus angka 3 di samping judul. Ganti isinya dengan enam baris berikut. Setiap baris memuat masalah, pelatihan dan lokasi, keterangan waktu bila ada, dan satu aksi:
-1. "SK dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Dimulai hari ini", label "Perlu dilengkapi", aksi "Lengkapi bukti".
-2. "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Dimulai hari ini", label "Perlu dilengkapi", aksi "Lengkapi bukti".
-3. "BA, SK, dan ST Peserta belum ada", DTA · Computer Operator Technician, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti".
-4. "BA, SK, dan ST Peserta belum ada", DTA · Junior Graphic Designer, SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi", aksi "Lengkapi bukti".
-5. "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF".
-6. "Hasil peserta belum diisi", GTA · PAIP, BKD DIY, aksi "Isi hasil".
-Tautan "Lihat semua tindakan" tetap ada di bawahnya. Label hanya dipakai pada baris BA, SK, dan ST, berwarna kuning (#854d0e di atas #fef3c7). Jangan memakai merah atau kata "Terlambat".
+2. "Tahun anggaran (Tahun sudah ada)". Panel yang sama, dengan Tahun 2026 dan pesan galat tepat di bawah isian Tahun: "TA 2026 sudah ada." Batas onboarding kosong dan pilihan salin belum dipilih.
 
-Tepat di bawah "Perlu tindakan", tambahkan bagian ringkas "Pendaftaran berlangsung". Pada 4 Mei 2026 isinya satu kalimat: "Tidak ada pendaftaran yang sedang berlangsung."
+3. "Tahun anggaran (Tahun pertama)". Dasarnya layar Tahun anggaran dan akademi dalam keadaan kosong. Panelnya hanya berisi "Tahun" dan "Batas onboarding (% modul)", keduanya kosong. Bagian "Salin akademi dari" tidak tampil karena belum ada tahun sebelumnya. Ganti dengan kalimat "Tambahkan akademinya setelah tahun anggaran disimpan." Kalimat status Persiapan dan kedua tombol tetap ada. Jangan memakai penanda "Data contoh".
 
-Buat dua varian yang hanya menampilkan bagian atas Dasbor sampai "Pendaftaran berlangsung". Pada kedua varian, "Perlu tindakan" hanya menampilkan dua baris BA, SK, dan ST milik Kab. Jepara, lalu tautan "Lihat semua tindakan".
+4. "Pemilih tahun anggaran terbuka". Dasarnya bagian atas Dasbor, Senin, 4 Mei 2026. Pemilih tahun anggaran di topbar terbuka sebagai menu putih kecil. Isinya "TA 2026" dengan tanda terpilih, garis pemisah tipis, lalu tautan "Kelola tahun anggaran" menuju layar Tahun anggaran dan akademi.
 
-Varian Rabu, 29 April 2026:
-- "BA, SK, dan ST Peserta belum ada", GTA · VD, Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 3 Mei 2026.", label "Perlu disiapkan", aksi "Lengkapi bukti".
-- "BA, SK, dan ST Peserta belum ada", KDD · PDAI, Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi. Pendaftaran tutup 1 Mei 2026.", label "Perlu disiapkan", aksi "Lengkapi bukti".
-- Pendaftaran berlangsung: KDD · PDAI, Kab. Jepara, "Tutup 1 Mei 2026, 2 hari lagi"; GTA · VD, Kab. Jepara, "Tutup 3 Mei 2026, 4 hari lagi".
-
-Varian Jumat, 1 Mei 2026:
-- Dua baris yang sama, dengan "1 hari kerja lagi" dan label "Prioritas". Untuk KDD · PDAI, keterangan pendaftarannya "Pendaftaran tutup hari ini."
-- Pendaftaran berlangsung: KDD · PDAI, Kab. Jepara, "Tutup hari ini"; GTA · VD, Kab. Jepara, "Tutup 3 Mei 2026, 2 hari lagi".
-
-Pada "Pendaftaran berlangsung", nama pelatihan berupa tautan. Susunannya daftar baris biasa, bukan kartu, dan tidak perlu label status.
+Semua isian punya label tetap. Panel dan menu dapat ditutup dengan Escape. Merah hanya untuk pesan "TA 2026 sudah ada."
 ```
 
 ## Prompt Perbaikan Umum
@@ -466,6 +427,7 @@ Alur bisnis:
 - [ ] Layar pelatihan mandiri tidak meminta katering atau penginapan.
 - [ ] Diagram donat menampilkan label dan jumlah tanpa perlu disorot, dan cakupan datanya disebutkan.
 - [ ] Peringatan tutup buku menyebutkan sisa hari dan bukti yang kurang pada tiap pelatihan.
+- [ ] Tahun anggaran dapat ditambah manual dari menu akun, pemilih tahun anggaran, dan dasbor kosong.
 - [ ] Pilihan akademi mengikuti tahun anggaran, dan tahun anggaran terisi dari tanggal mulai.
 - [ ] Angka 0 dan "Belum diisi" dibedakan; persentase tidak tampil bila belum dapat dihitung.
 

@@ -66,6 +66,7 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B34 | Tanggal periode diisi manual pada pelaksanaan dan tidak dihitung dari tanggal pelatihan. Tanggal pelaksanaan di luar periode cukup diberi pemberitahuan. |
 | B35 | Dasbor menampilkan pendaftaran yang sedang berlangsung beserta tanggal tutup dan sisa harinya. |
 | B36 | BA, SK, dan ST Peserta yang belum ada diperingatkan mulai tiga hari kerja sebelum pelatihan (H-3). Ini pengingat internal, bukan tenggat SOP. |
+| B37 | Tahun anggaran manual dibuat lewat panel "Tambah tahun anggaran". Layarnya dibuka dari menu akun atau tautan "Kelola tahun anggaran" di pemilih tahun anggaran. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -130,6 +131,16 @@ Tahun anggaran berikutnya disiapkan sebagai berikut (B20; rinciannya Usulan):
 Pengecekan dilakukan setiap hari, bukan hanya pada 15 Desember, agar tahun anggaran tetap dibuat bila server sempat mati. Setiap tahun hanya dapat memiliki satu tahun anggaran, sehingga pengecekan berulang tidak menghasilkan data ganda.
 
 Karena database dimulai kosong (B19), tahun anggaran pertama beserta akademinya dibuat manual oleh Super Admin.
+
+**Tabel 18** Isian Tambah Tahun Anggaran (B37)
+
+| Isian | Aturan |
+|---|---|
+| Tahun | Wajib. Tahun yang sudah ada ditolak dengan pesan "TA 2027 sudah ada." |
+| Batas *onboarding* | Wajib, dalam persen modul. Terisi dari tahun anggaran sebelumnya bila ada, dan dapat diubah |
+| Salin akademi dari | Tahun anggaran sebelumnya atau "Tanpa menyalin". Hanya akademi aktif yang disalin. Tidak tampil untuk tahun pertama |
+
+Tahun yang dibuat manual juga berstatus Persiapan sampai diaktifkan. Pembuatan otomatis pada 15 Desember melewati tahun yang sudah dibuat manual.
 
 Aturan pada pelaksanaan:
 
