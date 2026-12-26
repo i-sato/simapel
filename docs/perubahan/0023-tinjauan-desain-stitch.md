@@ -2,7 +2,7 @@
 
 - Branch: `docs/tinjauan-desain-stitch`
 - Tanggal: 26 Desember 2026
-- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54, 58, dua kali 60, 63, 67, dan 70 layar revisi) dan memperbaiki promptnya
+- Acuan: permintaan pemilik proyek untuk memeriksa hasil Stitch (16 layar pertama, lalu 54, 58, dua kali 60, 63, 67, 70, dan 72 layar revisi) dan memperbaiki promptnya
 
 ## Ringkasan
 
@@ -10,7 +10,7 @@
   - Prompt 0 memuat satu set data contoh untuk semua layar, isi menu akun, serta aturan ikon, teks, dan aksesibilitas.
   - Prompt 1 sampai 8 diperjelas pada bagian yang hasilnya keliru.
   - Prompt 9 sampai 13 ditambahkan untuk layar yang belum ada: daftar, penetapan rencana, SPF, pelatihan mandiri, masuk, menu akun, memuat, galat, dan konfirmasi.
-  - Koreksi K0 sampai K8 dan R0 sampai R14 sudah diterapkan di Stitch. Bagian "Koreksi Hasil Kedelapan" (R15) memperbaiki isi lonceng "Perlu tindakan".
+  - Koreksi K0 sampai K8 dan R0 sampai R15 sudah diterapkan di Stitch. Teks koreksinya tersimpan di riwayat Git.
   - Daftar pemeriksaan diperluas.
 - Dasbor mendapat panel "Pelatihan selesai" dengan diagram donat status pelatihan dan kelulusan, atas permintaan pemilik proyek. [Alur bisnis](../proses-bisnis/alur-bisnis-baru.md) ikut diperbarui.
 - Tahun anggaran dan akademi dirancang di alur bisnis bagian 3.1, sesuai keputusan B20 sampai B23: tahun berikutnya dibuat otomatis mulai 15 Desember dengan status Persiapan, dan tahun anggaran pelaksanaan mengikuti tanggal mulai. Layarnya ada di Prompt 11.
@@ -24,9 +24,10 @@
 - Tahun anggaran dapat dibuat manual lewat panel "Tambah tahun anggaran", yang dibuka dari menu akun atau pemilih tahun anggaran (B37).
 - Daftar lengkap tindakan dibuka dari lonceng di topbar, sedangkan dasbor menampilkan tiga tindakan teratas dan kalender minggu ini (B38).
 - Isi lonceng disesuaikan: laporan diminta setelah hasil diisi, ST Panitia dan silabus diingatkan mulai H-3, serta rencana dan SPF ikut tampil. Acuan waktu dari SOP ditunda (B39 sampai B42).
+- [Hasil Stitch](../desain/stitch/README.md) disertakan sebagai desain final: 72 layar, dinamai ulang sesuai alur kerja, dengan catatan untuk pembangunan.
 - [Rencana demo](../rencana-demo.md) dan [serah terima](../serah-terima.md) disesuaikan, termasuk tahap 2 yang menunggu desain final.
 
-Belum ada kode aplikasi yang diubah. Pembangunan menunggu desain dinyatakan final.
+Belum ada kode aplikasi yang diubah. Desain dinyatakan final oleh pemilik proyek pada 26 Desember 2026.
 
 ## Temuan pertama (16 layar)
 
@@ -61,7 +62,7 @@ Sebagian besar temuan pertama sudah diperbaiki. Sisanya:
 
 ## Cara menguji
 
-Hanya dokumentasi. Kirim R15 ke proyek Stitch yang ada, lalu periksa hasilnya dengan daftar di akhir dokumen prompt.
+Hanya dokumentasi dan berkas desain. Buka daftar layar di `docs/desain/stitch/README.md`, lalu periksa layar bertanda Acuan utama.
 
 ## Area UI terdampak
 
@@ -72,4 +73,4 @@ Tidak ada.
 - Data pribadi baru yang dirancang: nama pembuat SPF, admin utama, dan pengajar. Belum ada yang disimpan; [kepatuhan-pdp.md](../kepatuhan-pdp.md) diperbarui saat fiturnya dibuat.
 - Tautan daftar peserta mengarah ke berkas berisi data pribadi. SIMAPEL hanya menyimpan tautannya, dan akses berkasnya harus dibatasi di layanan penyimpanan.
 - Tidak ada nama orang, NIP, atau data peserta di dokumen ini. Nama pegawai dan penyedia memakai penanda, misalnya "[Nama pegawai 1]".
-- Hasil ekspor Stitch belum disertakan di PR ini.
+- Hasil ekspor Stitch sudah diperiksa: tidak ada nama orang atau NIP utuh. NIP tersamar di layar Pegawai adalah data contoh, dan isian NIP pada galat masuk berisi angka nol.

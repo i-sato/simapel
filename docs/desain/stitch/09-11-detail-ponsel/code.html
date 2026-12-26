@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail pelaksanaan (Ponsel), SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-30">
+    <div class="w-full px-gutter-md min-h-[60px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleMobileNav(true)" aria-controls="mobile-nav-drawer" aria-expanded="false" class="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded bg-primary-hover text-on-primary border border-on-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Menu</span>
+        </button>
+        <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="ta-selector-mobile" class="sr-only">Tahun anggaran</label>
+        <div class="relative inline-flex items-center">
+          <select id="ta-selector-mobile" class="appearance-none bg-none min-h-[44px] pl-2.5 pr-9 py-1.5 rounded bg-primary-hover text-on-primary border border-on-primary/40 font-label text-label-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary cursor-pointer">
+            <option value="2026" selected>TA 2026</option>
+          </select>
+          <span class="material-symbols-outlined text-[18px] text-on-primary pointer-events-none absolute right-2.5" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-40 flex">
+    <div class="fixed inset-0 bg-on-surface/40" onclick="toggleMobileNav(false)" aria-hidden="true"></div>
+    <aside class="relative w-72 max-w-[85vw] bg-surface border-r border-outline-variant min-h-[884px] p-gutter-md flex flex-col gap-gutter-lg shadow-lg overflow-y-auto" aria-label="Navigasi utama" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">SIMAPEL</span>
+        <button type="button" aria-label="Tutup menu" onclick="toggleMobileNav(false)" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-gutter-lg flex-1">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Dasbor</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span class="text-body-md" data-design-text-token="body-md">Kalender pelaksanaan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">school</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Pelatihan</span>
+          </a>
+        </div>
+      </nav>
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-1">
+        <div class="flex items-center gap-2 px-2 pb-1">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">account_circle</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Super Admin</span>
+        </div>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Keamanan akun</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Tahun anggaran dan akademi</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Daftar bukti standar</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Log audit</a>
+        <a href="#" class="flex items-center min-h-[44px] px-3 py-2 rounded font-body text-body-sm text-on-surface hover:bg-background">Keluar</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content (390px full-page layout) -->
+  <main class="flex-1 min-w-0 p-gutter-md flex flex-col gap-gutter-lg">
+    <!-- Back link & Kepala halaman -->
+    <div class="flex flex-col gap-2">
+      <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] -ml-2 px-2 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke kalender pelaksanaan</span>
+      </a>
+
+      <div class="flex flex-col gap-0.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Kab. Jepara</h1>
+          <span role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Data contoh</span>
+          </span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Periode 4–8 Mei 2026</p>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Dinas Kominfo Kab. Jepara · Luring · Berjalan
+      </p>
+
+      <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+        <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-lg" data-design-text-token="label-lg">
+          Ubah
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Tambah pelatihan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pemilih pelatihan di pelaksanaan ini -->
+    <section aria-labelledby="sec-pilih-pelatihan" class="flex flex-col gap-2">
+      <h2 id="sec-pilih-pelatihan" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pelatihan di pelaksanaan ini</h2>
+      <div class="flex flex-col gap-2">
+        <button type="button" aria-pressed="true" class="w-full text-left p-3 rounded-md border-2 border-primary bg-surface flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline text-title-sm text-primary" data-design-text-token="title-sm">GTA · VD</span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">5 dari 8 lengkap</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4–7 Mei 2026</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="w-full text-left p-3 rounded-md border border-outline-variant bg-surface flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">KDD · PDAI</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 dari 8 lengkap</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 Mei 2026</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="w-full text-left p-3 rounded-md border border-outline-variant bg-surface flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">KDD · Affiliate marketing</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">7 dari 8 lengkap</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 Mei 2026</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Daftar pertanggungjawaban tampil sebagai halaman penuh -->
+    <section aria-labelledby="sec-pertanggungjawaban" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1 border-b border-outline-variant pb-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="sec-pertanggungjawaban" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pertanggungjawaban</h2>
+          <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">GTA · VD</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          5 dari 8 lengkap. Belum ada: Bukti penginapan, SK Peserta, ST Peserta.
+        </p>
+        <div class="w-full h-2 rounded-full bg-background border border-outline-variant overflow-hidden mt-1">
+          <div class="h-full bg-primary rounded-full" style="width: 62.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Kelompok 1 -->
+      <div class="flex flex-col gap-2">
+        <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Berlaku untuk seluruh pelaksanaan</h3>
+        <div class="flex flex-col gap-2">
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SPF</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Penerima: Dinas Kominfo Kab. Jepara</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pembuat: [Nama pegawai 1]</span>
+              <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Terkirim</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="#" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Buka tautan</a>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi SPF" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi SPF" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ST Panitia</span>
+              <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Ada</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="#" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Buka tautan</a>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi ST Panitia" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi ST Panitia" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bukti katering</span>
+              <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Ada</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="#" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Buka tautan</a>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi Bukti katering" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi Bukti katering" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bukti penginapan</span>
+              <span class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Belum ada</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Isi tautan</button>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi Bukti penginapan" aria-haspopup="menu" aria-expanded="true" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded bg-surface text-on-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi Bukti penginapan" data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kelompok 2 -->
+      <div class="flex flex-col gap-2">
+        <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Khusus pelatihan ini</h3>
+        <div class="flex flex-col gap-2">
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Silabus</span>
+              <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Ada</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="#" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Buka tautan</a>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi Silabus" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi Silabus" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">1</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">BA Peserta</span>
+                <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Ada</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="#" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Buka tautan</a>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi BA Peserta" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi BA Peserta" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">2</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SK Peserta</span>
+                <span class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Belum ada</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Isi tautan</button>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi SK Peserta" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi SK Peserta" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">3</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ST Peserta</span>
+                <span class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Belum ada</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Isi tautan</button>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi ST Peserta" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi ST Peserta" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Laporan</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Diisi setelah pelatihan selesai</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="inline-flex items-center min-h-[44px] px-2.5 rounded font-label text-label-lg text-primary" data-design-text-token="label-lg">Isi tautan</button>
+              <div class="relative">
+                <button type="button" aria-label="Menu aksi Laporan" aria-haspopup="menu" aria-expanded="false" data-obj-menu-btn class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-on-surface-variant hover:bg-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div role="menu" aria-label="Menu aksi Laporan" hidden data-obj-menu class="absolute right-0 top-full mt-1 w-52 rounded-md bg-surface border border-outline-variant shadow-lg py-1.5 z-30">
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Ubah</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Tandai tidak berlaku</button>
+                  <button type="button" role="menuitem" class="w-full text-left flex items-center min-h-[44px] px-4 py-2 font-body text-body-sm text-on-surface hover:bg-background">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded border border-primary text-primary font-label text-label-lg" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span>Tambah bukti</span>
+      </button>
+    </section>
+
+    <!-- Informasi pelatihan -->
+    <section aria-labelledby="sec-info-pelatihan" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+        <h2 id="sec-info-pelatihan" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Informasi pelatihan</h2>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">GTA · VD</span>
+      </div>
+      <dl class="grid grid-cols-1 gap-3">
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Level</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Dasar</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Batch</dt>
+          <dd class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">2</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target peserta</dt>
+          <dd class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">35</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kuota pendaftar</dt>
+          <dd class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">50</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal pendaftaran</dt>
+          <dd class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">13 April–3 Mei 2026</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tanggal pelaksanaan</dt>
+          <dd class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">4–7 Mei 2026</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin utama Digitalent</dt>
+          <dd><a href="../detail-pegawai/DetailPegawai.html" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">[Nama pegawai 3]</a></dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pengajar</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">[Nama pengajar 1], [Nama institusi 1]</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tautan pendaftaran</dt>
+          <dd><a href="#" class="inline-flex items-center min-h-[44px] font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Buka tautan</a></dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daftar peserta</dt>
+          <dd class="flex items-center gap-3">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</span>
+            <button type="button" class="inline-flex items-center min-h-[44px] px-2 rounded font-label text-label-lg text-primary hover:bg-primary-container" data-design-text-token="label-lg">Isi tautan</button>
+          </dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">JP per materi tercantum di silabus</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ya</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Metode pelaksanaan</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Swakelola</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sasaran peserta</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Umum</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Zonasi</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Wilayah kerja</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Alur seleksi</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Administrasi</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mid test</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Tidak</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sertifikasi</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Tidak ada</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Certificate of completion menampilkan nilai</dt>
+          <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Tidak</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Informasi tempat, panitia, dan penyedia -->
+    <section aria-labelledby="sec-info-tempat" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+      <h2 id="sec-info-tempat" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Informasi tempat, panitia, dan penyedia</h2>
+      <dl class="grid grid-cols-2 gap-3 pt-1">
+        <div class="col-span-2">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tempat pelatihan</dt>
+          <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tempat pembukaan</dt>
+          <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Batch lokasi</dt>
+          <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Panitia balai</dt>
+          <dd class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5">
+            <a href="#" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">[Nama pegawai 1]</a>
+            <span class="text-on-surface-variant" aria-hidden="true">·</span>
+            <a href="#" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">[Nama pegawai 2]</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Panitia daerah</dt>
+          <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Penyedia katering</dt>
+          <dd class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">[Nama penyedia katering]</dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Penyedia penginapan</dt>
+          <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Belum diisi</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    function toggleMobileNav(open) {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer) return;
+      if (open) drawer.removeAttribute('hidden');
+      else drawer.setAttribute('hidden', '');
+    }
+
+    (function () {
+      var btns = document.querySelectorAll('[data-obj-menu-btn]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var menu = btn.parentElement.querySelector('[data-obj-menu]');
+          var isOpen = menu && !menu.hasAttribute('hidden');
+          document.querySelectorAll('[data-obj-menu]').forEach(function (m) {
+            m.setAttribute('hidden', '');
+          });
+          document.querySelectorAll('[data-obj-menu-btn]').forEach(function (b) {
+            b.setAttribute('aria-expanded', 'false');
+          });
+          if (menu && !isOpen) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+      document.addEventListener('click', function () {
+        document.querySelectorAll('[data-obj-menu]').forEach(function (m) {
+          m.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('[data-obj-menu-btn]').forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

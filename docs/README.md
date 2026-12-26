@@ -23,6 +23,7 @@
 | [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) | **Rancangan** alur bisnis baru berbasis tanggal pelaksanaan (menunggu tinjauan) |
 | [rencana-demo.md](rencana-demo.md) | Tahap pembangunan demo |
 | [desain/prompt-stitch.md](desain/prompt-stitch.md) | **Rancangan** prompt desain antarmuka untuk Stitch |
+| [desain/stitch/README.md](desain/stitch/README.md) | Desain antarmuka final: 72 layar hasil Stitch |
 | [agent-rules-usulan.md](agent-rules-usulan.md) | Usulan aturan tambahan untuk AI agent (menunggu keputusan) |
 | [adr/](adr/) | Catatan keputusan arsitektur (ADR) |
 | [perubahan/](perubahan/) | Catatan per pull request untuk serah terima |

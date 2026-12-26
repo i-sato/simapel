@@ -1,14 +1,15 @@
 # Prompt Desain SIMAPEL untuk Stitch
 
-- Status: **rancangan, menunggu tinjauan pemilik proyek**
-- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau delapan hasil Stitch
+- Status: **final**, disetujui pemilik proyek pada 26 Desember 2026
+- Tanggal: 25 Desember 2026, direvisi 26 Desember 2026 setelah meninjau sembilan hasil Stitch
 - Acuan: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md)
+- Hasil: [72 layar desain](stitch/README.md)
 
 Dokumen ini berisi teks siap salin untuk Stitch, alat perancang antarmuka dari Google.
 
 ## Cara Memakai
 
-Untuk **proyek Stitch yang sudah ada**, kirim R15 di bagian [Koreksi Hasil Kedelapan](#koreksi-hasil-kedelapan).
+Untuk **proyek Stitch yang sudah ada**, tidak ada koreksi yang perlu dikirim. Koreksi K0 sampai R15 sudah diterapkan dan tersimpan di riwayat Git.
 
 Untuk **proyek Stitch baru**:
 
@@ -375,45 +376,6 @@ Buat dua varian keadaan uji:
 - Rabu, 29 April 2026, 8 tindakan: "Rencana" (1), "Rencana menunggu penetapan", Kab. Jepara, aksi "Tinjau rencana"; "BA, SK, dan ST Peserta" (4); "SPF" (1); dan "Bukti lain" (2), yaitu "ST Panitia belum ada" untuk Kab. Jepara dan "Silabus belum ada" untuk GTA · VD, keduanya "Perlu disiapkan" dengan keterangan "3 hari kerja lagi".
 
 Buat dua varian lain: panel kosong di atas Dasbor keadaan kosong, dengan lonceng tanpa angka dan teks "Tidak ada yang perlu ditindaklanjuti."; dan versi ponsel 390px sebagai halaman penuh dengan tombol "Tutup".
-```
-
-## Koreksi Hasil Kedelapan
-
-Koreksi sampai R14 sudah diterapkan dan tersimpan di riwayat Git. Kirim R15 saja. Prompt 0 tidak perlu ditempel lagi.
-
-### R15: Isi Lonceng
-
-```text
-Perbaiki isi lonceng "Perlu tindakan". Ubah hanya bagian yang disebutkan. Jangan menambah pelatihan, tautan, atau angka lain.
-
-Aturan yang berubah: laporan baru diminta setelah hasil peserta diisi. Karena hasil GTA · PAIP, GTA · AICC, dan GTA · FPDM belum diisi, laporannya belum tampil di daftar.
-
-Ubah layar ini:
-
-1. Dasbor dan Dasbor ponsel, 4 Mei 2026: angka lonceng menjadi 9, dan tautannya "Lihat semua tindakan (9)". Tiga baris tindakan tidak berubah.
-
-2. Dasbor Jumat, 1 Mei 2026: angka lonceng menjadi 8, dan tautannya "Lihat semua tindakan (8)".
-
-3. "Perlu tindakan (Panel terbuka)" dan "Perlu tindakan (Ponsel)":
-   - Keterangan di bawah judul menjadi "9 tindakan, TA 2026". Angka lonceng dan tautan di halaman belakangnya juga 9.
-   - Kelompok "Bukti lain" menjadi (1), hanya berisi "Bukti penginapan belum ada" dengan keterangan "Kab. Jepara, seluruh pelaksanaan". Hapus "GTA · VD" dari baris itu, dan hapus tiga baris "Laporan belum ada".
-   - Kelompok lain tidak berubah.
-   Terapkan juga pada panel yang tersembunyi di layar Dasbor.
-
-Nama untuk pembaca layar pada lonceng mengikuti angka barunya.
-
-Buat dua varian panel desktop. Keduanya memakai keadaan uji untuk memeriksa jenis tindakan lain:
-
-4. "Perlu tindakan (Laporan)", 4 Mei 2026, setelah hasil GTA · PAIP diisi. Keterangannya "9 tindakan, TA 2026". Isinya sama seperti nomor 3, kecuali:
-   - "Bukti lain" (2): Bukti penginapan Kab. Jepara, lalu "Tautan laporan pelatihan belum diisi", GTA · PAIP, BKD DIY, aksi "Isi tautan".
-   - "Hasil peserta" (2): GTA · AICC dan GTA · FPDM.
-
-5. "Perlu tindakan (Persiapan)", Rabu, 29 April 2026, dengan rencana Kab. Jepara belum ditetapkan. Keterangannya "8 tindakan, TA 2026". Urutan kelompok:
-   - "Rencana" (1): "Rencana menunggu penetapan", Kab. Jepara, aksi "Tinjau rencana".
-   - "BA, SK, dan ST Peserta" (4): GTA · VD dan KDD · PDAI di Kab. Jepara, "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi", label "Perlu disiapkan". DTA · Computer Operator Technician dan DTA · Junior Graphic Designer di SMK Negeri 3 Semarang, "Dimulai 27 April 2026", label "Perlu dilengkapi". Aksi "Lengkapi bukti".
-   - "SPF" (1): "SPF belum terkirim", SMK Negeri 3 Semarang, aksi "Perbarui SPF".
-   - "Bukti lain" (2): "ST Panitia belum ada", Kab. Jepara, seluruh pelaksanaan, dan "Silabus belum ada", GTA · VD, Kab. Jepara. Keduanya "Mulai Senin, 4 Mei 2026, 3 hari kerja lagi", label "Perlu disiapkan", aksi "Lengkapi bukti".
-   Halaman di belakang panel cukup diredupkan. Angka loncengnya 8.
 ```
 
 ## Prompt Perbaikan Umum

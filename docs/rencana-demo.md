@@ -31,7 +31,7 @@ Tes untuk modul yang dihapus ikut dihapus bersama kodenya. Tes fondasi tidak dil
 
 ## 2. Tahap Pembangunan
 
-Status: tahap 1 selesai dan menunggu tinjauan ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)).
+Status: tahap 1 selesai dan sudah di-merge ([perubahan 0022](perubahan/0022-pembersihan-modul-lama.md)).
 
 Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa data bawaan (B19), sehingga setiap halaman harus memiliki keadaan kosong yang menjelaskan langkah berikutnya.
 
@@ -48,7 +48,7 @@ Setiap tahap menjadi satu PR yang dapat ditinjau sendiri. Aplikasi dimulai tanpa
 | 7. Kalender dan dasbor | Linimasa minggu/bulan, perlu tindakan dengan panel lonceng, pendaftaran berlangsung, peringatan BA/SK/ST (H-3) dan tutup buku, sedang berjalan, pelatihan selesai, capaian | Klik pelatihan yang berjalan menampilkan kelengkapannya |
 | 8. Demo | Uji seluruh alur dari database kosong, panduan simulasi untuk Super Admin | Super Admin dapat menjalankan alur dari rencana sampai rekap tanpa data bawaan |
 
-Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; pembangunannya menunggu desain dinyatakan final oleh pemilik proyek (26 Desember 2026).
+Tahap 1 tidak bergantung pada hasil Stitch. Tahap 2 memakai hasil Stitch yang disetujui; desainnya dinyatakan final pada 26 Desember 2026, dan pembangunannya menunggu PR desain di-merge serta aba-aba pemilik proyek.
 
 ## 3. Rancangan Tabel
 

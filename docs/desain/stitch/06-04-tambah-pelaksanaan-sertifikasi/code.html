@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketentuan pelatihan (Sertifikasi SKKNI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased m-0 p-0">
+  <div class="border border-outline-variant rounded-md bg-background overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-gutter-md py-3 bg-background">
+      <div class="flex flex-col gap-0.5">
+        <h3 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Ketentuan pelatihan</h3>
+        <p id="ketentuan-summary" hidden class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Swakelola, Umum, Wilayah kerja, Administrasi, sertifikasi SKKNI
+        </p>
+      </div>
+      <button type="button" aria-expanded="true" aria-controls="ketentuan-body" onclick="toggleKetentuan(&#39;ketentuan-body&#39;, &#39;ketentuan-summary&#39;, this)" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded text-primary hover:bg-primary-container/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup ketentuan</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_less</span>
+      </button>
+    </div>
+
+    <div id="ketentuan-body" class="p-gutter-md border-t border-outline-variant bg-surface grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      <!-- Metode pelaksanaan -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Metode pelaksanaan</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="metode" value="Swakelola" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Swakelola</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="metode" value="Mitra" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Mitra</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Sasaran peserta -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Sasaran peserta</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="sasaran" value="Umum" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Umum</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="sasaran" value="Disabilitas" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Disabilitas</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Zonasi -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Zonasi</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="zonasi" value="Wilayah kerja" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Wilayah kerja</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="zonasi" value="Nasional" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Nasional</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Alur seleksi -->
+      <div class="flex flex-col gap-1.5">
+        <label for="alur-seleksi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Alur seleksi</label>
+        <select id="alur-seleksi" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Administrasi" selected>Administrasi</option>
+          <option value="Administrasi lalu substansi">Administrasi lalu substansi</option>
+          <option value="Substansi lalu administrasi">Substansi lalu administrasi</option>
+        </select>
+      </div>
+
+      <!-- Mid test -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Mid test</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="midtest" value="Tidak" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="midtest" value="Ya" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Ya</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- JP per materi tercantum di silabus -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">JP per materi tercantum di silabus</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="jp-silabus" value="Ya" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ya</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="jp-silabus" value="Tidak" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Tidak</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Sertifikasi -->
+      <div class="flex flex-col gap-1.5">
+        <label for="sertifikasi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sertifikasi</label>
+        <select id="sertifikasi" onchange="handleSertifikasiChange(this.value)" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Tidak ada">Tidak ada</option>
+          <option value="SKKNI" selected>SKKNI</option>
+          <option value="Global">Global</option>
+          <option value="Industri">Industri</option>
+        </select>
+      </div>
+
+      <!-- Certificate of completion menampilkan nilai -->
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="font-label text-label-lg text-on-surface mb-1" data-design-text-token="label-lg">Certificate of completion menampilkan nilai</legend>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+            <input type="radio" name="coc-nilai" value="Tidak" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak</span>
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-background cursor-pointer">
+            <input type="radio" name="coc-nilai" value="Ya" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+            <span class="font-body text-body-md" data-design-text-token="body-md">Ya</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- LSP (muncul karena Sertifikasi = SKKNI) -->
+      <div id="lsp-wrap" class="md:col-span-2 flex flex-col gap-1.5">
+        <label for="lsp" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">LSP</label>
+        <input id="lsp" type="text" value placeholder="Nama LSP penyelenggara" class="min-h-[44px] px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleKetentuan(bodyId, summaryId, btn) {
+      var body = document.getElementById(bodyId);
+      var summary = document.getElementById(summaryId);
+      if (!body) return;
+      var isHidden = body.hasAttribute('hidden');
+      if (isHidden) {
+        body.removeAttribute('hidden');
+        if (summary) summary.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Tutup ketentuan';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_less';
+      } else {
+        body.setAttribute('hidden', '');
+        if (summary) summary.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('span[data-design-text-token]').textContent = 'Buka ketentuan';
+        btn.querySelector('.material-symbols-outlined').textContent = 'expand_more';
+      }
+    }
+
+    function handleSertifikasiChange(val) {
+      var lspWrap = document.getElementById('lsp-wrap');
+      if (!lspWrap) return;
+      if (val === 'SKKNI') {
+        lspWrap.removeAttribute('hidden');
+      } else {
+        lspWrap.setAttribute('hidden', '');
+      }
+    }
+  </script>
+
+
+</body></html>

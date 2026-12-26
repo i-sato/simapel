@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi hasil peserta (Perubahan belum disimpan), SIMAPEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#104e98',
+        'on-primary': '#ffffff',
+        'primary-hover': '#0c3c76',
+        'primary-container': '#e4edf7',
+        'on-primary-container': '#104e98',
+        'background': '#f5f8fc',
+        'on-background': '#10233f',
+        'surface': '#ffffff',
+        'on-surface': '#10233f',
+        'surface-container': '#f5f8fc',
+        'on-surface-variant': '#4a5d78',
+        'outline': '#7488a3',
+        'outline-variant': '#d5deea',
+        'success': '#166534',
+        'on-success': '#ffffff',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        'warning': '#854d0e',
+        'on-warning': '#ffffff',
+        'warning-container': '#fef3c7',
+        'on-warning-container': '#854d0e',
+        'error': '#991b1b',
+        'on-error': '#ffffff',
+        'error-container': '#fee2e2',
+        'on-error-container': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '1.3', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Topbar solid #104e98 -->
+  <header class="w-full bg-primary text-on-primary border-b border-primary-hover sticky top-0 z-20">
+    <div class="w-full px-gutter-lg min-h-[60px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-2 rounded">
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">SIMAPEL</span>
+        </a>
+        <span class="hidden sm:inline-block h-5 w-px bg-on-primary/30" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block font-body text-body-sm text-on-primary/90" data-design-text-token="body-sm">BLSDM Komdigi Yogyakarta</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-label text-label-lg text-on-primary">TA 2026</span>
+        <span class="font-label text-label-lg text-on-primary">Super Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-[1024px] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi utama" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <nav class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant">Kerja harian</p>
+          <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md whitespace-nowrap">Dasbor</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <p class="px-3 font-label text-label-sm text-on-surface-variant">Capaian</p>
+          <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary-container text-on-primary-container font-semibold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="text-body-md whitespace-nowrap">Hasil peserta</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-section">
+      <div class="flex flex-col gap-2">
+        <a href="#" class="inline-flex items-center gap-1.5 min-h-[44px] px-2 -ml-2 rounded font-label text-label-lg text-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke hasil peserta</span>
+        </a>
+        <h1 class="font-headline text-headline-lg text-on-surface">Isi hasil peserta</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Assistant Web Developer · Dasar · SMK Muhammadiyah Pakem</p>
+      </div>
+
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg max-w-[720px]">
+        <h2 class="font-headline text-headline-md text-on-surface mb-gutter-md">Rekap jumlah peserta</h2>
+        <div class="grid grid-cols-4 gap-3 text-body-sm">
+          <span class="font-label">Pendaftar</span>
+          <span class="text-right tabular-nums">30</span>
+          <span class="text-right tabular-nums">20</span>
+          <span class="text-right tabular-nums font-semibold">50</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Backdrop & Dialog perubahan belum disimpan -->
+    <div id="dialog-unsaved-backdrop" class="fixed inset-0 z-30 bg-on-surface/40 flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="dialog-unsaved-title" class="w-full max-w-[440px] bg-surface border border-outline-variant rounded-md shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-2">
+          <h2 id="dialog-unsaved-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Tinggalkan halaman tanpa menyimpan?
+          </h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Perubahan yang sudah Anda isi akan hilang jika meninggalkan halaman ini sekarang.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded border border-outline bg-surface text-on-surface hover:bg-background font-label text-label-lg" data-design-text-token="label-lg">
+            Tinggalkan
+          </button>
+          <button id="dialog-unsaved-stay" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            Tetap di halaman
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var backdrop = document.getElementById('dialog-unsaved-backdrop');
+      var stayBtn = document.getElementById('dialog-unsaved-stay');
+      function closeDialog() {
+        if (backdrop) backdrop.hidden = true;
+      }
+      if (stayBtn) stayBtn.addEventListener('click', closeDialog);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDialog();
+      });
+    })();
+  </script>
+
+
+</body></html>
