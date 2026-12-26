@@ -3,6 +3,7 @@
 'use strict';
 
 (function () {
+    var MIN_SEARCH_LENGTH = 2;
     var form = document.getElementById('execution-form');
 
     if (!form) {
@@ -112,35 +113,40 @@
         }
     }
 
-    // --- Batch: melanjutkan nomor tema yang sama pada tahun anggaran yang sama ---
+    // --- Batch: melanjutkan nomor tema dan level yang sama pada tahun anggaran yang sama ---
 
     var batchYear = currentYear();
 
-    function sameTheme(row, theme) {
+    function hasSeries(row, theme, level) {
+        return row.querySelector('[data-theme]').value === theme && row.querySelector('[data-level]').value === level;
+    }
+
+    function sameSeries(row, theme, level) {
         return Array.from(trainings.querySelectorAll('[data-training]')).filter(function (other) {
-            return other !== row && other.querySelector('[data-theme]').value === theme;
+            return other !== row && hasSeries(other, theme, level);
         });
     }
 
     function fillBatch(row) {
         var theme = row.querySelector('[data-theme]').value;
+        var level = row.querySelector('[data-level]').value;
         var batch = row.querySelector('[data-batch]');
         var year = currentYear();
         batch.value = '';
 
-        if (theme === '') {
+        if (theme === '' || level === '') {
             return Promise.resolve();
         }
-        return fetch(form.dataset.batchUrl + '?' + new URLSearchParams({ tema: theme, tahun: year, kecuali: row.querySelector('[name$="[id]"]').value }), { headers: { Accept: 'application/json' } })
+        return fetch(form.dataset.batchUrl + '?' + new URLSearchParams({ tema: theme, level: level, tahun: year, kecuali: row.querySelector('[name$="[id]"]').value }), { headers: { Accept: 'application/json' } })
             .then(function (response) {
                 return response.ok ? response.json() : null;
             })
             .then(function (result) {
-                // Tema, tahun, atau batch dapat berubah selagi jawaban ditunggu.
-                if (!result || batch.value !== '' || year !== currentYear() || row.querySelector('[data-theme]').value !== theme) {
+                // Tema, level, tahun, atau batch dapat berubah selagi jawaban ditunggu.
+                if (!result || batch.value !== '' || year !== currentYear() || !hasSeries(row, theme, level)) {
                     return;
                 }
-                batch.value = Math.max.apply(null, [result.batch].concat(sameTheme(row, theme).map(function (other) {
+                batch.value = Math.max.apply(null, [result.batch].concat(sameSeries(row, theme, level).map(function (other) {
                     return Number(other.querySelector('[data-batch]').value) + 1;
                 })));
                 row.dataset.autoBatch = batch.value;
@@ -321,12 +327,12 @@
             head.append(arrow(1, 'Bulan berikutnya', 'chevron-right'));
         }
         var grid = element('div', 'calendar-grid');
-        ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].forEach(function (name) {
+        ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach(function (name) {
             var cell = element('span', 'calendar-weekday', name);
             cell.setAttribute('aria-hidden', 'true');
             grid.append(cell);
         });
-        for (var blank = 0; blank < (first.getUTCDay() + 6) % 7; blank++) {
+        for (var blank = 0; blank < first.getUTCDay(); blank++) {
             grid.append(element('span', ''));
         }
         for (var day = first; iso(day).slice(0, 7) === month; day = new Date(day.getTime() + 86400000)) {
@@ -465,7 +471,7 @@
     trainings.addEventListener('input', updateTrainings);
     trainings.addEventListener('change', function (event) {
         updateTrainings();
-        if (event.target.matches('[data-theme]')) {
+        if (event.target.matches('[data-theme], [data-level]')) {
             fillBatch(event.target.closest('[data-training]'));
         }
     });
@@ -519,14 +525,15 @@
         searchField.hidden = false;
         var box = list.querySelector('.check-options');
 
-        // Yang sudah dipilih selalu tampil di atas; yang lain muncul setelah dicari.
+        // Yang sudah dipilih selalu tampil di atas; yang lain muncul setelah dua huruf diketik.
         function filter() {
             var term = search.value.trim().toLowerCase();
+            var ready = term.length >= MIN_SEARCH_LENGTH;
             var picked = options.filter(function (option) {
                 return option.querySelector('input').checked;
             });
             var found = options.filter(function (option) {
-                return term !== '' && !picked.includes(option) && option.textContent.toLowerCase().includes(term);
+                return ready && !picked.includes(option) && option.textContent.toLowerCase().includes(term);
             });
             var shown = picked.concat(found.slice(0, simapelPicker.LIMIT));
             options.forEach(function (option) {
@@ -534,7 +541,7 @@
             });
             box.prepend.apply(box, shown);
             box.hidden = shown.length === 0;
-            list.querySelector('[data-check-status]').textContent = term === '' ? 'Ketik nama untuk mencari.'
+            list.querySelector('[data-check-status]').textContent = !ready ? 'Ketik minimal ' + MIN_SEARCH_LENGTH + ' huruf untuk mencari.'
                 : found.length === 0 ? 'Tidak ada yang cocok.'
                     : found.length > simapelPicker.LIMIT ? simapelPicker.moreText(simapelPicker.LIMIT, found.length) : '';
         }

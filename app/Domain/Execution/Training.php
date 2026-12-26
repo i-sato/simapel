@@ -54,7 +54,7 @@ final readonly class Training
     }
 
     /**
-     * Batch berikutnya untuk tema yang sama pada satu tahun anggaran.
+     * Batch berikutnya untuk tema dan level yang sama pada satu tahun anggaran.
      *
      * @param  int|null  $highest  Batch terbesar yang sudah tercatat, termasuk draf dan yang dibatalkan
      */

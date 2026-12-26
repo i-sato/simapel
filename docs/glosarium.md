@@ -6,7 +6,7 @@ Istilah yang dipakai di aplikasi dan dokumentasi SIMAPEL.
 |---|---|
 | Akademi | Kelompok pelatihan pada satu tahun anggaran, misalnya DTA |
 | BAP | Berita Acara penetapan peserta |
-| Batch | Nomor urut pelatihan dengan tema yang sama dalam satu tahun anggaran |
+| Batch | Nomor urut pelatihan dengan tema dan level yang sama dalam satu tahun anggaran |
 | CoC | Certificate of Completion (sertifikat penyelesaian) |
 | Digitalent / DTS | Platform pelatihan pusat Komdigi (Digital Talent Scholarship) tempat peserta mendaftar |
 | DTA, KDD, GTA | Akademi pada TA 2026. TA 2024 memakai VSGA, DEA, TA, dan GTA |

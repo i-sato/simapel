@@ -126,6 +126,11 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
 
             const committee = page.getByRole('group', { name: 'Panitia balai' });
             await expect(committee.getByRole('checkbox')).toHaveCount(0);
+            await committee.getByRole('searchbox').fill('E');
+            await expect(committee.getByText('Ketik minimal 2 huruf untuk mencari.')).toBeVisible();
+            await expect(committee.getByRole('checkbox')).toHaveCount(0);
+            await committee.getByRole('searchbox').fill('E2');
+            await expect(committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' })).toBeVisible();
             await committee.getByRole('searchbox').fill('E2E Pegawai');
             await committee.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' }).check();
             await committee.getByRole('searchbox').fill('tidak ada');
@@ -182,7 +187,7 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await expect(theme).toHaveValue('AICC');
         });
 
-        test('batch melanjutkan tema yang sama dan dihitung ulang saat tema berganti', async ({ page, context }) => {
+        test('batch melanjutkan tema dan level yang sama, lalu dihitung ulang saat salah satunya berganti', async ({ page, context }) => {
             const theme = `Batch ${uniqueSuffix()}`;
             await fillPlace(page, `Kab. ${theme}`);
 
@@ -208,6 +213,13 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await fillPlace(page, `Kab. Lanjutan ${theme}`);
             const training = page.locator('[data-training]').first();
             await pick(training, 'Tema', theme);
+            await expect(batch).toHaveValue('');
+            await training.getByLabel('Level').selectOption('dasar');
+            await expect(batch).toHaveValue('8');
+            await training.getByLabel('Level').selectOption('menengah');
+            await expect(batch).toHaveValue('1');
+            await batch.fill('5');
+            await training.getByLabel('Level').selectOption('dasar');
             await expect(batch).toHaveValue('8');
             await batch.fill('3');
             await page.getByLabel('Tanggal selesai periode').fill(`${year}-05-09`);
@@ -264,6 +276,10 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await page.goto('/executions/create');
             await page.getByLabel('Tanggal mulai periode').fill(`${year}-05-01`);
             const day = (date: string) => page.locator(`[data-day="${date}"]`);
+
+            await expect(page.locator('.calendar-weekday').first()).toHaveText('Min');
+            const column = await day(`${year}-05-01`).evaluate((cell) => Array.from(cell.parentElement!.children).indexOf(cell) % 7);
+            expect(column).toBe(new Date(`${year}-05-01T00:00:00Z`).getUTCDay());
 
             await day(`${year}-06-10`).click();
             await expect(day(`${year}-06-10`)).toBeFocused();

@@ -237,24 +237,26 @@ final class ExecutionManagementTest extends TestCase
         $this->assertSame(1, ExecutionRecord::query()->count());
     }
 
-    public function test_next_batch_continues_the_same_theme_within_one_fiscal_year(): void
+    public function test_next_batch_continues_the_same_theme_and_level_within_one_fiscal_year(): void
     {
         $this->asSuperAdmin();
-        $batch = fn (string $theme, int $year = 2026, ?int $except = null): mixed => $this->getJson('/executions/next-batch?'.http_build_query(['tema' => Themes::id($theme), 'tahun' => $year, 'kecuali' => $except]))->assertOk()->json('batch');
+        $batch = fn (string $theme, int $year = 2026, ?int $except = null, string $level = 'dasar'): mixed => $this->getJson('/executions/next-batch?'.http_build_query(['tema' => Themes::id($theme), 'level' => $level, 'tahun' => $year, 'kecuali' => $except]))->assertOk()->json('batch');
         $this->assertSame(1, $batch('VD'));
 
-        $rows = [$this->training(['batch' => '4']), $this->training(['theme_id' => Themes::id('AICC'), 'batch' => '9'])];
+        $rows = [$this->training(['batch' => '4']), $this->training(['level' => 'menengah', 'batch' => '7']), $this->training(['theme_id' => Themes::id('AICC'), 'batch' => '9'])];
         $this->post('/executions', $this->payload(['trainings' => $rows]))->assertSessionHasNoErrors();
         $training = TrainingRecord::query()->where('batch', 4)->sole();
         $training->update(['cancelled_at' => now()]);
 
         $this->assertSame(5, $batch('VD'));
+        $this->assertSame(8, $batch('VD', level: 'menengah'));
+        $this->assertSame(1, $batch('VD', level: 'mahir'));
         $this->assertSame(10, $batch('AICC'));
         $this->assertSame(1, $batch('VD', 2027));
         $this->assertSame(1, $batch('VD', except: $training->id));
 
-        $this->getJson('/executions/next-batch?tema=abc')->assertUnprocessable();
-        $this->actingAs(User::factory()->create())->getJson('/executions/next-batch?tema=1&tahun=2026')->assertForbidden();
+        $this->getJson('/executions/next-batch?tema=abc&level=lain')->assertJsonValidationErrors(['tema', 'level', 'tahun']);
+        $this->actingAs(User::factory()->create())->getJson('/executions/next-batch?tema=1&level=dasar&tahun=2026')->assertForbidden();
     }
 
     public function test_training_list_filters_match_the_displayed_status(): void
