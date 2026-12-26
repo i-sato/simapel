@@ -3,9 +3,9 @@
 @section('title', 'Kalender pelaksanaan')
 
 @use(App\View\PeriodText)
-@use(Carbon\CarbonImmutable)
 
 @push('scripts')
+<script src="{{ \App\View\Asset::url('js/day-calendar.js') }}" defer></script>
 <script src="{{ \App\View\Asset::url('js/timeline.js') }}" defer></script>
 @endpush
 
@@ -45,9 +45,10 @@
             </nav>
             <h2 data-range-title>{{ PeriodText::of($window->range) }}</h2>
             <nav class="segmented" aria-label="Rentang tanggal">
-                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}" data-shift-weeks="-{{ $window->step() }}">Sebelumnya</a>
+                <a href="{{ $calendarUrl(['tanggal' => $window->previous()->anchor->format('Y-m-d')]) }}" data-shift-weeks="-{{ $window->step() }}"><x-icon name="chevron-left" class="shift-icon" /><span class="shift-label">Sebelumnya</span></a>
                 <a href="{{ $calendarUrl(['tanggal' => null]) }}">Hari ini</a>
-                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}" data-shift-weeks="{{ $window->step() }}">Berikutnya</a>
+                <x-date-jump :window="$window" :year="$year" :counts="$counts" :url="$calendarUrl()" />
+                <a href="{{ $calendarUrl(['tanggal' => $window->next()->anchor->format('Y-m-d')]) }}" data-shift-weeks="{{ $window->step() }}"><x-icon name="chevron-right" class="shift-icon" /><span class="shift-label">Berikutnya</span></a>
             </nav>
         </div>
     </div>
@@ -56,11 +57,6 @@
         @if ($view === 'daftar')
             @include('partials.schedule-list', ['mobileOnly' => false])
         @else
-            <ul class="legend legend-inline timeline-legend">
-                <li><span class="key-registration"></span>Pendaftaran</li>
-                <li><span class="key-training"></span>Pelatihan</li>
-                <li><span class="key-today"></span>Hari ini, {{ CarbonImmutable::today()->translatedFormat('j F Y') }}</li>
-            </ul>
             @include('partials.timeline', ['collapsible' => true])
             @include('partials.schedule-list', ['mobileOnly' => true])
         @endif
@@ -85,6 +81,7 @@
                 <div><dt>Tempat</dt><dd>{{ $selected->execution->training_venue ?? $selected->execution->location }}</dd></div>
                 <div><dt>Status</dt><dd><x-status-badge :status="$selected->status()" /></dd></div>
                 <div><dt>Kelengkapan</dt><dd>{{ $selected->cancelled_at ? 'Tidak dihitung' : $selected->completeness()->label() }}</dd></div>
+                <div class="summary-waves"><dt>Tanggal pendaftaran</dt><dd>@include('executions.partials.waves', ['training' => $selected])</dd></div>
             </dl>
         </section>
     @endif

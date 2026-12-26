@@ -168,7 +168,6 @@ document.querySelectorAll('.password-toggle').forEach(function (button) {
     });
 });
 
-var menus = document.querySelectorAll('.menu');
 var sidebar = document.getElementById('menu-navigasi');
 var menuToggle = document.querySelector('.menu-toggle');
 
@@ -187,8 +186,9 @@ if (sidebar && menuToggle) {
     sidebar.querySelector('.menu-close').addEventListener('click', function () { setMenu(false); });
 
     document.addEventListener('click', function (event) {
-        menus.forEach(function (menu) {
-            if (!menu.contains(event.target)) {
+        document.querySelectorAll('.menu').forEach(function (menu) {
+            // Isi menu dapat digambar ulang oleh klik itu sendiri, jadi yang diperiksa jalur kliknya.
+            if (!event.composedPath().includes(menu)) {
                 menu.open = false;
             }
         });
@@ -201,7 +201,7 @@ if (sidebar && menuToggle) {
         if (event.key !== 'Escape') {
             return;
         }
-        menus.forEach(function (menu) {
+        document.querySelectorAll('.menu').forEach(function (menu) {
             if (menu.open) {
                 menu.open = false;
                 menu.querySelector('summary').focus();

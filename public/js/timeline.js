@@ -1,5 +1,6 @@
 // SIMAPEL: linimasa pada dasbor dan kalender. Tombol geser mengganti bagian jadwal tanpa memuat
-// ulang halaman. Tanpa skrip ini tombolnya tetap berupa tautan biasa.
+// ulang halaman, dan tombol Pilih tanggal melompat ke tanggal tertentu. Tanpa skrip ini tombol
+// geser tetap berupa tautan biasa.
 'use strict';
 
 (function () {
@@ -14,9 +15,9 @@
     status.setAttribute('role', 'status');
     document.querySelector('main').append(status);
 
-    function showCollapseButtons() {
-        document.querySelectorAll('[data-collapse]').forEach(function (button) {
-            button.hidden = false;
+    function showControls() {
+        document.querySelectorAll('[data-collapse], [data-date-jump]').forEach(function (control) {
+            control.hidden = false;
         });
     }
 
@@ -42,7 +43,7 @@
 
     function swap(html) {
         var next = new DOMParser().parseFromString(html, 'text/html');
-        var focused = document.activeElement.closest('[data-shift-weeks]');
+        var focused = document.activeElement.closest('[data-shift-weeks], [data-date-jump]');
         var fresh = parts(next);
 
         if (fresh.length === 0) {
@@ -53,9 +54,9 @@
                 return candidate.dataset.rangePart === part.dataset.rangePart;
             }));
         });
-        showCollapseButtons();
+        showControls();
         if (focused) {
-            document.querySelector('[data-shift-weeks="' + focused.dataset.shiftWeeks + '"]').focus({ preventScroll: true });
+            document.querySelector(focused.dataset.shiftWeeks ? '[data-shift-weeks="' + focused.dataset.shiftWeeks + '"]' : '[data-date-jump] > summary').focus({ preventScroll: true });
         }
         status.textContent = document.querySelector('[data-range-title]').textContent.trim();
     }
@@ -92,6 +93,13 @@
             });
     }
 
+    function goTo(address) {
+        target = address;
+        if (!isLoading) {
+            load();
+        }
+    }
+
     document.addEventListener('click', function (event) {
         var collapse = event.target.closest('[data-collapse]');
         var link = event.target.closest('[data-shift-weeks]');
@@ -105,11 +113,42 @@
             return;
         }
         event.preventDefault();
-        target = addressAfter(link);
-        if (!isLoading) {
-            load();
-        }
+        goTo(addressAfter(link));
     });
+
+    // Kejadian toggle tidak merambat ke atas, jadi ditangkap saat turun.
+    document.addEventListener('toggle', function (event) {
+        var jump = event.target;
+        if (!jump.matches('[data-date-jump]') || !jump.open) {
+            return;
+        }
+        var data = jump.dataset;
+        var counts = JSON.parse(data.counts);
+        var panel = document.createElement('div');
+
+        jump.querySelector('.menu-panel').replaceChildren(panel);
+        window.simapelCalendar.create(panel, {
+            day: data.anchor,
+            months: 1,
+            first: data.first,
+            last: data.last,
+            help: data.help,
+            countOf: function (value) {
+                return counts[value] || 0;
+            },
+            isSelected: function (value) {
+                return value === data.anchor;
+            },
+            isInRange: function (value) {
+                return value >= data.rangeStart && value <= data.rangeEnd;
+            },
+            onPick: function (value) {
+                jump.open = false;
+                jump.querySelector('summary').focus();
+                goTo(new URL(data.dateJump.replace(DATE, value), window.location.href).href);
+            },
+        }).focusOn(data.anchor);
+    }, true);
 
     window.addEventListener('beforeunload', function () { isLeaving = true; });
     window.addEventListener('pageshow', function () {
@@ -118,5 +157,5 @@
         target = null;
     });
 
-    showCollapseButtons();
+    showControls();
 })();

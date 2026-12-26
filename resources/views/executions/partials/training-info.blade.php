@@ -28,11 +28,7 @@
         <dt>Kuota pendaftar</dt><dd>{{ $number($selected->registration_quota) }}</dd>
         <dt>Tanggal pendaftaran</dt>
         <dd>
-            @forelse ($selected->waves as $wave)
-                <div>{{ PeriodText::of($wave->period()) }}@if ($wave->url) · <a href="{{ $wave->url }}" target="_blank" rel="noopener noreferrer">Buka pendaftaran<span class="sr-only"> {{ $selected->title() }} gelombang {{ $loop->iteration }} di tab baru</span></a>@endif</div>
-            @empty
-                Belum diisi
-            @endforelse
+            @include('executions.partials.waves', ['training' => $selected])
         </dd>
         <dt>Admin utama Digitalent</dt><dd>@include('executions.partials.people', ['people' => $selected->admins])</dd>
         <dt>Pengajar</dt>

@@ -6,6 +6,7 @@ use App\Domain\Monitoring\TimelineScale;
 use App\Http\Support\MonitoredYear;
 use App\Http\Support\TimelineChoice;
 use App\Http\Support\TrainingFilter;
+use App\View\ScheduleCounts;
 use App\View\TimelineGroup;
 use App\View\TimelineRow;
 use Illuminate\Http\Request;
@@ -38,7 +39,8 @@ final class CalendarController extends Controller
             'window' => $window,
             'view' => $view === self::LIST_VIEW ? self::LIST_VIEW : $window->scale->value,
             'views' => [TimelineScale::Week->value => 'Minggu', TimelineScale::Month->value => 'Bulan', self::LIST_VIEW => 'Daftar'],
-            'groups' => TimelineGroup::build(TimelineRow::build($trainings, $window, withRegistration: true)),
+            'groups' => TimelineGroup::build(TimelineRow::build($trainings, $window)),
+            'counts' => ScheduleCounts::perDay($trainings, $year),
             'selected' => $trainings->firstWhere('id', $request->integer('pelatihan')),
         ]);
     }

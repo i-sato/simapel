@@ -5,10 +5,8 @@ namespace App\View;
 use App\Domain\Execution\DeliveryMode;
 use App\Domain\Execution\PlanStatus;
 use App\Domain\Monitoring\TimelineWindow;
-use App\Domain\Shared\DateRange;
 use App\Models\ExecutionRecord;
 use App\Models\FacilitationLetterRecord;
-use App\Models\RegistrationWaveRecord;
 use App\Models\TrainingRecord;
 use Illuminate\Support\Collection;
 
@@ -17,8 +15,6 @@ use Illuminate\Support\Collection;
  */
 final readonly class TimelineRow
 {
-    private const NAMED_TRAININGS = 2;
-
     /**
      * @param  Collection<int, TrainingRecord>  $trainings  Pelatihan yang tampil pada rentang ini
      * @param  list<TimelineBar>  $bars
@@ -31,7 +27,7 @@ final readonly class TimelineRow
      * @param  Collection<int, TrainingRecord>  $trainings  Memerlukan relasi execution, academy, dan waves
      * @return list<self>
      */
-    public static function build(Collection $trainings, TimelineWindow $window, bool $withRegistration): array
+    public static function build(Collection $trainings, TimelineWindow $window): array
     {
         $rows = [];
         $groups = $trainings->whereNull('cancelled_at')
@@ -46,11 +42,11 @@ final readonly class TimelineRow
                 $span = $dates === null ? null : $window->spanOf($dates);
 
                 if ($dates !== null && $span !== null) {
-                    $bars[] = new TimelineBar(sprintf('%s (%s)', $training->title(), PeriodText::short($dates)), $span, $window->scale, $training);
+                    $bars[] = new TimelineBar(sprintf('%s (%s)', $training->title(), PeriodText::short($dates)), $span, $window->scale, $training, $dates);
                 }
             }
 
-            $bars = [...($withRegistration ? self::registrations($group, $window) : []), ...$bars];
+            $bars = [...self::registrations($group, $window), ...$bars];
             $execution = $group->firstOrFail()->execution;
             $period = $execution->period();
 
@@ -85,50 +81,28 @@ final readonly class TimelineRow
     }
 
     /**
-     * Masa pendaftaran yang sama digabung dan selalu menyebut akademi dan temanya.
+     * Satu batang per gelombang pendaftaran, agar tiap pelatihan dapat dibuka. Terurut dari yang lebih dulu dibuka.
      *
      * @param  Collection<int, TrainingRecord>  $trainings
      * @return list<TimelineBar>
      */
     private static function registrations(Collection $trainings, TimelineWindow $window): array
     {
-        /** @var array<string, array{period: DateRange, titles: list<string>}> $waves */
-        $waves = [];
-
-        foreach ($trainings as $training) {
-            $training->waves->each(function (RegistrationWaveRecord $wave) use (&$waves, $training): void {
-                $period = $wave->period();
-                $key = $period->start->format('Ymd').$period->end->format('Ymd');
-                $waves[$key] = ['period' => $period, 'titles' => [...($waves[$key]['titles'] ?? []), $training->title()]];
-            });
-        }
-
-        ksort($waves);
         $bars = [];
 
-        foreach ($waves as ['period' => $period, 'titles' => $titles]) {
-            $span = $window->spanOf($period);
+        foreach ($trainings as $training) {
+            foreach ($training->waves as $wave) {
+                $period = $wave->period();
+                $span = $window->spanOf($period);
 
-            if ($span !== null) {
-                $bars[] = new TimelineBar(sprintf('Pendaftaran %s (%s)', self::titlesText($titles), PeriodText::short($period)), $span, $window->scale);
+                if ($span !== null) {
+                    $bars[] = new TimelineBar(sprintf('Pendaftaran %s (%s)', $training->title(), PeriodText::short($period)), $span, $window->scale, $training, $period, isRegistration: true);
+                }
             }
         }
 
+        usort($bars, fn (TimelineBar $one, TimelineBar $other): int => $one->period->start <=> $other->period->start);
+
         return $bars;
-    }
-
-    /**
-     * Mis. "GTA · VD, KDD · PDAI" atau "GTA · VD, KDD · PDAI, dan 3 lainnya" agar tetap muat di linimasa.
-     *
-     * @param  list<string>  $titles
-     */
-    private static function titlesText(array $titles): string
-    {
-        $titles = array_values(array_unique($titles));
-        $hidden = count($titles) - self::NAMED_TRAININGS;
-
-        return $hidden > 1
-            ? implode(', ', array_slice($titles, 0, self::NAMED_TRAININGS)).", dan {$hidden} lainnya"
-            : implode(', ', $titles);
     }
 }

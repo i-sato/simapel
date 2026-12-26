@@ -8,6 +8,11 @@
     $todaySpan = $window->spanOf(new DateRange($today, $today));
     $isWeek = $window->scale === TimelineScale::Week;
 @endphp
+<ul class="legend legend-inline timeline-legend">
+    <li><span class="key-registration"></span>Pendaftaran</li>
+    <li><span class="key-training"></span>Pelatihan</li>
+    <li><span class="key-today"></span>Hari ini, {{ $today->translatedFormat('j F Y') }}</li>
+</ul>
 <div @class(['timeline', 'timeline-'.$window->scale->value])>
     <div class="timeline-head" aria-hidden="true">
         <div>Lokasi dan periode</div>
@@ -43,14 +48,14 @@
                         @foreach ($row->bars as $bar)
                             @php($span = $bar->span)
                             <li>
-                                <{{ $bar->training ? 'a' : 'div' }} @class(['timeline-item', 'registration' => ! $bar->training]) @if ($bar->training) href="{{ $barUrl($bar->training) }}" @if ($selected?->is($bar->training)) aria-current="true" @endif @endif>
+                                <a @class(['timeline-item', 'registration' => $bar->isRegistration]) href="{{ $barUrl($bar->training) }}" @if ($selected?->is($bar->training)) aria-current="true" @endif>
                                     <span @class(['timeline-bar', 'from-'.$span->firstDay, 'to-'.($span->lastDay + 1), 'cut-start' => $span->startsBefore, 'cut-end' => $span->endsAfter])>@if ($bar->placement === 'inside')<span>{{ $bar->label }}</span>@if ($span->endsAfter)<span class="timeline-continues">Berlanjut<x-icon name="chevron-right" /></span>@endif @endif</span>
                                     @if ($bar->placement === 'after')<span class="timeline-label from-{{ $span->lastDay + 1 }}">{{ $bar->label }}</span>@elseif ($bar->placement === 'before')<span class="timeline-label timeline-label-before to-{{ $span->firstDay }}">{{ $bar->label }}</span>@endif
-                                </{{ $bar->training ? 'a' : 'div' }}>
+                                </a>
                             </li>
                         @endforeach
                     </ul>
-                    @if ($row->bars === [])<p class="muted">Tanggal pelatihan di luar rentang ini atau belum diisi.</p>@endif
+                    @if ($row->bars === [])<p class="muted">Tidak ada pendaftaran atau pelatihan pada rentang ini.</p>@endif
                 </div>
             </section>
         @endforeach

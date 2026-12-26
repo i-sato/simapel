@@ -349,13 +349,20 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .closing-more > summary { min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 500; text-decoration: underline; }
 
 /* --- Linimasa -------------------------------------------------------------- */
-.segmented { display: inline-flex; border: 1px solid var(--outline); border-radius: var(--radius); overflow: hidden; user-select: none; }
+.segmented { display: inline-flex; border: 1px solid var(--outline); border-radius: var(--radius); user-select: none; }
+.segmented > :first-child { border-radius: 7px 0 0 7px; }
+.segmented > :last-child { border-radius: 0 7px 7px 0; }
 [data-range-part][aria-busy=true] .timeline { opacity: .6; transition: opacity 0s .3s; }
-.segmented a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--text); font-size: 13px; }
-.segmented a + a { border-left: 1px solid var(--line); }
-.segmented a:hover { background: var(--bg); text-decoration: none; }
+.segmented a, .segmented summary { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--text); font-size: 13px; }
+.segmented > * + * { border-left: 1px solid var(--line); }
+.segmented a:hover, .segmented summary:hover, .segmented [open] > summary { background: var(--bg); text-decoration: none; }
 .segmented a[aria-current] { background: var(--primary-soft); color: var(--primary); }
-.segmented a:focus-visible { outline-offset: -2px; }
+.segmented a:focus-visible, .segmented summary:focus-visible { outline-offset: -2px; }
+.shift-icon { display: none; }
+.date-jump summary { gap: 6px; font-weight: 500; cursor: pointer; }
+.calendar-head .btn:disabled { border-color: transparent; opacity: .4; cursor: not-allowed; }
+.date-jump .menu-panel { z-index: 10; width: 354px; padding: 8px 16px 12px; }
+.date-jump .calendar-months { grid-template-columns: minmax(0, 1fr); }
 .filters-dashboard { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto; }
 .filters-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
 .calendar-bar .section-head { margin: 16px 0 0; }
@@ -383,7 +390,6 @@ legend { padding: 0; font-size: 13px; font-weight: 500; }
 .timeline-item { position: relative; min-height: 44px; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: center; color: var(--text); font-weight: 500; }
 .timeline-item:hover { text-decoration: none; }
 .timeline-item:focus-visible { outline-offset: -2px; }
-.timeline-item.registration { min-height: 28px; color: var(--muted); }
 .timeline-bar { grid-row: 1; min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 3px; padding: 4px 8px; border: 1px solid var(--outline); border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
 .timeline-bulan .timeline-bar { margin: 0 1px; }
 .timeline-bar:empty { padding: 0; }
@@ -410,6 +416,8 @@ a.timeline-item:hover .timeline-bar { border-color: var(--primary); }
 .schedule-list li .muted { display: block; font-weight: 400; }
 .schedule-list-mobile { display: none; }
 .summary-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+.summary-waves { grid-column: 1 / -1; }
+.wave-link { min-height: 44px; display: inline-flex; align-items: center; }
 .summary-facts dt { color: var(--muted); }
 .summary-facts dd { margin: 4px 0 0; font-weight: 500; overflow-wrap: anywhere; }
 
@@ -607,6 +615,12 @@ a.timeline-item:hover .timeline-bar { border-color: var(--primary); }
     .form-actions-sticky { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); }
     input, select, textarea { font-size: 16px; }
     .drawer-actions-list { width: 100%; }
+    .segmented { position: relative; }
+    .segmented a, .segmented summary { white-space: nowrap; }
+    .shift-icon { display: inline-block; }
+    .shift-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .date-jump { position: static; }
+    .date-jump .menu-panel { left: 0; right: auto; width: min(354px, 100vw - 66px); padding-inline: 8px; }
     .timeline, .timeline-legend { display: none; }
     .schedule-list-mobile { display: block; }
     .filters-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
