@@ -77,7 +77,7 @@ final readonly class ManageAcademies
             $academy = $this->get($academyId);
 
             if ($this->academies->usageCount($academyId) > 0) {
-                throw new InvalidAcademy(sprintf('%s sudah dipakai pelatihan. Nonaktifkan bila tidak dipakai lagi.', $academy->code), 'academy');
+                throw new InvalidAcademy(sprintf('%s sudah dipakai pelatihan atau target PK. Nonaktifkan bila tidak dipakai lagi.', $academy->code), 'academy');
             }
 
             $this->academies->delete($academyId);

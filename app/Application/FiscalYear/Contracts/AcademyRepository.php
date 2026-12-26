@@ -25,7 +25,7 @@ interface AcademyRepository
     public function delete(int $id): void;
 
     /**
-     * Jumlah pelatihan yang memakai akademi ini.
+     * Jumlah pelatihan dan indikator PK yang memakai akademi ini.
      */
     public function usageCount(int $id): int;
 }

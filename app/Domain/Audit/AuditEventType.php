@@ -44,6 +44,11 @@ enum AuditEventType: string
     case EvidenceDeleted = 'evidence.deleted';
     case StandardEvidenceCreated = 'standard_evidence.created';
     case StandardEvidenceUpdated = 'standard_evidence.updated';
+    case ResultRecorded = 'result.recorded';
+    case ResultUpdated = 'result.updated';
+    case IndicatorCreated = 'indicator.created';
+    case IndicatorUpdated = 'indicator.updated';
+    case IndicatorDeleted = 'indicator.deleted';
 
     public function label(): string
     {
@@ -86,6 +91,11 @@ enum AuditEventType: string
             self::EvidenceDeleted => 'Bukti dihapus',
             self::StandardEvidenceCreated => 'Bukti standar ditambahkan',
             self::StandardEvidenceUpdated => 'Bukti standar diubah',
+            self::ResultRecorded => 'Hasil peserta diisi',
+            self::ResultUpdated => 'Hasil peserta diubah',
+            self::IndicatorCreated => 'Indikator PK ditambahkan',
+            self::IndicatorUpdated => 'Indikator PK diubah',
+            self::IndicatorDeleted => 'Indikator PK dihapus',
         };
     }
 }
