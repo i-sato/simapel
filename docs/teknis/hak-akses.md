@@ -5,7 +5,8 @@ Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-
 | Fitur / aksi | Pegawai | Super Admin | Ditegakkan oleh |
 |---|---|---|---|
 | Masuk, ganti kata sandi sendiri | ✓ | ✓ | middleware `auth` dan `EnsureAccountIsActive` |
-| Dasbor (ringkasan akun) | ✓ | ✓ | `auth` |
+| Dasbor (jadwal, pendaftaran, kelengkapan, capaian, dan rekap) dan kalender pelaksanaan | ✓ | ✓ | `auth` |
+| Lonceng dan daftar "Perlu tindakan", peringatan tutup buku | Tidak | ✓ | gate `manage-organization` |
 | Lihat daftar mitra | ✓ | ✓ | `auth` |
 | Tambah dan ubah mitra | Tidak | ✓ | gate `manage-organization` dan use case `SavePartner` |
 | Lihat daftar pelatihan dan rincian pelaksanaan, pilih tahun anggaran | ✓ | ✓ | `auth` |
