@@ -8,12 +8,17 @@ use App\Application\Identity\ResetEmployeePassword;
 use App\Application\Identity\SetEmployeeActive;
 use App\Application\Identity\UpdateEmployee;
 use App\Application\Identity\UpdateEmployeeInput;
+use App\Domain\Execution\Training;
+use App\Domain\Execution\TrainingStatus;
 use App\Domain\Identity\PasswordPolicy;
 use App\Domain\Identity\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\EmployeeRequest;
 use App\Http\Requests\Admin\ResetPasswordRequest;
+use App\Http\Support\SelectedFiscalYear;
+use App\Models\ExecutionRecord;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,6 +78,27 @@ final class EmployeeController extends Controller
 
         return redirect()->route('employees.index')
             ->with('success', 'Pegawai ditambahkan. Kata sandi awal wajib diganti saat login pertama.');
+    }
+
+    /**
+     * Riwayat kepanitiaan pada tahun anggaran yang sedang dipilih, dikelompokkan menurut tanggal periode.
+     */
+    public function show(User $employee, SelectedFiscalYear $selected): View
+    {
+        $year = $selected->current();
+        $executions = $employee->committeeExecutions()
+            ->with('trainings.academy')
+            ->where('fiscal_year_id', $year?->id)
+            ->orderByDesc('starts_on')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('employees.show', [
+            'employee' => $employee,
+            'year' => $year,
+            'assignments' => $executions->groupBy(fn (ExecutionRecord $execution): string => Training::statusOn(CarbonImmutable::now(), $execution->period(), false)->value),
+            'groups' => [TrainingStatus::Upcoming, TrainingStatus::Ongoing, TrainingStatus::Finished],
+        ]);
     }
 
     public function edit(User $employee, PasswordPolicy $policy): View

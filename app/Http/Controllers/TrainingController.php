@@ -27,7 +27,7 @@ final class TrainingController extends Controller
         $filters = array_filter(['q' => $search, 'akademi' => $academy?->id, 'wilayah' => $region?->value, 'mode' => $mode?->value, 'status' => $status?->value]);
 
         $trainings = TrainingRecord::query()
-            ->with(['academy', 'execution'])
+            ->with(['academy', 'execution', 'waves'])
             ->whereHas('execution', fn (Builder $query) => $query
                 ->where('fiscal_year_id', $year?->id)
                 ->when($region !== null, fn (Builder $execution) => $execution->where('region', $region))

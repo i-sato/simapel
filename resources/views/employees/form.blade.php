@@ -5,7 +5,7 @@
 @section('title', $editing ? 'Ubah pegawai' : 'Tambah pegawai')
 
 @section('content')
-<a class="back-link" href="{{ route('employees.index') }}"><x-icon name="arrow-back" />Kembali ke Pegawai</a>
+<a class="back-link" href="{{ $editing ? route('employees.show', $employee) : route('employees.index') }}"><x-icon name="arrow-back" />{{ $editing ? 'Kembali ke detail pegawai' : 'Kembali ke Pegawai' }}</a>
 <div class="page-head">
     <div>
         <h1>{{ $editing ? 'Ubah pegawai' : 'Tambah pegawai' }}</h1>

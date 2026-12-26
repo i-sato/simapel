@@ -248,7 +248,8 @@
                 "@dashboard",
                 "@pegawai",
                 "@mitra",
-                "@audit"
+                "@audit",
+                "@pelaksanaan"
             ]
         },
         {
@@ -316,7 +317,8 @@
             "pattern": "app/Models/PartnerRecord.php",
             "tags": [
                 "@mitra",
-                "@dashboard"
+                "@dashboard",
+                "@pelaksanaan"
             ]
         },
         {
@@ -387,7 +389,8 @@
         {
             "pattern": "app/Domain/Execution/**",
             "tags": [
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@pegawai"
             ]
         },
         {
@@ -409,7 +412,9 @@
             "pattern": "app/Models/ExecutionRecord.php",
             "tags": [
                 "@pelaksanaan",
-                "@dashboard"
+                "@dashboard",
+                "@pegawai",
+                "@mitra"
             ]
         },
         {
@@ -470,6 +475,43 @@
             "pattern": "resources/views/audit-logs/**",
             "tags": [
                 "@audit"
+            ]
+        },
+        {
+            "pattern": "app/Models/FacilitationLetterRecord.php",
+            "tags": [
+                "@pelaksanaan",
+                "@mitra"
+            ]
+        },
+        {
+            "pattern": "app/Models/InstructorRecord.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Models/RegionTargetRecord.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Models/RegistrationWaveRecord.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/FacilitationLetterController.php",
+            "tags": [
+                "@pelaksanaan"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/EmployeeOptions.php",
+            "tags": [
+                "@pelaksanaan"
             ]
         }
     ],

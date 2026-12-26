@@ -54,7 +54,7 @@
                     <tbody>
                         @foreach ($employees as $employee)
                             <tr>
-                                <td><a href="{{ route('employees.edit', $employee) }}">{{ $employee->name }}</a></td>
+                                <td><a href="{{ route('employees.show', $employee) }}">{{ $employee->name }}</a></td>
                                 <td class="nowrap">{{ $employee->maskedNip() }}</td>
                                 <td>
                                     {{ $employee->jabatan ?? 'Belum diisi' }}

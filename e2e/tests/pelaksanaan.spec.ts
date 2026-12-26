@@ -19,7 +19,7 @@ async function fillTraining(page: Page, index: number, academy: string, theme: s
 async function fillPlace(page: Page, location: string): Promise<void> {
     await page.goto('/executions/create');
     await page.getByLabel('Mode penyelenggaraan').selectOption('luring');
-    await page.getByLabel('Wilayah', { exact: true }).selectOption('jawa_tengah');
+    await page.getByRole('region', { name: '1. Waktu dan lokasi' }).getByLabel('Wilayah').selectOption('jawa_tengah');
     await page.getByLabel('Lokasi', { exact: true }).fill(location);
     await page.getByLabel('Tanggal mulai periode').fill(`${year}-05-04`);
     await page.getByLabel('Tanggal selesai periode').fill(`${year}-05-08`);
@@ -88,6 +88,58 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
             await expect(page.getByRole('article')).toHaveCount(1);
         });
 
+        test('persiapan dicatat, lalu SPF diperbarui dari detail', async ({ page }) => {
+            const partner = `Mitra Uji ${uniqueSuffix()}`;
+            await page.goto('/partners?tambah=1');
+            await page.getByLabel('Nama mitra').fill(partner);
+            await page.getByRole('dialog').getByLabel('Wilayah').selectOption('jawa_tengah');
+            await page.getByRole('button', { name: 'Simpan mitra' }).click();
+
+            await fillPlace(page, partner);
+            await page.getByRole('searchbox', { name: 'Cari mitra' }).fill(partner);
+            await page.getByRole('checkbox', { name: partner }).check();
+            await expect(page.getByRole('group', { name: 'Mitra penerima SPF (1 dipilih)' })).toBeVisible();
+
+            await fillTraining(page, 0, 'DTA', 'Tema A', `${year}-05-04`, `${year}-05-08`);
+            const training = page.locator('[data-training]').first();
+            await training.getByLabel('Kuota pendaftar').fill('123');
+            await training.getByLabel('Tanggal buka').fill(`${year}-04-06`);
+            await training.getByLabel('Tanggal tutup').fill(`${year}-04-17`);
+            await training.getByRole('button', { name: 'Tambah gelombang' }).click();
+            await expect(training.getByLabel('Tanggal buka').nth(1)).toBeFocused();
+            await training.getByLabel('Tanggal buka').nth(1).fill(`${year}-04-20`);
+            await training.getByLabel('Tanggal tutup').nth(1).fill(`${year}-05-05`);
+            await expect(training.getByText('Pendaftaran masih dibuka setelah pelatihan dimulai.')).toBeVisible();
+            await training.getByLabel('Admin utama Digitalent').selectOption({ label: 'Pengguna E2E Pegawai' });
+            await training.getByLabel('Nama pengajar').fill('Pengajar Uji');
+            await training.getByRole('button', { name: 'Tambah pengajar' }).click();
+            await training.getByRole('button', { name: 'Hapus pengajar ini' }).nth(1).click();
+            await expect(training.getByLabel('Nama pengajar')).toHaveCount(1);
+
+            await page.getByRole('checkbox', { name: 'Pengguna E2E Pegawai' }).check();
+            await page.getByLabel('Tempat pelatihan').fill('Gedung Uji');
+            await page.getByLabel('Mode penyelenggaraan').selectOption('daring');
+            await expect(page.getByLabel('Tempat pelatihan')).toBeHidden();
+            await page.getByLabel('Mode penyelenggaraan').selectOption('luring');
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+            await page.getByRole('button', { name: 'Simpan draf' }).click();
+
+            await expect(page.getByText(`20 April–5 Mei ${year}`)).toBeVisible();
+            await expect(page.getByText('Gedung Uji')).toBeVisible();
+            await page.getByRole('link', { name: `Perbarui SPF ${partner}` }).click();
+            const panel = page.getByRole('dialog', { name: 'Perbarui SPF' });
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+            await panel.getByLabel('Status').selectOption('terkirim');
+            await panel.getByLabel('Tautan surat').fill('https://contoh.test/spf');
+            await panel.getByRole('button', { name: 'Simpan SPF' }).click();
+            await expect(page.getByRole('row', { name: new RegExp(partner) })).toContainText('Terkirim');
+
+            await page.getByRole('link', { name: 'Pengguna E2E Pegawai' }).first().click();
+            await expect(page.getByRole('heading', { name: `Kepanitiaan TA ${year}` })).toBeVisible();
+            await expect(page.getByRole('link', { name: partner })).toBeVisible();
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+        });
+
         test('kalender memilih rentang dengan klik dan keyboard', async ({ page }) => {
             await page.goto('/executions/create');
             await page.getByLabel('Tanggal mulai periode').fill(`${year}-05-01`);
@@ -118,6 +170,7 @@ test.describe('Pelaksanaan dan pelatihan', { tag: '@pelaksanaan' }, () => {
         test('formulir tidak melebar di ponsel', async ({ page }) => {
             await page.setViewportSize({ width: 390, height: 844 });
             await page.goto('/executions/create');
+            await page.getByLabel('Mode penyelenggaraan').selectOption('luring');
 
             expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
         });
