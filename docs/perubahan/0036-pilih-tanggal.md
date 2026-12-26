@@ -14,6 +14,12 @@
 - Di ponsel, tombol Sebelumnya dan Berikutnya pada halaman Kalender pelaksanaan menjadi ikon panah agar muat.
 - Kalender formulir pelaksanaan dan tombol ini memakai skrip yang sama, `public/js/day-calendar.js`. Perilaku formulir tidak berubah.
 
+**Masa pendaftaran di dasbor**
+
+- Linimasa dasbor kini menampilkan masa pendaftaran beserta akademi dan temanya, sama seperti Kalender pelaksanaan. Sebelumnya hanya pelatihan yang tampil, sehingga pelaksanaan yang sedang membuka pendaftaran diberi keterangan "Tanggal pelatihan di luar rentang ini atau belum diisi."
+- Pelaksanaan juga tampil bila hanya masa pendaftarannya yang berada pada rentang itu.
+- Bila memang tidak ada jadwal, keterangannya menjadi "Tidak ada pendaftaran atau pelatihan pada rentang ini."
+
 ## Dampak
 
 - Tidak ada permintaan tambahan ke server. Jumlah per tanggal dihitung dari data yang sudah dimuat halaman.
@@ -32,7 +38,7 @@ Hasil pemeriksaan lokal:
 | Pemeriksaan | Hasil |
 |---|---|
 | Gaya kode dan analisis statis | Bersih |
-| PHPUnit | 411 lulus |
+| PHPUnit | 412 lulus |
 | Coverage baris | 99,26% |
 | Playwright, semua area | 106 lulus |
 
