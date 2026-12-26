@@ -13,6 +13,7 @@
 - Tautan di pemilih tahun anggaran menjadi **Kelola tahun anggaran dan akademi**, agar letak pengelolaan akademi mudah ditemukan.
 - **Panel samping dan dialog dapat ditutup dengan klik di luar**, termasuk lonceng. Bila ada isian yang belum disimpan, SIMAPEL bertanya dulu. Pertanyaan yang sama berlaku untuk tombol Escape.
 - Kolom "Objek" di log audit menjadi **Keterangan**, karena isinya kalimat.
+- Ikon panah pada semua pilihan dropdown berjarak 12px dari tepi kanan. Sebelumnya ikon bawaan browser menempel di tepi.
 
 ## Migrasi
 

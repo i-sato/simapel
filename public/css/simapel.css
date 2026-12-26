@@ -121,6 +121,8 @@ strong { font-weight: 600; }
 .field.full { grid-column: 1 / -1; }
 label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 500; }
 input, select, textarea { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 14px; }
+/* Ikon bawaan browser menempel di tepi dan jaraknya tidak dapat diatur. */
+select { padding-right: 40px; appearance: none; background-image: url("../icons/expand-more.svg"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; text-overflow: ellipsis; }
 textarea { height: auto; min-height: 120px; padding: 8px 12px; resize: vertical; }
 input[type=file] { height: auto; min-height: 44px; padding: 8px 12px; }
 input::placeholder { color: var(--muted); opacity: 1; }
