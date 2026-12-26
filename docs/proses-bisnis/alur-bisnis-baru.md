@@ -264,7 +264,7 @@ Masukan untuk pengembangan berikutnya, **belum dibuat** (B27):
 | Diterima | L, P | Tidak melebihi pendaftar |
 | *Onboarding* | L, P | Tidak melebihi diterima; definisi TA 2026: minimal 90% modul |
 | Lulus | L, P | Tidak melebihi *onboarding*; seluruh modul selesai |
-| Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi; tidak melebihi lulus (Usulan) |
+| Peserta sertifikasi | Jumlah | Tampil bila pelatihan memiliki sertifikasi; bila melebihi lulus, tampil pemberitahuan tanpa menolak penyimpanan (Usulan) |
 | Kompeten | Jumlah | Tidak melebihi peserta sertifikasi |
 | Belum kompeten | Dihitung | Peserta sertifikasi dikurangi kompeten |
 
@@ -377,7 +377,7 @@ Target diisi manual per tahun anggaran (B10). Satu tahun dapat memiliki beberapa
 | Persentase sertifikasi | Peserta sertifikasi ÷ lulus × 100% |
 | Persentase kompeten | Kompeten ÷ peserta sertifikasi × 100% |
 
-Rumus persentase sertifikasi mengikuti berkas TA 2024. Untuk persentase kompeten, empat baris pertama berkas itu memakai pembagi jumlah lulus, sedangkan baris berikutnya memakai peserta sertifikasi. SIMAPEL memakai cara kedua secara seragam (Usulan).
+Rumus persentase sertifikasi mengikuti berkas TA 2024. Untuk persentase kompeten, enam baris berkas itu memakai pembagi jumlah lulus, sedangkan 25 baris lain memakai peserta sertifikasi. SIMAPEL memakai cara kedua secara seragam (Usulan).
 
 Jumlah lulus dari hasil peserta ditampilkan sebagai pembanding di layar pengisian, tetapi tidak mengubah realisasi PK.
 
