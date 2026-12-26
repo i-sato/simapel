@@ -1,0 +1,79 @@
+import { expect, test } from '@playwright/test';
+import { findAccessibilityIssues } from '../support/accessibility';
+import { accounts, adminStorageState, login } from '../support/accounts';
+import { createDraft, today } from '../support/executions';
+
+test.describe('Kalender pelaksanaan', { tag: '@kalender' }, () => {
+    test.describe('dengan sesi Super Admin', () => {
+        test.use({ storageState: adminStorageState });
+
+        test('batang pelatihan membuka ringkasan dan detailnya', async ({ page }) => {
+            const location = await createDraft(page, { theme: 'Kalender', start: today(), end: today() });
+            await page.getByRole('navigation', { name: 'Kerja harian' }).getByRole('link', { name: 'Kalender pelaksanaan' }).click();
+
+            const row = page.locator('.timeline').getByRole('region', { name: location });
+            await expect(row).toContainText('Rencana: Draf');
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+
+            await row.getByRole('link', { name: /^GTA · Kalender/ }).click();
+            const summary = page.getByRole('region', { name: 'GTA · Kalender' });
+            await expect(summary).toContainText('Berjalan');
+            await expect(summary).toContainText('0 dari 5 lengkap');
+            await expect(row.getByRole('link', { name: /^GTA · Kalender/ })).toHaveAttribute('aria-current', 'true');
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+
+            await summary.getByRole('link', { name: /^Buka detail/ }).click();
+            await expect(page.getByRole('heading', { name: location, level: 1 })).toBeVisible();
+        });
+
+        test('baris lokasi dapat dilipat dan rentang dapat digeser', async ({ page }) => {
+            const location = await createDraft(page, { theme: 'Lipat', start: today(), end: today() });
+            await page.goto('/calendar?tampilan=minggu');
+            const row = page.locator('.timeline').getByRole('region', { name: location });
+            const bar = row.getByRole('link', { name: /^GTA · Lipat/ });
+
+            await row.getByRole('button', { name: `Pelatihan di ${location}` }).click();
+            await expect(bar).toBeHidden();
+            await row.getByRole('button', { name: `Pelatihan di ${location}` }).click();
+            await expect(bar).toBeVisible();
+
+            await page.getByRole('link', { name: 'Berikutnya' }).click();
+            await expect(row).toHaveCount(0);
+            await page.getByRole('link', { name: 'Hari ini' }).click();
+            await expect(row).toBeVisible();
+
+            await page.getByRole('link', { name: 'Daftar', exact: true }).click();
+            await expect(page.locator('.schedule-list').getByRole('region', { name: location })).toBeVisible();
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+        });
+
+        test('rentang tanpa jadwal menjelaskan keadaannya', async ({ page }) => {
+            // Jauh di luar tahun anggaran mana pun yang dibuat tes lain.
+            await page.goto('/calendar?tampilan=bulan&tanggal=2001-01-01');
+
+            await expect(page.locator('.timeline')).toContainText('Belum ada pelaksanaan pada periode ini.');
+            await expect(page.getByRole('link', { name: 'Tambah pelaksanaan' })).toBeVisible();
+            expect(await findAccessibilityIssues(page)).toEqual([]);
+        });
+
+        test.describe('di ponsel', () => {
+            test.use({ viewport: { width: 390, height: 844 } });
+
+            test('jadwal tampil sebagai daftar', async ({ page }) => {
+                const location = await createDraft(page, { theme: 'Saku', start: today(), end: today() });
+                await page.goto('/calendar');
+
+                await expect(page.locator('.schedule-list').getByRole('region', { name: location })).toBeVisible();
+                expect(await findAccessibilityIssues(page)).toEqual([]);
+            });
+        });
+    });
+
+    test('pegawai biasa hanya melihat kalender', async ({ page }) => {
+        await login(page, accounts.employee);
+        await page.goto('/calendar');
+
+        await expect(page.getByRole('heading', { name: 'Kalender pelaksanaan', level: 1 })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Tambah pelaksanaan' })).toHaveCount(0);
+    });
+});

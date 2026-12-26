@@ -52,6 +52,51 @@ document.querySelectorAll('dialog[data-close-url]').forEach(function (dialog) {
     });
 });
 
+// Panel Perlu tindakan. Escape dan pengembalian fokus ditangani browser.
+document.querySelectorAll('[data-open-dialog]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        var dialog = document.getElementById(button.dataset.openDialog);
+        dialog.showModal();
+        loadContent(dialog.querySelector('[data-source]'));
+    });
+});
+
+// Mengisi panel dari server setiap kali dibuka, agar daftarnya mengikuti data terbaru.
+function loadContent(container) {
+    container.textContent = 'Memuat daftar tindakan…';
+    fetch(container.dataset.source, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(function (response) {
+            if (!response.ok || response.redirected) {
+                throw new Error('Status ' + response.status);
+            }
+            return response.text();
+        })
+        .then(function (html) { container.innerHTML = html; })
+        .catch(function () { container.textContent = 'Daftar tindakan tidak dapat dimuat. Muat ulang halaman, lalu coba lagi.'; });
+}
+
+document.querySelectorAll('[data-close-dialog]').forEach(function (button) {
+    var dialog = button.closest('dialog');
+
+    button.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) {
+        // Klik pada latar mengenai elemen dialog, bukan isinya.
+        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) {
+            dialog.close();
+        }
+    });
+});
+
+// Baris linimasa dapat dilipat per lokasi.
+document.querySelectorAll('[data-collapse]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+        var expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        document.getElementById(button.dataset.collapse).hidden = expanded;
+    });
+});
+
 document.querySelectorAll('.password-toggle').forEach(function (button) {
     var input = document.getElementById(button.getAttribute('aria-controls'));
     var icons = button.querySelectorAll('.icon');

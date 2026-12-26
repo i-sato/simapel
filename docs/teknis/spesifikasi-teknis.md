@@ -1,6 +1,6 @@
 # Spesifikasi teknis SIMAPEL
 
-Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 6 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
+Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 7 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
 
 | Topik | Dokumen |
 |---|---|
@@ -18,9 +18,7 @@ Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya m
 
 SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung administrasi dan pemantauan pelatihan regional BLSDM Komdigi Yogyakarta untuk wilayah kerja DIY, Jawa Tengah, dan Bali. SIMAPEL **tidak menggantikan** DTS/Digitalent pusat; pendaftaran peserta tetap berlangsung di Digitalent.
 
-**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, bukti pertanggungjawaban dan daftar bukti standar, hasil peserta, target dan capaian PK, log audit, serta dasbor persiapan.
-
-**Belum dibangun:** kalender, dasbor capaian, dan lonceng "Perlu tindakan" ([rencana demo](../rencana-demo.md)).
+**Tersedia saat ini:** akun dan keamanan, pegawai, mitra dan wilayah kerja, tahun anggaran dan akademi, pelaksanaan dan pelatihan beserta pendaftaran dan persiapannya, bukti pertanggungjawaban dan daftar bukti standar, hasil peserta, target dan capaian PK, kalender pelaksanaan, dasbor pemantauan, panel "Perlu tindakan", serta log audit.
 
 **Di luar demo:** MFA, assessment dan sertifikat (ADR 0007), unggah berkas, notifikasi email, serta penyimpanan data peserta.
 
@@ -58,7 +56,8 @@ flowchart LR
 | Partner | `Partner` | simpan mitra |
 | FiscalYear | `FiscalYear`, `Academy` | buat dan ubah tahun anggaran, kelola akademi, siapkan tahun berikutnya |
 | Execution | `Execution`, `Training`, `TrainingTerms`, `Enrolment`, `FacilitationLetter`, `Logistics`, status rencana, pelatihan, dan SPF | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan, perbarui SPF |
-| Result | `ParticipantResult`, `HeadCount`, `ResultStage` | isi hasil peserta |
+| Monitoring | `ActionList`, `Urgency`, `WorkingDays`, `TimelineWindow`, `TimelineSpan` | hanya baca, tanpa use case; data disusun `app/Http/Support/MonitoredYear` |
+| Result | `ParticipantResult`, `HeadCount`, `ResultStage`, `ResultTotals` | isi hasil peserta |
 | Performance | `PerformanceIndicator`, `IndicatorUnit` | kelola indikator PK |
 | Shared | `WorkRegion`, `DateRange`, `NameKey`, `Percentage`, `BusinessRuleViolation` | port `Clock`, `Transaction`, `AuditTrail` |
 
@@ -130,8 +129,9 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 | Pertanggungjawaban | Bukti disalin dari daftar bukti standar sesuai mode; kelengkapan menyebut nama bukti yang kurang; SPF dihitung hanya bila ada mitra penerima | [alur-dan-status.md](alur-dan-status.md#8-bukti-pertanggungjawaban) |
 | Hasil peserta | Hanya untuk pelatihan yang sudah selesai; boleh bertahap; jumlah menyempit per tahapan; persentase dihitung | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
 | Target PK | Satuan orang atau persentase; realisasi diisi manual dengan tanggal data; hasil peserta hanya pembanding | [alur-dan-status.md](alur-dan-status.md#9-hasil-peserta-dan-capaian-pk) |
+| Pemantauan | Tindakan dihitung dari data saat dibuka, tidak disimpan; pengingat BA/SK/ST, ST Panitia, dan silabus mulai H-3 hari kerja; rekap memakai hasil yang seluruh jumlahnya terisi | [alur-dan-status.md](alur-dan-status.md#10-perlu-tindakan) |
 
-Keputusan pemilik proyek untuk alur baru (B1 sampai B57) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
+Keputusan pemilik proyek untuk alur baru (B1 sampai B67) ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md).
 
 ## 7. Antarmuka HTTP
 
@@ -142,6 +142,8 @@ Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh rou
 | GET/POST | `/login` | `login`, `login.store` | Tamu (POST dibatasi `throttle:login`) |
 | POST | `/logout` | `logout` | Login |
 | GET | `/dashboard` | `dashboard` | Semua |
+| GET | `/calendar` | `calendar.index` | Semua |
+| GET | `/actions` | `actions.index` (potongan HTML untuk panel lonceng) | gate `manage-organization` |
 | GET/PUT | `/account/password` | `account.password.*` | Semua |
 | GET | `/partners` | `partners.index` | Semua |
 | POST/PUT | `/partners`, `/partners/{partner}` | `partners.store`, `partners.update` | gate `manage-organization` |

@@ -1,6 +1,6 @@
 # Model data (ERD dan kamus data)
 
-Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 6 (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
+Dokumen ini menggambarkan struktur database SIMAPEL sampai tahap 7, yang tidak menambah tabel (MySQL 8.4 LTS, `utf8mb4`), sesuai migrasi di `database/migrations`. Tabel untuk tahap berikutnya ada di [rencana demo](../rencana-demo.md). Aturan bisnis berada di lapisan Domain (lihat [arsitektur.md](../arsitektur.md)); database menegakkan kunci asing, nilai unik, dan nilai bawaan.
 
 ## ERD
 

@@ -1,32 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { findAccessibilityIssues } from '../support/accessibility';
-import { accounts, adminStorageState, login, uniqueSuffix } from '../support/accounts';
+import { accounts, adminStorageState, login } from '../support/accounts';
+import { createDraft } from '../support/executions';
 
 const year = new Date().getFullYear();
 
 /** Draf dengan satu pelatihan yang selesai pada 2 Januari tahun ini. */
-async function createFinishedTraining(page: Page, certification: string): Promise<string> {
-    const location = `Kab. Hasil ${uniqueSuffix()}`;
-    await page.goto('/executions/create');
-    await page.getByLabel('Mode penyelenggaraan').selectOption('daring');
-    await page.getByRole('region', { name: '1. Waktu dan lokasi' }).getByLabel('Wilayah').selectOption('jawa_tengah');
-    await page.getByLabel('Lokasi', { exact: true }).fill(location);
-    await page.getByLabel('Tanggal mulai periode').fill(`${year}-01-01`);
-    await page.getByLabel('Tanggal selesai periode').fill(`${year}-01-02`);
-
-    const training = page.locator('[data-training]').first();
-    const academy = training.getByLabel('Akademi').locator('optgroup:not([disabled]) option').filter({ hasText: 'GTA' });
-    await training.getByLabel('Akademi').selectOption(await academy.getAttribute('value'));
-    await training.getByLabel('Tema').fill('Hasil');
-    await training.getByLabel('Level').selectOption('dasar');
-    await training.getByLabel('Tanggal mulai pelaksanaan').fill(`${year}-01-01`);
-    await training.getByLabel('Tanggal selesai pelaksanaan').fill(`${year}-01-02`);
-    await training.getByText('Ketentuan pelatihan').click();
-    await training.getByLabel('Sertifikasi', { exact: true }).selectOption(certification);
-    await page.getByRole('button', { name: 'Simpan draf' }).click();
-    await expect(page.getByText('Pelaksanaan disimpan.')).toBeVisible();
-
-    return location;
+function createFinishedTraining(page: Page, certification: string): Promise<string> {
+    return createDraft(page, { theme: 'Hasil', start: `${year}-01-01`, end: `${year}-01-02`, certification });
 }
 
 async function openForm(page: Page, location: string, tab = ''): Promise<void> {

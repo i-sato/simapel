@@ -140,3 +140,23 @@ Jumlah setiap tahapan tidak boleh melebihi tahapan terisi sebelumnya, baik total
 | Capaian indikator PK | Realisasi ÷ target × 100% |
 
 Persentase dibulatkan satu angka desimal. Bila pembaginya kosong atau 0, hasilnya tidak dihitung. Realisasi PK selalu diisi manual; jumlah lulus dari hasil peserta hanya menjadi pembanding di formulir.
+
+## 10. Perlu tindakan
+
+Daftar ini dihitung dari keadaan data saat halaman dibuka dan tidak disimpan. Pelatihan yang dibatalkan tidak diperiksa.
+
+| Kelompok | Muncul bila |
+|---|---|
+| Rencana | Rencana berstatus Diajukan atau Dikembalikan |
+| BA, SK, dan ST Peserta | Salah satunya belum ada, mulai H-3 hari kerja |
+| SPF | Rencana sudah Ditetapkan dan SPF salah satu mitra belum Terkirim |
+| Bukti lain | ST Panitia atau silabus belum ada, mulai H-3 hari kerja; bukti wajib lain sejak pelatihan dimulai; laporan dan bukti "wajib setelah selesai" setelah hasil peserta terisi |
+| Hasil peserta | Pelatihan sudah selesai dan jumlahnya belum lengkap |
+
+| Label pengingat | Jarak ke hari pertama pelatihan |
+|---|---|
+| Perlu disiapkan | 3 atau 2 hari kerja |
+| Prioritas | Paling lama 1 hari kerja |
+| Perlu dilengkapi | Pelatihan sudah dimulai |
+
+Hari kerja adalah Senin sampai Jumat. Hari libur nasional belum diperhitungkan.

@@ -20,6 +20,7 @@ final class PasswordController extends Controller
         $user = $request->user();
 
         return view('account.password', [
+            'user' => $user,
             'forced' => $user->password_change_required,
             'policy' => $policy->summary(),
         ]);

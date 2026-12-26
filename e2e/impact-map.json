@@ -245,7 +245,8 @@
                 "@audit",
                 "@bukti-standar",
                 "@hasil-peserta",
-                "@target-pk"
+                "@target-pk",
+                "@kalender"
             ]
         },
         {
@@ -351,7 +352,9 @@
                 "@tahun-anggaran",
                 "@pelaksanaan",
                 "@hasil-peserta",
-                "@target-pk"
+                "@target-pk",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -373,7 +376,8 @@
                 "@pelaksanaan",
                 "@dashboard",
                 "@hasil-peserta",
-                "@target-pk"
+                "@target-pk",
+                "@kalender"
             ]
         },
         {
@@ -405,7 +409,9 @@
             "tags": [
                 "@pelaksanaan",
                 "@pegawai",
-                "@hasil-peserta"
+                "@hasil-peserta",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -433,14 +439,17 @@
                 "@dashboard",
                 "@pegawai",
                 "@mitra",
-                "@hasil-peserta"
+                "@hasil-peserta",
+                "@kalender"
             ]
         },
         {
             "pattern": "app/Models/TrainingRecord.php",
             "tags": [
                 "@pelaksanaan",
-                "@hasil-peserta"
+                "@hasil-peserta",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -501,7 +510,9 @@
             "pattern": "app/Models/FacilitationLetterRecord.php",
             "tags": [
                 "@pelaksanaan",
-                "@mitra"
+                "@mitra",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -519,7 +530,9 @@
         {
             "pattern": "app/Models/RegistrationWaveRecord.php",
             "tags": [
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -538,7 +551,9 @@
             "pattern": "app/Domain/Accountability/**",
             "tags": [
                 "@pelaksanaan",
-                "@bukti-standar"
+                "@bukti-standar",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -551,7 +566,9 @@
         {
             "pattern": "app/Models/EvidenceRecord.php",
             "tags": [
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -590,7 +607,9 @@
             "tags": [
                 "@hasil-peserta",
                 "@target-pk",
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -604,7 +623,9 @@
             "tags": [
                 "@hasil-peserta",
                 "@target-pk",
-                "@pelaksanaan"
+                "@pelaksanaan",
+                "@dashboard",
+                "@kalender"
             ]
         },
         {
@@ -628,7 +649,8 @@
         {
             "pattern": "app/Domain/Performance/**",
             "tags": [
-                "@target-pk"
+                "@target-pk",
+                "@dashboard"
             ]
         },
         {
@@ -641,7 +663,8 @@
             "pattern": "app/Models/PerformanceIndicatorRecord.php",
             "tags": [
                 "@target-pk",
-                "@tahun-anggaran"
+                "@tahun-anggaran",
+                "@dashboard"
             ]
         },
         {
@@ -660,6 +683,58 @@
             "pattern": "resources/views/performance-indicators/**",
             "tags": [
                 "@target-pk"
+            ]
+        },
+        {
+            "pattern": "app/Domain/Monitoring/**",
+            "tags": [
+                "@dashboard",
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/ActionController.php",
+            "tags": [
+                "@dashboard"
+            ]
+        },
+        {
+            "pattern": "app/Http/Controllers/CalendarController.php",
+            "tags": [
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/MonitoredYear.php",
+            "tags": [
+                "@dashboard",
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/TimelineChoice.php",
+            "tags": [
+                "@dashboard",
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/TrainingFilter.php",
+            "tags": [
+                "@dashboard",
+                "@kalender"
+            ]
+        },
+        {
+            "pattern": "app/Http/Support/TrainingSummary.php",
+            "tags": [
+                "@dashboard"
+            ]
+        },
+        {
+            "pattern": "resources/views/calendar/**",
+            "tags": [
+                "@kalender"
             ]
         }
     ],

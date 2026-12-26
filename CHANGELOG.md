@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Ditambahkan
 
+- Kalender pelaksanaan, dasbor pemantauan dengan rekap dan capaian PK, lonceng "Perlu tindakan", serta peringatan bukti menjelang tutup buku ([docs/perubahan/0029-kalender-dan-dasbor.md](docs/perubahan/0029-kalender-dan-dasbor.md)).
 - Hasil peserta berupa jumlah per tahapan dengan persentase otomatis, serta indikator PK dengan target, realisasi manual, dan capaian ([docs/perubahan/0028-hasil-dan-pk.md](docs/perubahan/0028-hasil-dan-pk.md)).
 - Bukti pertanggungjawaban dengan kelengkapan yang menyebut nama bukti yang kurang, daftar bukti standar, pencatatan pembukaan daftar peserta, dan penghapusan draf pelaksanaan ([docs/perubahan/0027-pertanggungjawaban.md](docs/perubahan/0027-pertanggungjawaban.md)).
 - Gelombang pendaftaran, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, tempat, dan penyedia pada pelaksanaan, serta detail kepanitiaan pegawai ([docs/perubahan/0026-pendaftaran-dan-persiapan.md](docs/perubahan/0026-pendaftaran-dan-persiapan.md)).
@@ -22,7 +23,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Tautan daftar peserta juga dapat dibuka admin utama pelatihan itu, dan setiap pembukaan dicatat di log audit.
 - Tampilan memakai tema terang biru dengan font Poppins, topbar, menu akun, menu ponsel, dan panel samping untuk mitra. Mitra dapat disaring menurut wilayah ([docs/perubahan/0024-tema-terang.md](docs/perubahan/0024-tema-terang.md), ADR 0013).
 - Mitra hanya dikelola Super Admin, dan zona waktu wilayah kerja tidak lagi ditampilkan.
-- Dasbor menampilkan langkah persiapan data dasar dan ringkasan akun.
+- Dasbor menampilkan langkah persiapan selama data dasar masih kosong. Ringkasan akun berada di halaman Keamanan akun.
 
 ### Diperbaiki
 

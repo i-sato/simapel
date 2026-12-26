@@ -87,6 +87,16 @@ SIMAPEL menggantikan *spreadsheet* jadwal pelatihan BLSDM Komdigi Yogyakarta. Sa
 | B55 | Bukti standar tidak dapat dihapus, dan jenis serta sifat wajibnya terkunci. Bukti yang tidak diperlukan ditandai tidak berlaku dengan alasan. |
 | B56 | Tautan bukti hanya tampil bagi Super Admin dan admin utama pelatihan itu. Pegawai lain melihat statusnya. |
 | B57 | SPF dihitung lengkap setelah berstatus Terkirim. |
+| B58 | Hasil peserta diisi setelah pelatihan selesai, pada semua status rencana. |
+| B59 | Hasil berstatus "Sudah diisi" bila keempat jumlah terisi, ditambah sertifikasi dan kompeten bila ada sertifikasi. Penyimpanan sebagian diperbolehkan. |
+| B60 | Jumlah setiap tahapan tidak boleh melebihi tahapan sebelumnya, termasuk L dan P masing-masing. |
+| B61 | Peserta sertifikasi yang melebihi jumlah lulus hanya diberi pemberitahuan. |
+| B62 | Semua pegawai dapat melihat hasil dan target PK. Hanya Super Admin yang mengubahnya. |
+| B63 | Tanggal data wajib bila realisasi PK diisi. |
+| B64 | Nama indikator PK unik dalam satu tahun anggaran dan akademi. |
+| B65 | Indikator PK boleh dihapus kapan saja. |
+| B66 | Akademi yang dipakai indikator PK hanya dapat dinonaktifkan, tidak dihapus. |
+| B67 | Pelatihan yang dibatalkan tidak dihitung dalam pembanding realisasi PK. |
 
 Definisi *onboarding* TA 2024 belum diketahui. Judul kolom pada berkas lama berbunyi "10% Kehadiran Onboarding", sedangkan B6 memakai 90%. Karena itu, angka *onboarding* dan persentase lulus kedua tahun **tidak dibandingkan langsung** sampai definisinya jelas.
 
@@ -138,7 +148,7 @@ Akademi dicatat per tahun anggaran karena susunannya dapat berganti (B9). Super 
 - **Tahun anggaran**: tahun, status, dan batas *onboarding*, misalnya 90% modul untuk TA 2026 (B6).
 - **Akademi**: singkatan, nama lengkap, dan status aktif. Pilihan akademi di formulir, penyaring, dan target PK mengikuti tahun anggarannya.
 
-Akademi yang sudah dipakai pelatihan hanya dapat dinonaktifkan, tidak dihapus.
+Akademi yang sudah dipakai pelatihan atau indikator PK hanya dapat dinonaktifkan, tidak dihapus (B66).
 
 Tahun anggaran berikutnya disiapkan sebagai berikut (B20; rinciannya Usulan):
 

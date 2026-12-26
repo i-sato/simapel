@@ -26,7 +26,7 @@
     @include('partials.no-fiscal-year')
 @elseif ($indicators->isEmpty())
     <section class="card card-narrow empty">
-        <p>Target PK {{ $year->year }} belum diisi.@can('manage-organization') Tambahkan indikator dari dokumen PK beserta targetnya.@endcan</p>
+        <p>Target PK {{ $year->year }} belum diisi.@can('manage-organization') Tambahkan indikator dari dokumen PK agar capaian tampil di dasbor.@endcan</p>
         @can('manage-organization')<a class="btn" href="{{ route('performance-indicators.index', ['tambah' => 1]) }}"><x-icon name="add" />Tambah indikator</a>@endcan
     </section>
 @else

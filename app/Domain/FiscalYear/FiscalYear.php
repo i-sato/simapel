@@ -18,6 +18,9 @@ final readonly class FiscalYear
     /** Batas tutup buku (B22), sekaligus hari pertama tahun berikutnya disiapkan otomatis (B20). */
     private const CLOSING_MONTH_DAY = '12-15';
 
+    /** Hari pertama peringatan bukti yang belum lengkap (B25). */
+    private const CLOSING_REMINDER_MONTH_DAY = '12-01';
+
     /**
      * @param  int  $onboardingThreshold  Persen modul minimal agar peserta dihitung onboarding (B6)
      *
@@ -48,6 +51,14 @@ final readonly class FiscalYear
     public static function closingDateOf(int $year): DateTimeImmutable
     {
         return new DateTimeImmutable($year.'-'.self::CLOSING_MONTH_DAY);
+    }
+
+    /**
+     * Peringatan tetap berlaku setelah batas tutup buku lewat, sampai buktinya lengkap.
+     */
+    public static function isClosingReminderDue(int $year, DateTimeImmutable $today): bool
+    {
+        return $today->format('Y-m-d') >= $year.'-'.self::CLOSING_REMINDER_MONTH_DAY;
     }
 
     /**
