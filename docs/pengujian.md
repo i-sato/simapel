@@ -2,6 +2,8 @@
 
 ## Piramida pengujian
 
+<!-- tabel: Suite Pengujian -->
+
 | Suite | Lokasi | Basis | Fokus |
 |---|---|---|---|
 | Unit | `tests/Unit` | `PHPUnit\Framework\TestCase` (tanpa Laravel) | Domain & Application dengan fake di `tests/Support/Fakes` |
@@ -96,6 +98,8 @@ Uji berjalan di project Docker Compose tersendiri (`simapel-flow`, port 8090 dan
 Laporan HTML ada di `e2e/playwright-report/index.html`. Trace dan screenshot disimpan hanya untuk tes yang gagal, di `e2e/test-results/`.
 
 ## Alternatif yang dipertimbangkan
+
+<!-- tabel: Alternatif Alat Uji UI -->
 
 | Opsi | Kelebihan | Alasan tidak dipilih (saat ini) |
 |---|---|---|

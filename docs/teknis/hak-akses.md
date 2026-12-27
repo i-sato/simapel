@@ -2,6 +2,8 @@
 
 Selama demo hanya ada dua peran global ([ADR 0012](../adr/0012-perombakan-total-modul-bisnis.md)). Pembatasan peran yang lebih rinci wajib dirancang sebelum data asli dimasukkan.
 
+<!-- tabel: Hak Akses per Peran -->
+
 | Fitur / aksi | Pegawai | Super Admin | Ditegakkan oleh |
 |---|---|---|---|
 | Masuk, ganti kata sandi sendiri | ✓ | ✓ | middleware `auth` dan `EnsureAccountIsActive` |

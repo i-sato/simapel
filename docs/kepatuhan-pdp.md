@@ -18,6 +18,8 @@
 
 Rujukan pasal di bawah perlu diverifikasi tim hukum.
 
+<!-- tabel: Kewajiban UU PDP dan Penerapannya -->
+
 | Kewajiban | Penerapan di SIMAPEL | Status |
 |---|---|---|
 | Prinsip pemrosesan: terbatas, spesifik, sesuai tujuan (Pasal 16) | Hanya field minimum: NIP, nama, email opsional, peran. NIK peserta tidak dikumpulkan (keputusan referensi dipertahankan) | Diterapkan |

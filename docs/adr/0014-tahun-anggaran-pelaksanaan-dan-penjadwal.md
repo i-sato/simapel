@@ -1,6 +1,6 @@
 # ADR 0014: Tahun anggaran, pelaksanaan, dan penjadwal
 
-- Status: Diusulkan (26 Desember 2026), berlaku setelah PR tahap 3 di-merge
+- Status: Diterima (26 Desember 2026)
 - Terkait: [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md) B1, B2, B9, B20 sampai B23, B33, B34, B37; [rencana demo](../rencana-demo.md)
 
 ## Konteks

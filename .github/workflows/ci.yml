@@ -1,4 +1,4 @@
-# CI SIMAPEL — berjalan di repository private (GitHub-hosted runner).
+# CI SIMAPEL (GitHub-hosted runner).
 # Action di-pin ke commit SHA (pembaruan lewat Dependabot) untuk keamanan rantai pasok.
 name: CI
 

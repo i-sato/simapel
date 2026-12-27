@@ -1,6 +1,6 @@
 # Alur proses dan diagram status
 
-Alur bisnis yang akan dibangun ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md). Dokumen ini hanya memuat alur yang sudah ada di aplikasi. Alur versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat alur dan status yang berlaku di aplikasi. Alasan dan keputusannya ada di [alur bisnis baru](../proses-bisnis/alur-bisnis-baru.md). Alur versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## 1. Persiapan data dasar
 
@@ -133,6 +133,8 @@ Seluruh jumlah berarti pendaftar, diterima, *onboarding*, dan lulus. Pelatihan d
 
 Jumlah setiap tahapan tidak boleh melebihi tahapan terisi sebelumnya, baik total, L, maupun P. Jumlah kompeten tidak boleh melebihi peserta sertifikasi. Peserta sertifikasi boleh melebihi jumlah lulus dan hanya diberi pemberitahuan.
 
+<!-- tabel: Rumus Hasil dan Capaian -->
+
 | Ukuran | Rumus |
 |---|---|
 | Persentase lulus | Lulus ÷ *onboarding* × 100% |
@@ -147,6 +149,8 @@ Persentase dibulatkan satu angka desimal. Bila pembaginya kosong atau 0, hasilny
 
 Daftar ini dihitung dari keadaan data saat halaman dibuka dan tidak disimpan. Pelatihan yang dibatalkan tidak diperiksa.
 
+<!-- tabel: Syarat Munculnya Tindakan -->
+
 | Kelompok | Muncul bila |
 |---|---|
 | Rencana | Rencana berstatus Diajukan atau Dikembalikan |
@@ -154,6 +158,8 @@ Daftar ini dihitung dari keadaan data saat halaman dibuka dan tidak disimpan. Pe
 | SPF | Rencana sudah Ditetapkan dan SPF salah satu mitra belum Terkirim |
 | Bukti lain | ST Panitia atau silabus belum ada, mulai H-3 hari kerja; bukti wajib lain sejak pelatihan dimulai; laporan dan bukti "wajib setelah selesai" setelah hasil peserta terisi |
 | Hasil peserta | Pelatihan sudah selesai dan jumlahnya belum lengkap |
+
+<!-- tabel: Label Pengingat -->
 
 | Label pengingat | Jarak ke hari pertama pelatihan |
 |---|---|

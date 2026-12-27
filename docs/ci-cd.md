@@ -1,12 +1,14 @@
-# CI/CD di GitHub (repository private)
+# CI/CD di GitHub
 
-**Ya, CI/CD dapat berjalan di repository private.** GitHub Actions memakai GitHub-hosted runner dengan kuota pemakaian bulanan sesuai paket akun/organisasi.
+Pipeline memakai GitHub Actions dengan GitHub-hosted runner. Per 27 Desember 2026 repository ini bersifat **publik**, sehingga isinya dapat dibaca siapa pun. Bila repository dijadikan private, pipeline tetap berjalan dengan kuota bulanan sesuai paket akun.
 
 ## Workflow
 
+<!-- tabel: Workflow GitHub Actions -->
+
 | Workflow | Pemicu | Job |
 |---|---|---|
-| `ci.yml` | PR, push ke `main`, manual | `quality` (Pint, Larastan level 8, `composer audit`), `tests` (PHPUnit di MySQL 8.4 + coverage ≥ 80%), `e2e` (stack Docker + Playwright untuk area terdampak), `secrets` (gitleaks pada riwayat git), `image` (build image production) |
+| `ci.yml` | PR, push ke `main`, manual | `quality` (Pint, Larastan level 8, `composer audit`), `tests` (PHPUnit di MySQL 8.4 + coverage ≥ 80%), `e2e` (stack Docker, Playwright untuk area terdampak, lalu alur penuh dari database kosong), `secrets` (gitleaks pada riwayat git), `image` (build image production) |
 | `release-image.yml` | Tag `v*.*.*`, manual | Build & push image production ke GHCR (paket private), dengan SBOM dan provenance |
 | `dependabot.yml` | Mingguan (Senin) | PR pembaruan Composer, npm (e2e), image Docker, GitHub Actions |
 
@@ -20,6 +22,8 @@ Prinsip keamanan pipeline:
 ## Hal yang bergantung pada paket GitHub
 
 Ringkasan dari halaman paket GitHub (diakses 4 November 2026). Periksa kembali sebelum memutuskan paket.
+
+<!-- tabel: Fitur menurut Paket GitHub -->
 
 | Fitur | GitHub Free (private) | Pro / Team | Enterprise |
 |---|---|---|---|
@@ -41,6 +45,8 @@ Konsekuensi untuk akun Free/private: CI tetap berjalan, tetapi "PR harus hijau s
 ## Continuous Delivery (menunggu keputusan)
 
 Target server belum ditentukan. Opsi yang sesuai PP 71/2019 (server di Indonesia):
+
+<!-- tabel: Pilihan Cara Deploy -->
 
 | Opsi | Cara kerja | Catatan |
 |---|---|---|

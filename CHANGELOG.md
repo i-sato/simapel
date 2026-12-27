@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Ditambahkan
 
+- Panduan pengguna bergambar, dokumentasi teknis lengkap, dan versi Word keduanya lewat `make docs` ([docs/perubahan/0040-dokumentasi-akhir.md](docs/perubahan/0040-dokumentasi-akhir.md)).
 - Uji alur penuh dari database kosong, `make e2e-flow` ([docs/perubahan/0039-alur-penuh.md](docs/perubahan/0039-alur-penuh.md)).
 - Menu Tema pelatihan sebagai daftar acuan, isian yang hanya menerima pilihan dari daftar, dan batch otomatis per tema dalam satu tahun anggaran ([docs/perubahan/0032-tema-pelatihan.md](docs/perubahan/0032-tema-pelatihan.md)).
 - Kalender pelaksanaan, dasbor pemantauan dengan rekap dan capaian PK, lonceng "Perlu tindakan", serta peringatan bukti menjelang tutup buku ([docs/perubahan/0029-kalender-dan-dasbor.md](docs/perubahan/0029-kalender-dan-dasbor.md)).
