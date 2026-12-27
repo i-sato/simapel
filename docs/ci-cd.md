@@ -1,6 +1,6 @@
 # CI/CD di GitHub
 
-Pipeline memakai GitHub Actions dengan GitHub-hosted runner. Per 27 Desember 2026 repository ini bersifat **publik**, sehingga isinya dapat dibaca siapa pun. Bila repository dijadikan private, pipeline tetap berjalan dengan kuota bulanan sesuai paket akun.
+Pipeline memakai GitHub Actions dengan GitHub-hosted runner. Repository bersifat **private** sejak 27 Desember 2026, sehingga pipeline memakai kuota bulanan sesuai paket akun.
 
 ## Workflow
 

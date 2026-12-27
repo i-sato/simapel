@@ -19,7 +19,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Tahap 6: hasil dan PK | Selesai dan sudah di-merge ([perubahan 0028](perubahan/0028-hasil-dan-pk.md)) |
 | Tahap 7: kalender dan dasbor | Selesai dan sudah di-merge ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
 | Perbaikan dari uji manual | Selesai dan sudah di-merge ([perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sampai [0038](perubahan/0038-spf-tidak-diperlukan.md)) |
-| Tahap 8: uji seluruh alur dan dokumentasi | Selesai, menunggu review: uji alur penuh ([perubahan 0039](perubahan/0039-alur-penuh.md)), dokumentasi teknis dan panduan pengguna ([perubahan 0040](perubahan/0040-dokumentasi-akhir.md)) |
+| Tahap 8: uji seluruh alur dan dokumentasi | Selesai, menunggu review: uji alur penuh ([perubahan 0039](perubahan/0039-alur-penuh.md)), dokumentasi teknis, laporan pengembangan, dan panduan pengguna ([perubahan 0040](perubahan/0040-dokumentasi-akhir.md)) |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 

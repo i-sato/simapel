@@ -21,7 +21,7 @@ final class WordDocument
     /**
      * @param  bool  $formal  Tata letak kedinasan/ilmiah (bab bernomor, spasi 1,5) atau dokumen umum
      */
-    public function __construct(private readonly bool $formal) {}
+    public function __construct(private readonly bool $formal, private readonly bool $official = false) {}
 
     /** Lebar area teks dalam twip. */
     public function textWidth(): int
@@ -230,9 +230,9 @@ final class WordDocument
         }
 
         $xml = '<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="multilevel"/>'
-            .$level(0, 'decimal', 'BAB %1', 0, 0, '<w:suff w:val="nothing"/>', '<w:pStyle w:val="Heading1"/>')
-            .$level(1, 'decimal', '%1.%2', 720, 720, '', '<w:pStyle w:val="Heading2"/>')
-            .$level(2, 'decimal', '%1.%2.%3', 720, 720, '', '<w:pStyle w:val="Heading3"/>').'</w:abstractNum>'
+            .$level(0, $this->official ? 'upperRoman' : 'decimal', 'BAB %1', 0, 0, '<w:suff w:val="nothing"/>', '<w:pStyle w:val="Heading1"/>')
+            .$level(1, $this->official ? 'upperLetter' : 'decimal', $this->official ? '%2.' : '%1.%2', 720, 720, '', '<w:pStyle w:val="Heading2"/>')
+            .$level(2, 'decimal', $this->official ? '%3.' : '%1.%2.%3', 720, 720, '', '<w:pStyle w:val="Heading3"/>').'</w:abstractNum>'
             ."<w:abstractNum w:abstractNumId=\"2\"><w:multiLevelType w:val=\"multilevel\"/>{$bullets}</w:abstractNum>"
             ."<w:abstractNum w:abstractNumId=\"3\"><w:multiLevelType w:val=\"multilevel\"/>{$numbers}</w:abstractNum>"
             .'<w:num w:numId="1"><w:abstractNumId w:val="1"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="2"/></w:num>';

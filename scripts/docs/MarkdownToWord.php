@@ -35,6 +35,8 @@ final class MarkdownToWord
 {
     private const SMALL_WORDS = ['dan', 'atau', 'di', 'ke', 'dari', 'pada', 'untuk', 'dengan', 'yang', 'sampai', 'lewat', 'oleh', 'dalam', 'terhadap', 'sebagai', 'per'];
 
+    private const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
     private readonly WordDocument $word;
 
     private readonly MarkdownParser $parser;
@@ -77,9 +79,13 @@ final class MarkdownToWord
 
     private int $widthPercent;
 
-    public function __construct(private readonly string $docs, private readonly bool $formal)
+    /**
+     * @param  bool  $formal  Bersampul dan bernomor bab; bila tidak, tata letak dokumen umum
+     * @param  bool  $official  Penomoran kedinasan (BAB I, A., 1.) sebagai ganti BAB 1, 1.1, 1.1.1
+     */
+    public function __construct(private readonly string $docs, private readonly bool $formal, private readonly bool $official = false)
     {
-        $this->word = new WordDocument($formal);
+        $this->word = new WordDocument($formal, $official);
         $this->widthPercent = $this->defaultWidth();
         $environment = new Environment;
         $environment->addExtension(new CommonMarkCoreExtension);
@@ -119,9 +125,6 @@ final class MarkdownToWord
         }
         foreach ($chapters as [$title, $file]) {
             $this->source = $file;
-            $this->chapter++;
-            $this->subsection = 0;
-            $this->counter = ['Tabel' => 0, 'Gambar' => 0];
             $this->heading(1, $title);
             $markdown = $chapters[$this->chapter - 1][2] ?? (string) file_get_contents($this->docs.'/'.$file);
             $this->render($this->resolveNumbers($markdown), 0);
@@ -169,10 +172,17 @@ final class MarkdownToWord
         $shown = $this->formal ? $this->titleCase($text) : $text;
         $bookmark = $this->bookmarkName();
         $number = '';
+        if ($this->formal && $level === 1) {
+            $this->chapter++;
+            $this->subsection = 0;
+            $this->counter = ['Tabel' => 0, 'Gambar' => 0];
+        }
         if ($this->formal) {
             $this->subsubsection = $level === 3 ? $this->subsubsection + 1 : 0;
             $this->subsection += $level === 2 ? 1 : 0;
-            $number = [1 => "BAB {$this->chapter}", 2 => "{$this->chapter}.{$this->subsection}", 3 => "{$this->chapter}.{$this->subsection}.{$this->subsubsection}"][$level];
+            $number = $this->official
+                ? [1 => 'BAB '.self::ROMAN[$this->chapter - 1], 2 => substr('ABCDEFGHIJKLMNOPQRSTUVWXYZ', $this->subsection - 1, 1).'.', 3 => $this->subsubsection.'.'][$level]
+                : [1 => "BAB {$this->chapter}", 2 => "{$this->chapter}.{$this->subsection}", 3 => "{$this->chapter}.{$this->subsection}.{$this->subsubsection}"][$level];
         }
         $break = $this->formal && $level === 1 ? '<w:r><w:br/></w:r>' : '';
         $this->contents[] = [(string) $level, trim($number."\t".($level === 1 && $this->formal ? mb_strtoupper($shown) : $shown)), $bookmark];
@@ -246,9 +256,11 @@ final class MarkdownToWord
     {
         $base = basename($this->source, '.md');
         $order = $this->diagrams[$base] = ($this->diagrams[$base] ?? 0) + 1;
-        $name = sprintf('%s-%d-%s.png', $base, $order, substr(sha1(trim($block->getLiteral())), 0, 8));
-        $path = $this->docs.'/teknis/gambar/'.$name;
-        if (! is_file($path)) {
+        $hash = substr(sha1(trim($block->getLiteral())), 0, 8);
+        $name = sprintf('%s-%d-%s.png', $base, $order, $hash);
+        // Dicari menurut isinya, sehingga diagram yang sama di dokumen lain memakai satu gambar.
+        $path = (glob($this->docs.'/teknis/gambar/*-'.$hash.'.png') ?: [''])[0];
+        if ($path === '') {
             throw new RuntimeException("Diagram {$order} di {$this->source} berubah. Simpan gambarnya (skala 2x) sebagai docs/teknis/gambar/{$name}, lalu hapus gambar lamanya.");
         }
         // Judul diagram boleh ditulis setelahnya, dalam bentuk "**Gambar 1** Judul".

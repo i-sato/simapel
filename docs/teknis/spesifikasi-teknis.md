@@ -249,7 +249,7 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 
 | Pemeriksaan | Ketentuan dan hasil 27 Desember 2026 |
 |---|---|
-| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 413 tes lulus |
+| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 416 tes lulus |
 | Coverage baris | ≥ 80% wajib (99,29%) |
 | Larastan level 8, Pint | Bersih |
 | Playwright di Docker, semua area | 107 uji lulus |

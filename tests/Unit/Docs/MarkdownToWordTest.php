@@ -48,12 +48,32 @@ final class MarkdownToWordTest extends TestCase
         $this->build([['Bab satu', 'satu.md']]);
     }
 
+    public function test_official_report_uses_roman_chapters_and_lettered_sections(): void
+    {
+        file_put_contents($this->folder.'/laporan.md', "# Laporan\n\n## Pendahuluan\n\n### Tujuan\n\nIsi.\n\n## Penutup\n\n### Kesimpulan\n\n| A | B |\n|---|---|\n| 1 | 2 |\n");
+        $document = new MarkdownToWord($this->folder, true, true);
+        $document->single('laporan.md');
+
+        $text = $this->textOf($document);
+
+        self::assertStringContainsString('BAB IPENDAHULUAN', $text);
+        self::assertStringContainsString('BAB IIPENUTUP', $text);
+        self::assertStringContainsString('A.Kesimpulan', $text);
+        self::assertStringContainsString('Tabel 2.1 Kesimpulan', $text);
+    }
+
     /** @param array<int, array{string, string}> $chapters */
     private function build(array $chapters): string
     {
         $document = new MarkdownToWord($this->folder, true);
         $document->cover('Judul', 'Subjudul', '27 Desember 2026', __DIR__.'/../../../scripts/docs/logo-komdigi.png');
         $document->chapters($chapters);
+
+        return $this->textOf($document);
+    }
+
+    private function textOf(MarkdownToWord $document): string
+    {
         $document->save($this->folder.'/hasil.docx');
 
         $zip = new ZipArchive;

@@ -48,9 +48,14 @@ $manual->cover('Dokumentasi Teknis SIMAPEL', 'Sistem Informasi Pengelolaan Pelat
 $manual->chapters($technical);
 $manual->save($docs.'/word/dokumentasi-teknis-simapel.docx');
 
+$report = new MarkdownToWord($docs, formal: true, official: true);
+$report->cover('Laporan Pengembangan SIMAPEL', 'Sistem Informasi Pengelolaan Pelatihan', $date, __DIR__.'/docs/logo-komdigi.png');
+$report->single('laporan/laporan-simapel.md');
+$report->save($docs.'/word/laporan-simapel.docx');
+
 $guide = new MarkdownToWord($docs, formal: false);
 $guide->title('Panduan Pengguna SIMAPEL', 'BLSDM Komdigi Yogyakarta, '.$date);
 $guide->single('panduan/panduan-pengguna.md');
 $guide->save($docs.'/word/panduan-pengguna-simapel.docx');
 
-echo "docs/word/dokumentasi-teknis-simapel.docx\ndocs/word/panduan-pengguna-simapel.docx\n";
+echo "docs/word/dokumentasi-teknis-simapel.docx\ndocs/word/laporan-simapel.docx\ndocs/word/panduan-pengguna-simapel.docx\n";

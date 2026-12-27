@@ -4,7 +4,8 @@
 |---|---|
 | [serah-terima.md](serah-terima.md) | Status proyek, cara melanjutkan, keputusan terbuka (mulai dari sini) |
 | [panduan/panduan-pengguna.md](panduan/panduan-pengguna.md) | Panduan pengguna bergambar untuk Super Admin dan pegawai |
-| [word/](word/) | Dokumentasi teknis dan panduan pengguna dalam format Word, dibuat dari Markdown |
+| [laporan/laporan-simapel.md](laporan/laporan-simapel.md) | Laporan pengembangan ringkas untuk pimpinan dan lampiran, tanpa rincian keamanan dan server |
+| [word/](word/) | Dokumentasi teknis, laporan, dan panduan pengguna dalam format Word, dibuat dari Markdown |
 | [mvp-1/panduan.md](mvp-1/panduan.md) | Riwayat versi 0.1.0: langkah, keputusan K1 sampai K19, dan prompt |
 | [mvp-1/uat.md](mvp-1/uat.md) | Riwayat versi 0.1.0: checklist UAT per peran |
 | [mvp-1/panduan-pengguna.md](mvp-1/panduan-pengguna.md) | Riwayat versi 0.1.0: panduan pengguna |

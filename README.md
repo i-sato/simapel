@@ -68,6 +68,7 @@ tests/             Unit, Architecture, Feature (PHPUnit)
 ## Dokumentasi
 
 - Pemakai aplikasi: [panduan pengguna](docs/panduan/panduan-pengguna.md) ([Word](docs/word/panduan-pengguna-simapel.docx)).
+- Pimpinan dan lampiran laporan: [laporan pengembangan](docs/laporan/laporan-simapel.md) ([Word](docs/word/laporan-simapel.docx)).
 - Pengembang dan pengelola sistem: [docs/README.md](docs/README.md), atau [dokumentasi teknis dalam satu berkas Word](docs/word/dokumentasi-teknis-simapel.docx).
 
 Aturan kerja untuk developer dan AI agent ada di [AGENTS.md](AGENTS.md).

@@ -84,13 +84,14 @@ Image production dibangun dengan `docker build --target prod -f docker/php/Docke
 
 ## Dokumen Word
 
-`make docs` membuat ulang dua berkas di `docs/word/` dari Markdown:
+`make docs` membuat ulang tiga berkas di `docs/word/` dari Markdown:
 
 <!-- tabel: Berkas Word dan Sumbernya -->
 
 | Berkas | Sumber |
 |---|---|
 | `dokumentasi-teknis-simapel.docx` | Dokumen teknis; urutan babnya ditentukan di `scripts/build-docs.php` |
+| `laporan-simapel.docx` | `docs/laporan/laporan-simapel.md`; versi ringkas untuk pimpinan dan lampiran, tanpa celah keamanan, konfigurasi, rute, dan prosedur server |
 | `panduan-pengguna-simapel.docx` | `docs/panduan/panduan-pengguna.md` |
 
 - Judul tabel dan gambar di Word diambil dari komentar `<!-- tabel: … -->` atau `<!-- gambar: … -->` tepat di atasnya. Tanpa komentar, dipakai judul bagiannya.
