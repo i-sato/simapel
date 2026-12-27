@@ -9,7 +9,7 @@ E2E_NIP ?= 999900000000000001
 .DEFAULT_GOAL := help
 .PHONY: help setup up down restart build ps logs shell tools migrate fresh user \
         test test-unit test-feature test-arch coverage lint fix stan audit \
-        e2e e2e-affected e2e-flow e2e-report ci
+        e2e e2e-affected e2e-flow e2e-report ci docs
 
 help: ## Tampilkan daftar perintah
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -115,5 +115,8 @@ e2e-flow: ## Alur penuh dari database kosong, di lingkungan terpisah
 
 e2e-report: ## Buka laporan Playwright terakhir (e2e/playwright-report)
 	@echo "Buka e2e/playwright-report/index.html di browser."
+
+docs: ## Buat ulang dokumen Word di docs/word dari Markdown
+	$(APP) php scripts/build-docs.php
 
 ci: lint stan coverage e2e-affected ## Rangkaian pemeriksaan seperti CI
