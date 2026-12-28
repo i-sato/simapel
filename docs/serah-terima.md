@@ -2,7 +2,7 @@
 
 Dokumen ini adalah titik awal bagi siapa pun yang melanjutkan proyek. Perbarui di setiap PR yang mengubah status.
 
-## Status saat ini (27 Desember 2026): perombakan total, tahap 7 dari 8 selesai
+## Status saat ini (28 Desember 2026): versi 0.2.0, seluruh 8 tahap selesai
 
 Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md), dan tahap pembangunannya di [rencana-demo.md](rencana-demo.md). Modul bisnis versi 0.1.0 sudah dihapus (ADR 0012) dan hanya tersedia melalui tag `v0.1.0`. SIMAPEL belum pernah dipasang dan belum berisi data asli.
 
@@ -19,7 +19,7 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Tahap 6: hasil dan PK | Selesai dan sudah di-merge ([perubahan 0028](perubahan/0028-hasil-dan-pk.md)) |
 | Tahap 7: kalender dan dasbor | Selesai dan sudah di-merge ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
 | Perbaikan dari uji manual | Selesai dan sudah di-merge ([perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sampai [0038](perubahan/0038-spf-tidak-diperlukan.md)) |
-| Tahap 8: uji seluruh alur dan dokumentasi | Selesai, menunggu review: uji alur penuh ([perubahan 0039](perubahan/0039-alur-penuh.md)), dokumentasi teknis, laporan pengembangan, dan panduan pengguna ([perubahan 0040](perubahan/0040-dokumentasi-akhir.md)) |
+| Tahap 8: uji seluruh alur dan dokumentasi | Selesai dan sudah di-merge: uji alur penuh ([perubahan 0039](perubahan/0039-alur-penuh.md)), dokumentasi teknis, laporan pengembangan, dan panduan pengguna ([perubahan 0040](perubahan/0040-dokumentasi-akhir.md)) |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 
@@ -71,11 +71,12 @@ Tanggal keputusan awal: 4 November 2026.
 
 ## Langkah berikutnya
 
-1. Jawab bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md) dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md).
-2. Tinjau [panduan pengguna](panduan/panduan-pengguna.md) dan [dokumen Word](word/).
-3. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
-4. Jawab pertanyaan pada masukan P1 dan P2 di [rencana-pengembangan.md](rencana-pengembangan.md) sebelum fiturnya dibuat.
-5. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
+1. Merge PR rilis, lalu terbitkan tag `v0.2.0` sesuai [perubahan 0041](perubahan/0041-rilis-0.2.0.md).
+2. Jawab bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md) dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md).
+3. Tinjau [panduan pengguna](panduan/panduan-pengguna.md) dan [dokumen Word](word/).
+4. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
+5. Jawab pertanyaan pada masukan P1 dan P2 di [rencana-pengembangan.md](rencana-pengembangan.md) sebelum fiturnya dibuat.
+6. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.
 
 ## Cara melanjutkan
 

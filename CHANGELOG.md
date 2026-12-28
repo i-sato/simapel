@@ -4,16 +4,22 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ## [Belum dirilis]
 
+## [0.2.0] - 2026-12-28
+
+Alur bisnis baru, siap uji penerimaan. Ringkasan untuk pengguna ada di [docs/rilis/v0.2.0.md](docs/rilis/v0.2.0.md).
+
+**Tidak kompatibel dengan 0.1.0.** Tabel bisnis dibuat ulang dan datanya tidak dapat dipindahkan. Database lama harus dihapus sebelum `make setup`; langkahnya ada di catatan rilis.
+
 ### Ditambahkan
 
 - Panduan pengguna bergambar, dokumentasi teknis lengkap, laporan pengembangan ringkas, dan versi Word ketiganya lewat `make docs` ([docs/perubahan/0040-dokumentasi-akhir.md](docs/perubahan/0040-dokumentasi-akhir.md)).
 - Uji alur penuh dari database kosong, `make e2e-flow` ([docs/perubahan/0039-alur-penuh.md](docs/perubahan/0039-alur-penuh.md)).
-- Menu Tema pelatihan sebagai daftar acuan, isian yang hanya menerima pilihan dari daftar, dan batch otomatis per tema dalam satu tahun anggaran ([docs/perubahan/0032-tema-pelatihan.md](docs/perubahan/0032-tema-pelatihan.md)).
+- Menu Tema pelatihan sebagai daftar acuan, isian yang hanya menerima pilihan dari daftar, dan batch otomatis dalam satu tahun anggaran ([docs/perubahan/0032-tema-pelatihan.md](docs/perubahan/0032-tema-pelatihan.md)).
 - Kalender pelaksanaan, dasbor pemantauan dengan rekap dan capaian PK, lonceng "Perlu tindakan", serta peringatan bukti menjelang tutup buku ([docs/perubahan/0029-kalender-dan-dasbor.md](docs/perubahan/0029-kalender-dan-dasbor.md)).
 - Hasil peserta berupa jumlah per tahapan dengan persentase otomatis, serta indikator PK dengan target, realisasi manual, dan capaian ([docs/perubahan/0028-hasil-dan-pk.md](docs/perubahan/0028-hasil-dan-pk.md)).
 - Bukti pertanggungjawaban dengan kelengkapan yang menyebut nama bukti yang kurang, daftar bukti standar, pencatatan pembukaan daftar peserta, dan penghapusan draf pelaksanaan ([docs/perubahan/0027-pertanggungjawaban.md](docs/perubahan/0027-pertanggungjawaban.md)).
 - Gelombang pendaftaran, kuota pendaftar, target per wilayah, SPF per mitra, admin utama, pengajar, panitia, tempat, dan penyedia pada pelaksanaan, serta detail kepanitiaan pegawai ([docs/perubahan/0026-pendaftaran-dan-persiapan.md](docs/perubahan/0026-pendaftaran-dan-persiapan.md)).
-- Tahun anggaran dan akademi, pelaksanaan dengan satu atau lebih pelatihan, pemilih tanggal, deteksi irisan dengan pilihan gabung atau pisah, penetapan rencana, pembatalan pelatihan, dan daftar pelatihan ([docs/perubahan/0025-pelaksanaan-dan-pelatihan.md](docs/perubahan/0025-pelaksanaan-dan-pelatihan.md), ADR 0014).
+- Tahun anggaran dan akademi, pelaksanaan dengan satu atau lebih pelatihan, pemilih tanggal, pemberitahuan pelaksanaan yang beririsan, penetapan rencana, pembatalan pelatihan, dan daftar pelatihan ([docs/perubahan/0025-pelaksanaan-dan-pelatihan.md](docs/perubahan/0025-pelaksanaan-dan-pelatihan.md), ADR 0014).
 - Pembuatan tahun anggaran berikutnya secara otomatis mulai 15 Desember, lewat layanan Docker `scheduler`.
 - Halaman log audit untuk Super Admin.
 

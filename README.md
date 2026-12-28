@@ -75,6 +75,8 @@ Aturan kerja untuk developer dan AI agent ada di [AGENTS.md](AGENTS.md).
 
 ## Status
 
+Versi saat ini: **0.2.0**, siap uji penerimaan ([catatan rilis](docs/rilis/v0.2.0.md)).
+
 Seluruh modul demo tersedia: akun, pegawai, mitra, tema, tahun anggaran dan akademi, pelaksanaan dan pelatihan, bukti pertanggungjawaban, hasil peserta, target PK, kalender, dasbor, dan log audit. SIMAPEL belum dipasang di server dan belum boleh diisi data asli sampai [daftar periksa keamanan](docs/keamanan.md#pengerasan-production-checklist) terpenuhi.
 
 Status lengkap ada di [docs/serah-terima.md](docs/serah-terima.md). Versi sebelumnya tersedia melalui tag `v0.1.0`.
