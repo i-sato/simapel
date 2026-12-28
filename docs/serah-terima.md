@@ -18,8 +18,8 @@ Alur bisnis disusun ulang dari awal. Rancangannya ada di [proses-bisnis/alur-bis
 | Tahap 5: pertanggungjawaban | Selesai dan sudah di-merge ([perubahan 0027](perubahan/0027-pertanggungjawaban.md)) |
 | Tahap 6: hasil dan PK | Selesai dan sudah di-merge ([perubahan 0028](perubahan/0028-hasil-dan-pk.md)) |
 | Tahap 7: kalender dan dasbor | Selesai dan sudah di-merge ([perubahan 0029](perubahan/0029-kalender-dan-dasbor.md)) |
-| Perbaikan dari uji manual | Berjalan: [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sudah di-merge; [0031](perubahan/0031-isian-nip-angka.md), [0032](perubahan/0032-tema-pelatihan.md), [0034](perubahan/0034-formulir-pelaksanaan.md), [0035](perubahan/0035-kelompok-kalender.md), [0036](perubahan/0036-pilih-tanggal.md), [0037](perubahan/0037-irisan-dan-mitra.md), dan [0038](perubahan/0038-spf-tidak-diperlukan.md) menunggu merge |
-| Tahap 8: uji seluruh alur dan dokumentasi | Belum dimulai |
+| Perbaikan dari uji manual | Selesai dan sudah di-merge ([perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md) sampai [0038](perubahan/0038-spf-tidak-diperlukan.md)) |
+| Tahap 8: uji seluruh alur dan dokumentasi | Berjalan: uji alur penuh dan pengukuran kecepatan selesai ([perubahan 0039](perubahan/0039-alur-penuh.md)); dokumentasi final dan panduan pengguna menyusul |
 | Assessment dan sertifikat | Ditunda (ADR 0007) |
 | Continuous Delivery (deploy) | Menunggu informasi server |
 
@@ -72,7 +72,7 @@ Tanggal keputusan awal: 4 November 2026.
 ## Langkah berikutnya
 
 1. Jawab bagian "Perlu konfirmasi" di [perubahan 0029](perubahan/0029-kalender-dan-dasbor.md) dan [perubahan 0030](perubahan/0030-kriteria-onboarding-akademi.md).
-2. Uji manual seluruh fitur oleh pemilik proyek dari database kosong (`make fresh`, lalu `make user`), kemudian kerjakan tahap 8 di [rencana-demo.md](rencana-demo.md).
+2. Selesaikan dokumentasi teknis dan panduan pengguna pada tahap 8 di [rencana-demo.md](rencana-demo.md).
 3. Jawab pertanyaan terbuka T1 sampai T9 di [alur bisnis baru](proses-bisnis/alur-bisnis-baru.md), terutama daftar indikator dan target PK 2026 (T2) untuk mengisi halaman Target PK.
 4. Jawab pertanyaan pada masukan P1 dan P2 di [rencana-pengembangan.md](rencana-pengembangan.md) sebelum fiturnya dibuat.
 5. Rancang pembatasan peran dan lengkapi checklist di [keamanan.md](keamanan.md) sebelum memasukkan data asli.

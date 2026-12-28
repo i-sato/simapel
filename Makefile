@@ -9,7 +9,7 @@ E2E_NIP ?= 999900000000000001
 .DEFAULT_GOAL := help
 .PHONY: help setup up down restart build ps logs shell tools migrate fresh user \
         test test-unit test-feature test-arch coverage lint fix stan audit \
-        e2e e2e-affected e2e-report ci
+        e2e e2e-affected e2e-flow e2e-report ci
 
 help: ## Tampilkan daftar perintah
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -109,6 +109,9 @@ _e2e-run:
 	$(COMPOSE) exec -T -e E2E_NIP=$(E2E_NIP) -e E2E_PASSWORD="$$password" app php artisan db:seed --class=E2eSeeder --force && \
 	$(COMPOSE) --profile e2e run --rm -e E2E_NIP=$(E2E_NIP) -e E2E_PASSWORD="$$password" playwright \
 		sh -c "npm ci --no-audit --no-fund --loglevel=error && node scripts/run-affected.mjs .changed-files"
+
+e2e-flow: ## Alur penuh dari database kosong, di lingkungan terpisah
+	@./scripts/e2e-flow.sh
 
 e2e-report: ## Buka laporan Playwright terakhir (e2e/playwright-report)
 	@echo "Buka e2e/playwright-report/index.html di browser."

@@ -11,7 +11,7 @@
 
 Aturan proyek:
 1. **Setiap perubahan disertai unit test.** Logika baru di Domain/Application wajib punya unit test; perilaku HTTP/CLI yang berubah wajib punya feature test.
-2. **Coverage minimal 80% (baris)** ditegakkan oleh `scripts/coverage-check.php` di CI. Kondisi saat ini: 97%.
+2. **Coverage minimal 80% (baris)** ditegakkan oleh `scripts/coverage-check.php` di CI. Hasil terakhir dicatat di [spesifikasi teknis](teknis/spesifikasi-teknis.md) bagian 11.
 3. **Uji UI hanya untuk area yang terdampak**, kecuali diminta lain (lihat bagian di bawah).
 
 ## Menjalankan
@@ -23,6 +23,7 @@ make test-arch      # aturan layer
 make coverage       # dengan PCOV + ambang 80%
 make e2e            # semua uji UI
 make e2e-affected   # uji UI untuk area yang terdampak saja
+make e2e-flow       # alur penuh dari database kosong, di lingkungan terpisah
 ```
 
 Feature test memakai MySQL yang sama dengan production, tetapi pada database terpisah `simapel_testing`. `tests/TestCase.php` menolak menjalankan tes bila nama database tidak berakhiran `_testing`, sebelum `RefreshDatabase` sempat mengosongkan apa pun.
@@ -81,6 +82,14 @@ Uji berjalan dengan **satu worker**. Uji Super Admin berbagi satu sesi dari `aut
 Resolver ini punya unit test sendiri: `docker compose --profile e2e run --rm playwright node --test scripts/`.
 
 Di CI, PR menjalankan uji UI terdampak, sedangkan push ke `main` dan `workflow_dispatch` dengan `e2e_scope=all` menjalankan semua uji.
+
+### Alur penuh dari database kosong
+
+`make e2e-flow` menjalankan satu uji panjang di `e2e/flow/`: akun pertama lewat perintah CLI, tahun anggaran, akademi, tema, mitra, pegawai, pelaksanaan, bukti, hasil peserta, target PK, sampai rekap di dasbor. Uji ini juga membuka aplikasi sebagai pegawai biasa.
+
+Uji berjalan di project Docker Compose tersendiri (`simapel-flow`, port 8090 dan 3317) yang dihapus setelah selesai, sehingga database pengembangan tidak berubah. CI menjalankannya di setiap PR.
+
+`scripts/e2e-flow.sh panduan` menjalankan uji yang sama sambil menyimpan tangkapan layar ke `e2e/guide/` untuk panduan pengguna.
 
 ### Laporan
 
