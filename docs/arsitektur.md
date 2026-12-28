@@ -14,6 +14,8 @@ SIMAPEL memakai **clean architecture pragmatis** di atas konvensi Laravel. Tujua
  (Infrastructure, Models, Providers)
 ```
 
+<!-- tabel: Lapisan dan Ketergantungannya -->
+
 | Lapisan | Folder | Isi | Boleh bergantung pada |
 |---|---|---|---|
 | Domain | `app/Domain` | Value object (`Nip`), enum (`Role`, `AuditEventType`), kebijakan (`PasswordPolicy`), exception aturan bisnis | Domain saja |
@@ -29,12 +31,12 @@ Aturan ini **ditegakkan otomatis** oleh `tests/Architecture/LayerDependencyTest.
 
 ## Pemetaan dari aplikasi referensi
 
-| Referensi (`reference-simapel`) | SIMAPEL refactor |
+| Referensi (`reference-simapel`) | SIMAPEL |
 |---|---|
 | `app/Services/*Service` (logika + query + transaksi bercampur) | Use case di `app/Application/<Modul>`; aturan murni di `app/Domain/<Modul>` |
 | String peran tersebar (`'Super Admin Regional'`, `'admin_pelatihan'`) | Enum `Role` (ADR 0012) |
 | Cek hak akses ditulis ulang di Blade | Policy/middleware di backend; view hanya menerima flag |
-| Filter "pelatihan terlihat" disalin di 4 controller | Satu query scope/repository per modul (direncanakan) |
+| Filter "pelatihan terlihat" disalin di 4 controller | Satu penyaring bersama (`app/Http/Support/TrainingFilter`) dan query scope di model |
 | Query langsung di controller untuk mutasi | Mutasi selalu lewat use case; controller boleh membaca untuk tampilan |
 | CSS inline di layout, `style=""` di view | `public/css/simapel.css` dan kelas utilitas |
 

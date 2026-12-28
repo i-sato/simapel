@@ -9,5 +9,7 @@ parameters:
         - config
         - database
         - routes
+        - scripts/build-docs.php
+        - scripts/docs
         - tests
     tmpDir: build/phpstan

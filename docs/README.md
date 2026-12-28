@@ -3,6 +3,9 @@
 | Dokumen | Isi |
 |---|---|
 | [serah-terima.md](serah-terima.md) | Status proyek, cara melanjutkan, keputusan terbuka (mulai dari sini) |
+| [panduan/panduan-pengguna.md](panduan/panduan-pengguna.md) | Panduan pengguna bergambar untuk Super Admin dan pegawai |
+| [laporan/laporan-simapel.md](laporan/laporan-simapel.md) | Laporan pengembangan ringkas untuk pimpinan dan lampiran, tanpa rincian keamanan dan server |
+| [word/](word/) | Dokumentasi teknis, laporan, dan panduan pengguna dalam format Word, dibuat dari Markdown |
 | [mvp-1/panduan.md](mvp-1/panduan.md) | Riwayat versi 0.1.0: langkah, keputusan K1 sampai K19, dan prompt |
 | [mvp-1/uat.md](mvp-1/uat.md) | Riwayat versi 0.1.0: checklist UAT per peran |
 | [mvp-1/panduan-pengguna.md](mvp-1/panduan-pengguna.md) | Riwayat versi 0.1.0: panduan pengguna |
@@ -18,9 +21,9 @@
 | [pengujian.md](pengujian.md) | Unit/feature/arsitektur test, coverage, Playwright, uji UI terdampak |
 | [keamanan.md](keamanan.md) | Kontrol keamanan dipetakan ke OWASP Top 10:2025, target ASVS |
 | [kepatuhan-pdp.md](kepatuhan-pdp.md) | UU PDP dan regulasi terkait, inventaris data pribadi |
-| [ci-cd.md](ci-cd.md) | GitHub Actions di repository private, rilis image, opsi deploy |
+| [ci-cd.md](ci-cd.md) | GitHub Actions, rilis image, opsi deploy |
 | [proses-bisnis/analisis-referensi.md](proses-bisnis/analisis-referensi.md) | Ringkasan tiga SOP dan temuan dari aplikasi referensi |
-| [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) | **Rancangan** alur bisnis baru berbasis tanggal pelaksanaan (menunggu tinjauan) |
+| [proses-bisnis/alur-bisnis-baru.md](proses-bisnis/alur-bisnis-baru.md) | Alur bisnis yang menjadi acuan aplikasi, beserta keputusan pemilik proyek |
 | [rencana-demo.md](rencana-demo.md) | Tahap pembangunan demo |
 | [rencana-pengembangan.md](rencana-pengembangan.md) | Masukan yang dicatat dan belum dibuat |
 | [desain/prompt-stitch.md](desain/prompt-stitch.md) | Prompt desain antarmuka untuk Stitch (final) |
@@ -32,3 +35,4 @@
 Konvensi dokumentasi:
 - Dokumen ditulis dalam bahasa Indonesia, sedangkan identifier kode memakai bahasa Inggris.
 - Setiap PR memperbarui `CHANGELOG.md`, menambah satu file di `docs/perubahan/`, dan memperbarui dokumen yang terdampak.
+- Markdown adalah sumbernya. Berkas Word dibuat ulang dengan `make docs`, bukan disunting langsung.

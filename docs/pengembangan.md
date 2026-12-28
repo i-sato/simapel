@@ -2,10 +2,13 @@
 
 ## Lingkungan Docker
 
+<!-- tabel: Layanan Docker untuk Pengembangan -->
+
 | Service | Image | Port host | Fungsi |
 |---|---|---|---|
 | `app` | `simapel-app:dev` (PHP 8.5-FPM, Composer, PCOV) | — | Aplikasi; kode di-mount dari host |
-| `web` | `nginx:1.30-alpine` | `127.0.0.1:8080` | Web server |
+| `scheduler` | `simapel-app:dev` | — | Tugas terjadwal, mis. pembuatan tahun anggaran berikutnya |
+| `web` | `nginx:1.31-alpine` | `127.0.0.1:8080` | Web server |
 | `db` | `mysql:8.4` | `127.0.0.1:3307` | Database `simapel` dan `simapel_testing` |
 | `adminer` (profil `tools`) | `adminer:6.3.0-standalone` | `127.0.0.1:8081` | Penelusuran database (opsional) |
 | `playwright` (profil `e2e`) | `mcr.microsoft.com/playwright:v1.65.0-noble` | — | Uji UI |
@@ -14,7 +17,11 @@ Semua port hanya terikat ke `127.0.0.1` sehingga tidak terbuka ke jaringan kanto
 
 ## Pertama kali
 
+Prasyarat: Docker Desktop (atau Docker Engine dengan Compose v2), `make`, dan `git`. Di Windows, jalankan di WSL2.
+
 ```sh
+git clone https://github.com/i-sato/simapel.git
+cd simapel
 make setup
 make user
 ```
@@ -22,6 +29,8 @@ make user
 `make setup` menjalankan langkah berikut:
 1. Membuat `.env` dari `.env.example` dengan kata sandi database acak dan izin file `600`, tanpa menimpa `.env` yang sudah ada.
 2. Build image, menjalankan `composer install`, membuat `APP_KEY` bila kosong, migrasi, lalu `db:seed` (tidak mengisi data apa pun).
+
+Langkah ini diuji dari clone baru pada 27 Desember 2026: selesai dalam sekitar 4 menit dan seluruh PHPUnit lulus.
 
 Tidak ada akun maupun kata sandi bawaan. Akun pertama dibuat lewat `make user` (`php artisan simapel:user:create`).
 
@@ -51,6 +60,8 @@ Kata sandi selalu ditanyakan secara tersembunyi, tidak pernah lewat opsi, agar t
 
 ## Konfigurasi penting (`.env`)
 
+<!-- tabel: Konfigurasi Penting -->
+
 | Variabel | Default | Catatan |
 |---|---|---|
 | `APP_DEBUG` | `true` | **Wajib `false` di production** |
@@ -60,7 +71,36 @@ Kata sandi selalu ditanyakan secara tersembunyi, tidak pernah lewat opsi, agar t
 | `SIMAPEL_LOGIN_MAX_ATTEMPTS` / `_DECAY_SECONDS` | `5` / `300` | Batas percobaan login per NIP+IP |
 | `TRUSTED_PROXIES` | kosong | IP reverse proxy kantor, bila ada |
 
+## Letak berkas Docker
+
+| Berkas | Isi |
+|---|---|
+| `compose.yaml` | Seluruh layanan pada tabel di atas |
+| `docker/php/Dockerfile` | Image aplikasi; target `dev` dipakai lokal dan CI, target `prod` dipakai server |
+| `docker/nginx/default.conf` | Konfigurasi web server |
+| `docker/mysql/init/` | Pembuatan database uji `simapel_testing` saat volume pertama dibuat |
+
+Image production dibangun dengan `docker build --target prod -f docker/php/Dockerfile .`.
+
+## Dokumen Word
+
+`make docs` membuat ulang tiga berkas di `docs/word/` dari Markdown:
+
+<!-- tabel: Berkas Word dan Sumbernya -->
+
+| Berkas | Sumber |
+|---|---|
+| `dokumentasi-teknis-simapel.docx` | Dokumen teknis; urutan babnya ditentukan di `scripts/build-docs.php` |
+| `laporan-simapel.docx` | `docs/laporan/laporan-simapel.md`; versi ringkas untuk pimpinan dan lampiran, tanpa celah keamanan, konfigurasi, rute, dan prosedur server |
+| `panduan-pengguna-simapel.docx` | `docs/panduan/panduan-pengguna.md` |
+
+- Judul tabel dan gambar di Word diambil dari komentar `<!-- tabel: … -->` atau `<!-- gambar: … -->` tepat di atasnya. Tanpa komentar, dipakai judul bagiannya.
+- Diagram Mermaid memakai gambar PNG di `docs/teknis/gambar/`. Bila isi diagram berubah, `make docs` berhenti dan menyebutkan nama berkas yang harus dibuat, misalnya dengan Mermaid CLI.
+- Daftar isi di Word diperbarui dengan klik kanan, lalu Update Field.
+
 ## Pemecahan masalah
+
+<!-- tabel: Masalah pada Lingkungan Docker -->
 
 | Gejala | Penyebab & solusi |
 |---|---|

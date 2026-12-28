@@ -1,6 +1,8 @@
 # Spesifikasi teknis SIMAPEL
 
-Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya mencerminkan kondisi sampai tahap 7 [rencana demo](../rencana-demo.md). Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
+Dokumen ini adalah rujukan teknis bagi pengembang dan pengelola sistem. Isinya sesuai dengan aplikasi per 27 Desember 2026, setelah seluruh modul [rencana demo](../rencana-demo.md) selesai. Spesifikasi versi 0.1.0 dapat dibuka melalui tag `v0.1.0`. Dokumen pendamping:
+
+<!-- tabel: Dokumen Pendamping -->
 
 | Topik | Dokumen |
 |---|---|
@@ -24,6 +26,8 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 
 ## 2. Teknologi
 
+<!-- tabel: Teknologi yang Dipakai -->
+
 | Komponen | Versi | Catatan |
 |---|---|---|
 | PHP | 8.5 (FPM, Debian trixie) | `composer.json` mensyaratkan `^8.4` (ADR 0001) |
@@ -40,6 +44,8 @@ SIMAPEL (Sistem Informasi Pengelolaan Pelatihan) adalah sistem pendukung adminis
 
 Clean architecture pragmatis (ADR 0003, [arsitektur.md](../arsitektur.md)), ditegakkan otomatis oleh `tests/Architecture/LayerDependencyTest`:
 
+<!-- gambar: Lapisan Aplikasi -->
+
 ```mermaid
 flowchart LR
     P["Presentation<br/>app/Http, app/View, app/Console<br/>Blade"] --> A["Application<br/>app/Application<br/>use case + port"]
@@ -50,6 +56,8 @@ flowchart LR
     I --> M
 ```
 
+<!-- tabel: Modul dan Isinya per Lapisan -->
+
 | Modul | Domain (aturan) | Application (use case/query) |
 |---|---|---|
 | Identity | `Nip`, `Role`, `EmployeeProfile`, `PasswordPolicy` | buat akun, ubah pegawai, aktif/nonaktif, reset dan ganti kata sandi, impor CSV |
@@ -57,6 +65,8 @@ flowchart LR
 | Theme | `Theme` | tambah, ubah nama, aktif/nonaktif tema |
 | FiscalYear | `FiscalYear`, `Academy` | buat dan aktifkan tahun anggaran, kelola akademi, siapkan tahun berikutnya |
 | Execution | `Execution`, `Training`, `TrainingTerms`, `Enrolment`, `FacilitationLetter`, `Logistics`, status rencana, pelatihan, dan SPF | simpan, gabung, ajukan, tetapkan, kembalikan, batalkan, perbarui SPF |
+| Accountability | `Evidence`, `StandardEvidence`, `Completeness`, `ParticipantLetters` | kelola bukti dan daftar bukti standar, isi tautan pelatihan, buka daftar peserta, hapus draf |
+| Audit | `AuditEventType` | port pencatatan; dibaca halaman Log audit |
 | Monitoring | `ActionList`, `Urgency`, `WorkingDays`, `TimelineWindow`, `TimelineSpan`, `OverlapGroups` | hanya baca, tanpa use case; data disusun `app/Http/Support/MonitoredYear` |
 | Result | `ParticipantResult`, `HeadCount`, `ResultStage`, `ResultTotals` | isi hasil peserta |
 | Performance | `PerformanceIndicator`, `IndicatorUnit` | kelola indikator PK |
@@ -71,6 +81,8 @@ Prinsip penting:
 ## 4. Lingkungan runtime
 
 ### Docker (pengembangan dan uji)
+
+<!-- tabel: Layanan Docker -->
 
 | Layanan | Image | Port host | Fungsi |
 |---|---|---|---|
@@ -89,6 +101,8 @@ Prinsip penting:
 - Endpoint kesehatan Laravel: `GET /up`.
 
 ## 5. Konfigurasi (variabel lingkungan)
+
+<!-- tabel: Variabel Lingkungan -->
 
 | Variabel | Bawaan contoh | Keterangan |
 |---|---|---|
@@ -120,8 +134,8 @@ Kebijakan kata sandi (`config/simapel.php`): minimal 12 karakter dan maksimal 72
 
 | Fungsi | Aturan utama | Rujukan |
 |---|---|---|
-| Login NIP | NIP 18 digit; pesan gagal seragam (tanpa enumerasi akun); `Auth::attempt` ber-*timebox*; batas 5/5 menit per NIP+IP dan 20/menit per IP; regenerasi sesi | keamanan.md |
-| Pegawai | NIP unik; nonaktif mencabut sesi; minimal satu Super Admin aktif; impor CSV semua-atau-tidak (maks. 2 MB/1.000 baris) | use-case.md |
+| Login NIP | NIP 18 digit; pesan gagal seragam (tanpa enumerasi akun); `Auth::attempt` ber-*timebox*; batas 5/5 menit per NIP+IP dan 20/menit per IP; regenerasi sesi | [keamanan.md](../keamanan.md) |
+| Pegawai | NIP unik; nonaktif mencabut sesi; minimal satu Super Admin aktif; impor CSV semua-atau-tidak (maks. 2 MB/1.000 baris) | [use-case.md](use-case.md) |
 | Mitra | Nama dinormalisasi dan unik; wilayah DIY, Jawa Tengah, atau Bali; hanya dikelola Super Admin | ADR 0012 |
 | Tema | Nama dinormalisasi dan unik; tidak terikat akademi atau tahun; tidak dapat dihapus, hanya dinonaktifkan | B69 |
 | Tahun anggaran | Satu data per tahun; dibuat manual atau otomatis mulai 15 Desember; harus Aktif sebelum rencananya dapat diajukan | ADR 0014 |
@@ -138,6 +152,8 @@ Keputusan pemilik proyek untuk alur baru (B1 sampai B83) ada di [alur bisnis bar
 ## 7. Antarmuka HTTP
 
 Semua halaman memakai Blade (server-rendered); tidak ada API publik. Seluruh route di luar `/login` mewajibkan login, akun aktif, dan kata sandi yang tidak wajib diganti. Formulir dilindungi token CSRF.
+
+<!-- tabel: Daftar Rute -->
 
 | Metode | Path | Nama route | Akses |
 |---|---|---|---|
@@ -229,12 +245,16 @@ Disimpan di `audit_logs` (append-only). Konteks hanya berisi nilai skalar; NIP, 
 
 ## 11. Mutu dan pengujian
 
-| Pemeriksaan | Ketentuan dan hasil 26 Desember 2026 |
+<!-- tabel: Hasil Pemeriksaan Mutu -->
+
+| Pemeriksaan | Ketentuan dan hasil 27 Desember 2026 |
 |---|---|
-| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 309 tes lulus |
-| Coverage baris | ≥ 80% wajib (99,07%) |
+| PHPUnit (unit, arsitektur, feature) di MySQL `simapel_testing` | 416 tes lulus |
+| Coverage baris | ≥ 80% wajib (99,29%) |
 | Larastan level 8, Pint | Bersih |
-| Playwright di Docker, semua area | 71 uji lulus |
+| Playwright di Docker, semua area | 107 uji lulus |
+| Alur penuh dari database kosong (`make e2e-flow`) | Lulus |
+| Kecepatan halaman | Dasbor 0,2 detik pada 151 pelatihan dan 0,9 detik pada 904 ([rincian](../perubahan/0039-alur-penuh.md#kecepatan-halaman)) |
 | Audit dependensi (`composer audit`, `npm audit`) | Tanpa kerentanan |
 | Pemindaian rahasia (gitleaks) | Di CI |
 
@@ -245,7 +265,7 @@ Perintah: `make ci` (lint, stan, coverage, uji UI terdampak) dan `make e2e` (sem
 - **CI** (`.github/workflows/ci.yml`, pada PR dan push ke `main`):
   - gaya kode, analisis statis, dan audit dependensi;
   - PHPUnit + coverage (MySQL 8.4);
-  - UI Playwright untuk area terdampak (versi image dan paket diperiksa sama);
+  - UI Playwright untuk area terdampak (versi image dan paket diperiksa sama), lalu alur penuh dari database kosong;
   - pemindaian rahasia;
   - build image production.
 - **Rilis** (`.github/workflows/release-image.yml`, pada tag `v*.*.*`): membangun dan menerbitkan image ke GHCR beserta SBOM dan provenance.

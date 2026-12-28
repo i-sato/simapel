@@ -1,8 +1,10 @@
 # Use case SIMAPEL
 
-Dokumen ini memuat use case yang tersedia sampai tahap 7 [rencana demo](../rencana-demo.md). Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
+Dokumen ini memuat use case yang tersedia di aplikasi per 27 Desember 2026. Use case versi 0.1.0 dapat dibuka melalui tag `v0.1.0`.
 
 ## Aktor
+
+<!-- tabel: Aktor -->
 
 | Aktor | Siapa | Sumber peran |
 |---|---|---|
@@ -11,73 +13,47 @@ Dokumen ini memuat use case yang tersedia sampai tahap 7 [rencana demo](../renca
 | Operator server | Petugas teknis yang menjalankan perintah CLI | Akses server, bukan akun aplikasi |
 | Penjadwal | Tugas harian di server | Tanpa akun |
 
+Super Admin juga memiliki seluruh use case Pegawai.
+
+<!-- gambar: Use Case Pegawai, Operator Server, dan Penjadwal -->
+
 ```mermaid
 flowchart LR
     P["Pegawai"]
-    SA["Super Admin"]
     OP["Operator server"]
     PJ["Penjadwal"]
-    subgraph SIM["SIMAPEL"]
-        UC01(["UC-01 Masuk / keluar"])
-        UC02(["UC-02 Ganti kata sandi"])
-        UC03(["UC-03 Kelola pegawai"])
-        UC04(["UC-04 Impor pegawai CSV"])
-        UC05(["UC-05 Kelola mitra"])
-        UC06(["UC-06 Lihat dasbor dan mitra"])
-        UC07(["UC-07 Buat akun lewat CLI"])
-        UC08(["UC-08 Kelola tahun anggaran dan akademi"])
-        UC09(["UC-09 Siapkan tahun anggaran berikutnya"])
-        UC10(["UC-10 Susun dan ajukan pelaksanaan"])
-        UC11(["UC-11 Tetapkan atau kembalikan rencana"])
-        UC12(["UC-12 Batalkan atau pulihkan pelatihan"])
-        UC13(["UC-13 Lihat pelatihan"])
-        UC14(["UC-14 Baca log audit"])
-        UC15(["UC-15 Perbarui SPF"])
-        UC16(["UC-16 Lihat kepanitiaan pegawai"])
-        UC17(["UC-17 Lengkapi bukti"])
-        UC18(["UC-18 Kelola daftar bukti standar"])
-        UC19(["UC-19 Buka daftar peserta"])
-        UC20(["UC-20 Hapus draf pelaksanaan"])
-        UC21(["UC-21 Isi hasil peserta"])
-        UC22(["UC-22 Lihat hasil peserta dan capaian PK"])
-        UC23(["UC-23 Kelola indikator PK"])
-        UC24(["UC-24 Lihat kalender pelaksanaan"])
-        UC25(["UC-25 Tindak lanjuti daftar Perlu tindakan"])
-        UC26(["UC-26 Kelola tema pelatihan"])
-    end
-    P --- UC01
-    P --- UC02
-    P --- UC06
-    SA --- UC01
-    SA --- UC02
-    SA --- UC03
-    SA --- UC04
-    SA --- UC05
-    SA --- UC06
-    OP --- UC07
-    P --- UC13
-    SA --- UC08
-    SA --- UC10
-    SA --- UC11
-    SA --- UC12
-    SA --- UC13
-    SA --- UC14
-    SA --- UC15
-    SA --- UC16
-    SA --- UC17
-    SA --- UC18
-    SA --- UC19
-    SA --- UC20
-    SA --- UC21
-    SA --- UC22
-    SA --- UC23
-    SA --- UC24
-    SA --- UC25
-    SA --- UC26
-    P --- UC22
-    P --- UC24
-    P --- UC19
-    PJ --- UC09
+    P --- UC01(["UC-01 Masuk / keluar"])
+    P --- UC02(["UC-02 Ganti kata sandi"])
+    P --- UC06(["UC-06 Lihat dasbor dan mitra"])
+    P --- UC13(["UC-13 Lihat pelatihan"])
+    P --- UC19(["UC-19 Buka daftar peserta"])
+    P --- UC22(["UC-22 Lihat hasil peserta dan capaian PK"])
+    P --- UC24(["UC-24 Lihat kalender pelaksanaan"])
+    OP --- UC07(["UC-07 Buat akun lewat CLI"])
+    PJ --- UC09(["UC-09 Siapkan tahun anggaran berikutnya"])
+```
+
+<!-- gambar: Use Case Super Admin -->
+
+```mermaid
+flowchart LR
+    UC03(["UC-03 Kelola pegawai"]) --- SA["Super Admin"]
+    UC04(["UC-04 Impor pegawai CSV"]) --- SA
+    UC05(["UC-05 Kelola mitra"]) --- SA
+    UC26(["UC-26 Kelola tema pelatihan"]) --- SA
+    UC08(["UC-08 Kelola tahun anggaran dan akademi"]) --- SA
+    UC18(["UC-18 Kelola daftar bukti standar"]) --- SA
+    UC16(["UC-16 Lihat kepanitiaan pegawai"]) --- SA
+    UC14(["UC-14 Baca log audit"]) --- SA
+    SA --- UC10(["UC-10 Susun dan ajukan pelaksanaan"])
+    SA --- UC11(["UC-11 Tetapkan atau kembalikan rencana"])
+    SA --- UC12(["UC-12 Batalkan atau pulihkan pelatihan"])
+    SA --- UC20(["UC-20 Hapus draf pelaksanaan"])
+    SA --- UC15(["UC-15 Perbarui SPF"])
+    SA --- UC17(["UC-17 Lengkapi bukti"])
+    SA --- UC21(["UC-21 Isi hasil peserta"])
+    SA --- UC23(["UC-23 Kelola indikator PK"])
+    SA --- UC25(["UC-25 Tindak lanjuti daftar Perlu tindakan"])
 ```
 
 ## Katalog use case
